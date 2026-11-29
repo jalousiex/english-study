@@ -18,8 +18,15 @@ tv-app/.idea/
 collab/
 EnglishQuest-oldpc-deploy.zip
 
+# ---- 项目级配置：随 Git 同步（官方支持），仅忽略本地运行时缓存 ----
+.codebuddy/*
+!.codebuddy/CODEBUDDY.md
+!.codebuddy/rules/
+!.codebuddy/skills/
+!.codebuddy/agents/
+!.codebuddy/commands/
+
 # ---- 环境、编辑器与敏感信息 ----
-.codebuddy/
 .cloudstudio
 .DS_Store
 Thumbs.db
