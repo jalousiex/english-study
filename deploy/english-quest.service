@@ -1,0 +1,24 @@
+[Unit]
+Description=English Quest - 小学英语学习游戏
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/english-quest/app
+Environment=PORT=3000
+Environment=NODE_ENV=production
+# 用 Node（约 52MB）：ExecStart=/usr/bin/node server.js
+# 用 Bun（约 40MB，更省）：ExecStart=/usr/local/bin/bun server.js
+# 若移植成 Python 版，改成：ExecStart=/usr/bin/python3 /opt/english-quest/app/server.py
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=english-quest
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

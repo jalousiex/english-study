@@ -1,0 +1,1037 @@
+
+"use strict";
+/* ==========================================================
+   词库：3 级 × 24 词，字段 [单词, 中文, emoji, 音标, 例句]
+   ========================================================== */
+const WORDS = [
+ [
+  ["apple","苹果","🍎","/ˈæp.əl/","I eat an apple every day."],
+  ["banana","香蕉","🍌","/bəˈnɑː.nə/","The banana is yellow."],
+  ["cat","猫","🐱","/kæt/","The cat is sleeping."],
+  ["dog","狗","🐶","/dɒɡ/","My dog can run fast."],
+  ["fish","鱼","🐟","/fɪʃ/","A fish lives in water."],
+  ["bird","鸟","🐦","/bɜːd/","The bird can fly."],
+  ["egg","鸡蛋","🥚","/eɡ/","I have an egg for breakfast."],
+  ["milk","牛奶","🥛","/mɪlk/","Drink a glass of milk."],
+  ["bread","面包","🍞","/bred/","This bread is soft."],
+  ["water","水","💧","/ˈwɔː.tər/","Please give me some water."],
+  ["sun","太阳","☀️","/sʌn/","The sun is very bright."],
+  ["moon","月亮","🌙","/muːn/","The moon comes out at night."],
+  ["star","星星","⭐","/stɑːr/","I can see a star."],
+  ["tree","树","🌳","/triː/","A tall tree is in the garden."],
+  ["flower","花","🌸","/ˈflaʊ.ər/","The flower smells good."],
+  ["red","红色","🔴","/red/","The apple is red."],
+  ["blue","蓝色","🔵","/bluː/","The sky is blue."],
+  ["green","绿色","🟢","/ɡriːn/","Green leaves are on the tree."],
+  ["yellow","黄色","🟡","/ˈjel.əʊ/","The banana is yellow."],
+  ["one","一","1️⃣","/wʌn/","I have one book."],
+  ["two","二","2️⃣","/tuː/","There are two cats."],
+  ["three","三","3️⃣","/θriː/","She has three pens."],
+  ["book","书","📖","/bʊk/","This book is interesting."],
+  ["pen","钢笔","🖊️","/pen/","I write with a pen."]
+ ],
+ [
+  ["mother","妈妈","👩","/ˈmʌð.ər/","My mother is cooking."],
+  ["father","爸爸","👨","/ˈfɑː.ðər/","My father reads a book."],
+  ["sister","姐妹","👧","/ˈsɪs.tər/","My sister is happy."],
+  ["brother","兄弟","👦","/ˈbrʌð.ər/","My brother is tall."],
+  ["friend","朋友","🤝","/frend/","He is my best friend."],
+  ["teacher","老师","👩‍🏫","/ˈtiː.tʃər/","Our teacher is kind."],
+  ["doctor","医生","👨‍⚕️","/ˈdɒk.tər/","The doctor helps people."],
+  ["school","学校","🏫","/skuːl/","We go to school by bus."],
+  ["home","家","🏠","/həʊm/","I go home at five."],
+  ["bed","床","🛏️","/bed/","The cat is on the bed."],
+  ["chair","椅子","🪑","/tʃeər/","Please sit on the chair."],
+  ["door","门","🚪","/dɔːr/","Close the door, please."],
+  ["window","窗户","🪟","/ˈwɪn.dəʊ/","Open the window."],
+  ["hand","手","✋","/hænd/","Wash your hands."],
+  ["eye","眼睛","👁️","/aɪ/","She has big eyes."],
+  ["ear","耳朵","👂","/ɪər/","Rabbits have long ears."],
+  ["mouth","嘴","👄","/maʊθ/","Open your mouth."],
+  ["foot","脚","🦶","/fʊt/","My foot hurts."],
+  ["rain","雨","🌧️","/reɪn/","The rain is heavy today."],
+  ["snow","雪","❄️","/snəʊ/","Children love the snow."],
+  ["wind","风","🌬️","/wɪnd/","The wind is cold."],
+  ["cloud","云","☁️","/klaʊd/","A white cloud is in the sky."],
+  ["hot","热的","🥵","/hɒt/","It is hot in summer."],
+  ["cold","冷的","🥶","/kəʊld/","It is cold in winter."]
+ ],
+ [
+  ["run","跑","🏃","/rʌn/","I run in the park."],
+  ["jump","跳","🤸","/dʒʌmp/","Frogs can jump high."],
+  ["swim","游泳","🏊","/swɪm/","Fish can swim."],
+  ["fly","飞","🛫","/flaɪ/","Birds fly in the sky."],
+  ["read","阅读","📚","/riːd/","I read a story every night."],
+  ["write","写","✍️","/raɪt/","Write your name here."],
+  ["sing","唱歌","🎤","/sɪŋ/","Let's sing a song."],
+  ["dance","跳舞","💃","/dɑːns/","She can dance well."],
+  ["happy","开心的","😄","/ˈhæp.i/","I am happy today."],
+  ["sad","难过的","😢","/sæd/","Don't be sad."],
+  ["angry","生气的","😠","/ˈæŋ.ɡri/","He looks angry."],
+  ["tired","疲惫的","😴","/ˈtaɪəd/","I am tired after work."],
+  ["big","大的","🐘","/bɪɡ/","An elephant is big."],
+  ["small","小的","🐭","/smɔːl/","A mouse is small."],
+  ["fast","快的","⚡","/fɑːst/","The train is fast."],
+  ["slow","慢的","🐢","/sləʊ/","A turtle is slow."],
+  ["train","火车","🚆","/treɪn/","The train is coming."],
+  ["plane","飞机","✈️","/pleɪn/","The plane flies high."],
+  ["ship","轮船","🚢","/ʃɪp/","A big ship is on the sea."],
+  ["bike","自行车","🚲","/baɪk/","I ride a bike to school."],
+  ["beach","沙滩","🏖️","/biːtʃ/","We play on the beach."],
+  ["mountain","山","⛰️","/ˈmaʊn.tɪn/","The mountain is very high."],
+  ["forest","森林","🌲","/ˈfɒr.ɪst/","Many trees are in the forest."],
+  ["city","城市","🏙️","/ˈsɪt.i/","Shanghai is a big city."]
+ ]
+];
+const LEVEL_NAMES = ["启蒙","进阶","挑战"];
+const MODE_NAMES  = {pick:"看图识词",listen:"听音辨义",spell:"字母拼词",talk:"口语跟读",
+                     grammar:"语法小达人",sentence:"情景选句"};
+const WORD_MODES  = ["pick","listen","spell","talk"];
+const TOTAL_Q = 10;
+/* 分年级：所有学习、闯关、对战题目都严格来自所选年级 */
+function gradeInfo(){return (typeof CONTENT!=="undefined")?CONTENT.byId(state.grade):null}
+function gradeWords(){const g=gradeInfo();return g?g.words:WORDS[state.level]}
+function gradeLevel(){const g=gradeInfo();return g?g.level:state.level}
+function gradeName(){const g=gradeInfo();return g?g.name:LEVEL_NAMES[state.level]+"级"}
+const SRC_NAMES = {auto:"自动（真人优先）",online:"在线真人发音",system:"系统离线 TTS"};
+const ASR_NAMES = {auto:"自动（系统识别）",compat:"遥控器上屏"};
+const SRC_ORDER = ["auto","online","system"];
+const ASR_ORDER = ["auto","compat"];
+
+/* ---------------- 状态与存储 ---------------- */
+const LS_BEST="eq_best_v1", LS_SET="eq_settings_v1", LS_WRONG="eq_wrong_v1",
+      LS_MASTER="eq_master_v1", LS_MEM="eq_memory_v2", LS_FOCUS="eq_focus_v1";
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const cfg=load(LS_SET,{});
+
+/* -------- 艾宾浩斯记忆档案（跨难度共享，旧错词本自动迁移） -------- */
+const memDB=load(LS_MEM,{});
+if(MEM.migrate(load(LS_WRONG,[]),memDB))save(LS_MEM,memDB);
+
+/* 「刚学词专项」：学堂学完某场景后记录，24 小时内闯关优先出这些词 */
+const _focus=load(LS_FOCUS,null);
+const focusValid=_focus&&Array.isArray(_focus.keys)&&_focus.keys.length>0&&
+                 (Date.now()-(_focus.at||0)<86400000);
+
+const state = {
+  screen:"home", mode:"pick", level:0,
+  grade:(typeof CONTENT!=="undefined" && CONTENT.byId(cfg.grade).id===+cfg.grade)?+cfg.grade:1,
+  sound:cfg.sound!==false, voice:cfg.voice!==false,
+  voiceSrc:SRC_ORDER.includes(cfg.voiceSrc)?cfg.voiceSrc:"auto",
+  slow:cfg.slow===true,
+  asrMode:ASR_ORDER.includes(cfg.asrMode)?cfg.asrMode:"auto",
+  smart:cfg.smart!==false,              // 智能出题：自动混入到期复习词与易错词
+  best:load(LS_BEST,0), memory:memDB,
+  focusWords:focusValid?_focus.keys:[], focusScene:focusValid?_focus.scene:null, usedFocus:false,
+  // 发音状态
+  onlineOK:false, onlineFailed:false, voiceAudio:null, onlineTimer:null,
+  // 识别状态
+  voiceTries:0, asrActive:false, webASR:null,
+  // 本局
+  deck:[], tags:[], total:TOTAL_Q, retryCount:{},
+  session:{fresh:0,due:0,weak:0,again:0,wrong:0},
+  qi:0, score:0, combo:0, maxCombo:0, lives:3, correct:0,
+  q:null, options:null, locked:false, review:false,
+  spelling:[], letterPool:[], usedIdx:[]
+};
+state.level=gradeLevel();          // 年级决定旧版难度索引（干扰项 / 补位词）
+function saveSettings(){save(LS_SET,{sound:state.sound,voice:state.voice,voiceSrc:state.voiceSrc,slow:state.slow,asrMode:state.asrMode,smart:state.smart,grade:state.grade})}
+function saveMemory(){save(LS_MEM,state.memory)}
+function setFocusWords(keys,sceneId){
+  state.focusWords=keys.slice();state.focusScene=sceneId;
+  save(LS_FOCUS,{keys:state.focusWords,scene:sceneId,at:Date.now()});
+}
+function clearFocus(){
+  state.focusWords=[];state.focusScene=null;
+  save(LS_FOCUS,{keys:[],scene:null,at:Date.now()});
+  renderHome();toast("已取消「刚学词专项」，恢复正常出题");
+}
+function memSummary(){return MEM.summary(state.memory)}
+function wrongList(){return MEM.wrongKeys(state.memory)}
+/* 一次作答写入记忆档案，返回给 UI 的复习提示 */
+function recordAnswer(word,ok){
+  const r=MEM.grade(state.memory,word,ok);
+  saveMemory();
+  return {rec:r,stage:MEM.stageLabel(r.s),due:MEM.formatDue(r.due)};
+}
+
+/* ---------------- 工具 ---------------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let toastTimer;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
+
+/* ---------------- 音效（Web Audio，离线生成） ---------------- */
+let actx=null;
+function ensureAudio(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==="suspended")actx.resume()}
+function tone(freq,dur,type="sine",vol=.07,delay=0){
+  if(!actx)return;
+  const t0=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t0);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+dur+.02);
+}
+function sfx(n){
+  if(!state.sound)return;ensureAudio();
+  if(n==="move")tone(480,.045,"sine",.028);
+  else if(n==="ok"){tone(620,.07,"sine",.05);tone(880,.10,"sine",.045,.06)}
+  else if(n==="right"){[523,659,784,1047].forEach((f,i)=>tone(f,.16,"triangle",.065,i*.085))}
+  else if(n==="wrong"){tone(210,.18,"sawtooth",.045);tone(150,.24,"sawtooth",.04,.13)}
+  else if(n==="type")tone(720,.05,"square",.022);
+  else if(n==="win"){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,"triangle",.07,i*.12))}
+  else if(n==="lose"){[392,330,262].forEach((f,i)=>tone(f,.3,"sine",.06,i*.18))}
+}
+
+/* ==========================================================
+   发音：在线真人词典音频 → 系统 TTS → 浏览器 TTS 三级降级
+   ========================================================== */
+function stopOnline(){
+  if(state.onlineTimer){clearTimeout(state.onlineTimer);state.onlineTimer=null}
+  if(state.voiceAudio){
+    // 必须先摘掉回调再清空 src，否则 src="" 会触发 error 导致重复降级朗读
+    try{state.voiceAudio.oncanplay=null;state.voiceAudio.onerror=null;state.voiceAudio.pause();state.voiceAudio.src=""}catch(e){}
+    state.voiceAudio=null;
+  }
+}
+function speak(text,o){
+  o=o||{};
+  if(!state.voice||!text)return;
+  const t=String(text).trim();
+  const isWord=/^[A-Za-z][A-Za-z'-]{0,28}$/.test(t);
+  const useOnline=isWord&&(state.voiceSrc==="online"||(state.voiceSrc==="auto"&&!state.onlineFailed));
+  if(useOnline){playOnlineWord(t,()=>systemSpeak(t,o));return}
+  systemSpeak(t,o);
+}
+function playOnlineWord(word,fallback){
+  stopOnline();
+  let settled=false;
+  const fail=()=>{if(settled)return;settled=true;state.onlineFailed=true;stopOnline();fallback()};
+  try{
+    const a=new Audio();state.voiceAudio=a;a.preload="auto";
+    state.onlineTimer=setTimeout(fail,1800);
+    a.oncanplay=()=>{
+      if(settled)return;settled=true;clearTimeout(state.onlineTimer);state.onlineTimer=null;
+      const p=a.play();
+      if(p&&p.catch)p.catch(()=>{state.onlineFailed=true;stopOnline();fallback()});
+      state.onlineOK=true;state.onlineFailed=false;
+    };
+    a.onerror=fail;
+    // 有道词典公开美音音频（真人录音）；失败自动回退，不影响离线使用
+    a.src="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(word)+"&type=2";
+    a.load();
+  }catch(e){fail()}
+}
+function systemSpeak(text,o){
+  const slow=o.slow!==undefined?o.slow:state.slow;
+  // 1) 原生 TTS（Android 壳，带 AudioAttributes / 语速控制）
+  if(window.AndroidTTS&&typeof window.AndroidTTS.speak==="function"){
+    window.AndroidTTS.speak(text,slow?1:0);return;
+  }
+  // 2) 浏览器 TTS
+  if("speechSynthesis" in window){
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang="en-US";u.rate=slow?.6:.86;u.pitch=1;u.volume=1;
+      speechSynthesis.speak(u);return;
+    }catch(e){}
+  }
+  toast("当前环境不支持朗读，安装 APK 后可使用系统英文发音");
+}
+/* 例句朗读：句子不走在线单词音频，直接用 TTS */
+function speakSentence(s){systemSpeak(s,{slow:state.slow})}
+
+/* ==========================================================
+   语音识别：接收「识别后的文字」并评分
+   ========================================================== */
+function norm(s){return String(s||"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()}
+function editDistance(a,b){
+  const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){
+    const cur=[i];
+    for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur;
+  }
+  return prev[n];
+}
+function similarity(raw,target){
+  const a=norm(raw),b=norm(target);
+  if(!a)return 0;
+  if(a===b)return 1;
+  if(b.length>=3&&a.includes(b))return .92;          // "It's an apple" 也算读对
+  return Math.max(0,1-editDistance(a,b)/Math.max(a.length,b.length));
+}
+function setVoiceState(kind,main,sub){
+  const mic=$("#mic-circle"),hint=$("#voice-hint"),vsub=$("#voice-sub");
+  if(!mic||!hint)return;
+  mic.className="mic-circle focusable"+(kind==="listening"?" listening":"");
+  hint.textContent=main||"";
+  if(vsub)vsub.textContent=sub||"";
+}
+function showSim(pct){
+  const f=$("#sim-fill"),l=$("#sim-label");
+  if(f)f.style.width=Math.max(0,Math.min(100,pct))+"%";
+  if(l)l.textContent="发音相似度 "+pct+"%"+(pct>=90?" · 非常标准":pct>=75?" · 不错":" · 再试一次");
+}
+function focusVoiceSink(){
+  const sink=$("#voice-sink");if(!sink)return;
+  sink.value="";try{sink.focus({preventScroll:true})}catch(e){}
+}
+function startWebASR(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return false;
+  try{
+    if(state.webASR){try{state.webASR.abort()}catch(e){}}
+    const r=new SR();
+    state.webASR=r;r.lang="en-US";r.interimResults=false;r.maxAlternatives=5;r.continuous=false;
+    r.onresult=e=>{const alts=[];const res=e.results[e.results.length-1];for(let i=0;i<res.length;i++)alts.push(res[i].transcript);handleVoiceResult(alts)};
+    r.onerror=e=>handleVoiceStatus("error:"+e.error);
+    r.onend=()=>{state.asrActive=false};
+    r.start();state.asrActive=true;
+    return true;
+  }catch(e){return false}
+}
+function startVoiceInput(){
+  if(state.locked)return;
+  state.asrActive=true;
+  setVoiceState("listening","正在启动语音识别…","若没反应，可切换到「遥控器上屏」模式");
+  // 通道 1：系统语音识别服务（Android 原生）
+  if(state.asrMode==="auto"&&window.AndroidApp&&typeof window.AndroidApp.startVoice==="function"){
+    window.AndroidApp.startVoice("en-US");return;
+  }
+  // 通道 2：浏览器 Web Speech（电脑预览）
+  if(state.asrMode==="auto"&&startWebASR()){
+    setVoiceState("listening","🎤 请读出这个单词","正在聆听…");return;
+  }
+  // 通道 3：遥控器语音键 / 系统语音助手「上屏」
+  focusVoiceSink();
+  setVoiceState("listening","请按住遥控器 🎤 语音键读单词","识别文字会自动填入；电脑上也可直接打字后回车");
+}
+function tryCompat(){
+  focusVoiceSink();
+  state.asrActive=true;
+  setVoiceState("listening","请按住遥控器 🎤 语音键读单词","系统会把识别文字送到输入框；也可直接打字");
+}
+function stopVoiceInput(){
+  state.asrActive=false;
+  if(state.webASR){try{state.webASR.stop()}catch(e){}state.webASR=null}
+  if(window.AndroidApp&&typeof window.AndroidApp.stopVoice==="function"){try{window.AndroidApp.stopVoice()}catch(e){}}
+}
+function handleVoiceStatus(s){
+  if(!s||state.screen!=="game"||state.mode!=="talk")return;
+  if(s==="listening"){setVoiceState("listening","🎤 请读出这个单词","正在聆听…");return}
+  if(s==="thinking"){setVoiceState("thinking","识别中…","");return}
+  if(s==="permission_ok"){startVoiceInput();return}
+  if(s==="need_permission"||s==="permission_denied"){
+    toast("麦克风权限未授予，已切换为上屏模式");tryCompat();return;
+  }
+  if(s==="unavailable"){
+    toast("盒子未内置语音识别服务，已切换为上屏模式");
+    state.asrMode="compat";saveSettings();renderSettings();tryCompat();return;
+  }
+  if(s.indexOf("error:")===0){
+    const code=s.slice(6);
+    const msg={no_match:"没听清，再说一次",speech_timeout:"超时了，再试一次",network:"网络异常，可用上屏模式",empty:"没有收到语音",audio:"麦克风被占用"}[code]||("识别失败（"+code+"）");
+    state.locked=false;
+    setVoiceState("retry",msg,"按 OK 重试，或按语音键再说一次");
+    return;
+  }
+}
+function handleVoiceResult(list){
+  if(state.screen!=="game"||state.mode!=="talk"||state.locked)return;
+  if(!list||!list.length){handleVoiceStatus("error:empty");return}
+  state.asrActive=false;
+  const target=state.q[0];
+  let best=0,bestText=list[0];
+  list.forEach(t=>{const s=similarity(t,target);if(s>best){best=s;bestText=t}});
+  const pct=Math.round(best*100);
+  showSim(pct);
+  setVoiceState("got","识别到：「"+bestText+"」","相似度 "+pct+"%");
+  if(best>=.75){
+    onCorrect(best>=.999?1:.85);
+  }else if(state.voiceTries<1){
+    state.voiceTries++;
+    setVoiceState("retry","差一点点，再读一次 🔁","也可以按 OK 重试");
+  }else{
+    onWrong(false,-1);
+  }
+}
+window.__voiceResult=handleVoiceResult;
+window.__voiceError=code=>handleVoiceStatus("error:"+(code||"unknown"));
+window.__voiceStatus=handleVoiceStatus;
+
+/* ---------------- 画布缩放 / 横竖屏 ----------------
+   高度固定 1080 逻辑像素，宽度按屏幕比例动态伸展（弹性画布）：
+   · 横屏 / 电视 / PC：等比按高度铺满，逻辑宽度 = 屏宽 / 缩放比
+   · 竖屏：按宽度等比缩放居中显示，不再有任何全屏遮挡层
+   · 顶栏角落的 🔄 开关可把画面手动旋转 90° 铺满竖屏，
+     无需打开系统「自动旋转」；系统真的横过来后开关自动复位
+*/
+let manualRotate=false, rotLockTried=false;
+function isTouchDevice(){
+  return ("ontouchstart" in window)||navigator.maxTouchPoints>0||
+         (window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches);
+}
+function fit(){
+  const W=Math.max(320,innerWidth),H=Math.max(240,innerHeight),app=$("#app");
+  if(manualRotate&&W>H*1.08)manualRotate=false;   // 系统已横屏，自动复位
+  const rotated=manualRotate&&H>W*1.08;
+  const vw=rotated?H:W,vh=rotated?W:H;            // 旋转后的逻辑视口
+  const design=1920/1080;
+  let s,left=0,top=0;
+  if(vw/vh>=design-0.02){
+    s=vh/1080;
+    app.style.width=Math.max(1920,vw/s)+"px";
+    app.style.height="1080px";
+  }else{
+    s=vw/1920;
+    app.style.width="1920px";app.style.height="1080px";
+    top=(vh-1080*s)/2;
+  }
+  app.style.setProperty("--s",s);
+  app.style.transformOrigin="0 0";
+  if(rotated){
+    /* 逻辑 (x,y) → 物理 (W-y, x)：先缩放，再顺时针转 90°，再平移到屏幕左上角 */
+    app.style.transform="translate("+W+"px,0px) rotate(90deg) scale("+s+")";
+    app.style.left="0px";app.style.top="0px";
+  }else{
+    app.style.transform="scale("+s+")";
+    app.style.left=left+"px";app.style.top=top+"px";
+  }
+  document.body.classList.toggle("touch",isTouchDevice());
+  const btn=$("#btn-rotate");
+  if(btn){btn.classList.toggle("on",manualRotate);btn.classList.toggle("suggest",!rotated&&H>W*1.08&&Math.min(W,H)<=560)}
+  if(btn)btn.textContent=manualRotate?"🔃":"🔄";
+}
+function toggleRotate(){
+  manualRotate=!manualRotate;ensureAudio();
+  if(manualRotate&&!rotLockTried){
+    rotLockTried=true;
+    try{
+      const so=screen.orientation||screen.mozOrientation||screen.msOrientation;
+      if(so&&typeof so.lock==="function"&&innerHeight>innerWidth){
+        const p=so.lock("landscape");if(p&&p.catch)p.catch(()=>{});
+      }
+    }catch(e){}
+  }
+  fit();
+  toast(manualRotate?"🔄 画面已旋转 90°：横着拿手机即可铺满，再点一次还原":"🔄 已恢复跟随屏幕方向");
+}
+addEventListener("resize",fit);
+addEventListener("orientationchange",()=>setTimeout(fit,180));
+if(window.visualViewport)visualViewport.addEventListener("resize",fit);
+
+/* ---------------- 焦点系统（遥控器核心） ---------------- */
+let focusIdx=0;
+function focusables(){
+  return $$("#topbar .focusable, .screen.active .focusable").filter(el=>
+    el.getClientRects().length>0 && !el.disabled &&
+    getComputedStyle(el).visibility!=="hidden" &&
+    !el.classList.contains("used") && el.style.display!=="none");
+}
+function setFocus(i,silent){
+  const items=focusables();if(!items.length)return;
+  focusIdx=Math.max(0,Math.min(i,items.length-1));
+  $$(".focusable.focused").forEach(el=>el.classList.remove("focused"));
+  const el=items[focusIdx];el.classList.add("focused");
+  try{el.focus({preventScroll:true})}catch(e){}
+  if(!silent)sfx("move");
+  try{el.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}
+}
+function focusEl(el,silent){const items=focusables();const i=items.indexOf(el);setFocus(i<0?0:i,true);if(!silent)sfx("move")}
+function refreshFocus(preferred){
+  // 同步设置：读 getBoundingClientRect 会强制完成布局，进入新页面立刻有焦点，
+  // 避免遥控器在第一帧按下时「按键丢失」
+  const items=focusables();let idx=0;
+  if(preferred){const el=typeof preferred==="string"?$(preferred):preferred;const i=items.indexOf(el);if(i>=0)idx=i}
+  setFocus(idx,true);
+}
+/* 按几何方向找最近的可聚焦元素，适配任意网格/不规则布局 */
+function moveFocus(dir){
+  const items=focusables();if(!items.length)return;
+  const cur=items[focusIdx]||items[0],r=cur.getBoundingClientRect();
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let best=-1,bestScore=Infinity;
+  items.forEach((el,i)=>{
+    if(i===focusIdx)return;
+    const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+    const dx=x-cx,dy=y-cy;
+    let along,cross;
+    if(dir==="LEFT"){along=-dx;cross=Math.abs(dy)}
+    else if(dir==="RIGHT"){along=dx;cross=Math.abs(dy)}
+    else if(dir==="UP"){along=-dy;cross=Math.abs(dx)}
+    else{along=dy;cross=Math.abs(dx)}
+    if(along<=6)return;
+    const score=along+cross*2.6;
+    if(score<bestScore){bestScore=score;best=i}
+  });
+  if(best>=0)setFocus(best);
+}
+
+/* ---------------- 界面切换 ---------------- */
+function showScreen(name,preferred){
+  $$(".screen").forEach(s=>s.classList.remove("active"));
+  $("#scr-"+name).classList.add("active");
+  state.screen=name;
+  if(name!=="game")stopVoiceInput();
+  renderHud();renderSettings();
+  refreshFocus(preferred);
+}
+function renderHud(){
+  const hud=$("#hud");
+  if(state.screen==="game"){
+    hud.innerHTML='<div class="chip"><span class="lab">得分</span><span class="val">'+state.score+'</span></div>'+
+      '<div class="chip combo"><span class="lab">连击</span><span class="val">×'+state.combo+'</span></div>'+
+      '<div class="chip"><span class="hearts">'+("❤️".repeat(state.lives)+"🖤".repeat(3-state.lives))+'</span></div>';
+  }else{
+    hud.innerHTML='<div class="chip gold"><span class="lab">🏆 最高分</span><span class="val">'+state.best+'</span></div>'+
+      '<div class="chip net-only" id="net-chip"><span class="lab">🌟 <span id="net-nick">我</span></span><span class="val" id="net-score">0</span></div>';
+  }
+  $("#btn-sound").textContent=state.sound?"🔊":"🔇";
+  if(window.NET&&NET.ready&&NET.user){
+    const n=$("#net-nick"),s=$("#net-score");
+    if(n)n.textContent=NET.user.nick;
+    if(s)s.textContent=NET.user.totalScore;
+  }
+}
+function renderSettings(){
+  const a=$("#set-src"),b=$("#set-slow"),c=$("#set-asr"),d=$("#help-voice"),e=$("#help-sound");
+  if(a)a.textContent="🔊 发音源："+SRC_NAMES[state.voiceSrc];
+  if(b)b.textContent="🐢 朗读语速："+(state.slow?"慢速 0.6×":"正常 0.9×");
+  if(c)c.textContent="🎤 语音输入："+ASR_NAMES[state.asrMode];
+  if(d)d.textContent="🗣️ 朗读："+(state.voice?"开":"关");
+  if(e)e.textContent="🔊 音效："+(state.sound?"开":"关");
+}
+function renderHome(){
+  const gw=gradeWords(),d=new Date().getDate()%gw.length,w=gw[d];
+  $("#daily-ico").textContent=w[2];$("#daily-w").textContent=w[0];$("#daily-z").textContent=w[1];
+  $("#daily-say").dataset.word=w[0];
+  const sm=memSummary();
+  $("#best-score").textContent=state.best;
+  $("#mastered").textContent=sm.mastered;
+  $("#mem-learned").textContent=sm.learned;
+  $("#mem-pending").textContent=sm.pending;
+  $("#mem-mastered").textContent=sm.mastered;
+  $("#btn-review").textContent="🧠 智能复习 ("+sm.pending+")";
+  $("#btn-review").classList.toggle("due-hot",sm.pending>0);
+  $$("#mode-cards .mode-card").forEach(x=>x.classList.toggle("selected",x.dataset.mode===state.mode));
+  $$("#level-row .level-pill").forEach(x=>x.classList.toggle("selected",+x.dataset.grade===state.grade));
+  const fl=$("#focus-line");
+  if(fl){
+    const fs=(state.focusScene&&typeof LEARN!=="undefined")?LEARN.scene(state.focusScene):null;
+    if(state.focusWords.length&&fs){
+      fl.style.display="flex";
+      $("#focus-scene").textContent=fs.name;
+      $("#focus-n").textContent=state.focusWords.length;
+    }else fl.style.display="none";
+  }
+  renderHud();
+}
+
+/* ---------------- 记忆库看板 ---------------- */
+function renderMemory(){
+  const sm=memSummary(),t=MEM.now(),all=allWords();
+  $("#mem-stats").innerHTML=stat(sm.learned,"已学单词")+stat(sm.pending,"待复习")+
+    stat(sm.mastered,"已掌握")+stat(sm.accuracy+"%","历史正确率");
+  const maxN=Math.max.apply(null,[1].concat(sm.byStage));
+  $("#mem-curve").innerHTML=MEM.LABELS.map((lab,i)=>{
+    const n=sm.byStage[i],pct=Math.round(n/maxN*100);
+    return '<div class="bar-row"><span class="bar-lab">'+lab+'</span>'+
+      '<div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div>'+
+      '<span class="bar-num">'+n+'</span></div>';
+  }).join("");
+  const fc=MEM.forecast(state.memory,t,7);
+  const fmax=Math.max.apply(null,[1].concat(fc.map(x=>x.count)));
+  $("#mem-forecast").innerHTML='<div class="forecast">'+fc.map((x,i)=>
+    '<div class="fc-col"><div class="fc-num">'+x.count+'</div>'+
+    '<div class="fc-bar" style="height:'+Math.max(5,Math.round(x.count/fmax*100))+'%"></div>'+
+    '<div class="fc-lab">'+(i===0?"今天":i+"天后")+'</div></div>'
+  ).join("")+'</div>';
+  const keys=MEM.dueKeys(state.memory,t,10);
+  $("#mem-due").innerHTML=keys.length?keys.map(k=>{
+    const x=all.find(v=>v[0]===k)||[k,"","📕"],r=state.memory[k];
+    return '<button class="wchip focusable" data-act="say" data-word="'+esc(k)+'">'+
+      '<span class="emoji">'+x[2]+'</span><em>'+esc(k)+'</em><i>'+esc(x[1])+' · '+esc(MEM.formatDue(r.due,t))+'</i></button>';
+  }).join(""):'<div style="font-size:23px;color:#6df0d6;padding:10px 0">✨ 暂时没有到期单词，去闯关学几个新词吧</div>';
+  $("#btn-smart").textContent="🧠 智能出题："+(state.smart?"开":"关");
+  $("#mem-review").textContent="🧠 开始智能复习 ("+sm.pending+") ▶";
+}
+
+/* ---------------- 出题：艾宾浩斯智能调度 ---------------- */
+const MAX_RETRY=2;                 // 同一单词本局最多重出次数
+function allWords(){return (typeof CONTENT!=="undefined")?CONTENT.allWords():WORDS.flat()}
+/* 语法 / 情景选句：题目全部来自所选年级，选项顺序打乱保证公平 */
+function makeTextDeck(){
+  const g=gradeInfo();
+  let items;
+  if(state.mode==="grammar"){
+    items=g.grammar.map(x=>{
+      const opts=shuffle(x.options.map((text,i)=>({text:text,ok:i===x.a})));
+      return {type:"grammar",q:x.q,options:opts,tip:x.tip,zh:x.zh};
+    });
+  }else{
+    items=g.sentences.map((s,i)=>{
+      const others=shuffle(g.sentences.filter((_,j)=>j!==i)).slice(0,3).map(y=>y.en);
+      const opts=shuffle(others.concat([s.en])).map(text=>({text:text,ok:text===s.en}));
+      return {type:"sentence",q:s.zh,options:opts,tip:s.tip,zh:"选出与中文意思一致的英文句子"};
+    });
+  }
+  let deck=shuffle(items);
+  while(deck.length<TOTAL_Q)deck=deck.concat(shuffle(items));
+  deck=deck.slice(0,TOTAL_Q);
+  return {words:deck,tags:deck.map(()=>"rest")};
+}
+function makeDeck(review){
+  if(state.mode==="grammar"||state.mode==="sentence")return makeTextDeck();
+  const all=gradeWords(),lv=all,t=MEM.now();
+  /* 刚学词专项：显式把本场景词排在最前，再用同难度其它词补足，
+     不走 MEM.select 的随机新词桶，确保「学完立刻考刚学的词」。 */
+  if(!review&&state.focusWords.length){
+    const focus=state.focusWords.map(k=>all.find(x=>x[0]===k)).filter(Boolean);
+    const filler=shuffle(lv.filter(w=>state.focusWords.indexOf(w[0])<0));
+    const words=focus.concat(filler).slice(0,TOTAL_Q);
+    const tags=words.map((w,i)=>i<focus.length?"fresh":
+      (MEM.isDue(MEM.rec(state.memory,w[0]),t)?"due":"rest"));
+    return {words:words,tags:tags};
+  }
+  let pool;
+  if(review){
+    // 复习局：只取「已到期 + 易错」词；池空时退化为全局按到期时间排序
+    pool=MEM.dueKeys(state.memory,t).map(k=>all.find(x=>x[0]===k)).filter(Boolean);
+    if(!pool.length)pool=all;
+  }else if(state.smart){
+    // 常规局：本级新词为主，自动混入其它难度里已到期的复习词
+    const extra=MEM.dueKeys(state.memory,t)
+      .map(k=>all.find(x=>x[0]===k))
+      .filter(x=>x&&!lv.some(y=>y[0]===x[0]));
+    pool=lv.concat(extra);
+  }else pool=lv;
+  return MEM.select(state.memory,pool,TOTAL_Q,t);
+}
+function startGame(review=false){
+  ensureAudio();sfx("ok");stopOnline();
+  state.review=review;
+  state.usedFocus=!review&&WORD_MODES.includes(state.mode)&&state.focusWords.length>0;
+  const built=makeDeck(review);
+  state.deck=built.words;state.tags=built.tags;state.total=state.deck.length;
+  state.retryCount={};state.session={fresh:0,due:0,weak:0,again:0,wrong:0};
+  state.qi=0;state.score=0;state.combo=0;state.maxCombo=0;state.lives=3;state.correct=0;
+  state.locked=false;state.voiceTries=0;
+  showScreen("game");renderQuestion();
+}
+/* 答错后把该词插回本局队列：隔 2 题重出，最多 2 次（本局即时纠错） */
+function requeueWord(w){
+  const key=w[0],n=state.retryCount[key]||0;
+  if(n>=MAX_RETRY)return false;
+  state.retryCount[key]=n+1;
+  const at=Math.min(state.qi+3,state.deck.length);
+  state.deck.splice(at,0,w);
+  state.tags.splice(at,0,"again");
+  state.total=state.deck.length;
+  return true;
+}
+function buildOptions(word,field){
+  const opts=shuffle(gradeWords().filter(w=>w[0]!==word[0])).slice(0,3).map(w=>w[field]);
+  opts.push(word[field]);
+  return shuffle(opts).map(text=>({text,ok:text===word[field]}));
+}
+function toolsHtml(w){
+  return '<div class="q-tools">'+
+    '<button class="tool-btn focusable" data-act="listen">🔊 听发音</button>'+
+    '<button class="tool-btn focusable" data-act="listenslow">🐢 慢速</button>'+
+    '<button class="tool-btn focusable" data-act="sayexample">📖 读例句</button>'+
+  '</div>';
+}
+function renderMemTag(w,tag){
+  const el=$("#q-memtag");if(!el)return;
+  const r=MEM.rec(state.memory,w[0]),info=MEM.tagInfo(tag);
+  const detail=r.seen
+    ? "第 "+(Math.max(0,r.s)+1)+" 级 · "+MEM.stageLabel(r.s)+" · "+MEM.formatDue(r.due)
+    : "首次学习，答对后进入复习计划";
+  el.className="q-memtag "+info.cls;
+  el.textContent=info.text+" · "+detail;
+}
+function renderQuestion(){
+  stopOnline();                       // 换题时停掉上一题的在线音频，避免串音
+  state.locked=false;state.voiceTries=0;state.asrActive=false;
+  const w=state.deck[state.qi];state.q=w;state.spelling=[];state.usedIdx=[];state.options=null;
+  const tag=state.tags[state.qi]||"rest";
+  if(Object.prototype.hasOwnProperty.call(state.session,tag))state.session[tag]++;
+  $("#qcount").textContent="第 "+(state.qi+1)+" / "+state.total+" 题";
+  $("#progress-bar").style.width=(state.qi/state.total*100)+"%";
+  renderHud();
+  const qp=$("#q-panel"),aa=$("#answer-area");
+  $("#scr-game").classList.toggle("compact-talk",state.mode==="talk");
+  $("#scr-game").classList.toggle("text-mode",!WORD_MODES.includes(state.mode));
+  $("#feedback").className="feedback";
+  aa.style.cssText="";
+  if(!WORD_MODES.includes(state.mode)){renderTextQuestion(w,tag);return}
+  if(state.mode==="pick"||state.mode==="spell"){
+    qp.innerHTML='<div class="q-emoji emoji">'+w[2]+'</div><div class="q-title">「'+esc(w[1])+'」</div>'+
+      '<div class="q-ph">'+esc(w[3])+'</div><div class="q-sub">'+
+      (state.mode==="pick"?"选出正确的英文单词":"用遥控器把单词拼出来")+'</div>'+toolsHtml(w);
+  }else if(state.mode==="talk"){
+    qp.innerHTML='<div class="q-emoji emoji">'+w[2]+'</div><div class="q-word">'+esc(w[0])+'</div>'+
+      '<div class="q-ph">'+esc(w[3])+' &nbsp; '+esc(w[1])+'</div>'+
+      '<div class="q-sub">读出这个单词，系统会为你的发音打分</div>'+toolsHtml(w);
+  }else{
+    qp.innerHTML='<button class="listen-btn focusable emoji" data-act="listen">🔊<small>点我 / 按 OK 再听一次</small></button>'+
+      '<div class="q-sub" style="margin-top:36px">听发音，选出正确的中文意思</div>'+
+      '<div class="q-tools"><button class="tool-btn focusable" data-act="listenslow">🐢 慢速再听</button></div>';
+  }
+  renderMemTag(w,tag);
+  if(state.mode==="pick"||state.mode==="listen"){
+    state.options=buildOptions(w,state.mode==="pick"?0:1);
+    aa.className="answer-grid";
+    aa.innerHTML=state.options.map((o,i)=>'<button class="opt focusable" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+'</span><span>'+esc(o.text)+'</span></button>').join("");
+    refreshFocus(".answer-grid .opt");
+  }else if(state.mode==="spell"){
+    renderSpell();
+  }else{
+    renderTalk();
+  }
+  if(state.mode==="listen")setTimeout(()=>speak(w[0]),380);
+}
+function renderSpell(){
+  const w=state.q,letters=w[0].toUpperCase().split("");
+  const extra=shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(c=>!letters.includes(c))).slice(0,Math.max(3,14-letters.length));
+  state.letterPool=shuffle(letters.concat(extra));
+  const aa=$("#answer-area");aa.className="spell-area";
+  aa.style.cssText="display:flex;flex-direction:column;align-items:center";
+  aa.innerHTML='<div class="slots" id="slots">'+letters.map(()=>'<div class="slot"></div>').join("")+'</div>'+
+    '<div class="keyboard" id="keyboard">'+
+      state.letterPool.map((c,i)=>'<button class="lkey focusable" data-act="letter" data-i="'+i+'">'+c+'</button>').join("")+
+      '<button class="lkey func focusable" data-act="del">⌫ 删除</button>'+
+      '<button class="lkey func focusable" data-act="clear">清空</button>'+
+    '</div>';
+  updateSlots();refreshFocus("#keyboard .lkey");
+}
+function renderTalk(){
+  const aa=$("#answer-area");aa.className="talk-area";
+  aa.style.cssText="display:flex;justify-content:center";
+  aa.innerHTML='<div class="talk-stage">'+
+    '<button class="mic-circle focusable" id="mic-circle" data-act="voicestart"><span class="emoji">🎤</span></button>'+
+    '<div class="voice-hint" id="voice-hint">按 OK 或遥控器 🎤 语音键开始跟读</div>'+
+    '<div class="voice-sub" id="voice-sub">读得越标准，得分越高</div>'+
+    '<div class="sim-wrap"><div class="sim-fill" id="sim-fill"></div></div>'+
+    '<div class="sim-label" id="sim-label">发音相似度 —</div>'+
+    '<div class="talk-actions">'+
+      '<button class="btn-ghost focusable" data-act="voiceagain" style="height:68px;font-size:22px">🔁 再试一次</button>'+
+      '<button class="btn-ghost focusable" data-act="voiceskip" style="height:68px;font-size:22px">⏭ 跳过本题</button>'+
+    '</div></div>';
+  showSim(0);
+  $("#sim-label").textContent="发音相似度 —";
+  refreshFocus("#mic-circle");
+}
+/* ---------------- 语法小达人 / 情景选句（分年级四选一） ---------------- */
+function renderTextTag(t,tag){
+  const el=$("#q-memtag");if(!el)return;
+  el.className="q-memtag fresh";
+  el.textContent=(t.type==="grammar"?"📐 语法点":"💬 常用句型")+" · "+gradeName()+"限定";
+}
+function renderTextQuestion(t,tag){
+  const qp=$("#q-panel"),aa=$("#answer-area");
+  qp.innerHTML='<div class="q-badge">'+(t.type==="grammar"?"📐 语法小达人":"💬 情景选句")+
+    ' · '+esc(gradeName())+'</div>'+
+    '<div class="q-sentence'+(t.type==="sentence"?" zh":"")+'">'+esc(t.q)+'</div>'+
+    '<div class="q-sub">'+esc(t.zh)+'</div>'+
+    '<div class="q-tools"><button class="tool-btn focusable" data-act="text-hint">💡 看提示</button></div>';
+  state.options=t.options;
+  aa.className="answer-grid text-opts";
+  aa.innerHTML=t.options.map((o,i)=>
+    '<button class="opt focusable" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+
+    '</span><span>'+esc(o.text)+'</span></button>').join("");
+  renderTextTag(t,tag);
+  refreshFocus(".answer-grid .opt");
+}
+function answerText(i){
+  const t=state.q,ok=!!t.options[i].ok;
+  $$(".answer-grid .opt").forEach((el,j)=>{
+    if(t.options[j].ok)el.classList.add("correct");
+    if(j===i&&!ok)el.classList.add("wrong");
+  });
+  const right=t.options.find(o=>o.ok).text;
+  if(ok){
+    state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
+    const gain=Math.round(100+(state.combo-1)*20);state.score+=gain;
+    sfx("right");
+    if(t.type==="sentence")speakSentence(right);
+    showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>💡 "+esc(t.tip));
+  }else{
+    state.combo=0;state.lives--;state.session.wrong++;sfx("wrong");
+    showFeedback("bad","✕ 答错了","正确答案："+esc(right)+"<br>💡 "+esc(t.tip));
+  }
+  renderHud();
+  setTimeout(nextQuestion,1950);
+}
+function updateSlots(){
+  const letters=state.q[0].toUpperCase().split("");
+  $$("#slots .slot").forEach((el,i)=>{el.textContent=state.spelling[i]||"";el.classList.toggle("filled",!!state.spelling[i])});
+}
+function inputLetter(i){
+  if(state.locked||state.usedIdx.includes(i))return;
+  state.usedIdx.push(i);state.spelling.push(state.letterPool[i]);sfx("type");
+  const btn=$('#keyboard .lkey[data-i="'+i+'"]');if(btn){btn.classList.add("used");btn.disabled=true}
+  updateSlots();
+  const target=state.q[0].toUpperCase();
+  if(state.spelling.length===target.length){
+    state.locked=true;
+    setTimeout(()=>{if(state.spelling.join("")===target)onCorrect(1);else onWrong(true,-1)},260);
+  }else{
+    const next=$$("#keyboard .lkey").find(b=>!b.disabled&&b.dataset.act==="letter");
+    if(next)focusEl(next,true);
+  }
+}
+function delLetter(){
+  if(state.locked||!state.spelling.length)return;
+  const i=state.usedIdx.pop();state.spelling.pop();
+  const btn=$('#keyboard .lkey[data-i="'+i+'"]');if(btn){btn.classList.remove("used");btn.disabled=false}
+  updateSlots();sfx("move");
+}
+function clearLetters(){
+  if(state.locked)return;
+  state.usedIdx.forEach(i=>{const b=$('#keyboard .lkey[data-i="'+i+'"]');if(b){b.classList.remove("used");b.disabled=false}});
+  state.usedIdx=[];state.spelling=[];updateSlots();sfx("move");
+}
+function answer(i){
+  if(state.locked)return;state.locked=true;
+  if(!WORD_MODES.includes(state.mode)){answerText(i);return}
+  if(state.options[i].ok)onCorrect(1);else onWrong(false,i);
+}
+function onCorrect(bonus){
+  const w=state.q;
+  state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
+  const gain=Math.round((100+(state.combo-1)*20)*(bonus||1));state.score+=gain;
+  state.locked=true;stopVoiceInput();sfx("right");speak(w[0]);
+  const m=recordAnswer(w[0],true);              // 记忆等级 +1，安排下次复习
+  $$(".opt").forEach((el,i)=>{if(state.options&&state.options[i].ok)el.classList.add("correct")});
+  if(state.mode==="spell")$$("#slots .slot").forEach(el=>el.classList.add("ok"));
+  showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>"+
+    esc(w[0])+" "+esc(w[3])+" · "+esc(w[1])+" · 🧠 "+esc(m.due));
+  renderHud();
+  setTimeout(nextQuestion,state.mode==="listen"?1700:1550);
+}
+function onWrong(fromSpell,badIdx){
+  const w=state.q;
+  state.combo=0;state.lives--;state.locked=true;stopVoiceInput();sfx("wrong");speak(w[0]);
+  const m=recordAnswer(w[0],false);             // 等级归零，5 分钟后强制重练
+  state.session.wrong++;
+  const again=requeueWord(w);                  // 本局内隔 2 题自动重新出题
+  if(!fromSpell){
+    $$(".opt").forEach((el,i)=>{if(state.options&&state.options[i].ok)el.classList.add("correct");if(i===badIdx)el.classList.add("wrong")});
+  }else if(state.mode==="spell")$$("#slots .slot").forEach(el=>el.classList.add("bad"));
+  const right=state.mode==="listen"?w[1]:w[0];
+  showFeedback("bad","✕ 答错了","正确答案："+esc(right)+" "+esc(w[1])+"<br>"+esc(w[4])+
+    " · 🧠 "+(again?"稍后本局重出 · ":"")+esc(m.due));
+  renderHud();
+  setTimeout(nextQuestion,2250);
+}
+function showFeedback(cls,title,sub){const f=$("#feedback");f.className="feedback show "+cls;f.innerHTML=title+'<span class="sub">'+sub+"</span>"}
+function nextQuestion(){
+  state.qi++;
+  if(state.lives<=0||state.qi>=state.total){finish();return}
+  renderQuestion();
+}
+function finish(){
+  const win=state.lives>0&&state.correct>=Math.ceil(state.total*.7);sfx(win?"win":"lose");
+  const rate=Math.round(state.correct/state.total*100),stars=rate>=90?3:rate>=70?2:1;
+  if(state.score>state.best){state.best=state.score;save(LS_BEST,state.best);toast("🎉 新纪录！ "+state.best+" 分")}
+  $("#res-stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);
+  $("#res-title").textContent=win?"闯关成功！":"再接再厉！";
+  $("#res-sub").textContent=MODE_NAMES[state.mode]+" · "+gradeName()+" · "+
+    (state.review?"🧠 智能复习":"常规闯关")+" · 智能出题"+(state.smart?"开":"关")+
+    (state.usedFocus?" · 🎯 刚学词专项":"");
+  $("#res-stats").innerHTML=stat(state.score,"本局得分")+stat(rate+"%","正确率")+stat("×"+state.maxCombo,"最高连击")+stat(state.correct+"/"+state.total,"答对题数");
+  const s=state.session,sm=memSummary();
+  $("#res-mem").innerHTML="🧠 本局：✨ 新学 <b>"+s.fresh+"</b> · ⏰ 到期复习 <b>"+s.due+
+    "</b> · 🔁 易错重练 <b>"+s.weak+"</b> · ↩️ 错题重出 <b>"+s.again+"</b> &nbsp;|&nbsp; "+
+    "记忆库待复习 <b>"+sm.pending+"</b> 词 · 平均记忆强度 <b>"+sm.avgStrength+"%</b>";
+  const wl=$("#res-wrong"),all=allWords(),keys=MEM.dueKeys(state.memory,MEM.now(),12);
+  if(keys.length){
+    wl.innerHTML=keys.map(k=>{
+      const x=all.find(v=>v[0]===k)||[k,"","📕"];
+      return '<button class="wchip focusable" data-act="say" data-word="'+esc(k)+'"><span class="emoji">'+x[2]+'</span><em>'+esc(k)+'</em><i>'+esc(x[1])+' · '+esc(MEM.formatDue(state.memory[k].due))+'</i></button>';
+    }).join("");
+  }else wl.innerHTML='<div style="font-size:25px;color:#6df0d6;padding:12px 0">🎉 本局全对，暂无待复习单词！</div>';
+  /* 联网版：把本局成绩上报服务端累计积分与排行榜（离线时 NET.ready 为 false，自动跳过） */
+  if(window.NET&&NET.ready){
+    NET.submitScore({score:state.score,correct:state.correct,total:state.total,
+                     mode:state.mode,grade:state.grade,review:!!state.review});
+  }
+  showScreen("result",'[data-act="again"]');
+}
+function stat(v,l){return '<div class="stat"><b>'+v+'</b><span>'+l+"</span></div>"}
+
+/* ---------------- 动作分发 ---------------- */
+function activate(el){
+  ensureAudio();
+  const act=el.dataset.act;
+  if(act!=="option")sfx("ok");
+  switch(act){
+    case "mode": state.mode=el.dataset.mode;$$("#mode-cards .mode-card").forEach(c=>c.classList.toggle("selected",c===el));break;
+    case "level": state.level=+el.dataset.level;renderHome();break;
+    case "grade": {
+      state.grade=+el.dataset.grade;state.level=gradeLevel();saveSettings();
+      state.focusWords=[];state.focusScene=null;
+      save(LS_FOCUS,{keys:[],scene:null,at:Date.now()});
+      $$("#level-row .level-pill").forEach(c=>c.classList.toggle("selected",c===el));
+      renderHome();
+      toast("已切换到 "+gradeName()+" · 学习与对战都只用本年级内容");
+      if(window.NET&&NET.ready)NET.setGrade(state.grade);
+      break;
+    }
+    case "rotate": toggleRotate();break;
+    case "text-hint": if(state.q&&state.q.tip)toast("💡 "+state.q.tip);break;
+    case "profile": if(window.NET)NET.openProfile();break;
+    case "lobby": if(window.NET)NET.openLobby();break;
+    case "rank": if(window.NET)NET.openRank();break;
+    case "battle-leave": if(window.NET)NET.leaveBattle();break;
+    /* ---- 单词学堂：先学后玩 ---- */
+    case "learn": stopOnline();LEARN.open();break;
+    case "learn-home": LEARN.open();break;
+    case "learn-tab": LEARN.tab(+el.dataset.tab);break;
+    case "learn-note": LEARN.note(+el.dataset.i);break;
+    case "learn-sentence-say": LEARN.saySentence(+el.dataset.i);break;
+    case "learn-practice": LEARN.practice(el.dataset.mode);break;
+    case "scene": LEARN.openScene(el.dataset.id);break;
+    case "learn-prev": LEARN.step(-1);break;
+    case "learn-next": LEARN.step(1);break;
+    case "learn-word": LEARN.goto(+el.dataset.i);break;
+    case "learn-say": LEARN.say(false);break;
+    case "learn-slow": LEARN.say(true);break;
+    case "learn-sentence": LEARN.sentence();break;
+    case "learn-mark": LEARN.markCurrent();break;
+    case "learn-adventure": LEARN.adventure();break;
+    case "learn-clearfocus": clearFocus();break;
+    case "start": startGame(false);break;
+    case "review": startGame(true);break;
+    case "memory": stopOnline();renderMemory();showScreen("memory","#mem-review");break;
+    case "memtoggle": state.smart=!state.smart;saveSettings();renderMemory();
+      toast("智能出题已"+(state.smart?"开启：自动混入复习词":"关闭：只出本级词"));break;
+    case "memclear": {
+      const t=Date.now();
+      if(t-(state.memClearAt||0)>4000){state.memClearAt=t;toast("再按一次「清空记忆数据」确认（保留最高分）");break}
+      state.memClearAt=0;state.memory={};saveMemory();renderMemory();toast("🧹 记忆档案已清空，可以重新开始");break;
+    }
+    case "help": stopOnline();showScreen("help",'[data-act="home"]');break;
+    case "home": stopOnline();renderHome();showScreen("home","#btn-start");break;
+    case "exit": stopOnline();toast("已退出本局");renderHome();showScreen("home","#btn-start");break;
+    case "again": startGame(state.review);break;
+    case "sound": state.sound=!state.sound;saveSettings();renderHud();renderSettings();toast("音效已"+(state.sound?"开启":"关闭"));break;
+    case "voice": state.voice=!state.voice;saveSettings();renderHud();renderSettings();toast("朗读已"+(state.voice?"开启":"关闭"));break;
+    case "setsrc": state.voiceSrc=SRC_ORDER[(SRC_ORDER.indexOf(state.voiceSrc)+1)%SRC_ORDER.length];state.onlineFailed=false;saveSettings();renderSettings();toast("发音源："+SRC_NAMES[state.voiceSrc]);break;
+    case "setslow": state.slow=!state.slow;saveSettings();renderSettings();toast("语速："+(state.slow?"慢速 0.6×":"正常 0.9×"));break;
+    case "setasr": state.asrMode=ASR_ORDER[(ASR_ORDER.indexOf(state.asrMode)+1)%ASR_ORDER.length];saveSettings();renderSettings();toast("语音输入："+ASR_NAMES[state.asrMode]);break;
+    case "listen": if(state.q)speak(state.q[0]);break;
+    case "listenslow": if(state.q)speak(state.q[0],{slow:true});break;
+    case "sayexample": if(state.q)speakSentence(state.q[4]);break;
+    case "say": speak(el.dataset.word);break;
+    case "option": answer(+el.dataset.i);break;
+    case "letter": inputLetter(+el.dataset.i);break;
+    case "del": delLetter();break;
+    case "clear": clearLetters();break;
+    case "voicestart": startVoiceInput();break;
+    case "voiceagain": state.voiceTries=0;state.locked=false;showSim(0);startVoiceInput();break;
+    case "voiceskip": onWrong(false,-1);break;
+  }
+}
+/* 点击 / 鼠标：电脑预览也能玩 */
+$("#app").addEventListener("click",e=>{
+  const el=e.target.closest(".focusable");
+  if(!el||el.disabled)return;
+  focusEl(el,true);activate(el);
+});
+
+/* 兼容通道：系统语音助手把文字「上屏」到隐藏输入框 */
+(function bindVoiceSink(){
+  const sink=$("#voice-sink");
+  sink.addEventListener("input",()=>{
+    const v=sink.value.trim();if(!v)return;
+    const target=state.q?state.q[0]:"";
+    if(v.length>=target.length||v.indexOf(" ")>0){sink.value="";handleVoiceResult([v])}
+  });
+  sink.addEventListener("keydown",e=>{
+    e.stopPropagation();
+    if(e.key==="Enter"){
+      e.preventDefault();const v=sink.value.trim();sink.value="";
+      if(v)handleVoiceResult([v]);
+    }
+  });
+})();
+
+/* ---------------- 键盘 / 遥控器输入 ---------------- */
+let backTime=0;
+function handleKey(k){
+  ensureAudio();
+  // 语音输入框聚焦时只把字母/数字交还输入，方向键仍可移动焦点离开输入框
+  if(document.activeElement===$("#voice-sink")&&/^[A-Z0-9]$/.test(k))return;
+  // 学习卡片里左右方向键直接翻词（手机也支持左右滑动）
+  if(state.screen==="learn"&&typeof LEARN!=="undefined"&&LEARN.inCard()&&(k==="LEFT"||k==="RIGHT")){
+    LEARN.step(k==="RIGHT"?1:-1);return;
+  }
+  if(k==="UP"||k==="DOWN"||k==="LEFT"||k==="RIGHT"){moveFocus(k);return}
+  if(k==="OK"){const items=focusables(),el=items[focusIdx];if(el)activate(el);return}
+  if(k==="MENU"){if(state.screen==="battle")return;showScreen("help",'[data-act="home"]');return}
+  if(k==="BACK"){
+    if(state.screen==="learn"&&typeof LEARN!=="undefined"&&LEARN.inCard()){LEARN.open();return}
+    if(state.screen==="battle"){if(window.NET)NET.leaveBattle();return}
+    if(state.screen==="rank"){if(window.NET)NET.openLobby();return}
+    if(state.screen!=="home"){renderHome();showScreen("home","#btn-start")}
+    else{
+      const now=Date.now();
+      if(now-backTime<2600){if(window.AndroidApp&&window.AndroidApp.exit)window.AndroidApp.exit();else toast("再按一次返回键退出游戏")}
+      else toast("再按一次返回键退出游戏");
+      backTime=now;
+    }
+    return;
+  }
+  if(k==="VOICE"){
+    if(state.screen==="game"&&state.mode==="talk")startVoiceInput();
+    else toast("在「口语跟读」玩法中按语音键即可跟读");
+    return;
+  }
+  if(/^[1-4]$/.test(k)&&state.screen==="game"&&
+     (state.mode==="pick"||state.mode==="listen"||state.mode==="grammar"||state.mode==="sentence")){
+    const b=$('.answer-grid .opt[data-i="'+(k-1)+'"]');if(b){focusEl(b,true);activate(b)}
+    return;
+  }
+  if(/^[A-Z]$/.test(k)&&state.screen==="game"&&state.mode==="spell"&&!state.locked){
+    const i=state.letterPool.findIndex((c,idx)=>c===k&&!state.usedIdx.includes(idx));
+    if(i>=0){focusEl($('#keyboard .lkey[data-i="'+i+'"]'),true);inputLetter(i)}
+    return;
+  }
+  if(k==="DEL"&&state.screen==="game"&&state.mode==="spell"){delLetter();return}
+}
+const KEYMAP={ArrowUp:"UP",ArrowDown:"DOWN",ArrowLeft:"LEFT",ArrowRight:"RIGHT",
+  Enter:"OK",NumpadEnter:"OK"," ":"OK",Spacebar:"OK",Escape:"BACK",Backspace:"BACK",Delete:"DEL",ContextMenu:"MENU"};
+addEventListener("keydown",e=>{
+  // 带 data-no-key-capture 的容器（如 PC 调试面板）内不劫持按键，方便正常打字
+  if(e.target&&e.target.closest&&e.target.closest("[data-no-key-capture]"))return;
+  const code=e.keyCode||e.which;
+  const CODEMAP={19:"UP",20:"DOWN",21:"LEFT",22:"RIGHT",23:"OK",66:"OK",13:"OK",160:"OK",4:"BACK",67:"BACK",8:"BACK",82:"MENU"};
+  let k=KEYMAP[e.key]||CODEMAP[code];
+  if(!k&&/^[a-zA-Z]$/.test(e.key))k=e.key.toUpperCase();
+  if(!k&&/^[1-4]$/.test(e.key))k=e.key;
+  if(k){
+    if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," ","Enter","Backspace"].includes(e.key)||CODEMAP[code])e.preventDefault();
+    handleKey(k);
+  }
+},{passive:false});
+/* 供 Android WebView 壳直接调用 */
+window.__remoteKey=handleKey;
+
+/* ---------------- 启动 ---------------- */
+(function init(){
+  let html="";
+  for(let i=0;i<46;i++){
+    const x=Math.random()*100,y=Math.random()*100,s=1+Math.random()*2.6;
+    html+='<span class="star" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%;width:'+s+'px;height:'+s+'px;opacity:'+(.15+Math.random()*.4).toFixed(2)+'"></span>';
+  }
+  $("#stars").innerHTML=html;
+  fit();renderHome();renderSettings();showScreen("home","#btn-start");
+  if(window.AndroidApp&&window.AndroidApp.onReady)window.AndroidApp.onReady();
+})();

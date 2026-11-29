@@ -1,0 +1,29 @@
+/* ============================================================
+   PC 调试面板样式（Win11 / Edge / Chrome 专用）
+   注意：build-tv.py 生成电视盒子单文件版时不会内联本文件
+   ============================================================ */
+#dbg-toggle{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:14px;border:1px solid rgba(79,240,208,.5);background:rgba(10,20,44,.92);color:#6df0d6;font-size:22px;cursor:pointer;z-index:1001;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+#dbg-toggle:hover{background:rgba(79,240,208,.20)}
+#eq-debug{position:fixed;right:0;top:0;width:372px;height:100%;box-sizing:border-box;padding:16px 16px 30px;background:rgba(7,12,32,.97);border-left:2px solid rgba(79,240,208,.35);box-shadow:-24px 0 70px rgba(0,0,0,.55);z-index:1000;overflow-y:auto;color:#cfe0ff;font:12px/1.55 Consolas,"Cascadia Mono","Courier New",monospace}
+#eq-debug[hidden]{display:none}
+.dbg-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.dbg-head b{font-size:15px;color:#6df0d6}
+.dbg-head span{margin-left:auto;font-size:11px;color:#7f94c4}
+.dbg-head button{padding:2px 8px!important}
+.dbg-sec{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed rgba(255,255,255,.10)}
+.dbg-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold;color:#ffd274;margin-bottom:8px;letter-spacing:1px}
+.dbg-title button{font-size:11px!important;padding:3px 8px!important}
+#eq-debug button,#eq-debug select,#eq-debug input{font:inherit;color:#dce8ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:6px 9px;cursor:pointer}
+#eq-debug button:hover{background:rgba(79,240,208,.18);border-color:#4ff0d0}
+#eq-debug input{cursor:text;min-width:0;flex:1}
+#eq-debug select{cursor:pointer;flex:1;min-width:0}
+#eq-debug input::placeholder{color:#6f86bb}
+.dbg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dbg-grid button{padding:8px 2px!important;font-size:11px!important}
+.dbg-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.dbg-row button{flex:1;white-space:nowrap;font-size:11px!important}
+.dbg-hint{margin-top:8px;color:#7f94c4;font-size:11px}
+#eq-debug pre{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:10px;margin:0;white-space:pre-wrap;word-break:break-all;max-height:190px;overflow:auto;color:#9fe8d8;font-size:11px}
+#dbg-log{max-height:230px;color:#a9bde0}
+.dbg-foot{color:#7f94c4;font-size:11px;line-height:1.75}
+.dbg-foot b{color:#6df0d6}

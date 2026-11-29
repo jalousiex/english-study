@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.aurora.englishquest'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.aurora.englishquest"
+        // 极光盒子5Pro 为 Android 12；minSdk 21 可兼容绝大多数电视盒子
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // 调试包使用默认 debug 签名，可直接 adb install
+            applicationIdSuffix ""
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // assets 中放的是单文件网页游戏，无需额外压缩
+    androidResources {
+        noCompress 'html'
+    }
+}

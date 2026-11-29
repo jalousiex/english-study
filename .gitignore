@@ -1,0 +1,28 @@
+# ---- 运行时数据（复制即备份，不入库）----
+online/data/
+deploy/app/data/
+data/db.json
+*.log
+
+# ---- 构建与打包产物（可由源码重新生成）----
+*.zip
+*.apk
+__pycache__/
+*.py[cod]
+tv-app/build/
+tv-app/app/build/
+tv-app/.gradle/
+tv-app/local.properties
+tv-app/.idea/
+.idea/
+collab/
+EnglishQuest-oldpc-deploy.zip
+
+# ---- 环境、编辑器与敏感信息 ----
+.codebuddy/
+.cloudstudio
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*

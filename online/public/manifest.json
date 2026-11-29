@@ -1,0 +1,16 @@
+{
+  "name": "英语冒险岛 · 小学英语冒险",
+  "short_name": "英语冒险岛",
+  "description": "按小学年级学单词、语法和常用句，艾宾浩斯记忆复习，还能和同伴实时对战比积分",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#060a1c",
+  "theme_color": "#060a1c",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

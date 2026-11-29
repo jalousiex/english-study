@@ -1,0 +1,159 @@
+英语冒险岛 · 老电脑部署与运维说明
+============================================================
+（2026-11-29，本机实测数据，同一台机器空闲状态）
+
+
+一、结论先说
+------------------------------------------------------------
+最主流、最省事、功能不缩水：装 Node.js LTS，直接 node server.js。
+零 npm 依赖、单进程、约 52MB 内存，代码一行不用改。
+想再省 12MB：用 Bun 跑同一份 server.js，约 40MB。
+老电脑已有 Python 且只要单机玩：python -m http.server 约 20MB，
+但排行榜和实时对战会消失（前端探测不到 /api 会自动隐藏在线入口）。
+
+Python 生态里确实有比 Node 更省内存、且原生支持 SSE 的组件，
+代价是需要把后端从 Node 移植成 Python（见第四节）。
+
+
+二、实测数据
+------------------------------------------------------------
+【完整功能服务（含 11 个 API、房间状态、SSE 对战）】
+  运行方式              启动      空闲稳定    功能
+  Node 22  server.js    50.3 MB   52.6 MB    完整
+  Bun 1.4  server.js    37.7 MB   40.6 MB    完整
+
+【Python 服务器组件】统一 Python 3.12，最小 REST + SSE 服务
+  组件                        启动      空闲稳定   /api  SSE流式
+  http.server(标准库)        20.0 MB   20.4 MB    404   不支持
+  Bottle + wsgiref          26.2 MB   26.2 MB    200   支持
+  Tornado(自带服务器)        26.7 MB   27.0 MB    200   支持
+  Flask 开发服务器          32.9 MB   32.9 MB    200   支持
+  Flask + Waitress          33.0 MB   33.0 MB    200   支持
+  aiohttp(自带服务器)        37.0 MB   37.4 MB    200   支持
+  FastAPI + Uvicorn         43.6 MB   44.5 MB    200   支持
+
+注意：Python 这行数字是「最小 REST+SSE 服务」，不含本项目 535 行
+后端逻辑与内容库；真实移植后通常再高几 MB，但仍低于 Node 的 52MB。
+
+
+三、Python 上的服务器组件怎么选
+------------------------------------------------------------
+1) 仅静态 / 标准库
+   http.server       零依赖、全平台、20MB。只有文件服务，无路由无 SSE。
+                     适合：临时预览、纯静态单机版。不适合生产 API。
+
+2) WSGI 同步阵营（纯 Python，Windows 友好）
+   Flask + Waitress  ← Windows 上最稳的生产级组合。Waitress 是纯 Python
+                       跨平台 WSGI 服务器，33MB，配置几乎为零。
+   Bottle            单文件微框架，26MB 最省；但自带 wsgiref 只算开发服务器，
+                       要长期跑建议也套 Waitress。
+   Gunicorn          仅 Unix；prefork 多 worker 内存按 worker 数翻倍，
+                       老电脑不推荐。uWSGI 更重、配置复杂，同样不推荐。
+
+3) ASGI / 异步阵营（长连接与 SSE 最合适）
+   FastAPI + Uvicorn ← 当前最主流、文档与运维资料最多，44MB。
+                       StreamingResponse 原生 SSE，类型校验、自动 API 文档。
+   aiohttp           自带服务器，37MB，客户端/服务端一体，异步长连接好。
+   Tornado           老牌异步框架自带服务器，27MB 最省，长连接/SSE 原生；
+                       生态与新人熟悉度不如 FastAPI。
+
+4) 关于 SSE 的一个重要区别
+   同步 WSGI（Waitress / wsgiref）每个 SSE 连接会占一个线程，整场对战
+   期间一直挂着。家里 2~4 人用没问题（threads 设 4 即可），人多会吃紧。
+   异步阵营（Uvicorn / aiohttp / Tornado）用事件循环，一条长连接几乎
+   不占资源，更适合实时对战。
+
+5) 运维侧的 Python 组件
+   supervisord 是 Python 写的老牌进程守护器，可用来托管 Node/Bun 进程
+   实现崩溃自动重启与日志轮转（主要 Linux）。Linux 上更主流的做法
+   仍是 systemd，本包已附 english-quest.service。
+
+
+四、关键分水岭：要不要把后端移植成 Python
+------------------------------------------------------------
+现有 server.js 是零依赖单进程，包含：11 个 REST 端点、4 位房间号与
+内存房间状态、SSE 推送、服务端权威计分、JSON 原子落盘。
+
+  不移植 → Python 只能发静态单机版，或作为反代/进程守护参与运维。
+           装 Node LTS 只要一个安装包，代码零改动，5 分钟可用。
+  移植   → 需把上述逻辑用 Python 重写一遍，并严格对齐前端 NET 层调用的
+           API 契约（路径、参数、返回字段、SSE 事件格式），再做全链路
+           回归测试。换来约 27~44MB 常驻内存与纯 Python 运维栈。
+
+如果目标是「尽快在老电脑上跑起来、以后好维护」，移植的收益不抵成本；
+如果你本来就打算统一到 Python 技术栈，那 FastAPI+Uvicorn（最主流）
+或 Tornado（最省）都是合理选择，告诉我一声即可安排移植。
+
+
+五、四种落地方案
+------------------------------------------------------------
+【A｜推荐：Node 单进程，完整功能】
+  Windows:
+    1. 安装 Node.js LTS  https://nodejs.org  （一路下一步）
+    2. 把本文件夹整个拷到老电脑，例如 D:\english-quest
+       （别放 C:\Program Files，数据目录需要写权限）
+    3. 双击 start-windows.bat
+    4. 手机/电视同一 WiFi，打开窗口里显示的 http://192.168.x.x:3000
+  Linux:
+    sudo apt install -y nodejs
+    cd /opt/english-quest && chmod +x start-linux.sh && ./start-linux.sh
+
+【B｜更省资源：Bun 跑同一份代码】
+  Windows: irm bun.sh/install | iex     Linux: curl -fsSL https://bun.sh/install | bash
+  cd app && bun server.js
+  约 40MB，启动更快，代码零改动；代价是排障资料比 Node LTS 少。
+
+【C｜只要单机版：Python 标准库】
+  双击 start-python-static.bat（或 Linux 跑 start-python-static.sh）
+  等价于：cd app/public && python -m http.server 8000 --bind 0.0.0.0
+  约 20MB，记忆/学堂/6 种玩法/分年级内容都在，在线功能自动隐藏。
+  若想用更主流的静态服务器，Caddy 一条命令（约 15~30MB、自动 HTTPS）：
+    caddy file-server --root app/public --listen :8000
+  Caddy 是 GitHub 上最流行的 Web 服务器（约 7.9 万 star），但纯内网
+  用不到它的 HTTPS 能力，反而多一个进程。
+
+【D｜公网可访问（无公网 IP、无域名）】
+  cloudflared tunnel --url http://localhost:3000
+  会给出 https://xxx.trycloudflare.com，免费、全 HTTPS、PWA 可正常安装。
+  临时地址每次重启会变；要固定域名需把域名托管到 Cloudflare 走命名隧道。
+  需要在 80/443 提供自家域名时，用附带的 Caddyfile 做反代（自动证书）。
+
+
+六、开机自启 / 崩溃自动重启
+------------------------------------------------------------
+Linux（systemd，主流做法）：
+  sudo mkdir -p /opt/english-quest && 把本包内容拷进去
+  sudo cp english-quest.service /etc/systemd/system/
+  sudo systemctl daemon-reload
+  sudo systemctl enable --now english-quest
+  journalctl -u english-quest -f        # 看日志
+  sudo systemctl restart english-quest  # 更新后重启
+
+Windows（任务计划程序）：
+  新建任务 → 触发器「计算机启动时」→ 操作「启动程序」
+  程序填 node.exe 完整路径，参数填 server.js，起始位置填 app 目录，
+  勾选「不管用户是否登录都要运行」。
+  简单做法：把 start-windows.bat 的快捷方式放进 shell:startup（登录自启）。
+
+
+七、日常运维
+------------------------------------------------------------
+  数据   app/data/db.json，单文件；复制即备份，拷回即恢复（先停服务）
+  日志   Linux 用 journalctl；Windows 直接看启动窗口
+  端口   设环境变量 PORT，或改启动脚本里的 set PORT / export PORT
+  更新   替换 app/public/index.html 与 app/content.js，重启服务即可
+  防火墙 Windows 首次弹窗勾选「专用网络」；Linux 用 3000 端口无需开 80/443
+  停服务 Ctrl+C / 关闭窗口 / systemctl stop english-quest
+  健康检查 curl http://localhost:3000/api/health  应返回 {"ok":true,...}
+
+
+八、三个容易踩的坑
+------------------------------------------------------------
+  1. PWA「添加到主屏幕」要求 HTTPS 或 localhost。用局域网
+     http://192.168.x.x 访问时 Service Worker 不注册，游戏照常玩，
+     但装不了桌面图标。要完整 PWA 请走 Caddy HTTPS 或 cloudflared。
+  2. 老系统版本：Node 22 / Bun 需要 Windows 10 1809+ 或较新 Linux
+     （glibc 2.28+）；Python 3.12 也不支持 Win7。Win7 / 32 位老机器
+     最省事的是方案 C（配一个旧版 Python），或安装对应旧版运行时。
+  3. 别把程序放在无写权限的系统目录，否则 data/db.json 建不出来，
+     表现为分数和昵称重启后丢失。

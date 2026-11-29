@@ -1,0 +1,12 @@
+{
+  "name": "english-quest-online",
+  "version": "2.0.0",
+  "private": true,
+  "description": "英语冒险岛 · 小学英语学习游戏（分年级内容 / 多人积分排行 / 实时对战）",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

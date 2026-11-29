@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- 用真实设备宽度布局：手机/平板按方向自适应缩放，不再写死 1920 造成竖屏只显示中间一条 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#060a1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>英语冒险岛 · PC 调试版</title>
+<!-- 开发源码：style.css / memory.js / learn.js / game.js；调试增强：debug.css / debug.js
+     Win11 按 F2 打开调试面板，F12 打开 DevTools，控制台可用 window.EQ / MEM / LEARN
+     运行 build-tv.py 可生成电视盒子单文件版 -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="debug.css">
+</head>
+<body>
+<div id="stage">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div id="stars"></div>
+  <div id="app">
+    <input id="voice-sink" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true">
+
+    <header id="topbar">
+      <div class="brand"><span class="logo emoji">🎮</span><div><b>英语冒险岛</b><small>ENGLISH QUEST · TV</small></div></div>
+      <div id="hud"></div>
+      <div class="top-actions">
+        <!-- 角落横竖屏开关：不再用全屏覆盖层，点一下即可把画面旋转 90° 铺满竖屏 -->
+        <button class="icon-btn focusable rotate-btn" data-act="rotate" id="btn-rotate" title="旋转画面 / 横屏开关">🔄</button>
+        <button class="icon-btn focusable net-only" data-act="lobby" id="btn-lobby" title="在线对战大厅">🌐</button>
+        <button class="icon-btn focusable net-only" data-act="profile" id="btn-profile" title="我的资料">👤</button>
+        <button class="icon-btn focusable" data-act="sound" id="btn-sound" title="音效开关">🔊</button>
+        <button class="icon-btn focusable" data-act="help" title="帮助与设置">?</button>
+      </div>
+    </header>
+
+    <!-- ============ 首页 ============ -->
+    <section class="screen active" id="scr-home">
+      <div class="hero">
+        <span class="hero-tag">▶ 横屏大画面 · 遥控器 / 触屏都能玩 · 支持语音跟读</span>
+        <h1>英语冒险岛</h1>
+        <div class="en">ENGLISH QUEST</div>
+        <p>📚 按<b>小学年级</b>选好范围，先在「单词学堂」看图、读例句、学语法和常用句，再去冒险闯关。六种玩法、真人发音、语音跟读、艾宾浩斯复习，还能和同伴<b>实时对战</b>比积分。</p>
+        <div class="daily">
+          <span class="ico emoji" id="daily-ico">🍎</span>
+          <div><div class="t">今日一词 · WORD OF THE DAY</div>
+            <div><span class="w" id="daily-w">apple</span><span class="z" id="daily-z">苹果</span></div>
+          </div>
+          <button class="say-btn focusable emoji" data-act="say" id="daily-say" data-word="apple" title="听发音">🔊</button>
+        </div>
+        <div class="best-line">🏆 历史最高分 <b id="best-score">0</b> &nbsp;·&nbsp; 累计掌握 <b id="mastered">0</b> 个单词</div>
+        <div class="mem-line">🧠 记忆库 · 已学 <b id="mem-learned">0</b> · 待复习 <b id="mem-pending">0</b> · 已掌握 <b id="mem-mastered">0</b> 词 <span>艾宾浩斯复习</span></div>
+        <div class="focus-line" id="focus-line" style="display:none">🎯 刚学了《<b id="focus-scene">…</b>》<b id="focus-n">0</b> 词，闯关会先考它们
+          <button class="focusable" data-act="learn-clearfocus" id="focus-clear">清除</button></div>
+      </div>
+
+      <div class="home-side">
+        <div class="section-label">选择玩法 <span class="label-note">单词 · 语法 · 句子，都限定在所选年级</span></div>
+        <div class="mode-cards" id="mode-cards">
+          <div class="mode-card focusable selected" data-act="mode" data-mode="pick">
+            <span class="num">01</span><span class="mico emoji">🖼️</span>
+            <h3>看图识词</h3><p>看图片与中文，选出英文单词</p><span class="badge">单词</span>
+          </div>
+          <div class="mode-card focusable" data-act="mode" data-mode="listen">
+            <span class="num">02</span><span class="mico emoji">🎧</span>
+            <h3>听音辨义</h3><p>听真人发音，选出中文意思</p><span class="badge">单词</span>
+          </div>
+          <div class="mode-card focusable" data-act="mode" data-mode="spell">
+            <span class="num">03</span><span class="mico emoji">🔤</span>
+            <h3>字母拼词</h3><p>选字母，把单词拼出来</p><span class="badge">单词</span>
+          </div>
+          <div class="mode-card focusable" data-act="mode" data-mode="talk">
+            <span class="num">04</span><span class="mico emoji">🎤</span>
+            <h3>口语跟读</h3><p>读出单词，系统自动评分</p><span class="badge">单词</span>
+          </div>
+          <div class="mode-card focusable" data-act="mode" data-mode="grammar">
+            <span class="num">05</span><span class="mico emoji">📐</span>
+            <h3>语法小达人</h3><p>补齐句子空缺，学会语法点</p><span class="badge">语法</span>
+          </div>
+          <div class="mode-card focusable" data-act="mode" data-mode="sentence">
+            <span class="num">06</span><span class="mico emoji">💬</span>
+            <h3>句子排排看</h3><p>把打乱的词排成完整句子</p><span class="badge">句子</span>
+          </div>
+        </div>
+
+        <div class="section-label">选择年级 <span class="label-note">学习、闯关与对战都只用本年级内容</span></div>
+        <div class="level-row" id="level-row">
+          <div class="level-pill focusable selected" data-act="grade" data-grade="1"><b>🌱 一年级</b><span>启蒙认词 · 简单问候</span></div>
+          <div class="level-pill focusable" data-act="grade" data-grade="2"><b>🍃 二年级</b><span>颜色数字 · 名词复数</span></div>
+          <div class="level-pill focusable" data-act="grade" data-grade="3"><b>🌿 三年级</b><span>家庭学校 · 一般现在时</span></div>
+          <div class="level-pill focusable" data-act="grade" data-grade="4"><b>🌤️ 四年级</b><span>天气身体 · 现在进行时</span></div>
+          <div class="level-pill focusable" data-act="grade" data-grade="5"><b>🌟 五年级</b><span>动作心情 · 过去将来时</span></div>
+          <div class="level-pill focusable" data-act="grade" data-grade="6"><b>🎓 六年级</b><span>旅行比较 · 时态综合</span></div>
+        </div>
+
+        <div class="home-bottom">
+          <button class="btn-primary focusable" data-act="learn" id="btn-learn">📚 单词学堂 · 先学后玩</button>
+          <button class="btn-ghost focusable primary-outline" data-act="start" id="btn-start">开始闯关 ▶</button>
+          <button class="btn-ghost focusable" data-act="review" id="btn-review">🧠 智能复习 (0)</button>
+          <button class="btn-ghost focusable" data-act="memory" id="btn-memory">📊 记忆库</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 单词学堂：先学后玩（内容由 learn.js 渲染） ============ -->
+    <section class="screen" id="scr-learn">
+      <div id="learn-home"></div>
+      <div id="learn-card" hidden></div>
+    </section>
+
+    <!-- ============ 游戏页 ============ -->
+    <section class="screen" id="scr-game">
+      <div class="game-head">
+        <div class="qcount-wrap"><span class="qcount" id="qcount">第 1 / 10 题</span><span class="q-memtag" id="q-memtag"></span></div>
+        <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+        <div id="game-hud" style="display:flex;gap:14px"></div>
+        <button class="btn-ghost focusable" data-act="exit" style="height:62px;font-size:21px;padding:0 22px">✕ 退出</button>
+      </div>
+      <div class="game-body">
+        <div class="q-panel" id="q-panel"></div>
+        <div id="answer-area"></div>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </section>
+
+    <!-- ============ 结算页 ============ -->
+    <section class="screen" id="scr-result">
+      <div class="panel">
+        <div class="result-top">
+          <div class="big-stars" id="res-stars">⭐⭐⭐</div>
+          <div><div class="result-title" id="res-title">闯关成功！</div><div class="result-sub" id="res-sub">这一局表现很棒，继续保持～</div></div>
+        </div>
+        <div class="stat-row" id="res-stats"></div>
+        <div class="mem-session" id="res-mem"></div>
+        <div class="wrong-box">
+          <div class="section-label" style="margin-bottom:0">接下来的复习计划（按 OK 可听真人发音）</div>
+          <div class="wrong-list" id="res-wrong"></div>
+        </div>
+        <div class="result-btns">
+          <button class="btn-primary focusable" data-act="again" style="min-width:320px;font-size:30px">再来一局 ▶</button>
+          <button class="btn-ghost focusable" data-act="home" style="font-size:26px">换个玩法</button>
+          <button class="btn-ghost focusable" data-act="memory" style="font-size:26px">📊 记忆库</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 记忆库 / 艾宾浩斯复习计划 ============ -->
+    <section class="screen" id="scr-memory">
+      <div class="panel mem-panel">
+        <div class="mem-head">
+          <div>
+            <div class="result-title" style="font-size:52px">🧠 记忆库 · 艾宾浩斯复习计划</div>
+            <div class="result-sub">答对升级、答错归零：5分钟 → 30分钟 → 12小时 → 1天 → 2天 → 4天 → 7天 → 15天 → 30天</div>
+          </div>
+          <button class="btn-ghost focusable" data-act="home" style="height:66px;font-size:21px;padding:0 24px">◀ 返回首页</button>
+        </div>
+        <div class="stat-row" id="mem-stats"></div>
+        <div class="mem-cols">
+          <div class="mem-card">
+            <h3>📈 记忆等级分布 <small>等级越高，复习间隔越长</small></h3>
+            <div id="mem-curve"></div>
+          </div>
+          <div class="mem-card">
+            <h3>📅 未来 7 天复习预告</h3>
+            <div id="mem-forecast"></div>
+            <div class="section-label" style="margin:12px 0 6px;font-size:19px;letter-spacing:2px">现在该复习的词</div>
+            <div class="wrong-list" id="mem-due"></div>
+          </div>
+        </div>
+        <div class="mem-actions">
+          <button class="btn-primary focusable" data-act="review" id="mem-review" style="height:72px;min-width:340px;font-size:27px">🧠 开始智能复习 ▶</button>
+          <button class="set-btn focusable" data-act="memtoggle" id="btn-smart">🧠 智能出题：开</button>
+          <button class="set-btn focusable" data-act="memclear" id="btn-memclear">🗑 清空记忆数据</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 我的资料（昵称 / 年级 / 积分） ============ -->
+    <section class="screen" id="scr-profile">
+      <div class="panel net-panel">
+        <div class="net-head">
+          <div><div class="result-title" style="font-size:48px">👤 我的资料</div>
+            <div class="result-sub">设置昵称和年级，积分与排名会跟着这个身份累计</div></div>
+          <button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 24px">◀ 返回首页</button>
+        </div>
+        <div id="profile-body" data-no-key-capture></div>
+      </div>
+    </section>
+
+    <!-- ============ 在线对战大厅 ============ -->
+    <section class="screen" id="scr-lobby">
+      <div class="panel net-panel">
+        <div class="net-head">
+          <div><div class="result-title" style="font-size:48px">⚔️ 在线对战大厅</div>
+            <div class="result-sub">同一年级的同伴同题竞速，答得又快又准就能赢积分</div></div>
+          <div class="net-head-btns">
+            <button class="btn-ghost focusable" data-act="rank" style="height:64px;font-size:21px;padding:0 22px">🏆 排行榜</button>
+            <button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 22px">◀ 首页</button>
+          </div>
+        </div>
+        <div class="lobby-cols">
+          <div class="lobby-main" id="lobby-main" data-no-key-capture></div>
+          <div class="lobby-side" id="lobby-side"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 排行榜 ============ -->
+    <section class="screen" id="scr-rank">
+      <div class="panel net-panel">
+        <div class="net-head">
+          <div><div class="result-title" style="font-size:48px">🏆 积分排行榜</div>
+            <div class="result-sub">闯关与对战都能攒积分，可按年级查看</div></div>
+          <button class="btn-ghost focusable" data-act="lobby" style="height:64px;font-size:21px;padding:0 24px">◀ 返回大厅</button>
+        </div>
+        <div id="rank-filters" class="rank-filters"></div>
+        <div id="rank-body" class="rank-body"></div>
+        <div id="rank-me" class="rank-me"></div>
+      </div>
+    </section>
+
+    <!-- ============ 实时对战 ============ -->
+    <section class="screen" id="scr-battle">
+      <div class="battle-head">
+        <div class="battle-player me" id="bt-me"><span class="bp-ico">🙂</span><div><b>我</b><small>0 分</small></div></div>
+        <div class="battle-center"><span id="bt-room">房间 —</span><b id="bt-qcount">准备中</b><span id="bt-timer"></span></div>
+        <div class="battle-player op" id="bt-op"><span class="bp-ico">⏳</span><div><b>等待对手</b><small>0 分</small></div></div>
+        <button class="btn-ghost focusable" data-act="battle-leave" style="height:60px;font-size:19px;padding:0 18px">✕ 离开</button>
+      </div>
+      <div class="battle-bars"><div class="bb me"><div id="bb-me"></div></div><div class="bb op"><div id="bb-op"></div></div></div>
+      <div class="battle-body" id="battle-body"></div>
+    </section>
+
+    <!-- ============ 帮助 / 设置页 ============ -->
+    <section class="screen" id="scr-help">
+      <div class="panel">
+        <div class="result-title" style="margin-bottom:6px">操作说明 & 语音设置</div>
+        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 1-6 年级，学习/闯关/对战都只用本年级内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级实时对战；🔄 是角落的画面旋转开关，竖屏点一下即可横着铺满。</div>
+        <div class="help-grid">
+          <div class="help-card">
+            <h3>🕹️ 遥控器操作</h3>
+            <ul>
+              <li><span class="keycap">↑↓←→</span> 移动焦点（青色高亮框）</li>
+              <li><span class="keycap">OK</span> 确认选择</li>
+              <li><span class="keycap">返回</span> 上一页；首页连按两次退出</li>
+              <li><span class="keycap">菜单</span> 打开本页</li>
+              <li><span class="keycap">🎤</span> 语音键：口语跟读模式下直接开麦</li>
+            </ul>
+            <p style="margin-top:12px">电脑上可用鼠标、键盘数字键与字母键操作；手机请<b>横屏</b>使用，直接点按即可，学习页还能左右滑动翻词。</p>
+          </div>
+          <div class="help-card">
+            <h3>📖 玩法与发音</h3>
+            <p>每局 <b>10 题</b>、<b>3 颗爱心</b>。六种玩法：<b>单词</b>看图识词 / 听音辨义 / 字母拼词 / 口语跟读，<b>语法</b>选词填空，<b>句子</b>看中文情景选英文句。答对累积连击，答错进入错词本。</p>
+            <p style="margin-top:10px">发音采用<b>三级降级</b>：优先播在线真人词典音频，网络不可用时自动切到盒子系统 TTS，再退到浏览器 TTS。全部词库、音效、进度离线可用。</p>
+            <p style="margin-top:10px"><b>🧠 艾宾浩斯记忆</b>：答错立即归零、本局稍后重新出题，并按遗忘曲线跨天复习；「📊 记忆库」可查看复习计划，进度保存在本机。</p>
+          </div>
+          <div class="help-card">
+            <h3>🎤 语音跟读说明</h3>
+            <p>蓝牙语音遥控器的麦克风由盒子系统管理，App 接收的是<b>识别后的文字</b>，因此提供三条通道：</p>
+            <ul style="margin-top:10px">
+              <li><b>自动</b>：调用系统语音识别服务（推荐）</li>
+              <li><b>遥控器上屏</b>：按住语音键说话，系统把文字送入输入框（适配语音键被系统接管的盒子）</li>
+              <li><b>浏览器识别</b>：电脑预览时自动使用 Web Speech，也可直接打字模拟</li>
+            </ul>
+          </div>
+          <div class="help-card">
+            <h3>⚙️ 设置</h3>
+            <div class="setting-row">
+              <button class="set-btn focusable" data-act="setsrc" id="set-src">🔊 发音源</button>
+              <button class="set-btn focusable" data-act="setslow" id="set-slow">🐢 语速</button>
+              <button class="set-btn focusable" data-act="setasr" id="set-asr">🎤 语音输入</button>
+              <button class="set-btn focusable" data-act="voice" id="help-voice">🗣️ 朗读开关</button>
+              <button class="set-btn focusable" data-act="sound" id="help-sound">🔊 音效开关</button>
+              <button class="set-btn focusable" data-act="home" style="border-color:rgba(255,203,92,.4);background:rgba(255,203,92,.10);color:#ffd274">◀ 返回首页</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer">
+      <span class="pc-only"><span class="k">↑ ↓ ← →</span> 选择</span><span class="sep pc-only"></span>
+      <span class="pc-only"><span class="k">OK</span> 确认</span><span class="sep pc-only"></span>
+      <span class="pc-only"><span class="k">返回</span> 上一页</span><span class="sep pc-only"></span>
+      <span class="pc-only"><span class="k">🎤 语音键</span> 跟读</span><span class="sep pc-only"></span>
+      <span class="pc-only"><span class="k">菜单</span> 帮助</span>
+      <span class="touch-only">👆 点一点就能玩 · 学习页可左右滑动翻词 · 📚 先学后玩</span>
+    </footer>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="content.js"></script>
+<script src="memory.js"></script>
+<script src="learn.js"></script>
+<script src="game.js"></script>
+<script src="online.js"></script>
+<script src="debug.js"></script>
+<!-- PC DEBUG HTML START -->
+<button id="dbg-toggle" title="调试面板 (F2)">🛠</button>
+<div id="eq-debug" hidden data-no-key-capture>
+  <div class="dbg-head"><b>🛠 调试面板</b><span>F2 开关</span><button id="dbg-close" title="关闭">✕</button></div>
+
+  <div class="dbg-sec">
+    <div class="dbg-title">运行状态 <button id="dbg-refresh">刷新</button></div>
+    <pre id="dbg-state"></pre>
+  </div>
+
+  <div class="dbg-sec">
+    <div class="dbg-title">🧠 艾宾浩斯 / 时间旅行 <button id="dbg-mem">打开看板</button></div>
+    <pre id="dbg-memstate"></pre>
+    <div class="dbg-row">
+      <button data-t="5">+5 分钟</button><button data-t="720">+12 小时</button>
+      <button data-t="1440">+1 天</button><button data-t="10080">+7 天</button>
+    </div>
+    <div class="dbg-row">
+      <button id="dbg-clock0">⏱ 时钟归零</button><button id="dbg-memwrong">制造一次答错</button>
+    </div>
+    <div class="dbg-row">
+      <button id="dbg-memclear">清空记忆档案</button><button id="dbg-memrefresh">刷新记忆</button>
+    </div>
+    <div class="dbg-row">
+      <button id="dbg-learn">📚 单词学堂</button><button id="dbg-learn-all">⭐ 全部标记已学</button>
+    </div>
+    <div class="dbg-hint">时间旅行只改本次会话时钟，用来验证到期/逾期复习；刷新页面归零。</div>
+  </div>
+
+  <div class="dbg-sec">
+    <div class="dbg-title">模拟遥控器按键</div>
+    <div class="dbg-grid" id="dbg-keys">
+      <button data-k="UP">↑ 上</button><button data-k="DOWN">↓ 下</button>
+      <button data-k="LEFT">← 左</button><button data-k="RIGHT">→ 右</button>
+      <button data-k="OK">OK 确认</button><button data-k="BACK">返回</button>
+      <button data-k="MENU">菜单</button><button data-k="VOICE">🎤 语音键</button>
+    </div>
+    <div class="dbg-hint">也可直接用键盘方向键 / Enter / Esc / F2 操作</div>
+  </div>
+
+  <div class="dbg-sec">
+    <div class="dbg-title">模拟语音识别结果</div>
+    <div class="dbg-row"><input id="dbg-voice" placeholder="输入识别到的英文，回车提交" autocomplete="off"><button id="dbg-voice-go">提交</button></div>
+    <div class="dbg-row"><button id="dbg-voice-right">提交当前正确答案</button><button id="dbg-voice-wrong">提交错误答案</button></div>
+    <div class="dbg-row"><button data-s="listening">status: listening</button><button data-s="unavailable">status: unavailable</button></div>
+  </div>
+
+  <div class="dbg-sec">
+    <div class="dbg-title">快捷跳转</div>
+    <div class="dbg-row">
+      <select id="dbg-mode"><option value="pick">看图识词</option><option value="listen">听音辨义</option><option value="spell">字母拼词</option><option value="talk">口语跟读</option><option value="grammar">语法小达人</option><option value="sentence">情景选句</option></select>
+      <select id="dbg-level"><option value="1">一年级</option><option value="2">二年级</option><option value="3">三年级</option><option value="4">四年级</option><option value="5">五年级</option><option value="6">六年级</option></select>
+    </div>
+    <div class="dbg-row"><button id="dbg-start">重新开局</button><button id="dbg-next">下一题</button><button id="dbg-result">结算页</button></div>
+    <div class="dbg-row"><button id="dbg-src">切换发音源</button><button id="dbg-reset">清空存档</button></div>
+    <div class="dbg-row"><button id="dbg-lobby">🌐 大厅</button><button id="dbg-rank">🏆 排行</button><button id="dbg-profile">👤 资料</button></div>
+  </div>
+
+  <div class="dbg-sec">
+    <div class="dbg-title">事件日志 <button id="dbg-clearlog">清空</button></div>
+    <pre id="dbg-log"></pre>
+  </div>
+
+  <div class="dbg-foot">Win11 · Edge / Chrome · F12 DevTools<br>memory.js / game.js 可直接下断点；控制台：<b>EQ.mem()</b> / <b>EQ.travel(1440)</b> / <b>EQ.due()</b> / <b>EQ.voice("apple")</b></div>
+</div>
+<!-- PC DEBUG HTML END -->
+</body>
+</html>

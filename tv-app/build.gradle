@@ -1,0 +1,5 @@
+// 顶层构建文件：插件版本集中管理
+// 使用 Android Studio（Giraffe / Hedgehog / Iguana 及以上）打开本目录即可编译
+plugins {
+    id 'com.android.application' version '8.1.4' apply false
+}

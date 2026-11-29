@@ -1,0 +1,502 @@
+/* ============================================================
+   英语冒险岛 · 在线层  online.js
+   ------------------------------------------------------------
+   · 自动探测后端：/api/health 通 → 显示在线入口；不通 → 完全单机
+   · 用户身份（昵称 / 头像 / 年级）本地保存 + 服务端注册
+   · 积分上报、分年级排行榜
+   · 实时对战：房间 + SSE 服务端推送 + 同题竞速
+   依赖 game.js 的全局：state / $ / showScreen / renderHud / toast / esc
+   ============================================================ */
+var NET = (function () {
+  "use strict";
+
+  var LS = "eq_net_user_v1";
+  var AVATARS = ["🐱", "🐶", "🐼", "🦊", "🐯", "🦄", "🐸", "🐧", "🚀", "⭐"];
+  var S = {
+    ready: false, uid: "", user: null, local: null,
+    room: null, es: null, qStart: 0, locked: false, curQi: -1,
+    rankGrade: 0, rankPeriod: "total",
+    lastResult: null
+  };
+
+  /* ---------------- 基础 ---------------- */
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toast(m) { if (typeof window.toast === "function") window.toast(m); }
+  function rndId() { return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function loadLocal() {
+    try { return JSON.parse(localStorage.getItem(LS)) || null; } catch (e) { return null; }
+  }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(S.local)); } catch (e) {} }
+
+  function req(url, method, body) {
+    var opt = { method: method || "GET", headers: { "Content-Type": "application/json" } };
+    if (body) opt.body = JSON.stringify(body);
+    return fetch(url, opt).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, data: j }; });
+    });
+  }
+
+  /* ---------------- 初始化 / 注册 ---------------- */
+  function init() {
+    S.local = loadLocal();
+    if (!S.local) {
+      S.local = {
+        uid: rndId(), nick: "小探险家" + Math.floor(100 + Math.random() * 900),
+        avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)],
+        grade: (typeof state !== "undefined" ? state.grade : 1)
+      };
+      saveLocal();
+    }
+    S.uid = S.local.uid;
+    if (!S.local.grade) S.local.grade = 1;
+
+    req("/api/health", "GET").then(function (r) {
+      if (r.status !== 200 || !r.data.ok) throw new Error("offline");
+      S.ready = true;
+      document.body.classList.add("online");
+      bindNetClicks();
+      return req("/api/user/register", "POST", {
+        uid: S.uid, nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade
+      });
+    }).then(function (r) {
+      if (!r) return;
+      S.user = r.data.user;
+      /* 服务端年级优先同步到客户端，保证对战在同一年级 */
+      if (S.user && S.user.grade && typeof state !== "undefined" && state.grade !== S.user.grade) {
+        state.grade = S.user.grade;
+        if (typeof saveSettings === "function") saveSettings();
+      }
+      if (typeof renderHud === "function") renderHud();
+      if (typeof renderHome === "function") renderHome();
+      console.info("%c[英语冒险岛] 在线服务已连接", "color:#4ff0d0;font-weight:bold", S.user);
+    }).catch(function () {
+      S.ready = false;
+      document.body.classList.remove("online");
+      console.info("[英语冒险岛] 未检测到在线服务，按单机模式运行");
+    });
+  }
+
+  function setGrade(g) {
+    if (!S.ready) return;
+    S.local.grade = g; saveLocal();
+    req("/api/user/update", "POST", { uid: S.uid, grade: g }).then(function (r) {
+      if (r.status === 200) S.user = r.data.user;
+    });
+  }
+  function submitScore(p) {
+    if (!S.ready) return;
+    req("/api/score", "POST", {
+      uid: S.uid, score: p.score, correct: p.correct, total: p.total,
+      mode: p.mode, grade: p.grade, review: p.review
+    }).then(function (r) {
+      if (r.status === 200) {
+        S.user = r.data.user;
+        if (typeof renderHud === "function") renderHud();
+        toast("🌟 积分 +" + r.data.gained + " · 累计 " + S.user.totalScore + " 分");
+      }
+    }).catch(function () {});
+  }
+
+  /* ---------------- 我的资料 ---------------- */
+  function openProfile() {
+    if (!S.ready) { toast("当前是离线单机模式，没有在线服务"); return; }
+    renderProfile();
+    showScreen("profile", "#pf-save");
+  }
+  function renderProfile() {
+    var u = S.user || { nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade, totalScore: 0, plays: 0, wins: 0, battles: 0 };
+    var av = AVATARS.map(function (a) {
+      return '<button class="avatar focusable' + (a === u.avatar ? " sel" : "") + '" data-net="avatar" data-av="' + a + '">' + a + "</button>";
+    }).join("");
+    var gp = CONTENT.GRADES.map(function (g) {
+      return '<button class="gp focusable' + (+g.id === +u.grade ? " sel" : "") + '" data-net="grade" data-g="' + g.id + '">' + g.icon + " " + g.name + "</button>";
+    }).join("");
+    el("profile-body").innerHTML =
+      '<div class="profile-cols">' +
+        '<div class="form-card" data-no-key-capture>' +
+          '<div class="fc-title">👤 设置我的名片</div>' +
+          '<label>昵称（最多 12 个字）</label>' +
+          '<input id="pf-nick" class="net-input" maxlength="12" value="' + esc(u.nick) + '" placeholder="给自己起个名字">' +
+          '<label>头像</label><div class="avatar-row" id="pf-avatars">' + av + "</div>" +
+          '<label>年级（学习、闯关、对战都限定在这个年级）</label>' +
+          '<div class="grade-pick" id="pf-grades">' + gp + "</div>" +
+          '<button class="btn-primary focusable" data-net="save">💾 保存并同步</button>' +
+          '<div class="fc-hint">昵称与年级记在这台设备，积分、胜场与排名保存在服务器。同一个浏览器会一直认得你。</div>' +
+        "</div>" +
+        '<div class="stat-card">' +
+          '<div class="sc-big">🌟 我的累计积分</div>' +
+          '<div class="sc-num" id="pf-score">' + (u.totalScore || 0) + "</div>" +
+          '<div class="sc-grid">' +
+            "<div><b>" + (u.plays || 0) + "</b><span>闯关次数</span></div>" +
+            "<div><b>" + (u.wins || 0) + "</b><span>对战胜场</span></div>" +
+            "<div><b>" + (u.battles || 0) + "</b><span>对战次数</span></div>" +
+            "<div><b>" + (u.accuracy || 0) + "%</b><span>答题正确率</span></div>" +
+          "</div>" +
+          '<div class="sc-id">身份 ID：' + esc(S.uid) + "</div>" +
+        "</div>" +
+      "</div>";
+    bindInputs();
+  }
+  function saveProfile() {
+    var nick = (el("pf-nick") || {}).value || "";
+    var selAv = document.querySelector("#pf-avatars .avatar.sel");
+    var selG = document.querySelector("#pf-grades .gp.sel");
+    if (selAv) S.local.avatar = selAv.dataset.av;
+    if (selG) S.local.grade = +selG.dataset.g;
+    S.local.nick = nick.replace(/[\u0000-\u001f]/g, "").trim().slice(0, 12) || "小探险家";
+    saveLocal();
+    req("/api/user/update", "POST", {
+      uid: S.uid, nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade
+    }).then(function (r) {
+      if (r.status === 200) {
+        S.user = r.data.user;
+        state.grade = S.local.grade;
+        if (typeof saveSettings === "function") saveSettings();
+        renderHud(); renderHome(); renderProfile();
+        toast("✅ 已保存：" + S.local.nick + " · " + CONTENT.byId(S.local.grade).name);
+      }
+    });
+  }
+
+  /* ---------------- 在线大厅 ---------------- */
+  function openLobby() {
+    if (!S.ready) { toast("当前是离线单机模式，没有在线服务"); return; }
+    closeStream();
+    S.room = null;
+    renderLobby();
+    showScreen("lobby", "#lb-create");
+  }
+  function renderLobby() {
+    var u = S.user || { nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade, totalScore: 0 };
+    el("lobby-side").innerHTML =
+      '<div class="lobby-me"><div class="lm-avatar">' + u.avatar + "</div>" +
+        "<div><b>" + esc(u.nick) + "</b><span>" + CONTENT.byId(u.grade).name + " · 🌟 " + (u.totalScore || 0) + " 分</span></div></div>" +
+      '<div class="lobby-rules"><b>⚔️ 对战规则</b><br>' +
+        "1. 只能和<b>同一年级</b>的玩家对战，题目全部来自该年级。<br>" +
+        "2. 每局 10 题，双方<b>同时做同一道题</b>，答对得 100 分，答得越快奖励越多。<br>" +
+        "3. 每题 15 秒，双方都答完立即进入下一题，实时看到对方分数。<br>" +
+        "4. 总分高者获胜，额外奖励 <b>+200 积分</b>；平局各得 80 分。</div>" +
+      '<button class="btn-primary focusable" data-net="rank">🏆 查看排行榜</button>';
+    el("lobby-main").innerHTML =
+      '<div class="lobby-card"><h3>⚔️ 创建对战房间</h3>' +
+        "<p>生成一个 4 位房间号，发给同年级的小伙伴就能一起竞速。</p>" +
+        '<button class="btn-primary focusable" data-net="create">＋ 创建房间</button></div>' +
+      '<div class="lobby-card"><h3>🔑 加入好友房间</h3>' +
+        '<input id="lb-code" class="net-input" maxlength="4" placeholder="输入 4 位房间号" autocomplete="off">' +
+        '<button class="btn-ghost focusable" data-net="join">加入房间 ▶</button></div>' +
+      '<div class="lobby-card"><h3>🚪 可加入的房间</h3>' +
+        '<div class="room-list" id="lb-rooms"><div class="room-empty">正在加载…</div></div>' +
+        '<button class="btn-ghost focusable" data-net="refresh">🔄 刷新列表</button></div>';
+    bindInputs();
+    req("/api/rooms?uid=" + encodeURIComponent(S.uid), "GET").then(function (r) {
+      var box = el("lb-rooms"); if (!box) return;
+      var rooms = (r.data.rooms || []).filter(function (x) { return x.grade === +S.local.grade; });
+      if (!rooms.length) { box.innerHTML = '<div class="room-empty">暂时没有同年级的房间，创建一个等小伙伴来吧～</div>'; return; }
+      box.innerHTML = rooms.map(function (x) {
+        return '<div class="room-item"><b>' + esc(x.code) + "</b>" +
+          "<span>" + CONTENT.byId(x.grade).name + " · " + esc((x.host || {}).nick || "玩家") + " 创建的房间</span>" +
+          '<button class="focusable" data-net="join-code" data-code="' + esc(x.code) + '">加入</button></div>';
+      }).join("");
+    }).catch(function () {
+      var box = el("lb-rooms"); if (box) box.innerHTML = '<div class="room-empty">列表加载失败，点刷新重试</div>';
+    });
+  }
+  function createRoom() {
+    req("/api/room/create", "POST", { uid: S.uid, grade: S.local.grade }).then(function (r) {
+      if (r.status !== 200) { toast("创建失败：" + (r.data.message || r.data.error)); return; }
+      enterRoom(r.data.code, true);
+    });
+  }
+  function joinRoom(code) {
+    code = String(code || "").trim().toUpperCase();
+    if (!code) { toast("请先输入 4 位房间号"); return; }
+    req("/api/room/join", "POST", { uid: S.uid, code: code }).then(function (r) {
+      if (r.status !== 200) { toast(r.data.message || "加入失败：" + r.data.error); return; }
+      enterRoom(code, false);
+    });
+  }
+  function enterRoom(code, isHost) {
+    S.room = { code: code, host: isHost };
+    S.locked = false; S.curQi = -1; S.lastResult = null;
+    showScreen("battle", "#bt-leave");
+    renderWait(code);
+    openStream();
+  }
+
+  /* ---------------- 排行榜 ---------------- */
+  function openRank() {
+    if (!S.ready) { toast("当前是离线单机模式"); return; }
+    renderRank();
+    showScreen("rank", "#rank-filters .rf");
+  }
+  function renderRank() {
+    var gf = '<div class="rf-group"><span>年级</span><button class="rf focusable' + (S.rankGrade === 0 ? " sel" : "") +
+      '" data-net="rg" data-g="0">全部</button>' + CONTENT.GRADES.map(function (g) {
+        return '<button class="rf focusable' + (S.rankGrade === +g.id ? " sel" : "") + '" data-net="rg" data-g="' + g.id + '">' + g.icon + " " + g.name + "</button>";
+      }).join("") + "</div>";
+    var pf = '<div class="rf-group"><span>榜单</span>' +
+      '<button class="rf focusable' + (S.rankPeriod === "total" ? " sel" : "") + '" data-net="rp" data-p="total">🌟 总积分</button>' +
+      '<button class="rf focusable' + (S.rankPeriod === "week" ? " sel" : "") + '" data-net="rp" data-p="week">📅 本周</button></div>';
+    el("rank-filters").innerHTML = gf + pf;
+    el("rank-body").innerHTML = '<div class="room-empty">正在加载榜单…</div>';
+    el("rank-me").textContent = "";
+    req("/api/leaderboard?grade=" + S.rankGrade + "&period=" + S.rankPeriod + "&uid=" + encodeURIComponent(S.uid), "GET")
+      .then(function (r) {
+        var d = r.data, list = d.list || [];
+        var head = '<div class="rank-row head"><span>名次</span><span>玩家</span><span>年级</span><span>积分</span><span>胜场</span></div>';
+        if (!list.length) { el("rank-body").innerHTML = head + '<div class="room-empty">这个榜还没有人，快去闯关攒积分吧！</div>'; }
+        else {
+          el("rank-body").innerHTML = head + list.map(function (x) {
+            var cls = x.rank === 1 ? " top1" : x.rank === 2 ? " top2" : x.rank === 3 ? " top3" : "";
+            var medal = x.rank <= 3 ? ["🥇", "🥈", "🥉"][x.rank - 1] : x.rank;
+            return '<div class="rank-row' + cls + (x.uid === S.uid ? " mine" : "") + '">' +
+              '<span class="rk">' + medal + "</span>" +
+              '<span class="rn"><i>' + x.avatar + "</i>" + esc(x.nick) + "</span>" +
+              "<span>" + CONTENT.byId(x.grade).name + "</span>" +
+              '<span class="rs">' + x.score + "</span><span>" + x.wins + "</span></div>";
+          }).join("");
+        }
+        var me = d.me;
+        el("rank-me").innerHTML = me && me.rank
+          ? "📍 我的名次：<b>第 " + me.rank + " 名</b> / 共 " + d.total + " 人 · " + esc(me.nick) +
+            " · " + me.score + " 分 · " + me.wins + " 胜（" + (S.rankPeriod === "week" ? "本周" : "总榜") + "）"
+          : "📍 还没有你的成绩，去闯关或对战一局就上榜啦";
+      }).catch(function () { el("rank-body").innerHTML = '<div class="net-msg">榜单加载失败，请稍后重试</div>'; });
+  }
+
+  /* ---------------- SSE 实时对战 ---------------- */
+  function closeStream() {
+    if (S.es) { try { S.es.close(); } catch (e) {} S.es = null; }
+  }
+  function openStream() {
+    closeStream();
+    if (!S.room) return;
+    var url = "/api/room/stream?uid=" + encodeURIComponent(S.uid) + "&code=" + encodeURIComponent(S.room.code);
+    var es = new EventSource(url);
+    S.es = es;
+    es.onmessage = function (e) {
+      var m; try { m = JSON.parse(e.data); } catch (err) { return; }
+      handleEvent(m);
+    };
+    es.onerror = function () { /* EventSource 自动重连 */ };
+  }
+  function handleEvent(m) {
+    if (!S.room) return;
+    switch (m.type) {
+      case "snapshot":
+        if (m.opponent) setOpponent(m.opponent);
+        if (m.state === "playing" && m.question) renderBattleQuestion(m.question, m.qi, m.total);
+        else if (m.state === "waiting") renderWait(S.room.code);
+        if (m.scores) updateScores(m.scores, m.correct);
+        break;
+      case "start":
+        if (m.opponent) setOpponent(m.opponent);
+        if (m.question) renderBattleQuestion(m.question, 0, m.total);
+        toast("⚔️ 对手已就位，开始！");
+        break;
+      case "progress":
+        updateScores(m.scores, m.correct);
+        break;
+      case "next":
+        if (m.question) renderBattleQuestion(m.question, m.qi, m.total);
+        break;
+      case "result":
+        renderBattleResult(m);
+        break;
+      case "opleft":
+        toast("对手离开了房间");
+        break;
+    }
+  }
+  function setMe(u) {
+    var box = el("bt-me"); if (!box || !u) return;
+    box.querySelector(".bp-ico").textContent = u.avatar || "🙂";
+    box.querySelector("b").textContent = u.nick || "我";
+  }
+  function setOpponent(u) {
+    var box = el("bt-op"); if (!box || !u) return;
+    box.querySelector(".bp-ico").textContent = u.avatar || "🙂";
+    box.querySelector("b").textContent = u.nick || "对手";
+  }
+  function updateScores(scores, correct) {
+    if (!scores || !S.uid) return;
+    var op = Object.keys(scores).filter(function (k) { return k !== S.uid; })[0];
+    var mine = scores[S.uid] || 0, theirs = op ? (scores[op] || 0) : 0;
+    el("bt-me").querySelector("small").textContent = mine + " 分 · 答对 " + ((correct || {})[S.uid] || 0);
+    el("bt-op").querySelector("small").textContent = theirs + " 分 · 答对 " + (op ? ((correct || {})[op] || 0) : 0);
+    var mx = Math.max(100, mine, theirs);
+    el("bb-me").style.width = (mine / mx * 100) + "%";
+    el("bb-op").style.width = (theirs / mx * 100) + "%";
+  }
+  function renderWait(code) {
+    setMe(S.user || { nick: S.local.nick, avatar: S.local.avatar });
+    setOpponent({ nick: "等待对手", avatar: "⏳" });
+    updateScores({}, {});
+    el("bt-room").textContent = "房间 " + code;
+    el("bt-qcount").textContent = "等待对手加入…";
+    el("battle-body").innerHTML =
+      '<div class="bt-wait"><div class="bt-code">房间号<b>' + esc(code) + "</b></div>" +
+      "<p>把房间号发给<b>同年级</b>的小伙伴，或在另一台设备用自己的身份加入。<br>对手一进来就自动开赛。</p>" +
+      '<button class="btn-ghost focusable" data-net="leave">取消等待 · 返回大厅</button></div>';
+    refreshFocusSafe();
+  }
+  function renderBattleQuestion(q, qi, total) {
+    S.curQi = qi; S.locked = false; S.qStart = Date.now();
+    setMe(S.user || { nick: S.local.nick, avatar: S.local.avatar });
+    el("bt-qcount").textContent = "第 " + (qi + 1) + " / " + total + " 题";
+    var label = { word: "🖼️ 看图识词", grammar: "📐 语法小达人", sentence: "💬 情景选句" }[q.type] || "📝 题目";
+    el("battle-body").innerHTML =
+      '<div class="bt-q"><div class="bt-qtype">' + label + " · " + CONTENT.byId(S.local.grade).name + "限定</div>" +
+      '<div class="bt-qtext">' + esc(q.q) + "</div>" +
+      '<div class="bt-qsub">' + esc(q.sub) + "</div>" +
+      '<div class="bt-opts">' + q.options.map(function (o, i) {
+        return '<button class="bt-opt focusable" data-net="opt" data-i="' + i + '"><span class="k">' + (i + 1) + "</span><span>" + esc(o) + "</span></button>";
+      }).join("") + "</div>" +
+      '<div class="bt-feedback" id="bt-fb">⏱ 答得越快，奖励分越高</div></div>';
+    refreshFocusSafe();
+  }
+  function answerBattle(i) {
+    if (S.locked || !S.room || S.curQi < 0) return;
+    S.locked = true;
+    var ms = Date.now() - S.qStart;
+    var btns = document.querySelectorAll(".bt-opt");
+    btns.forEach(function (b) { b.classList.add("disabled"); });
+    req("/api/battle/answer", "POST", {
+      uid: S.uid, code: S.room.code, qi: S.curQi, choice: i, ms: ms
+    }).then(function (r) {
+      var d = r.data || {};
+      if (r.status !== 200) { toast("提交失败，等待下一题"); return; }
+      var right = d.answer;
+      btns.forEach(function (b, j) {
+        if (j === right) b.classList.add("correct");
+        else if (j === i) b.classList.add("wrong");
+      });
+      var fb = el("bt-fb");
+      if (fb) fb.innerHTML = d.correct
+        ? "✓ 答对了！+" + d.gained + " 分 · 等对手答完自动进入下一题"
+        : "✕ 答错了 · 正确答案：" + esc((document.querySelectorAll(".bt-opt span:last-child")[right] || {}).textContent || "") +
+          "<br>💡 " + esc(d.tip || "");
+      if (typeof sfx === "function") sfx(d.correct ? "right" : "wrong");
+    }).catch(function () { toast("网络异常，等待服务端推进"); });
+  }
+  function renderBattleResult(m) {
+    closeStream();
+    var op = Object.keys(m.scores || {}).filter(function (k) { return k !== S.uid; })[0];
+    var mine = (m.scores || {})[S.uid] || 0, theirs = op ? m.scores[op] : 0;
+    var win = m.winner === S.uid, draw = !m.winner;
+    var bonus = (m.reward || {})[S.uid] || 0;
+    el("bt-qcount").textContent = "本局结束";
+    updateScores(m.scores, m.correct);
+    el("battle-body").innerHTML =
+      '<div class="bt-result"><div class="bt-res-title">' + (draw ? "🤝 平局！" : win ? "🏆 你赢了！" : "💪 差一点点") + "</div>" +
+      '<div class="bt-res-score">我 ' + mine + " : " + theirs + " 对手</div>" +
+      '<div class="bt-res-sub">答对 ' + ((m.correct || {})[S.uid] || 0) + " / " + m.questionCount +
+        " 题 · 积分奖励 +" + bonus + " · 累计 " + ((m.totalScore || {})[S.uid] || 0) + " 分</div>" +
+      '<button class="btn-primary focusable" data-net="again" style="height:70px;font-size:24px">⚔️ 再来一局</button>' +
+      '<button class="btn-ghost focusable" data-net="lobby" style="height:70px;font-size:22px">返回大厅</button></div>';
+    if (typeof sfx === "function") sfx(win ? "win" : "lose");
+    req("/api/user?uid=" + encodeURIComponent(S.uid), "GET").then(function (r) {
+      if (r.status === 200) { S.user = r.data.user; renderHud(); }
+    });
+    refreshFocusSafe();
+  }
+  function leaveBattle() {
+    if (S.room) req("/api/room/leave", "POST", { uid: S.uid, code: S.room.code }).catch(function () {});
+    closeStream(); S.room = null; S.locked = false;
+    openLobby();
+  }
+  function refreshFocusSafe() {
+    if (typeof refreshFocus === "function") {
+      var first = document.querySelector("#scr-battle .bt-opt") ||
+                  document.querySelector("#scr-battle .bt-result .btn-primary") ||
+                  document.querySelector("#scr-battle .bt-wait .btn-ghost") ||
+                  document.querySelector("#scr-battle .focusable");
+      if (first) refreshFocus(first);
+    }
+  }
+
+  /* ---------------- 事件委托：所有联网按钮用 data-net ---------------- */
+  function bindNetClicks() {
+    var app = el("app");
+    if (!app || app.dataset.netBound) return;
+    app.dataset.netBound = "1";
+    app.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-net]");
+      if (!t) return;
+      var a = t.dataset.net;
+      if (a === "avatar") {
+        document.querySelectorAll("#pf-avatars .avatar").forEach(function (x) { x.classList.remove("sel"); });
+        t.classList.add("sel");
+      } else if (a === "grade") {
+        document.querySelectorAll("#pf-grades .gp").forEach(function (x) { x.classList.remove("sel"); });
+        t.classList.add("sel");
+      } else if (a === "save") saveProfile();
+      else if (a === "create") createRoom();
+      else if (a === "join") joinRoom((el("lb-code") || {}).value);
+      else if (a === "join-code") joinRoom(t.dataset.code);
+      else if (a === "refresh") renderLobby();
+      else if (a === "rank") openRank();
+      else if (a === "rg") { S.rankGrade = +t.dataset.g; renderRank(); }
+      else if (a === "rp") { S.rankPeriod = t.dataset.p; renderRank(); }
+      else if (a === "opt") answerBattle(+t.dataset.i);
+      else if (a === "leave") leaveBattle();
+      else if (a === "again") { createRoom(); }
+      else if (a === "lobby") openLobby();
+    });
+  }
+  function bindInputs() {
+    var nick = el("pf-nick");
+    if (nick && !nick.dataset.bound) {
+      nick.dataset.bound = "1";
+      nick.addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Enter") saveProfile();
+      });
+    }
+    var code = el("lb-code");
+    if (code && !code.dataset.bound) {
+      code.dataset.bound = "1";
+      code.addEventListener("input", function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
+      code.addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Enter") joinRoom(this.value);
+      });
+    }
+  }
+
+  var api = {
+    get ready() { return S.ready; },
+    get user() { return S.user; },
+    get uid() { return S.uid; },
+    get room() { return S.room; },
+    init: init,
+    setGrade: setGrade, submitScore: submitScore,
+    openProfile: openProfile, openLobby: openLobby, openRank: openRank,
+    leaveBattle: leaveBattle, answerBattle: answerBattle,
+    /* 调试 / 测试用：渲染对战页三种真实状态，便于验收布局 */
+    _preview: function (type, data) {
+      data = data || {};
+      if (!S.room) S.room = { code: "PREV", host: true };
+      showScreen("battle", "#bt-leave");
+      if (type === "wait") renderWait("PREV");
+      else if (type === "question") {
+        var q = data.q || { type: "grammar", q: "___ am a student.", sub: "我是一名学生。", options: ["I", "You", "He", "They"] };
+        renderBattleQuestion(q, data.qi === undefined ? 2 : data.qi, 10);
+      } else if (type === "result") {
+        var op = "opponent";
+        renderBattleResult({ scores: data.scores || (function () { var o = {}; o[S.uid] = 1180; o[op] = 920; return o; })(),
+          correct: (function () { var o = {}; o[S.uid] = 8; return o; })(),
+          winner: S.uid, reward: (function () { var o = {}; o[S.uid] = 200; return o; })(),
+          totalScore: (function () { var o = {}; o[S.uid] = 2600; return o; })(), questionCount: 10 });
+      }
+    },
+    _state: S, _req: req, _createRoom: createRoom, _joinRoom: joinRoom, _renderRank: renderRank
+  };
+  if (typeof window !== "undefined") window.NET = api;
+  return api;
+})();
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", NET.init);
+else NET.init();
