@@ -56,6 +56,8 @@ assert "var NET" in html and "eq_net_user_v1" in html, "联网层未内联"
 assert 'id="scr-memory"' in html and 'id="scr-learn"' in html, "页面缺失"
 assert 'id="scr-lobby"' in html and 'id="scr-battle"' in html, "在线页面缺失"
 assert 'id="btn-rotate"' in html, "角落旋转开关缺失"
+assert 'id="btn-fullscreen"' in html, "角落全屏按钮缺失"
+assert 'id="scr-login"' in html and "/api/user/login" in html, "无密码登录页缺失"
 assert 'width=device-width' in html, "viewport 未适配手机"
 order = [html.index("root.CONTENT = data"), html.index("var MEM"),
          html.index("var LEARN"), html.index("const WORDS"), html.index("var NET")]

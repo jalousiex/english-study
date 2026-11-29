@@ -2,7 +2,7 @@
    英语冒险岛 · 在线层  online.js
    ------------------------------------------------------------
    · 自动探测后端：/api/health 通 → 显示在线入口；不通 → 完全单机
-   · 用户身份（昵称 / 头像 / 年级）本地保存 + 服务端注册
+   · 无密码账号：唯一用户名登录，昵称可改；界面显示「昵称（用户名）」
    · 积分上报、分年级排行榜
    · 实时对战：房间 + SSE 服务端推送 + 同题竞速
    依赖 game.js 的全局：state / $ / showScreen / renderHud / toast / esc
@@ -25,6 +25,10 @@ var NET = (function () {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function toast(m) { if (typeof window.toast === "function") window.toast(m); }
   function rndId() { return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function label(u) {
+    u = u || {};
+    return (u.nick || "小探险家") + (u.username ? "（" + u.username + "）" : "");
+  }
   function loadLocal() {
     try { return JSON.parse(localStorage.getItem(LS)) || null; } catch (e) { return null; }
   }
@@ -38,44 +42,100 @@ var NET = (function () {
     });
   }
 
-  /* ---------------- 初始化 / 注册 ---------------- */
+  /* ---------------- 初始化 / 登录 ---------------- */
   function init() {
-    S.local = loadLocal();
-    if (!S.local) {
-      S.local = {
-        uid: rndId(), nick: "小探险家" + Math.floor(100 + Math.random() * 900),
-        avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)],
-        grade: (typeof state !== "undefined" ? state.grade : 1)
-      };
-      saveLocal();
-    }
-    S.uid = S.local.uid;
-    if (!S.local.grade) S.local.grade = 1;
+    S.local = loadLocal() || {};
+    if (!S.local.nick) S.local.nick = "小探险家" + Math.floor(100 + Math.random() * 900);
+    if (!S.local.avatar) S.local.avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
+    if (!S.local.grade) S.local.grade = (typeof state !== "undefined" ? state.grade : 1);
+    saveLocal();
+    S.uid = S.local.uid || "";
 
     req("/api/health", "GET").then(function (r) {
       if (r.status !== 200 || !r.data.ok) throw new Error("offline");
       S.ready = true;
       document.body.classList.add("online");
       bindNetClicks();
-      return req("/api/user/register", "POST", {
-        uid: S.uid, nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade
-      });
-    }).then(function (r) {
-      if (!r) return;
-      S.user = r.data.user;
-      /* 服务端年级优先同步到客户端，保证对战在同一年级 */
-      if (S.user && S.user.grade && typeof state !== "undefined" && state.grade !== S.user.grade) {
-        state.grade = S.user.grade;
-        if (typeof saveSettings === "function") saveSettings();
+      if (S.local.username) return doLogin(S.local.username, true);
+      if (S.uid) {
+        /* 旧版设备：保留原积分，服务端自动分配一个用户名 */
+        return req("/api/user/register", "POST", {
+          uid: S.uid, nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade
+        }).then(function (rr) {
+          if (rr.status !== 200) throw new Error("register_failed");
+          finishLogin(rr.data.user);
+        });
       }
-      if (typeof renderHud === "function") renderHud();
-      if (typeof renderHome === "function") renderHome();
-      console.info("%c[英语冒险岛] 在线服务已连接", "color:#4ff0d0;font-weight:bold", S.user);
+      showLogin("");
+      return null;
     }).catch(function () {
       S.ready = false;
       document.body.classList.remove("online");
       console.info("[英语冒险岛] 未检测到在线服务，按单机模式运行");
     });
+  }
+
+  function showLogin(msg) {
+    el("login-body").innerHTML =
+      '<div class="form-card" data-no-key-capture>' +
+        '<div class="fc-title">🔑 登录英语冒险岛</div>' +
+        '<label>唯一用户名（2–16 位字母、数字、下划线或汉字，不区分大小写）</label>' +
+        '<input id="login-username" class="net-input" maxlength="16" autocomplete="username" ' +
+          'placeholder="例如：xiaoming2026" value="' + esc((el("login-username") || {}).value || "") + '">' +
+        '<div class="fc-hint">这是无密码账号：第一次输入自动创建，之后输入同一个用户名就能拿回积分与排名。' +
+          '用户名全网唯一，不能和别人重复；昵称可以在「我的资料」里随时改。</div>' +
+        '<div class="login-err" id="login-err">' + esc(msg || "") + "</div>" +
+        '<button class="btn-primary focusable" data-net="login" id="login-go">进入游戏 ▶</button>' +
+      "</div>";
+    bindInputs();
+    if (typeof showScreen === "function") showScreen("login", "#login-username");
+  }
+  function doLogin(name, silent) {
+    name = String(name || "").toLowerCase().replace(/\s+/g, "").slice(0, 16);
+    var hint = /^[a-z0-9_\u4e00-\u9fa5]{2,16}$/.test(name) ? "" : "用户名只能填 2–16 位字母、数字、下划线或汉字";
+    if (!silent) {
+      var box = el("login-err"); if (box) box.textContent = hint;
+    }
+    if (hint) return;
+    return req("/api/user/login", "POST", {
+      username: name, nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade
+    }).then(function (r) {
+      if (r.status !== 200) {
+        if (!silent) { var box = el("login-err"); if (box) box.textContent = r.data.message || "登录失败，请重试"; }
+        return;
+      }
+      finishLogin(r.data.user);
+      toast((r.data.isNew ? "🎉 账号已创建：" : "👋 欢迎回来：") + label(r.data.user));
+    }).catch(function () {
+      if (!silent) { var box = el("login-err"); if (box) box.textContent = "网络异常，请稍后重试"; }
+    });
+  }
+  function finishLogin(user) {
+    S.user = user;
+    S.uid = user.uid;
+    S.local.uid = user.uid;
+    S.local.username = user.username;
+    S.local.nick = user.nick;
+    S.local.avatar = user.avatar;
+    S.local.grade = user.grade;
+    saveLocal();
+    /* 服务端年级优先同步到客户端，保证对战在同一年级 */
+    if (user.grade && typeof state !== "undefined" && state.grade !== user.grade) {
+      state.grade = user.grade;
+      if (typeof saveSettings === "function") saveSettings();
+    }
+    if (typeof renderHud === "function") renderHud();
+    if (typeof renderHome === "function") renderHome();
+    if (typeof state !== "undefined" && state.screen === "login") {
+      if (typeof showScreen === "function") showScreen("home", "#btn-start");
+    }
+    console.info("%c[英语冒险岛] 在线服务已连接", "color:#4ff0d0;font-weight:bold", user);
+  }
+  function logout() {
+    S.local.username = ""; S.local.uid = ""; S.user = null; saveLocal();
+    closeStream(); S.room = null;
+    showLogin("");
+    toast("已退出账号，可以换一个用户名登录");
   }
 
   function setGrade(g) {
@@ -117,13 +177,16 @@ var NET = (function () {
       '<div class="profile-cols">' +
         '<div class="form-card" data-no-key-capture>' +
           '<div class="fc-title">👤 设置我的名片</div>' +
-          '<label>昵称（最多 12 个字）</label>' +
+          '<label>用户名（唯一登录名，不能修改）</label>' +
+          '<input class="net-input" value="' + esc(u.username || "") + '" readonly>' +
+          '<label>昵称（最多 12 个字，随时可改）</label>' +
           '<input id="pf-nick" class="net-input" maxlength="12" value="' + esc(u.nick) + '" placeholder="给自己起个名字">' +
           '<label>头像</label><div class="avatar-row" id="pf-avatars">' + av + "</div>" +
           '<label>年级（学习、闯关、对战都限定在这个年级）</label>' +
           '<div class="grade-pick" id="pf-grades">' + gp + "</div>" +
           '<button class="btn-primary focusable" data-net="save">💾 保存并同步</button>' +
-          '<div class="fc-hint">昵称与年级记在这台设备，积分、胜场与排名保存在服务器。同一个浏览器会一直认得你。</div>' +
+          '<button class="btn-ghost focusable" data-net="logout" style="height:62px;width:100%;margin-top:12px;font-size:21px">🔑 切换账号 / 退出登录</button>' +
+          '<div class="fc-hint">账号由用户名唯一确定，昵称与年级可以随时改；积分、胜场与排名按账号保存在服务器。</div>' +
         "</div>" +
         '<div class="stat-card">' +
           '<div class="sc-big">🌟 我的累计积分</div>' +
@@ -134,7 +197,7 @@ var NET = (function () {
             "<div><b>" + (u.battles || 0) + "</b><span>对战次数</span></div>" +
             "<div><b>" + (u.accuracy || 0) + "%</b><span>答题正确率</span></div>" +
           "</div>" +
-          '<div class="sc-id">身份 ID：' + esc(S.uid) + "</div>" +
+          '<div class="sc-id">当前身份：' + esc(label(u)) + "</div>" +
         "</div>" +
       "</div>";
     bindInputs();
@@ -155,7 +218,7 @@ var NET = (function () {
         state.grade = S.local.grade;
         if (typeof saveSettings === "function") saveSettings();
         renderHud(); renderHome(); renderProfile();
-        toast("✅ 已保存：" + S.local.nick + " · " + CONTENT.byId(S.local.grade).name);
+        toast("✅ 已保存：" + label(S.user) + " · " + CONTENT.byId(S.local.grade).name);
       }
     });
   }
@@ -172,7 +235,7 @@ var NET = (function () {
     var u = S.user || { nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade, totalScore: 0 };
     el("lobby-side").innerHTML =
       '<div class="lobby-me"><div class="lm-avatar">' + u.avatar + "</div>" +
-        "<div><b>" + esc(u.nick) + "</b><span>" + CONTENT.byId(u.grade).name + " · 🌟 " + (u.totalScore || 0) + " 分</span></div></div>" +
+        "<div><b>" + esc(label(u)) + "</b><span>" + CONTENT.byId(u.grade).name + " · 🌟 " + (u.totalScore || 0) + " 分</span></div></div>" +
       '<div class="lobby-rules"><b>⚔️ 对战规则</b><br>' +
         "1. 只能和<b>同一年级</b>的玩家对战，题目全部来自该年级。<br>" +
         "2. 每局 10 题，双方<b>同时做同一道题</b>，答对得 100 分，答得越快奖励越多。<br>" +
@@ -196,7 +259,7 @@ var NET = (function () {
       if (!rooms.length) { box.innerHTML = '<div class="room-empty">暂时没有同年级的房间，创建一个等小伙伴来吧～</div>'; return; }
       box.innerHTML = rooms.map(function (x) {
         return '<div class="room-item"><b>' + esc(x.code) + "</b>" +
-          "<span>" + CONTENT.byId(x.grade).name + " · " + esc((x.host || {}).nick || "玩家") + " 创建的房间</span>" +
+          "<span>" + CONTENT.byId(x.grade).name + " · " + esc(x.host ? label(x.host) : "玩家") + " 创建的房间</span>" +
           '<button class="focusable" data-net="join-code" data-code="' + esc(x.code) + '">加入</button></div>';
       }).join("");
     }).catch(function () {
@@ -253,14 +316,14 @@ var NET = (function () {
             var medal = x.rank <= 3 ? ["🥇", "🥈", "🥉"][x.rank - 1] : x.rank;
             return '<div class="rank-row' + cls + (x.uid === S.uid ? " mine" : "") + '">' +
               '<span class="rk">' + medal + "</span>" +
-              '<span class="rn"><i>' + x.avatar + "</i>" + esc(x.nick) + "</span>" +
+              '<span class="rn"><i>' + x.avatar + "</i>" + esc(x.label || label(x)) + "</span>" +
               "<span>" + CONTENT.byId(x.grade).name + "</span>" +
               '<span class="rs">' + x.score + "</span><span>" + x.wins + "</span></div>";
           }).join("");
         }
         var me = d.me;
         el("rank-me").innerHTML = me && me.rank
-          ? "📍 我的名次：<b>第 " + me.rank + " 名</b> / 共 " + d.total + " 人 · " + esc(me.nick) +
+          ? "📍 我的名次：<b>第 " + me.rank + " 名</b> / 共 " + d.total + " 人 · " + esc(me.label || label(me)) +
             " · " + me.score + " 分 · " + me.wins + " 胜（" + (S.rankPeriod === "week" ? "本周" : "总榜") + "）"
           : "📍 还没有你的成绩，去闯关或对战一局就上榜啦";
       }).catch(function () { el("rank-body").innerHTML = '<div class="net-msg">榜单加载失败，请稍后重试</div>'; });
@@ -313,12 +376,12 @@ var NET = (function () {
   function setMe(u) {
     var box = el("bt-me"); if (!box || !u) return;
     box.querySelector(".bp-ico").textContent = u.avatar || "🙂";
-    box.querySelector("b").textContent = u.nick || "我";
+    box.querySelector("b").textContent = u.label || label(u);
   }
   function setOpponent(u) {
     var box = el("bt-op"); if (!box || !u) return;
     box.querySelector(".bp-ico").textContent = u.avatar || "🙂";
-    box.querySelector("b").textContent = u.nick || "对手";
+    box.querySelector("b").textContent = u.label || label(u);
   }
   function updateScores(scores, correct) {
     if (!scores || !S.uid) return;
@@ -433,6 +496,8 @@ var NET = (function () {
         document.querySelectorAll("#pf-grades .gp").forEach(function (x) { x.classList.remove("sel"); });
         t.classList.add("sel");
       } else if (a === "save") saveProfile();
+      else if (a === "login") doLogin((el("login-username") || {}).value);
+      else if (a === "logout") logout();
       else if (a === "create") createRoom();
       else if (a === "join") joinRoom((el("lb-code") || {}).value);
       else if (a === "join-code") joinRoom(t.dataset.code);
@@ -453,6 +518,14 @@ var NET = (function () {
       nick.addEventListener("keydown", function (e) {
         e.stopPropagation();
         if (e.key === "Enter") saveProfile();
+      });
+    }
+    var uname = el("login-username");
+    if (uname && !uname.dataset.bound) {
+      uname.dataset.bound = "1";
+      uname.addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Enter") doLogin(this.value);
       });
     }
     var code = el("lb-code");
