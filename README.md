@@ -85,6 +85,13 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 
 ---
 
+## 需求池与定时处理
+
+- 需求 / 问题统一记录在 [GitHub Issue #3「需求池（定时扫描处理）」](https://github.com/jalousiex/english-study/issues/3)，不在团队空间或项目网盘另存副本。
+- 按 Issue 里的格式追加一行即可：`- [ ] R编号 | 需求描述 | P0/P1/P2 | 验收标准（可选）`。
+- WorkBuddy 项目中的自动化任务「英语冒险岛 需求池扫描处理」每小时扫描一次，按优先级处理一条未勾选需求：完成后开 PR 到 `main` 并回写 Issue；涉及硬约束或需拍板的事项会改为 `⏸ 待确认` 并留言。
+- 另一个自动化任务「英语冒险岛 main 自动部署」每小时检查 `main`：有新提交时拉取、重建、发布到 WorkBuddy 托管并线上自检。
+
 ## 自动部署（main）
 
 - `.github/workflows/main.yml`：`push`/合并到 `main` 时自动重建产物、校验源码与产物一致、跑 JS 语法检查和后端接口冒烟，并打包 `online/` 与 `deploy/` 作为 Actions 产物。
