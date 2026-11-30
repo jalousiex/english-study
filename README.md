@@ -64,7 +64,7 @@ cd online
 PORT=3000 node server.js
 ```
 
-访问 `http://localhost:3000`。服务监听 `PORT` 与 `0.0.0.0`，单端口同时提供静态站、11 个 REST 接口与 SSE 对战流。数据写入 `online/data/db.json`（已 gitignore，复制即备份，程序目录需写权限）。
+访问 `http://localhost:3000`。服务监听 `PORT` 与 `0.0.0.0`，单端口同时提供静态站、13 个 REST 接口与 SSE 对战流；新增无密码用户名登录，界面显示「昵称（用户名）」。数据写入 `online/data/db.json`（已 gitignore，复制即备份，程序目录需写权限）。
 
 ### 4. 老电脑部署
 

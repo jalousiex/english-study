@@ -71,11 +71,24 @@ function weekKey(d) {
 }
 function uidOK(u) { return typeof u === "string" && /^[A-Za-z0-9_-]{6,64}$/.test(u); }
 function nowWeek() { return weekKey(Date.now()); }
+/* 无密码账号：用户名是唯一登录名（大小写不敏感），2–16 位字母/数字/下划线/汉字 */
+function normUsername(s) { return clean(s, 20).toLowerCase(); }
+function usernameOK(s) { return typeof s === "string" && /^[a-z0-9_\u4e00-\u9fa5]{2,16}$/.test(s); }
+function userByUsername(name) {
+  return Object.keys(DB.users).map(k => DB.users[k]).find(u => u.username === name) || null;
+}
+function uidForUsername(name) {
+  return "u_" + crypto.createHash("sha256").update(name).digest("hex").slice(0, 20);
+}
+function displayName(u) {
+  return (u && u.nick ? u.nick : "小探险家") + (u && u.username ? "（" + u.username + "）" : "");
+}
 
 function makeUser(uid, body) {
   const avatars = ["🐱", "🐶", "🐼", "🦊", "🐯", "🦄", "🐸", "🐧", "🚀", "⭐"];
   return {
     uid,
+    username: usernameOK(normUsername(body.username)) ? normUsername(body.username) : "",
     nick: clean(body.nick, 12) || "小探险家",
     avatar: avatars.indexOf(body.avatar) >= 0 ? body.avatar : avatars[Math.floor(Math.random() * avatars.length)],
     grade: CONTENT.byId(body.grade).id,
@@ -86,7 +99,8 @@ function makeUser(uid, body) {
 }
 function publicUser(u) {
   return {
-    uid: u.uid, nick: u.nick, avatar: u.avatar, grade: u.grade,
+    uid: u.uid, username: u.username || "", nick: u.nick,
+    label: displayName(u), avatar: u.avatar, grade: u.grade,
     totalScore: u.totalScore, weekScore: u.weekKey === nowWeek() ? u.weekScore : 0,
     best: u.best, plays: u.plays, wins: u.wins, battles: u.battles,
     accuracy: u.answered ? Math.round(u.correct / u.answered * 100) : 0
@@ -162,7 +176,9 @@ function roomBrief(r) {
 }
 function briefPlayer(uid) {
   const u = DB.users[uid];
-  return u ? { uid, nick: u.nick, avatar: u.avatar, grade: u.grade, totalScore: u.totalScore } : { uid, nick: "玩家", avatar: "🙂" };
+  return u ? { uid, username: u.username || "", nick: u.nick, label: displayName(u),
+               avatar: u.avatar, grade: u.grade, totalScore: u.totalScore }
+           : { uid, nick: "玩家", label: "玩家", avatar: "🙂" };
 }
 function writeSSE(res, obj) { try { res.write("data: " + JSON.stringify(obj) + "\n\n"); } catch (e) {} }
 function broadcast(r, obj, exclude) {
@@ -326,6 +342,26 @@ async function api(req, res, pathname, query) {
   }
 
   /* ---- 用户 ---- */
+  /* 无密码登录：用户名是唯一账号标识。已存在则登录原账号，不存在则自动创建。 */
+  if (pathname === "/api/user/login" && req.method === "POST") {
+    const username = normUsername(body.username);
+    if (!usernameOK(username)) return json(res, 400, {
+      error: "bad_username", message: "用户名需 2–16 位字母、数字、下划线或汉字"
+    });
+    /* 先按用户名找账号：旧版迁移账号的 uid 不是哈希值，不能只按 uid 查 */
+    let u = userByUsername(username), isNew = false;
+    if (!u) {
+      let uid = uidForUsername(username), i = 2;
+      while (DB.users[uid]) uid = uidForUsername(username + "#" + i++);
+      u = makeUser(uid, { username: username, nick: body.nick, avatar: body.avatar, grade: body.grade });
+      DB.users[uid] = u; isNew = true;
+    } else if (body.grade !== undefined) {
+      u.grade = CONTENT.byId(body.grade).id;
+    }
+    u.updatedAt = Date.now(); saveNow();
+    return json(res, 200, { user: publicUser(u), isNew: isNew });
+  }
+  /* 旧版设备仍用随机 uid 注册：首次访问时为其分配一个可用用户名，保留原有积分 */
   if (pathname === "/api/user/register" && req.method === "POST") {
     const uid = clean(body.uid, 64);
     if (!uidOK(uid)) return json(res, 400, { error: "bad_uid" });
@@ -336,6 +372,13 @@ async function api(req, res, pathname, query) {
       if (body.avatar !== undefined && AVATARS.indexOf(body.avatar) >= 0) u.avatar = body.avatar;
       if (body.grade !== undefined) u.grade = CONTENT.byId(body.grade).id;
       u.updatedAt = Date.now();
+    }
+    if (!u.username) {
+      const requested = normUsername(body.username);
+      let name = usernameOK(requested) && !userByUsername(requested) ? requested : "guest" + uid.slice(-6);
+      let i = 2;
+      while (userByUsername(name) && userByUsername(name).uid !== uid) name = "guest" + uid.slice(-6) + i++;
+      u.username = name;
     }
     saveNow();
     return json(res, 200, { user: publicUser(u) });
@@ -383,7 +426,8 @@ async function api(req, res, pathname, query) {
     const wk = nowWeek();
     let all = Object.keys(DB.users).map(k => {
       const u = DB.users[k];
-      return { uid: u.uid, nick: u.nick, avatar: u.avatar, grade: u.grade,
+      return { uid: u.uid, username: u.username || "", nick: u.nick, label: displayName(u),
+               avatar: u.avatar, grade: u.grade,
                score: period === "week" ? (u.weekKey === wk ? u.weekScore : 0) : u.totalScore,
                wins: u.wins, battles: u.battles, plays: u.plays };
     });
@@ -394,7 +438,8 @@ async function api(req, res, pathname, query) {
     if (uid && DB.users[uid]) {
       const idx = all.findIndex(x => x.uid === uid);
       const u = DB.users[uid];
-      me = { rank: idx >= 0 ? idx + 1 : 0, uid, nick: u.nick, avatar: u.avatar, grade: u.grade,
+      me = { rank: idx >= 0 ? idx + 1 : 0, uid, username: u.username || "", nick: u.nick,
+             label: displayName(u), avatar: u.avatar, grade: u.grade,
              score: period === "week" ? (u.weekKey === wk ? u.weekScore : 0) : u.totalScore,
              wins: u.wins, battles: u.battles, plays: u.plays };
     }

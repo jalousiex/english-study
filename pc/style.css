@@ -265,6 +265,7 @@ body.touch .pc-only{display:none}
 .focus-line button{height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,203,92,.45);background:rgba(255,203,92,.10);color:#ffd274;font-size:16px;font-weight:800;cursor:pointer;position:relative}
 
 /* 角落旋转开关：不再有全屏遮挡层，竖屏时点一下就把画面转 90° 铺满 */
+#btn-fullscreen.on{border-color:#4ff0d0;background:rgba(79,240,208,.22)}
 .rotate-btn{transition:transform .2s,background .2s,border-color .2s}
 .rotate-btn.on{border-color:#4ff0d0;background:rgba(79,240,208,.22);transform:rotate(90deg)}
 .rotate-btn.suggest{animation:rotHint 2.4s ease-in-out infinite}
@@ -398,6 +399,9 @@ body.online .chip.net-only{display:flex}
 .net-input{width:100%;height:62px;padding:0 20px;border-radius:16px;border:2px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.07);color:#eaf6ff;font-size:25px;font-weight:800;outline:none;font-family:inherit}
 .net-input:focus{border-color:#4ff0d0}
+#scr-login .net-panel{max-width:900px}
+#scr-login .form-card input[readonly]{opacity:.75;font-size:21px;color:#9fb4dc}
+.login-err{min-height:30px;margin-top:12px;color:#ff8f8f;font-size:19px;font-weight:700}
 .avatar-row{display:flex;flex-wrap:wrap;gap:10px}
 .avatar{width:62px;height:62px;border-radius:16px;border:2px solid rgba(255,255,255,.14);
   background:rgba(255,255,255,.06);font-size:34px;cursor:pointer;position:relative;display:grid;place-items:center}

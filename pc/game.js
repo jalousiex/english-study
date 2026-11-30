@@ -421,6 +421,37 @@ function toggleRotate(){
   fit();
   toast(manualRotate?"🔄 画面已旋转 90°：横着拿手机即可铺满，再点一次还原":"🔄 已恢复跟随屏幕方向");
 }
+/* 角落全屏按钮：浏览器 Fullscreen API；iOS Safari 等不支持时给出明确提示 */
+function isFullscreen(){
+  return !!(document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement);
+}
+function syncFullscreenBtn(){
+  const btn=$("#btn-fullscreen");if(!btn)return;
+  const on=isFullscreen();
+  btn.classList.toggle("on",on);
+  btn.textContent=on?"⤡":"⤢";
+  btn.title=on?"退出全屏":"全屏显示";
+}
+function toggleFullscreen(){
+  ensureAudio();
+  if(isFullscreen()){
+    const exit=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
+    if(exit){const p=exit.call(document);if(p&&p.catch)p.catch(()=>{})}
+    else toast("当前浏览器不支持退出全屏");
+    return;
+  }
+  const root=document.documentElement;
+  const req=root.requestFullscreen||root.webkitRequestFullscreen||root.msRequestFullscreen;
+  if(req){
+    const p=req.call(root);
+    if(p&&p.catch)p.catch(()=>toast("浏览器拒绝了全屏，请在弹出提示中允许，或用「添加到主屏幕」打开"));
+    toast("⤢ 已进入全屏；手机横屏可点 🔄 旋转铺满");
+  }else{
+    scrollTo(0,1);try{root.scrollTop=1}catch(e){}
+    toast("这个浏览器不支持网页全屏：可「添加到主屏幕」或直接用 🔄 旋转铺满");
+  }
+}
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{syncFullscreenBtn();setTimeout(fit,60)}));
 addEventListener("resize",fit);
 addEventListener("orientationchange",()=>setTimeout(fit,180));
 if(window.visualViewport)visualViewport.addEventListener("resize",fit);
@@ -494,7 +525,7 @@ function renderHud(){
   $("#btn-sound").textContent=state.sound?"🔊":"🔇";
   if(window.NET&&NET.ready&&NET.user){
     const n=$("#net-nick"),s=$("#net-score");
-    if(n)n.textContent=NET.user.nick;
+    if(n)n.textContent=NET.user.label||NET.user.nick;
     if(s)s.textContent=NET.user.totalScore;
   }
 }
@@ -885,6 +916,7 @@ function activate(el){
       break;
     }
     case "rotate": toggleRotate();break;
+    case "fullscreen": toggleFullscreen();break;
     case "text-hint": if(state.q&&state.q.tip)toast("💡 "+state.q.tip);break;
     case "profile": if(window.NET)NET.openProfile();break;
     case "lobby": if(window.NET)NET.openLobby();break;

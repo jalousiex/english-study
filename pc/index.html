@@ -26,7 +26,8 @@
       <div class="brand"><span class="logo emoji">🎮</span><div><b>英语冒险岛</b><small>ENGLISH QUEST · TV</small></div></div>
       <div id="hud"></div>
       <div class="top-actions">
-        <!-- 角落横竖屏开关：不再用全屏覆盖层，点一下即可把画面旋转 90° 铺满竖屏 -->
+        <!-- 角落控件：全屏 + 横竖屏开关（不用遮挡式覆盖层，D-pad / 触屏都能点） -->
+        <button class="icon-btn focusable" data-act="fullscreen" id="btn-fullscreen" title="全屏 / 退出全屏">⤢</button>
         <button class="icon-btn focusable rotate-btn" data-act="rotate" id="btn-rotate" title="旋转画面 / 横屏开关">🔄</button>
         <button class="icon-btn focusable net-only" data-act="lobby" id="btn-lobby" title="在线对战大厅">🌐</button>
         <button class="icon-btn focusable net-only" data-act="profile" id="btn-profile" title="我的资料">👤</button>
@@ -176,6 +177,17 @@
       </div>
     </section>
 
+    <!-- ============ 无密码账号登录（唯一用户名） ============ -->
+    <section class="screen" id="scr-login">
+      <div class="panel net-panel">
+        <div class="net-head">
+          <div><div class="result-title" style="font-size:48px">🔑 登录账号</div>
+            <div class="result-sub">输入唯一用户名即可，不需要密码</div></div>
+        </div>
+        <div id="login-body" data-no-key-capture></div>
+      </div>
+    </section>
+
     <!-- ============ 我的资料（昵称 / 年级 / 积分） ============ -->
     <section class="screen" id="scr-profile">
       <div class="panel net-panel">
@@ -236,7 +248,7 @@
     <section class="screen" id="scr-help">
       <div class="panel">
         <div class="result-title" style="margin-bottom:6px">操作说明 & 语音设置</div>
-        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 1-6 年级，学习/闯关/对战都只用本年级内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级实时对战；🔄 是角落的画面旋转开关，竖屏点一下即可横着铺满。</div>
+        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 1-6 年级，学习/闯关/对战都只用本年级内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级实时对战；⤢ 是角落的全屏按钮（再点一次退出），🔄 是画面旋转开关，竖屏点一下即可横着铺满。手机浏览器若不支持网页全屏，请把本页「添加到主屏幕」后打开。</div>
         <div class="help-grid">
           <div class="help-card">
             <h3>🕹️ 遥控器操作</h3>
