@@ -13,7 +13,7 @@
 ## 常用入口
 
 - 仓库：`https://github.com/jalousiex/english-study`（main）
-- 线上：`https://af406c47867a9ef0a.app.workbuddy.host/?sharecode=VGLZGUF7RD`
+- 线上：`https://a69da309d91c04f53.app.workbuddy.host/?sharecode=SOGRIEZKNY`
 - 构建 / 发布 / 验收的具体命令：见 `.codebuddy/skills/english-quest/SKILL.md`
 - 工程约定：见 `.codebuddy/rules/工程约定.md`
 

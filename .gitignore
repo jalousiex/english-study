@@ -33,3 +33,5 @@ Thumbs.db
 node_modules/
 .env
 .env.*
+.github/last-deployed-sha
+.github/last-deploy-link.txt

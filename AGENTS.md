@@ -137,8 +137,8 @@
 | `/workspace/EnglishQuest-oldpc-deploy.zip` | 上述部署包的 85 KB 压缩包 |
 | `/workspace/AGENTS.md` | 本说明书；同时是 Git 仓库根目录，随代码版本化 |
 | `/workspace/README.md`、`docs/` | 快速开始、载体分工与同步规则、协作约定、验收记录、运维说明 |
-| 线上 | `https://af406c47867a9ef0a.app.workbuddy.host/?sharecode=VGLZGUF7RD` |
-| **Git 仓库（唯一权威源）** | `https://github.com/jalousiex/english-study`；`/workspace` 已 `git init` 并提交（`main` 分支，`adb8e74`，55 文件） |
+| 线上 | `https://a69da309d91c04f53.app.workbuddy.host/?sharecode=SOGRIEZKNY` |
+| **Git 仓库（唯一权威源）** | `https://github.com/jalousiex/english-study`；`/workspace` 为 `main` 分支工作副本，PR #1（无密码用户名账号 + 全屏按钮）已合并 |
 | **团队空间（交付/导航）** | 「李家」→「英语冒险岛」：`https://www.workbuddy.cn/space/d/xKmUJYznlT7LC8OpikTvsM` |
 | **WorkBuddy 项目（协作上下文）** | 用户新建的「英语冒险岛」项目，只放指令/资料/连接器，不放文件副本 |
 | 个人空间 | 「项目资料库」文件夹已由用户删除，不再使用 |
@@ -151,10 +151,10 @@
 
 1. 后端是否移植成 Python（用户追问过组件，但没拍板）。
 2. ~~团队空间「李家」是否同步一份交付物~~ → H12 已定：团队空间只放交付成品（部署包、验收截图）与导航链接，源码/文档以 Git 为准。
-3. ~~是否补完整项目归档包~~ → 已由 Git 仓库（55 文件全量源码）承接，不再单独打归档包。
+3. ~~是否补完整项目归档包~~ → 已由 Git 仓库（全量源码与规范文档）承接，不再单独打归档包。
 4. 电视 APK 真机移植与遥控器语音识别实测（H1 中排在后续）。
 5. 托管网站长期使用后的数据备份与账号清理策略。
-6. ~~GitHub 推送~~ → 已完成：classic PAT（`repo` scope）推送 `main`，远端 55 文件核对齐全，见 `https://github.com/jalousiex/english-study`。
+6. ~~GitHub 推送~~ → 已完成：classic PAT（`repo` scope）推送 `main`，远端文件核对齐全；`main` 推送触发构建验证，WorkBuddy 托管由定时自动化在 `main` 更新后发布。
 
 ---
 

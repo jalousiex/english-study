@@ -15,7 +15,7 @@ level: project
 |---|---|
 | `pc/` | **唯一源码**（拆分版：index.html/style.css/game.js/content.js/memory.js/learn.js/online.js） |
 | `index.html` | 单文件版产物（手机 / 电视 / 离线），由脚本生成，勿手改 |
-| `online/` | 在线服务端 + PWA 发布目录（`server.js` 单端口 + 11 API + SSE） |
+| `online/` | 在线服务端 + PWA 发布目录（`server.js` 单端口 + 13 API + SSE） |
 | `tv-app/` | Android WebView 壳（D-pad + 系统 TTS + SpeechRecognizer） |
 | `deploy/` | 老电脑部署包 + 一键脚本 + systemd + Caddyfile |
 | `docs/` | 协作约定、验收记录、运维说明 |
@@ -46,7 +46,7 @@ cd /workspace && node online/server.js
 node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace/online --language node
 ```
 
-线上地址：`https://af406c47867a9ef0a.app.workbuddy.host/?sharecode=VGLZGUF7RD`
+线上地址：`https://a69da309d91c04f53.app.workbuddy.host/?sharecode=SOGRIEZKNY`
 数据落在 `online/data/db.json`（原子写）；复制该文件即备份。
 
 ## 验收要点
