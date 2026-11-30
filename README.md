@@ -3,7 +3,7 @@
 面向小学阶段的英语学习游戏：先按年级「学单词 / 语法 / 句子」，再进入闯关冒险；用艾宾浩斯记忆安排复习与错题重出；在线版本支持昵称、积分排行与同年级实时对战。
 
 - **终端**：极光盒子 5Pro（Android TV / 遥控器 D-pad）、Win11 PC 浏览器（可断点调试）、手机横屏、在线多人
-- **线上站点**：<https://af406c47867a9ef0a.app.workbuddy.host/?sharecode=VGLZGUF7RD>
+- **线上站点**：<https://a69da309d91c04f53.app.workbuddy.host/?sharecode=SOGRIEZKNY>
 - **代码仓库**：<https://github.com/jalousiex/english-study>
 - **技术栈**：原生 JavaScript + 零 npm 依赖的 Node 单端口服务 + SSE 实时推送 + PWA + Android WebView 壳
 
@@ -82,6 +82,15 @@ PORT=3000 node server.js
 python3 pc/build-tv.py       # 生成根目录 index.html，并同步到 tv-app/app/src/main/assets/
 python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA 注入）
 ```
+
+---
+
+## 自动部署（main）
+
+- `.github/workflows/main.yml`：`push`/合并到 `main` 时自动重建产物、校验源码与产物一致、跑 JS 语法检查和后端接口冒烟，并打包 `online/` 与 `deploy/` 作为 Actions 产物。
+- 若仓库 Secret 配置了 `DEPLOY_WEBHOOK`，验证通过后会自动 POST 该钩子触发真实部署；未配置则跳过并给出提示，不会静默失败。
+- WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`，由 WorkBuddy 项目里的每小时自动化任务调用：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检，避免无意义重发。
+- 发布状态记录在 `.github/last-deployed-sha`（已 gitignore）；发布链接记录在 `.github/last-deploy-link.txt`（已 gitignore）。
 
 ---
 

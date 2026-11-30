@@ -1,0 +1,86 @@
+name: main 分支验证与自动部署
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 构建一致性与接口冒烟
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 重建产物并检查一致性
+        run: |
+          python3 pc/build-online.py
+          git diff --exit-code -- index.html tv-app/app/src/main/assets/index.html online/public/index.html online/content.js
+
+      - name: JavaScript 语法检查
+        run: |
+          node --check pc/game.js
+          node --check pc/online.js
+          node --check online/server.js
+
+      - name: 后端接口冒烟
+        run: |
+          PORT=3101 node online/server.js &
+          SRV=$!
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:3101/api/health >/dev/null 2>&1 && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3101/api/health
+          curl -fsS -X POST http://127.0.0.1:3101/api/user/login \
+            -H 'Content-Type: application/json' \
+            -d '{"username":"ci_smoke","nick":"CI检查"}' | grep -q 'CI检查（ci_smoke）'
+          kill "$SRV"
+
+      - name: 打包部署产物
+        run: |
+          cp online/server.js deploy/app/server.js
+          cp online/content.js deploy/app/content.js
+          cp online/package.json deploy/app/package.json
+          cp online/package-lock.json deploy/app/package-lock.json
+          cp online/public/index.html deploy/app/public/index.html
+          cd online && zip -r ../english-quest-online.zip . -x 'data/*'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-quest-online
+          path: |
+            english-quest-online.zip
+            deploy/
+
+  deploy:
+    name: 通知部署钩子
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_WEBHOOK: ${{ secrets.DEPLOY_WEBHOOK }}
+    steps:
+      - name: 调用部署钩子
+        if: env.DEPLOY_WEBHOOK != ''
+        run: |
+          curl -fsS -X POST "$DEPLOY_WEBHOOK" \
+            -H 'Content-Type: application/json' \
+            -d "{\"ref\":\"$GITHUB_SHA\",\"repository\":\"$GITHUB_REPOSITORY\"}"
+
+      - name: 未配置钩子时给出说明
+        if: env.DEPLOY_WEBHOOK == ''
+        run: |
+          echo "::warning::未配置 DEPLOY_WEBHOOK，自动部署步骤跳过。"
+          echo "构建验证与部署产物已生成。WorkBuddy 托管可用 scripts/deploy-workbuddy.sh 配合定时自动化完成发布。"
