@@ -84,5 +84,14 @@ curl -fsS --max-time 30 -X POST "$(api_url "$SHARE_LINK" /api/user/login)" \
 
 echo "$REMOTE" > "$STATE"
 echo "$SHARE_LINK" > "$LINK_STATE"
+
+# 二维码随链接变化，每次发布后重新生成（不入 Git；App 内浏览器无法复制地址时用系统相机扫码）
+if python3 -c "import qrcode" 2>/dev/null; then
+  python3 - "$SHARE_LINK" "$ROOT/线上入口-二维码.png" <<'PYQ'
+import sys, qrcode
+qrcode.make(sys.argv[1]).save(sys.argv[2])
+PYQ
+  echo "QR: $ROOT/线上入口-二维码.png"
+fi
 echo "Deployed and verified: $SHARE_LINK"
 print_status

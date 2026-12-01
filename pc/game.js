@@ -452,6 +452,31 @@ function toggleFullscreen(){
   }
 }
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{syncFullscreenBtn();setTimeout(fit,60)}));
+
+/* 分享 / 用系统浏览器打开：App 内置浏览器常无法复制地址栏，这里走系统分享面板（可选「在浏览器中打开」）；不支持时降级为复制 */
+function shareApp(){
+  ensureAudio();
+  const url=location.href.split("#")[0];
+  const data={title:"英语冒险岛",text:"小学 1–6 年级英语学习游戏：先学后玩，在线对战",url:url};
+  if(navigator.share){
+    navigator.share(data).then(()=>toast("已打开系统分享面板")).catch(()=>{});
+    return;
+  }
+  copyLink(url);
+}
+function copyLink(url){
+  const done=()=>toast("🔗 链接已复制，可粘贴到系统浏览器打开");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(()=>legacyCopy(url,done));
+  }else legacyCopy(url,done);
+}
+function legacyCopy(text,done){
+  const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.top="-9999px";document.body.appendChild(ta);
+  ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  document.body.removeChild(ta);
+  if(ok)done();else toast("复制失败：请长按浏览器地址栏手动复制");
+}
 addEventListener("resize",fit);
 addEventListener("orientationchange",()=>setTimeout(fit,180));
 if(window.visualViewport)visualViewport.addEventListener("resize",fit);
@@ -917,6 +942,7 @@ function activate(el){
     }
     case "rotate": toggleRotate();break;
     case "fullscreen": toggleFullscreen();break;
+    case "share": shareApp();break;
     case "text-hint": if(state.q&&state.q.tip)toast("💡 "+state.q.tip);break;
     case "profile": if(window.NET)NET.openProfile();break;
     case "lobby": if(window.NET)NET.openLobby();break;
