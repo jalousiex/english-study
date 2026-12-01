@@ -159,8 +159,7 @@ function recordAnswer(word,ok){
 /* ---------------- 工具 ---------------- */
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+/* shuffle / esc / norm / editDistance / similarity 已迁移至 pc/core/quiz.js（纯逻辑层，先于本文件加载） */
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
 
@@ -245,26 +244,8 @@ function systemSpeak(text,o){
 function speakSentence(s){systemSpeak(s,{slow:state.slow})}
 
 /* ==========================================================
-   语音识别：接收「识别后的文字」并评分
+   语音识别：接收「识别后的文字」并评分（norm/similarity 在 core/quiz.js）
    ========================================================== */
-function norm(s){return String(s||"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()}
-function editDistance(a,b){
-  const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
-  let prev=Array.from({length:n+1},(_,j)=>j);
-  for(let i=1;i<=m;i++){
-    const cur=[i];
-    for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
-    prev=cur;
-  }
-  return prev[n];
-}
-function similarity(raw,target){
-  const a=norm(raw),b=norm(target);
-  if(!a)return 0;
-  if(a===b)return 1;
-  if(b.length>=3&&a.includes(b))return .92;          // "It's an apple" 也算读对
-  return Math.max(0,1-editDistance(a,b)/Math.max(a.length,b.length));
-}
 function setVoiceState(kind,main,sub){
   const mic=$("#mic-circle"),hint=$("#voice-hint"),vsub=$("#voice-sub");
   if(!mic||!hint)return;
@@ -620,26 +601,10 @@ function renderMemory(){
 /* ---------------- 出题：艾宾浩斯智能调度 ---------------- */
 const MAX_RETRY=2;                 // 同一单词本局最多重出次数
 function allWords(){return (typeof CONTENT!=="undefined")?CONTENT.allWords():WORDS.flat()}
-/* 语法 / 情景选句：题目全部来自所选年级，选项顺序打乱保证公平 */
+/* 语法 / 情景选句出题逻辑在 pc/core/quiz.js（纯函数 makeTextDeckFrom） */
 function makeTextDeck(){
   const g=gradeInfo();
-  let items;
-  if(state.mode==="grammar"){
-    items=g.grammar.map(x=>{
-      const opts=shuffle(x.options.map((text,i)=>({text:text,ok:i===x.a})));
-      return {type:"grammar",q:x.q,options:opts,tip:x.tip,zh:x.zh};
-    });
-  }else{
-    items=g.sentences.map((s,i)=>{
-      const others=shuffle(g.sentences.filter((_,j)=>j!==i)).slice(0,3).map(y=>y.en);
-      const opts=shuffle(others.concat([s.en])).map(text=>({text:text,ok:text===s.en}));
-      return {type:"sentence",q:s.zh,options:opts,tip:s.tip,zh:"选出与中文意思一致的英文句子"};
-    });
-  }
-  let deck=shuffle(items);
-  while(deck.length<TOTAL_Q)deck=deck.concat(shuffle(items));
-  deck=deck.slice(0,TOTAL_Q);
-  return {words:deck,tags:deck.map(()=>"rest")};
+  return makeTextDeckFrom(g,state.mode,TOTAL_Q);
 }
 function makeDeck(review){
   if(state.mode==="grammar"||state.mode==="sentence")return makeTextDeck();
@@ -691,9 +656,7 @@ function requeueWord(w){
   return true;
 }
 function buildOptions(word,field){
-  const opts=shuffle(gradeWords().filter(w=>w[0]!==word[0])).slice(0,3).map(w=>w[field]);
-  opts.push(word[field]);
-  return shuffle(opts).map(text=>({text,ok:text===word[field]}));
+  return buildWordOptions(gradeWords(),word,field);   // 纯逻辑层
 }
 function toolsHtml(w){
   return '<div class="q-tools">'+
@@ -813,7 +776,7 @@ function answerText(i){
   const right=t.options.find(o=>o.ok).text;
   if(ok){
     state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
-    const gain=Math.round(100+(state.combo-1)*20);state.score+=gain;
+    const gain=textScoreGain(state.combo);state.score+=gain;
     sfx("right");
     if(t.type==="sentence")speakSentence(right);
     showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>💡 "+esc(t.tip));
@@ -861,7 +824,7 @@ function answer(i){
 function onCorrect(bonus){
   const w=state.q;
   state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
-  const gain=Math.round((100+(state.combo-1)*20)*(bonus||1));state.score+=gain;
+  const gain=scoreGain(state.combo,bonus||1);state.score+=gain;   // 计分公式在 core/quiz.js
   state.locked=true;stopVoiceInput();sfx("right");speak(w[0]);
   const m=recordAnswer(w[0],true);              // 记忆等级 +1，安排下次复习
   $$(".opt").forEach((el,i)=>{if(state.options&&state.options[i].ok)el.classList.add("correct")});
@@ -894,7 +857,7 @@ function nextQuestion(){
 }
 function finish(){
   const win=state.lives>0&&state.correct>=Math.ceil(state.total*.7);sfx(win?"win":"lose");
-  const rate=Math.round(state.correct/state.total*100),stars=rate>=90?3:rate>=70?2:1;
+  const rate=Math.round(state.correct/state.total*100),stars=starsFor(rate);   // 星级规则在 core/quiz.js
   if(state.score>state.best){state.best=state.score;save(LS_BEST,state.best);toast("🎉 新纪录！ "+state.best+" 分")}
   $("#res-stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);
   $("#res-title").textContent=win?"闯关成功！":"再接再厉！";

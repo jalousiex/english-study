@@ -25,6 +25,7 @@ subprocess.check_call([sys.executable, os.path.join(ROOT, "scripts", "build-cont
 html = open(os.path.join(PC, "index.html"), encoding="utf-8").read()
 css = open(os.path.join(PC, "style.css"), encoding="utf-8").read()
 contentjs = open(os.path.join(PC, "content.js"), encoding="utf-8").read()
+corejs = open(os.path.join(PC, "core", "quiz.js"), encoding="utf-8").read()
 memjs = open(os.path.join(PC, "memory.js"), encoding="utf-8").read()
 learnjs = open(os.path.join(PC, "learn.js"), encoding="utf-8").read()
 gamejs = open(os.path.join(PC, "game.js"), encoding="utf-8").read()
@@ -37,10 +38,11 @@ html = html.replace('<link rel="stylesheet" href="debug.css">', "")
 html = html.replace('<script src="debug.js"></script>', "")
 html = html.replace("<title>英语冒险岛 · PC 调试版</title>", "<title>英语冒险岛</title>")
 
-# 2) 内联 CSS / JS（顺序：content → memory → learn → game → online）
+# 2) 内联 CSS / JS（顺序：content → core/quiz → memory → learn → game → online）
 html = html.replace('<link rel="stylesheet" href="style.css">', "<style>\n" + css + "\n</style>")
 inline = lambda src, code: ("<script>\n" + code + "\n</script>")
 html = html.replace('<script src="content.js"></script>', inline("content.js", contentjs))
+html = html.replace('<script src="core/quiz.js"></script>', inline("core/quiz.js", corejs))
 html = html.replace('<script src="memory.js"></script>', inline("memory.js", memjs))
 html = html.replace('<script src="learn.js"></script>', inline("learn.js", learnjs))
 html = html.replace('<script src="game.js"></script>', inline("game.js", gamejs))
@@ -55,6 +57,7 @@ assert '<link rel="stylesheet" href=' not in html, "仍有外部样式引用"
 assert "rotate-hint" not in html and "rot-skip" not in html, "旧的竖屏覆盖层未清理"
 assert "<style>" in html and "<script>" in html, "源码未正确内联"
 assert "root.CONTENT = data" in html, "分年级内容库未内联"
+assert "function makeTextDeckFrom" in html, "纯逻辑层 core/quiz 未内联"
 assert "var MEM" in html and "eq_memory_v2" in html, "艾宾浩斯记忆模块未内联"
 assert "var LEARN" in html and "eq_learn_v1" in html, "单词学堂模块未内联"
 assert "var NET" in html and "eq_net_user_v1" in html, "联网层未内联"
@@ -65,9 +68,9 @@ assert 'id="btn-fullscreen"' in html, "角落全屏按钮缺失"
 assert 'id="btn-share"' in html, "角落分享按钮缺失"
 assert 'id="scr-login"' in html and "/api/user/login" in html, "无密码登录页缺失"
 assert 'width=device-width' in html, "viewport 未适配手机"
-order = [html.index("root.CONTENT = data"), html.index("var MEM"),
-         html.index("var LEARN"), html.index("const WORDS"), html.index("var NET")]
-assert order == sorted(order), "脚本顺序必须为 content → memory → learn → game → online"
+order = [html.index("root.CONTENT = data"), html.index("function makeTextDeckFrom"),
+         html.index("var MEM"), html.index("var LEARN"), html.index("const WORDS"), html.index("var NET")]
+assert order == sorted(order), "脚本顺序必须为 content → core/quiz → memory → learn → game → online"
 
 outputs = [
     os.path.join(ROOT, "index.html"),

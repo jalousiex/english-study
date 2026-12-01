@@ -28,6 +28,7 @@ english-study/
 │   └── 运维说明.txt               Node / Bun / Python 组件实测数据与部署步骤
 ├── pc/                        PC 调试版主源码（F2 面板 / F12 / window.EQ）
 │   ├── index.html  style.css  game.js  memory.js  learn.js  online.js
+│   ├── core/quiz.js           纯逻辑层：出题 / 计分 / 工具函数（不碰 DOM、存储、音频）
 │   ├── debug.js  debug.css  server.js  start-pc.bat
 │   └── build-tv.py  build-online.py      构建脚本
 ├── online/                    在线完整版：零依赖 Node 服务端 + PWA
@@ -112,7 +113,7 @@ python3 pc/build-online.py         # 生成 online/public/index.html（自包含
 
 ## 内容与规则
 
-题库数据在 `content/grade-1..6.json`（前后端共用，由 `scripts/build-content.py` 编译为 `pc/content.js`）：小学 **1–6 年级**，每年级 12 个单词、8 道语法题、知识点与 6 个情景句；**学习与对战严格限制在所选年级内**。加题库/改词条只改 JSON 并跑校验编译，契约见 `content/schema.json`，指引见 `content/README.md`。
+题库数据在 `content/grade-1..6.json`（前后端共用，由 `scripts/build-content.py` 编译为 `pc/content.js`，带 `contentVersion` 内容哈希；`/api/health` 会返回该版本，前后端不一致时前端提示刷新）：小学 **1–6 年级**，每年级 12 个单词、8 道语法题、知识点与 6 个情景句；**学习与对战严格限制在所选年级内**。加题库/改词条只改 JSON 并跑校验编译，契约见 `content/schema.json`，指引见 `content/README.md`。出题与计分公式在 `pc/core/quiz.js`（纯逻辑层，改计分规则只动这一个文件）。
 
 根目录 `AGENTS.md` 是给后续 AI 智能体的开发说明书：`H1–H13` 是用户明确拍板或纠正过的硬约束（不得推翻，要改先确认），`O1–O12` 是开放区（可自主决定，但需在交付说明写明取舍与理由）。**改动需求、部署形态、产物形态前请先读它。**
 

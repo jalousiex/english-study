@@ -10,6 +10,7 @@
 用法： python3 scripts/build-content.py            # 校验并生成 pc/content.js
       python3 scripts/build-content.py --check     # 只校验，不写文件（CI 用）
 """
+import hashlib
 import json
 import os
 import re
@@ -157,6 +158,7 @@ TEMPLATE = '''/* ============================================================
 
   return {
     version: 1,
+    contentVersion: "%(cver)s",   /* 内容哈希（题库 JSON 的 sha1 前 10 位），服务端据此提示客户端刷新 */
     GRADES: GRADES,
     NAMES: GRADES.map(function (g) { return g.name; }),
     byId: byId,
@@ -176,22 +178,23 @@ def main():
     for n, g in zip(GRADE_IDS, grades):
         validate(g, n, known_scenes)
 
+    canonical = json.dumps(grades, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    cver = hashlib.sha1(canonical).hexdigest()[:10]
     payload = ",\n".join(
         "    /* ================= %s ================= */\n    %s" % (
             g["name"], json.dumps(g, ensure_ascii=False, indent=2, sort_keys=False).replace("\n", "\n    "))
         for g in grades)
-    out = TEMPLATE % {"grades": "[\n" + payload + "\n  ]"}
+    out = TEMPLATE % {"grades": "[\n" + payload + "\n  ]", "cver": cver}
     out = out.replace("\n    [\n", "    [\n")  # 收紧首行缩进
-
     if only_check:
-        print("校验通过：6 个年级，%d 词 / %d 语法题 / %d 情景句（未写文件）" % (
+        print("校验通过：6 个年级，%d 词 / %d 语法题 / %d 情景句，contentVersion=%s（未写文件）" % (
             sum(len(g["words"]) for g in grades),
             sum(len(g["grammar"]) for g in grades),
-            sum(len(g["sentences"]) for g in grades)))
+            sum(len(g["sentences"]) for g in grades), cver))
         return
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
-    print("校验通过并生成 %s（%d 字符）" % (os.path.relpath(OUT, ROOT), len(out)))
+    print("校验通过并生成 %s（%d 字符，contentVersion=%s）" % (os.path.relpath(OUT, ROOT), len(out), cver))
 
 
 if __name__ == "__main__":
