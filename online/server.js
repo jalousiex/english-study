@@ -4,8 +4,8 @@
    ------------------------------------------------------------
    零依赖，单端口 HTTP 服务：
      · 静态托管 public/（PWA，可添加到手机桌面）
-     · 用户：注册 / 改昵称头像年级 / 积分累计
-     · 排行榜：分年级、总榜 / 周榜、我的名次
+   · 用户：用户名+4/6位数字密码登录 / 改昵称头像年级 / 积分累计
+   · 排行榜：分年级、总榜 / 月榜 / 周榜 / 日榜、我的名次
      · 实时对战：房间 + SSE 推送 + 服务端权威同题竞速结算
      · 数据持久化到 data/db.json（原子写）
    监听 PORT 环境变量并绑定 0.0.0.0，供发布平台反代。
@@ -69,6 +69,14 @@ function weekKey(d) {
   t.setUTCDate(t.getUTCDate() - day); t.setUTCHours(0, 0, 0, 0);
   return t.toISOString().slice(0, 10);
 }
+function monthKey(d) { return new Date(d).toISOString().slice(0, 7); }
+function dayKey(d) { return new Date(d).toISOString().slice(0, 10); }
+const PB_SALT = "eq-pass-v1";
+function passHash(username, pass) {
+  return crypto.createHash("sha256").update(PB_SALT + "|" + username + "|" + String(pass)).digest("hex");
+}
+function passOK(p) { return typeof p === "string" && /^\d{4}$|^\d{6}$/.test(p); }
+function newToken() { return crypto.randomBytes(16).toString("hex"); }
 function uidOK(u) { return typeof u === "string" && /^[A-Za-z0-9_-]{6,64}$/.test(u); }
 function nowWeek() { return weekKey(Date.now()); }
 /* 无密码账号：用户名是唯一登录名（大小写不敏感），2–16 位字母/数字/下划线/汉字 */
@@ -86,13 +94,18 @@ function displayName(u) {
 
 function makeUser(uid, body) {
   const avatars = ["🐱", "🐶", "🐼", "🦊", "🐯", "🦄", "🐸", "🐧", "🚀", "⭐"];
+  const name = usernameOK(normUsername(body.username)) ? normUsername(body.username) : "";
   return {
     uid,
-    username: usernameOK(normUsername(body.username)) ? normUsername(body.username) : "",
+    username: name,
     nick: clean(body.nick, 12) || "小探险家",
     avatar: avatars.indexOf(body.avatar) >= 0 ? body.avatar : avatars[Math.floor(Math.random() * avatars.length)],
     grade: CONTENT.byId(body.grade).id,
-    totalScore: 0, weekScore: 0, weekKey: nowWeek(),
+    passHash: passOK(body.pass) ? passHash(name, body.pass) : "",   // 空=老账号无密码，可直接登录并引导补设
+    totalScore: 0,
+    weekScore: 0, weekKey: nowWeek(),
+    monthScore: 0, monthKey: monthKey(Date.now()),
+    dayScore: 0, dayKey: dayKey(Date.now()),
     best: 0, plays: 0, wins: 0, battles: 0, correct: 0, answered: 0,
     createdAt: Date.now(), updatedAt: Date.now(), lastReportAt: 0
   };
@@ -101,19 +114,32 @@ function publicUser(u) {
   return {
     uid: u.uid, username: u.username || "", nick: u.nick,
     label: displayName(u), avatar: u.avatar, grade: u.grade,
-    totalScore: u.totalScore, weekScore: u.weekKey === nowWeek() ? u.weekScore : 0,
+    hasPass: !!u.passHash,
+    totalScore: u.totalScore,
+    weekScore: u.weekKey === nowWeek() ? u.weekScore : 0,
+    monthScore: u.monthKey === monthKey(Date.now()) ? u.monthScore : 0,
+    dayScore: u.dayKey === dayKey(Date.now()) ? u.dayScore : 0,
     best: u.best, plays: u.plays, wins: u.wins, battles: u.battles,
     accuracy: u.answered ? Math.round(u.correct / u.answered * 100) : 0
   };
 }
+function refreshPeriods(u) {
+  let changed = false;
+  if (u.weekKey !== nowWeek()) { u.weekKey = nowWeek(); u.weekScore = 0; changed = true; }
+  if (u.monthKey !== monthKey(Date.now())) { u.monthKey = monthKey(Date.now()); u.monthScore = 0; changed = true; }
+  if (u.dayKey !== dayKey(Date.now())) { u.dayKey = dayKey(Date.now()); u.dayScore = 0; changed = true; }
+  return changed;
+}
 function getUser(uid) {
   if (!DB.users[uid]) DB.users[uid] = makeUser(uid, {});
   const u = DB.users[uid];
-  if (u.weekKey !== nowWeek()) { u.weekKey = nowWeek(); u.weekScore = 0; saveDB(); }
+  if (refreshPeriods(u)) saveDB();
   return u;
 }
 function addScore(u, n) {
-  u.totalScore += n; u.weekScore += n; u.updatedAt = Date.now(); saveDB();
+  refreshPeriods(u);
+  u.totalScore += n; u.weekScore += n; u.monthScore += n; u.dayScore += n;
+  u.updatedAt = Date.now(); saveDB();
 }
 
 /* ---------------- HTTP 辅助 ---------------- */
@@ -346,24 +372,65 @@ async function api(req, res, pathname, query) {
   }
 
   /* ---- 用户 ---- */
-  /* 无密码登录：用户名是唯一账号标识。已存在则登录原账号，不存在则自动创建。 */
+  /* 登录：用户名=身份，密码=校验。新账号须带 4/6 位数字密码；老账号若未设密码可直接登录并引导补设。 */
   if (pathname === "/api/user/login" && req.method === "POST") {
     const username = normUsername(body.username);
     if (!usernameOK(username)) return json(res, 400, {
       error: "bad_username", message: "用户名需 2–16 位字母、数字、下划线或汉字"
     });
+    const pass = body.pass;
     /* 先按用户名找账号：旧版迁移账号的 uid 不是哈希值，不能只按 uid 查 */
     let u = userByUsername(username), isNew = false;
     if (!u) {
+      if (!passOK(pass)) return json(res, 400, {
+        error: "need_pass", message: "新账号请设置 4 位或 6 位数字密码"
+      });
       let uid = uidForUsername(username), i = 2;
       while (DB.users[uid]) uid = uidForUsername(username + "#" + i++);
-      u = makeUser(uid, { username: username, nick: body.nick, avatar: body.avatar, grade: body.grade });
+      u = makeUser(uid, { username: username, nick: username, avatar: body.avatar, grade: body.grade, pass: pass });
       DB.users[uid] = u; isNew = true;
-    } else if (body.grade !== undefined) {
-      u.grade = CONTENT.byId(body.grade).id;
+    } else {
+      if (u.passHash) {
+        if (passHash(username, pass) !== u.passHash) return json(res, 403, {
+          error: "bad_pass", message: "密码不对，请输入 4/6 位数字密码"
+        });
+      } else if (passOK(pass)) {
+        /* 老账号首次带密码登录：顺势补设密码 */
+        u.passHash = passHash(username, pass);
+      }
+      if (body.grade !== undefined) u.grade = CONTENT.byId(body.grade).id;
+      /* 身份与资料解耦：登录不再用本地残留昵称覆盖服务端昵称，昵称只能通过 /api/user/update 改 */
     }
+    refreshPeriods(u);
+    u.sessionToken = newToken();
     u.updatedAt = Date.now(); saveNow();
-    return json(res, 200, { user: publicUser(u), isNew: isNew });
+    return json(res, 200, { user: publicUser(u), token: u.sessionToken, isNew: isNew, needSetupPass: !u.passHash });
+  }
+  /* 本机免密：用户名 + 服务端下发的 token 匹配即登录；改密会使旧 token 失效 */
+  if (pathname === "/api/user/session" && req.method === "POST") {
+    const username = normUsername(body.username);
+    const u = userByUsername(username);
+    const token = clean(body.token, 64);
+    if (!u || !token || !u.sessionToken || u.sessionToken !== token) return json(res, 401, {
+      error: "bad_session", message: "登录状态已失效"
+    });
+    refreshPeriods(u);
+    return json(res, 200, { user: publicUser(u) });
+  }
+  /* 设置/修改密码：必须已登录（uid 存在），带新密码；若已有密码需验证旧密码 */
+  if (pathname === "/api/user/setpass" && req.method === "POST") {
+    const uid = clean(body.uid, 64);
+    if (!uidOK(uid) || !DB.users[uid]) return json(res, 400, { error: "bad_uid" });
+    const u = DB.users[uid];
+    const next = body.pass;
+    if (!passOK(next)) return json(res, 400, { error: "bad_pass", message: "密码需 4 位或 6 位数字" });
+    if (u.passHash && passHash(u.username, body.oldPass) !== u.passHash) return json(res, 403, {
+      error: "bad_old_pass", message: "旧密码不对"
+    });
+    u.passHash = passHash(u.username, next);
+    u.sessionToken = newToken();   // 改密后旧的免密 token 立即失效
+    u.updatedAt = Date.now(); saveNow();
+    return json(res, 200, { user: publicUser(u), token: u.sessionToken, message: "密码已设置，请用新密码重新登录" });
   }
   /* 旧版设备仍用随机 uid 注册：首次访问时为其分配一个可用用户名，保留原有积分 */
   if (pathname === "/api/user/register" && req.method === "POST") {
@@ -422,17 +489,22 @@ async function api(req, res, pathname, query) {
     return json(res, 200, { user: publicUser(u), gained: score });
   }
 
-  /* ---- 排行榜 ---- */
+  /* ---- 排行榜：四周期（日/周/月/总），按年级分榜 ---- */
   if (pathname === "/api/leaderboard" && req.method === "GET") {
     const grade = clamp(Number(query.get("grade")) || 0, 0, 6);
-    const period = query.get("period") === "week" ? "week" : "total";
+    const p = query.get("period");
+    const period = ["day", "week", "month", "total"].indexOf(p) >= 0 ? p : "total";
     const uid = clean(query.get("uid"), 64);
-    const wk = nowWeek();
+    const scoreOf = u => {
+      if (period === "day") return u.dayKey === dayKey(Date.now()) ? (u.dayScore || 0) : 0;
+      if (period === "week") return u.weekKey === nowWeek() ? (u.weekScore || 0) : 0;
+      if (period === "month") return u.monthKey === monthKey(Date.now()) ? (u.monthScore || 0) : 0;
+      return u.totalScore || 0;
+    };
     let all = Object.keys(DB.users).map(k => {
       const u = DB.users[k];
       return { uid: u.uid, username: u.username || "", nick: u.nick, label: displayName(u),
-               avatar: u.avatar, grade: u.grade,
-               score: period === "week" ? (u.weekKey === wk ? u.weekScore : 0) : u.totalScore,
+               avatar: u.avatar, grade: u.grade, score: scoreOf(u),
                wins: u.wins, battles: u.battles, plays: u.plays };
     });
     if (grade) all = all.filter(x => x.grade === grade);
@@ -443,8 +515,7 @@ async function api(req, res, pathname, query) {
       const idx = all.findIndex(x => x.uid === uid);
       const u = DB.users[uid];
       me = { rank: idx >= 0 ? idx + 1 : 0, uid, username: u.username || "", nick: u.nick,
-             label: displayName(u), avatar: u.avatar, grade: u.grade,
-             score: period === "week" ? (u.weekKey === wk ? u.weekScore : 0) : u.totalScore,
+             label: displayName(u), avatar: u.avatar, grade: u.grade, score: scoreOf(u),
              wins: u.wins, battles: u.battles, plays: u.plays };
     }
     return json(res, 200, { grade, period, total: all.length, list, me });

@@ -100,6 +100,90 @@
       "🏙️",
       "/ˈsɪt.i/",
       "Shanghai is a big city."
+    ],
+    [
+      "tall",
+      "高的",
+      "📏",
+      "/tɔːl/",
+      "The boy is tall."
+    ],
+    [
+      "short",
+      "矮的",
+      "📐",
+      "/ʃɔːt/",
+      "The tree is short."
+    ],
+    [
+      "long",
+      "长的",
+      "➖",
+      "/lɒŋ/",
+      "The river is long."
+    ],
+    [
+      "expensive",
+      "昂贵的",
+      "💰",
+      "/ɪkˈspens.ɪv/",
+      "The car is expensive."
+    ],
+    [
+      "subway",
+      "地铁",
+      "🚇",
+      "/ˈsʌb.weɪ/",
+      "I take the subway."
+    ],
+    [
+      "bus",
+      "公交车",
+      "🚌",
+      "/bʌs/",
+      "The bus is slow."
+    ],
+    [
+      "rocket",
+      "火箭",
+      "🚀",
+      "/ˈrɒk.ɪt/",
+      "The rocket is fast."
+    ],
+    [
+      "island",
+      "岛屿",
+      "🏝️",
+      "/ˈaɪ.lənd/",
+      "We visit the island."
+    ],
+    [
+      "river",
+      "河流",
+      "🏞️",
+      "/ˈrɪv.ə/",
+      "The river is long."
+    ],
+    [
+      "museum",
+      "博物馆",
+      "🏛️",
+      "/mjuˈziː.əm/",
+      "Let us visit the museum."
+    ],
+    [
+      "hospital",
+      "医院",
+      "🏥",
+      "/ˈhɒs.pɪ.təl/",
+      "The hospital is nearby."
+    ],
+    [
+      "library",
+      "图书馆",
+      "📚",
+      "/ˈlaɪ.brer.i/",
+      "I read in the library."
     ]
   ],
   "notes": [
@@ -223,6 +307,18 @@
       "a": 0,
       "zh": "去年夏天你去哪儿了？",
       "tip": "问地点用 Where。"
+    },
+    {
+      "q": "The plane is ___ than the train.",
+      "options": [
+        "faster",
+        "fast",
+        "fastest",
+        "more fast"
+      ],
+      "a": 0,
+      "zh": "飞机比火车快。",
+      "tip": "比较级 faster"
     }
   ],
   "sentences": [
@@ -255,6 +351,16 @@
       "en": "Could you tell me where the station is?",
       "zh": "你能告诉我车站在哪里吗？",
       "tip": "礼貌问路"
+    },
+    {
+      "en": "Let us take the subway.",
+      "zh": "我们坐地铁吧。",
+      "tip": "提议交通方式"
+    },
+    {
+      "en": "The museum is near the library.",
+      "zh": "博物馆在图书馆附近。",
+      "tip": "说地点"
     }
   ]
 }

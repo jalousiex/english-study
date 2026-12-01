@@ -101,6 +101,83 @@
       "🖊️",
       "/pen/",
       "I write with a pen."
+    ],
+    [
+      "orange",
+      "橙子",
+      "🍊",
+      "/ˈɒrɪndʒ/",
+      "The orange is sweet."
+    ],
+    [
+      "grape",
+      "葡萄",
+      "🍇",
+      "/ɡreɪp/",
+      "I like grapes."
+    ],
+    [
+      "milk",
+      "牛奶",
+      "🥛",
+      "/mɪlk/",
+      "I drink milk."
+    ],
+    [
+      "pencil",
+      "铅笔",
+      "✏️",
+      "/ˈpensəl/",
+      "This is my pencil."
+    ],
+    [
+      "ruler",
+      "尺子",
+      "📏",
+      "/ˈruː.lə/",
+      "I have a ruler."
+    ],
+    [
+      "bag",
+      "书包",
+      "🎒",
+      "/bæɡ/",
+      "My bag is new."
+    ],
+    [
+      "four",
+      "四",
+      "4️⃣",
+      "/fɔː/",
+      "I see four birds."
+    ],
+    [
+      "five",
+      "五",
+      "5️⃣",
+      "/faɪv/",
+      "I have five pens."
+    ],
+    [
+      "six",
+      "六",
+      "6️⃣",
+      "/sɪks/",
+      "There are six cats."
+    ],
+    [
+      "cloud",
+      "云",
+      "☁️",
+      "/klaʊd/",
+      "The cloud is white."
+    ],
+    [
+      "rainbow",
+      "彩虹",
+      "🌈",
+      "/ˈreɪn.boʊ/",
+      "Look at the rainbow!"
     ]
   ],
   "notes": [
@@ -126,6 +203,24 @@
       "body": "问数量用 How many + 复数名词，回答用数字。",
       "eg": [
         "How many books? — Two books."
+      ]
+    },
+    {
+      "title": "名词复数怎么变",
+      "body": "一般情况直接加 s，如 book→books；以 s、x、ch、sh 结尾加 es，如 box→boxes。",
+      "eg": [
+        "cat→cats",
+        "bus→buses",
+        "box→boxes"
+      ]
+    },
+    {
+      "title": "in / on / under",
+      "body": "in 在里面，on 在上面（接触），under 在下面。",
+      "eg": [
+        "in the box",
+        "on the desk",
+        "under the chair"
       ]
     }
   ],
@@ -225,6 +320,78 @@
       "a": 0,
       "zh": "这是我的书。",
       "tip": "「我的」用 my，后面跟名词。"
+    },
+    {
+      "q": "I have three ___ .",
+      "options": [
+        "books",
+        "book",
+        "a book",
+        "bookes"
+      ],
+      "a": 0,
+      "zh": "我有三本书。",
+      "tip": "数量大于一，名词加复数"
+    },
+    {
+      "q": "These ___ my pencils.",
+      "options": [
+        "are",
+        "is",
+        "am",
+        "be"
+      ],
+      "a": 0,
+      "zh": "这些是我的铅笔。",
+      "tip": "These 后面用 are"
+    },
+    {
+      "q": "___ is the book? — It is on the desk.",
+      "options": [
+        "Where",
+        "What",
+        "Who",
+        "How"
+      ],
+      "a": 0,
+      "zh": "书在哪里？——在桌子上。",
+      "tip": "问地点用 Where"
+    },
+    {
+      "q": "___ many apples do you have?",
+      "options": [
+        "How",
+        "What",
+        "Who",
+        "Where"
+      ],
+      "a": 0,
+      "zh": "你有几个苹果？",
+      "tip": "问数量用 How many"
+    },
+    {
+      "q": "Can you ___ ?",
+      "options": [
+        "swim",
+        "swims",
+        "swimming",
+        "swam"
+      ],
+      "a": 0,
+      "zh": "你会游泳吗？",
+      "tip": "Can 后面用动词原形"
+    },
+    {
+      "q": "It is a ___ day.",
+      "options": [
+        "sunny",
+        "sun",
+        "suns",
+        "sunning"
+      ],
+      "a": 0,
+      "zh": "今天是晴天。",
+      "tip": "描述天气用形容词 sunny"
     }
   ],
   "sentences": [
@@ -257,6 +424,36 @@
       "en": "Thank you very much.",
       "zh": "非常感谢。",
       "tip": "表达感谢"
+    },
+    {
+      "en": "How many pencils do you have?",
+      "zh": "你有几支铅笔？",
+      "tip": "问数量"
+    },
+    {
+      "en": "I have five books.",
+      "zh": "我有五本书。",
+      "tip": "说自己有多少"
+    },
+    {
+      "en": "The cat is under the chair.",
+      "zh": "猫在椅子下面。",
+      "tip": "说方位"
+    },
+    {
+      "en": "Look at the rainbow!",
+      "zh": "看那道彩虹！",
+      "tip": "惊喜地指给朋友看"
+    },
+    {
+      "en": "Can you swim?",
+      "zh": "你会游泳吗？",
+      "tip": "问对方会不会"
+    },
+    {
+      "en": "Yes, I can.",
+      "zh": "是的，我会。",
+      "tip": "肯定回答"
     }
   ]
 }

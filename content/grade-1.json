@@ -13,7 +13,9 @@
   ],
   "scenes": [
     "food",
-    "animals"
+    "animals",
+    "colors",
+    "numbers"
   ],
   "words": [
     [
@@ -99,6 +101,83 @@
       "🌙",
       "/muːn/",
       "The moon comes out at night."
+    ],
+    [
+      "red",
+      "红色",
+      "🔴",
+      "/red/",
+      "The apple is red."
+    ],
+    [
+      "blue",
+      "蓝色",
+      "🔵",
+      "/bluː/",
+      "The sky is blue."
+    ],
+    [
+      "green",
+      "绿色",
+      "🟢",
+      "/ɡriːn/",
+      "The leaf is green."
+    ],
+    [
+      "yellow",
+      "黄色",
+      "🟡",
+      "/ˈjel.oʊ/",
+      "The sun is yellow."
+    ],
+    [
+      "cake",
+      "蛋糕",
+      "🍰",
+      "/keɪk/",
+      "I like cake."
+    ],
+    [
+      "rice",
+      "米饭",
+      "🍚",
+      "/raɪs/",
+      "I eat rice."
+    ],
+    [
+      "rabbit",
+      "兔子",
+      "🐰",
+      "/ˈræb.ɪt/",
+      "The rabbit can jump."
+    ],
+    [
+      "panda",
+      "熊猫",
+      "🐼",
+      "/ˈpæn.də/",
+      "The panda is cute."
+    ],
+    [
+      "tiger",
+      "老虎",
+      "🐯",
+      "/ˈtaɪ.ɡə/",
+      "The tiger is big."
+    ],
+    [
+      "star",
+      "星星",
+      "⭐",
+      "/stɑː/",
+      "I see a star."
+    ],
+    [
+      "tree",
+      "树",
+      "🌳",
+      "/triː/",
+      "The tree is tall."
     ]
   ],
   "notes": [
@@ -125,6 +204,24 @@
       "eg": [
         "This is a cat.",
         "What is this? — It is a book."
+      ]
+    },
+    {
+      "title": "I am / You are / He is",
+      "body": "说自己用 I am，说对方用 You are，说他/她/它用 He / She / It is。",
+      "eg": [
+        "I am a pupil.",
+        "You are my friend.",
+        "It is a cat."
+      ]
+    },
+    {
+      "title": "a 和 an 的选择",
+      "body": "辅音音素前用 a，元音音素前用 an，例如 a cat、an apple。",
+      "eg": [
+        "a dog",
+        "an egg",
+        "an apple"
       ]
     }
   ],
@@ -224,6 +321,90 @@
       "a": 0,
       "zh": "早上好，李老师！",
       "tip": "早上问候固定说 Good morning!"
+    },
+    {
+      "q": "This ___ an apple.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "be"
+      ],
+      "a": 0,
+      "zh": "这是一个苹果。",
+      "tip": "This is ... 介绍单个东西"
+    },
+    {
+      "q": "I ___ a pupil.",
+      "options": [
+        "am",
+        "is",
+        "are",
+        "be"
+      ],
+      "a": 0,
+      "zh": "我是一名小学生。",
+      "tip": "I 后面用 am"
+    },
+    {
+      "q": "___ is a dog.",
+      "options": [
+        "It",
+        "I",
+        "You",
+        "They"
+      ],
+      "a": 0,
+      "zh": "它是一只狗。",
+      "tip": "说动物用 It"
+    },
+    {
+      "q": "I like ___ .",
+      "options": [
+        "bananas",
+        "banana",
+        "a banana",
+        "bananases"
+      ],
+      "a": 0,
+      "zh": "我喜欢香蕉。",
+      "tip": "泛指一类东西用复数"
+    },
+    {
+      "q": "What ___ this?",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "do"
+      ],
+      "a": 0,
+      "zh": "这是什么？",
+      "tip": "this 配 is"
+    },
+    {
+      "q": "Good ___, Miss Li!",
+      "options": [
+        "morning",
+        "mornings",
+        "a morning",
+        "the morning"
+      ],
+      "a": 0,
+      "zh": "早上好，李老师！",
+      "tip": "Good morning 固定问候"
+    },
+    {
+      "q": "___ name is Tom.",
+      "options": [
+        "My",
+        "I",
+        "Me",
+        "Mine"
+      ],
+      "a": 0,
+      "zh": "我叫汤姆。",
+      "tip": "我的名字用 My name"
     }
   ],
   "sentences": [
@@ -256,6 +437,36 @@
       "en": "I like apples.",
       "zh": "我喜欢苹果。",
       "tip": "表达喜好"
+    },
+    {
+      "en": "Good afternoon!",
+      "zh": "下午好！",
+      "tip": "下午见到老师同学"
+    },
+    {
+      "en": "What is your name?",
+      "zh": "你叫什么名字？",
+      "tip": "询问对方名字"
+    },
+    {
+      "en": "My name is Lily.",
+      "zh": "我叫莉莉。",
+      "tip": "介绍自己的名字"
+    },
+    {
+      "en": "Nice to meet you!",
+      "zh": "很高兴认识你！",
+      "tip": "第一次见面"
+    },
+    {
+      "en": "I like bananas.",
+      "zh": "我喜欢香蕉。",
+      "tip": "说自己喜欢的水果"
+    },
+    {
+      "en": "It is a rabbit.",
+      "zh": "它是一只兔子。",
+      "tip": "介绍小动物"
     }
   ]
 }

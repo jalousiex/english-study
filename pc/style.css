@@ -127,32 +127,51 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 .sim-fill{height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,#ff8f5c,#ffcb5c,#4ff0d0);transition:width .5s ease}
 .sim-label{font-size:20px;color:#8ba1d0;margin-top:8px;letter-spacing:2px}
 .talk-actions{display:flex;gap:18px;margin-top:22px}
-/* 答题反馈：半透明磨砂玻璃卡片，保证叠在题干/选项之上仍清晰可读 */
+/* 答题反馈：底部半透明磨砂滚动字幕条 + 中间轻量特效（不再覆盖题干） */
 .feedback{
-  position:absolute;left:50%;top:42%;width:1180px;max-width:86%;
-  transform:translate(-50%,-50%) scale(.88);
-  text-align:center;font-size:68px;font-weight:900;letter-spacing:5px;
-  padding:30px 56px 34px;border-radius:34px;color:#f2f7ff;
-  background:linear-gradient(160deg,rgba(18,28,60,.72),rgba(8,14,38,.62));
-  -webkit-backdrop-filter:blur(24px) saturate(150%);
-  backdrop-filter:blur(24px) saturate(150%);
+  position:absolute;left:50%;bottom:8%;width:1320px;max-width:94%;
+  transform:translate(-50%,26px);
+  display:flex;align-items:center;gap:26px;text-align:left;
+  font-size:44px;font-weight:900;letter-spacing:2px;color:#f2f7ff;
+  padding:20px 44px;border-radius:26px;
+  background:linear-gradient(100deg,rgba(18,28,60,.58),rgba(8,14,38,.5));
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
   border:1px solid rgba(255,255,255,.18);border-top-color:rgba(255,255,255,.34);
-  box-shadow:0 28px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);
-  text-shadow:0 6px 24px rgba(0,0,0,.55);
-  pointer-events:none;opacity:0;transition:opacity .25s ease,transform .25s ease;z-index:6
+  box-shadow:0 24px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);
+  text-shadow:0 4px 18px rgba(0,0,0,.6);
+  pointer-events:none;opacity:0;transition:opacity .28s ease,transform .28s ease;z-index:6;
+  overflow:hidden
 }
-.feedback.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.feedback.good{color:#9dffe9;background:linear-gradient(160deg,rgba(14,62,60,.70),rgba(8,28,44,.64));border-color:rgba(79,240,208,.38);border-top-color:rgba(140,255,232,.55);box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 80px rgba(79,240,208,.18),inset 0 1px 0 rgba(255,255,255,.14)}
-.feedback.bad{color:#ffc0cc;background:linear-gradient(160deg,rgba(68,20,40,.72),rgba(30,10,30,.64));border-color:rgba(255,107,125,.40);border-top-color:rgba(255,160,180,.55);box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 80px rgba(255,107,125,.18),inset 0 1px 0 rgba(255,255,255,.14)}
-.feedback .sub{display:block;font-size:26px;line-height:1.55;letter-spacing:1.5px;color:#dbe7ff;margin-top:14px;font-weight:700;text-shadow:0 3px 14px rgba(0,0,0,.5)}
-/* 口语跟读页内容更满，反馈卡片略收窄上移 */
-#scr-game.compact-talk .feedback{top:38%;width:1080px;padding:24px 44px 28px;font-size:60px;border-radius:28px}
-#scr-game.compact-talk .feedback .sub{font-size:23px;margin-top:10px}
-/* 老 WebView 不支持 backdrop-filter 时，用更实的底色兜底 */
+.feedback.show{opacity:1;transform:translate(-50%,0)}
+.feedback .fb-icon{font-size:56px;flex:0 0 auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.feedback .fb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feedback.good{color:#9dffe9;background:linear-gradient(100deg,rgba(14,62,60,.56),rgba(8,28,44,.5));border-color:rgba(79,240,208,.4);border-top-color:rgba(140,255,232,.55);box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px rgba(79,240,208,.16),inset 0 1px 0 rgba(255,255,255,.14)}
+.feedback.bad{color:#ffc0cc;background:linear-gradient(100deg,rgba(68,20,40,.58),rgba(30,10,30,.5));border-color:rgba(255,107,125,.42);border-top-color:rgba(255,160,180,.55);box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px rgba(255,107,125,.16),inset 0 1px 0 rgba(255,255,255,.14)}
+.feedback .sub{display:inline;font-size:26px;line-height:1.4;letter-spacing:1px;color:#dbe7ff;margin-left:18px;font-weight:700;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+/* 中间轻量特效：闪现后淡出，不遮挡题干 */
+.feedback-fx{
+  position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.5);
+  font-size:130px;line-height:1;pointer-events:none;opacity:0;z-index:7;
+  filter:drop-shadow(0 8px 30px rgba(0,0,0,.5));text-shadow:0 0 40px rgba(255,255,255,.3)
+}
+.feedback-fx.show{animation:fxPop .72s ease-out forwards}
+.feedback-fx.good{filter:drop-shadow(0 0 40px rgba(79,240,208,.6))}
+.feedback-fx.bad{filter:drop-shadow(0 0 40px rgba(255,107,125,.6))}
+@keyframes fxPop{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-8deg)}
+  25%{opacity:.9;transform:translate(-50%,-50%) scale(1.12) rotate(3deg)}
+  60%{opacity:.75;transform:translate(-50%,-50%) scale(1) rotate(0)}
+  100%{opacity:0;transform:translate(-50%,-58%) scale(.9)}
+}
+/* 口语跟读页字幕更宽更靠下 */
+#scr-game.compact-talk .feedback{bottom:5%;width:1400px;padding:16px 40px;font-size:40px;border-radius:24px}
+#scr-game.compact-talk .feedback .sub{font-size:22px;margin-left:14px}
+/* 老 WebView 不支持 backdrop-filter 时，用半透明底色兜底（保留可见的磨砂观感） */
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
-  .feedback{background:rgba(10,17,42,.92)}
-  .feedback.good{background:rgba(10,44,48,.92)}
-  .feedback.bad{background:rgba(48,14,34,.92)}
+  .feedback{background:rgba(10,17,42,.62)}
+  .feedback.good{background:rgba(10,44,48,.6)}
+  .feedback.bad{background:rgba(48,14,34,.62)}
 }
 
 /* ---------- 结算 / 帮助 ---------- */
@@ -412,6 +431,10 @@ body.online .chip.net-only{display:flex}
 .gp.sel{border-color:#4ff0d0;background:rgba(79,240,208,.16)}
 .form-card .btn-primary{width:100%;height:72px;margin-top:22px;font-size:25px;min-width:0}
 .fc-hint{margin-top:12px;font-size:17px;color:#7f94c4;line-height:1.5}
+.pass-box{margin-top:18px;padding:16px 18px;border-radius:18px;background:rgba(79,240,208,.05);border:1px solid rgba(79,240,208,.18)}
+.pass-box .pb-title{font-size:18px;color:#6df0d6;font-weight:800;margin-bottom:10px}
+.pass-box .net-input{height:56px;margin-bottom:10px;font-size:22px}
+#login-pass{letter-spacing:8px;font-size:26px}
 .sc-big{font-size:21px;color:#8ba1d0;letter-spacing:2px}
 .sc-num{font-size:86px;font-weight:900;color:#ffd274;line-height:1.2;margin:6px 0 18px}
 .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
