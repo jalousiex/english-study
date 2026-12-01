@@ -35,3 +35,6 @@ node_modules/
 .env.*
 .github/last-deployed-sha
 .github/last-deploy-link.txt
+online/deploy-info.json
+deploy/app/deploy-info.json
+.github/deploy-history.log

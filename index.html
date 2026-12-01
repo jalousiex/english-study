@@ -522,6 +522,7 @@ body.online .chip.net-only{display:flex}
 .bt-res-title{font-size:64px;font-weight:900;color:#ffd274;margin-bottom:10px}
 .bt-res-score{font-size:36px;color:#eaf6ff;margin-bottom:8px}
 .bt-res-sub{font-size:24px;color:#6df0d6;margin-bottom:22px}
+#deploy-stamp{display:none;position:absolute;left:76px;top:104px;font-size:14px;color:#7f94c4;letter-spacing:1px;font-weight:700;z-index:6;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
@@ -548,6 +549,8 @@ body.online .chip.net-only{display:flex}
         <button class="icon-btn focusable" data-act="sound" id="btn-sound" title="音效开关">🔊</button>
         <button class="icon-btn focusable" data-act="help" title="帮助与设置">?</button>
       </div>
+      <!-- 角落部署戳：仅在线版从 /api/health 读到 deployedAt 后显示，离线/本地不显示 -->
+      <div id="deploy-stamp" title="当前域名部署的版本日期"></div>
     </header>
 
     <!-- ============ 首页 ============ -->
@@ -2943,6 +2946,12 @@ var NET = (function () {
 
     req("/api/health", "GET").then(function (r) {
       if (r.status !== 200 || !r.data.ok) throw new Error("offline");
+      /* 角落部署戳：让 AB 域名切换时一眼看出当前跑的是哪天部署的版本 */
+      var stamp = document.getElementById("deploy-stamp");
+      if (stamp && r.data.deployedAt) {
+        stamp.textContent = "部署 " + r.data.deployedAt;
+        stamp.style.display = "block";
+      }
       S.ready = true;
       document.body.classList.add("online");
       bindNetClicks();

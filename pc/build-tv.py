@@ -58,6 +58,7 @@ assert 'id="scr-lobby"' in html and 'id="scr-battle"' in html, "在线页面缺�
 assert 'id="btn-rotate"' in html, "角落旋转开关缺失"
 assert 'id="btn-fullscreen"' in html, "角落全屏按钮缺失"
 assert 'id="btn-share"' in html, "角落分享按钮缺失"
+assert 'id="deploy-stamp"' in html, "角落部署戳缺失"
 assert 'id="scr-login"' in html and "/api/user/login" in html, "无密码登录页缺失"
 assert 'width=device-width' in html, "viewport 未适配手机"
 order = [html.index("root.CONTENT = data"), html.index("var MEM"),
