@@ -53,6 +53,12 @@ var NET = (function () {
 
     req("/api/health", "GET").then(function (r) {
       if (r.status !== 200 || !r.data.ok) throw new Error("offline");
+      /* 角落部署戳：让 AB 域名切换时一眼看出当前跑的是哪天部署的版本 */
+      var stamp = document.getElementById("deploy-stamp");
+      if (stamp && r.data.deployedAt) {
+        stamp.textContent = "部署 " + r.data.deployedAt;
+        stamp.style.display = "block";
+      }
       S.ready = true;
       document.body.classList.add("online");
       bindNetClicks();
