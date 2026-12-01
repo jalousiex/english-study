@@ -130,16 +130,17 @@
 
 | 位置 | 内容 |
 |---|---|
-| `/workspace/index.html` | 离线 / 手机 / 电视单文件版（内联全部模块，无外链） |
+| `/workspace/content/` | **题库数据层（生成时间 2026-12-01 重构）**：`grade-1..6.json` + `schema.json` 契约 + 编辑指引；题库编辑者唯一写入点，`scripts/build-content.py` 校验并编译出 `pc/content.js` |
 | `/workspace/pc/` | PC 调试版主源码 + 构建脚本 + `start-pc.bat` + F2 调试面板 |
-| `/workspace/online/` | 零依赖 Node 服务端、内容库、`public/` PWA；`server.js` 单端口 + 13 个 API + SSE |
+| `/workspace/online/` | 零依赖 Node 服务端、`public/` PWA；`server.js` 单端口 + 13 个 API + SSE |
 | `/workspace/tv-app/` | Android WebView 壳（D-pad 转发、系统 TTS、SpeechRecognizer） |
 | `/workspace/deploy/` | 老电脑轻量部署包：一键脚本、systemd 单元、Caddyfile、运维说明 |
-| `/workspace/EnglishQuest-oldpc-deploy.zip` | 上述部署包的 85 KB 压缩包 |
 | `/workspace/AGENTS.md` | 本说明书；同时是 Git 仓库根目录，随代码版本化 |
 | `/workspace/README.md`、`docs/` | 快速开始、载体分工与同步规则、协作约定、验收记录、运维说明 |
+| **生成产物（不入库）** | 根目录 `index.html`、`pc/content.js`、`online/content.js`、`online/public/index.html`、`tv-app/…/assets/index.html`、`deploy/app/`：由 `scripts/build-content.py` + `pc/build-tv.py` + `pc/build-online.py` 重建，禁止手改、已 gitignore |
 | 线上 | 托管链接随发布变化，**不写进指令**；用技能动作 `/english-quest 状态` 查询，或读 `.github/last-deploy-link.txt`（gitignore） |
 | **Git 仓库（唯一权威源）** | `https://github.com/jalousiex/english-study`；`/workspace` 为 `main` 分支工作副本，功能走功能分支 + PR，`main` 由发起人合并 |
+| **发布闸门** | 部署钩子只在 `v*` tag 或手动 workflow_dispatch 触发；合并 `main` 只做验证，避免并行开发中半成品上线 |
 | **团队空间（交付/导航）** | 「李家」→「英语冒险岛」节点，只放成品与导航链接 |
 | **WorkBuddy 项目（协作上下文）** | 用户新建的「英语冒险岛」项目，只放指令/资料/连接器，不放文件副本 |
 | 个人空间 | 「项目资料库」文件夹已由用户删除，不再使用 |
@@ -155,6 +156,7 @@
 3. ~~是否补完整项目归档包~~ → 已由 Git 仓库（全量源码与规范文档）承接，不再单独打归档包。
 4. 电视 APK 真机移植与遥控器语音识别实测（H1 中排在后续）。
 5. 托管网站长期使用后的数据备份与账号清理策略。
+6. 架构重构后续阶段（2026-12-01 拍板「按新架构重构」后逐步推进）：拆分 `pc/game.js`/`learn.js` 为纯逻辑层与视图层（`pc/core/` + `pc/ui/`）；`server.js` 读取带版本号的编译产物并在接口返回 `contentVersion`。属 O1/O11 开放区，不触碰 H1–H13。
 
 ---
 

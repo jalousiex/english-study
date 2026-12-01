@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "english-quest/content/grade.schema.json",
+  "title": "英语冒险岛 · 年级内容契约",
+  "description": "content/grade-N.json 的唯一数据契约。题库编辑者只改 JSON；任何字段增减或结构调整必须先改本文件并经 owner 评审（影响前后端两端）。",
+  "type": "object",
+  "required": ["id", "name", "en", "icon", "tint", "level", "topic", "goals", "scenes", "words", "grammar", "notes", "sentences"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "integer", "minimum": 1, "maximum": 6, "description": "年级编号，1–6" },
+    "name": { "type": "string", "minLength": 1, "description": "年级中文名，如「三年级」" },
+    "en": { "type": "string", "minLength": 1, "description": "年级英文标识，如 GRADE 3" },
+    "icon": { "type": "string", "minLength": 1, "description": "年级 emoji 图标" },
+    "tint": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "年级主题色（6 位 hex）" },
+    "level": { "type": "integer", "minimum": 0, "maximum": 5, "description": "旧版难度索引（每两个年级共用一档：1–2→0、3–4→1、5–6→2），供 WORDS[level] 干扰项与拼词补位，必须满足 level == (id-1)//2" },
+    "topic": { "type": "string", "minLength": 1, "description": "本年级主题一句话" },
+    "goals": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string", "minLength": 1 }, "description": "学习目标（先学后玩的目标清单）" },
+    "scenes": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+      "description": "本年级启用的学堂场景 id，必须存在于 learn.js 的 SCENES 表"
+    },
+    "words": {
+      "type": "array", "minItems": 8, "maxItems": 24,
+      "items": {
+        "type": "array", "minItems": 5, "maxItems": 5,
+        "items": { "type": "string", "minLength": 1 },
+        "description": "词条五元组：[英文, 中文, emoji, 音标, 例句]"
+      },
+      "description": "基础词表（基线每年级 12 个）"
+    },
+    "grammar": {
+      "type": "array", "minItems": 4, "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": ["q", "options", "a", "zh", "tip"],
+        "additionalProperties": false,
+        "properties": {
+          "q": { "type": "string", "minLength": 1, "description": "挖空句，空位用 ___" },
+          "options": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string", "minLength": 1 }, "description": "四个选项，互不相同" },
+          "a": { "type": "integer", "minimum": 0, "maximum": 3, "description": "正确选项下标" },
+          "zh": { "type": "string", "minLength": 1, "description": "整句中文翻译" },
+          "tip": { "type": "string", "minLength": 1, "description": "语法点讲解" }
+        }
+      },
+      "description": "语法选择题（基线每年级 8 道）"
+    },
+    "notes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "body", "eg"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "body": { "type": "string", "minLength": 1 },
+          "eg": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "例句列表" }
+        }
+      },
+      "description": "语法知识点卡片（先学后练）"
+    },
+    "sentences": {
+      "type": "array", "minItems": 4, "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["en", "zh", "tip"],
+        "additionalProperties": false,
+        "properties": {
+          "en": { "type": "string", "minLength": 1 },
+          "zh": { "type": "string", "minLength": 1 },
+          "tip": { "type": "string", "minLength": 1 }
+        }
+      },
+      "description": "常用情景句（基线每年级 6 句）"
+    }
+  }
+}

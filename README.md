@@ -18,29 +18,32 @@ english-study/
 ├── README.md                  本文件：项目总览、快速开始、目录导航
 ├── AGENTS.md                  智能体开发说明书（硬约束 H1–H13 / 开放区 O1–O12）
 ├── .gitignore
-├── index.html                 离线 / 手机 / 电视单文件版（内联全部模块，无外链）
+├── content/                   题库数据层（题库编辑者唯一写入点）
+│   ├── grade-1.json … grade-6.json   每年级一份数据
+│   ├── schema.json            数据契约（字段/类型/数量上下限）
+│   └── README.md              题库编辑指引
 ├── docs/
 │   ├── 多人协作约定与目录说明.md   协作模式、角色权限、变更流程
 │   ├── 发布与验收记录.md           线上地址、测试与截图验收、实测基线
 │   └── 运维说明.txt               Node / Bun / Python 组件实测数据与部署步骤
 ├── pc/                        PC 调试版主源码（F2 面板 / F12 / window.EQ）
-│   ├── index.html  style.css  game.js  content.js  memory.js  learn.js  online.js
+│   ├── index.html  style.css  game.js  memory.js  learn.js  online.js
 │   ├── debug.js  debug.css  server.js  start-pc.bat
 │   └── build-tv.py  build-online.py      构建脚本
 ├── online/                    在线完整版：零依赖 Node 服务端 + PWA
-│   ├── server.js  content.js  package.json
-│   └── public/  index.html  manifest.json  sw.js  icon.svg
+│   ├── server.js  package.json
+│   └── public/  manifest.json  sw.js  icon.svg
+├── scripts/
+│   └── build-content.py       题库校验 + 编译（生成 pc/content.js）
 ├── tv-app/                    Android TV WebView 壳（D-pad 转发、系统 TTS、语音识别）
-│   └── app/src/main/  AndroidManifest.xml  java/.../MainActivity.java  assets/index.html
+│   └── app/src/main/  AndroidManifest.xml  java/.../MainActivity.java
 └── deploy/                    老电脑轻量部署包（标准组件，非 exe）
-    ├── app/                   online/ 的发布快照，可独立解压运行
     ├── start-windows.bat  start-linux.sh  start-python-static.*
     ├── english-quest.service  Caddyfile
     └── 运维说明.txt
 ```
 
-> `deploy/app/` 是 `online/` 的发布快照，用于让部署包自包含。修改服务端时以 `online/` 为准，并同步到 `deploy/app/`。
-> `index.html`、`online/public/index.html`、`tv-app/app/src/main/assets/index.html` 均由 `pc/` 下的构建脚本生成，但为「开箱即用」一并纳入版本控制。
+> **生成产物不入库**：根目录 `index.html`、`pc/content.js`、`online/content.js`、`online/public/index.html`、`tv-app/app/src/main/assets/index.html`、`deploy/app/` 均由构建脚本生成（已 gitignore），克隆后先跑一次构建即可获得；`deploy/app/` 快照由发布脚本 / CI 打包时现拷。
 
 ---
 
@@ -81,9 +84,12 @@ PORT=3000 node server.js
 ## 构建脚本
 
 ```bash
-python3 pc/build-tv.py       # 生成根目录 index.html，并同步到 tv-app/app/src/main/assets/
-python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA 注入）
+python3 scripts/build-content.py   # 校验题库契约并生成 pc/content.js（--check 只校验不写文件）
+python3 pc/build-tv.py             # 生成根目录 index.html，并同步到 tv-app/app/src/main/assets/
+python3 pc/build-online.py         # 生成 online/public/index.html（自包含 + PWA 注入；自动先编译题库）
 ```
+
+克隆仓库后先跑一次 `python3 pc/build-online.py` 即可得到全部运行产物。
 
 ---
 
@@ -95,18 +101,18 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 - 查看待处理需求：`/english-quest 刷新需求`（只列不做）；处理一条：`/english-quest 处理需求 R编号`；手动追加：`/english-quest 新需求 <描述>`。
 - **不建定时任务**：项目决定只在发起人的主动会话里手动触发技能，避免每次定时运行产生新的任务实例。
 
-## 自动部署（main）
+## 自动部署（发布闸门）
 
-- `.github/workflows/main.yml`：`push`/合并到 `main` 时自动重建产物、校验源码与产物一致、跑 JS 语法检查和后端接口冒烟，并打包 `online/` 与 `deploy/` 作为 Actions 产物。
-- 若仓库 Secret 配置了 `DEPLOY_WEBHOOK`，验证通过后会自动 POST 该钩子触发真实部署；未配置则跳过并给出提示，不会静默失败。
-- WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检。触发方式：在主动会话里手动 `/english-quest 发布`（不建定时任务）。
+- `.github/workflows/main.yml`：`main` 合并与 PR 都会跑 **题库契约校验 → 从源码重建产物 → JS 语法检查 → 后端接口冒烟**，并打包 `online/` 与 `deploy/` 作为 Actions 产物；产物不入库，以构建结果为准（不再做产物 diff 一致性检查）。
+- **发布闸门**：外部部署钩子只在推送 `v*` tag 或手动 `workflow_dispatch` 时触发——合并 `main` 只做验证，避免并行开发中半成品上线；回滚 = 重新部署上一个 tag。
+- WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检（幂等）。触发方式：在主动会话里手动 `/english-quest 发布`（不建定时任务）；建议发布前先给 `main` 打 `v*` tag。
 - 发布状态记录在 `.github/last-deployed-sha`，发布链接记录在 `.github/last-deploy-link.txt`（均已 gitignore，是线上地址的唯一存放处）。
 
 ---
 
 ## 内容与规则
 
-`content.js` 为前后端共用内容库：小学 **1–6 年级**，每年级 12 个单词、8 道语法题、知识点与 6 个情景句；**学习与对战严格限制在所选年级内**。
+题库数据在 `content/grade-1..6.json`（前后端共用，由 `scripts/build-content.py` 编译为 `pc/content.js`）：小学 **1–6 年级**，每年级 12 个单词、8 道语法题、知识点与 6 个情景句；**学习与对战严格限制在所选年级内**。加题库/改词条只改 JSON 并跑校验编译，契约见 `content/schema.json`，指引见 `content/README.md`。
 
 根目录 `AGENTS.md` 是给后续 AI 智能体的开发说明书：`H1–H13` 是用户明确拍板或纠正过的硬约束（不得推翻，要改先确认），`O1–O12` 是开放区（可自主决定，但需在交付说明写明取舍与理由）。**改动需求、部署形态、产物形态前请先读它。**
 

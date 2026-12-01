@@ -1,0 +1,261 @@
+{
+  "id": 1,
+  "name": "一年级",
+  "en": "GRADE 1",
+  "icon": "🌱",
+  "tint": "#6fe0d0",
+  "level": 0,
+  "topic": "英语启蒙 · 看图认词与简单问候",
+  "goals": [
+    "认识身边常见名词",
+    "会用 I am / This is",
+    "能说简单问候语"
+  ],
+  "scenes": [
+    "food",
+    "animals"
+  ],
+  "words": [
+    [
+      "apple",
+      "苹果",
+      "🍎",
+      "/ˈæp.əl/",
+      "I eat an apple every day."
+    ],
+    [
+      "banana",
+      "香蕉",
+      "🍌",
+      "/bəˈnɑː.nə/",
+      "The banana is yellow."
+    ],
+    [
+      "cat",
+      "猫",
+      "🐱",
+      "/kæt/",
+      "The cat is sleeping."
+    ],
+    [
+      "dog",
+      "狗",
+      "🐶",
+      "/dɒɡ/",
+      "My dog can run fast."
+    ],
+    [
+      "fish",
+      "鱼",
+      "🐟",
+      "/fɪʃ/",
+      "A fish lives in water."
+    ],
+    [
+      "bird",
+      "鸟",
+      "🐦",
+      "/bɜːd/",
+      "The bird can fly."
+    ],
+    [
+      "egg",
+      "鸡蛋",
+      "🥚",
+      "/eɡ/",
+      "I have an egg for breakfast."
+    ],
+    [
+      "milk",
+      "牛奶",
+      "🥛",
+      "/mɪlk/",
+      "Drink a glass of milk."
+    ],
+    [
+      "bread",
+      "面包",
+      "🍞",
+      "/bred/",
+      "This bread is soft."
+    ],
+    [
+      "water",
+      "水",
+      "💧",
+      "/ˈwɔː.tər/",
+      "Please give me some water."
+    ],
+    [
+      "sun",
+      "太阳",
+      "☀️",
+      "/sʌn/",
+      "The sun is very bright."
+    ],
+    [
+      "moon",
+      "月亮",
+      "🌙",
+      "/muːn/",
+      "The moon comes out at night."
+    ]
+  ],
+  "notes": [
+    {
+      "title": "be 动词三兄弟",
+      "body": "说自己用 I am，说对方用 You are，说他/她/它用 He / She / It is。",
+      "eg": [
+        "I am a student.",
+        "You are my friend.",
+        "She is my mother."
+      ]
+    },
+    {
+      "title": "a 还是 an？",
+      "body": "辅音音素前用 a，元音音素前用 an。apple、egg 开头是元音，要用 an。",
+      "eg": [
+        "a cat / a dog",
+        "an apple / an egg"
+      ]
+    },
+    {
+      "title": "介绍近处的东西",
+      "body": "指着近处一样东西说 This is ...；问「这是什么」用 What is this?",
+      "eg": [
+        "This is a cat.",
+        "What is this? — It is a book."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "q": "___ am a student.",
+      "options": [
+        "I",
+        "You",
+        "He",
+        "They"
+      ],
+      "a": 0,
+      "zh": "我是一名学生。",
+      "tip": "说自己时用 I am ..."
+    },
+    {
+      "q": "This ___ a cat.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "a": 0,
+      "zh": "这是一只猫。",
+      "tip": "This 是单数，后面跟 is。"
+    },
+    {
+      "q": "___ is my mother.",
+      "options": [
+        "She",
+        "He",
+        "It",
+        "They"
+      ],
+      "a": 0,
+      "zh": "她是我妈妈。",
+      "tip": "女性用 She，男性用 He。"
+    },
+    {
+      "q": "I have ___ apple.",
+      "options": [
+        "an",
+        "a",
+        "two",
+        "the"
+      ],
+      "a": 0,
+      "zh": "我有一个苹果。",
+      "tip": "apple 以元音音素开头，用 an。"
+    },
+    {
+      "q": "What ___ your name?",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "do"
+      ],
+      "a": 0,
+      "zh": "你叫什么名字？",
+      "tip": "name 是单数，用 is。"
+    },
+    {
+      "q": "___ you like milk?",
+      "options": [
+        "Do",
+        "Are",
+        "Is",
+        "Does"
+      ],
+      "a": 0,
+      "zh": "你喜欢牛奶吗？",
+      "tip": "问「你喜不喜欢」用 Do you like ...?"
+    },
+    {
+      "q": "The sky ___ blue.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "a": 0,
+      "zh": "天空是蓝色的。",
+      "tip": "单数事物后面用 is。"
+    },
+    {
+      "q": "___ morning, Miss Li!",
+      "options": [
+        "Good",
+        "Nice",
+        "Fine",
+        "Hello"
+      ],
+      "a": 0,
+      "zh": "早上好，李老师！",
+      "tip": "早上问候固定说 Good morning!"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "Good morning!",
+      "zh": "早上好！",
+      "tip": "早上见到老师同学"
+    },
+    {
+      "en": "How are you?",
+      "zh": "你好吗？",
+      "tip": "关心对方"
+    },
+    {
+      "en": "I am fine, thank you.",
+      "zh": "我很好，谢谢。",
+      "tip": "回答问候"
+    },
+    {
+      "en": "What is this?",
+      "zh": "这是什么？",
+      "tip": "指着不认识的东西"
+    },
+    {
+      "en": "It is a cat.",
+      "zh": "它是一只猫。",
+      "tip": "回答 What is this?"
+    },
+    {
+      "en": "I like apples.",
+      "zh": "我喜欢苹果。",
+      "tip": "表达喜好"
+    }
+  ]
+}

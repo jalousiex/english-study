@@ -1,0 +1,262 @@
+{
+  "id": 2,
+  "name": "二年级",
+  "en": "GRADE 2",
+  "icon": "🍃",
+  "tint": "#7fd4ff",
+  "level": 0,
+  "topic": "颜色数字 · 名词复数与方位",
+  "goals": [
+    "会说颜色与数字",
+    "掌握名词复数 -s",
+    "会用 in / on / under"
+  ],
+  "scenes": [
+    "colors",
+    "numbers",
+    "nature",
+    "stationery"
+  ],
+  "words": [
+    [
+      "star",
+      "星星",
+      "⭐",
+      "/stɑːr/",
+      "I can see a star."
+    ],
+    [
+      "tree",
+      "树",
+      "🌳",
+      "/triː/",
+      "A tall tree is in the garden."
+    ],
+    [
+      "flower",
+      "花",
+      "🌸",
+      "/ˈflaʊ.ər/",
+      "The flower smells good."
+    ],
+    [
+      "red",
+      "红色",
+      "🔴",
+      "/red/",
+      "The apple is red."
+    ],
+    [
+      "blue",
+      "蓝色",
+      "🔵",
+      "/bluː/",
+      "The sky is blue."
+    ],
+    [
+      "green",
+      "绿色",
+      "🟢",
+      "/ɡriːn/",
+      "Green leaves are on the tree."
+    ],
+    [
+      "yellow",
+      "黄色",
+      "🟡",
+      "/ˈjel.əʊ/",
+      "The banana is yellow."
+    ],
+    [
+      "one",
+      "一",
+      "1️⃣",
+      "/wʌn/",
+      "I have one book."
+    ],
+    [
+      "two",
+      "二",
+      "2️⃣",
+      "/tuː/",
+      "There are two cats."
+    ],
+    [
+      "three",
+      "三",
+      "3️⃣",
+      "/θriː/",
+      "She has three pens."
+    ],
+    [
+      "book",
+      "书",
+      "📖",
+      "/bʊk/",
+      "This book is interesting."
+    ],
+    [
+      "pen",
+      "钢笔",
+      "🖊️",
+      "/pen/",
+      "I write with a pen."
+    ]
+  ],
+  "notes": [
+    {
+      "title": "名词变复数",
+      "body": "不止一个时，通常在词尾加 -s；two cats、three pens、many books。",
+      "eg": [
+        "one cat → two cats",
+        "one pen → three pens"
+      ]
+    },
+    {
+      "title": "方位介词",
+      "body": "in 在……里面，on 在……上面，under 在……下面。",
+      "eg": [
+        "The cat is in the box.",
+        "The book is on the desk.",
+        "The ball is under the chair."
+      ]
+    },
+    {
+      "title": "How many ...?",
+      "body": "问数量用 How many + 复数名词，回答用数字。",
+      "eg": [
+        "How many books? — Two books."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "q": "I have two ___ .",
+      "options": [
+        "cats",
+        "cat",
+        "cates",
+        "a cat"
+      ],
+      "a": 0,
+      "zh": "我有两只猫。",
+      "tip": "two 后面名词要加 -s。"
+    },
+    {
+      "q": "___ are my books.",
+      "options": [
+        "These",
+        "This",
+        "That",
+        "It"
+      ],
+      "a": 0,
+      "zh": "这些是我的书。",
+      "tip": "复数用 These are ..."
+    },
+    {
+      "q": "She ___ a new pen.",
+      "options": [
+        "has",
+        "have",
+        "is",
+        "are"
+      ],
+      "a": 0,
+      "zh": "她有一支新钢笔。",
+      "tip": "She / He 后面用 has。"
+    },
+    {
+      "q": "The cat is ___ the box.",
+      "options": [
+        "in",
+        "of",
+        "to",
+        "at"
+      ],
+      "a": 0,
+      "zh": "猫在盒子里。",
+      "tip": "「在……里面」用 in。"
+    },
+    {
+      "q": "___ many stars can you see?",
+      "options": [
+        "How",
+        "What",
+        "Where",
+        "Who"
+      ],
+      "a": 0,
+      "zh": "你能看见多少颗星星？",
+      "tip": "问数量用 How many ...?"
+    },
+    {
+      "q": "___ you swim?",
+      "options": [
+        "Can",
+        "Are",
+        "Do",
+        "Is"
+      ],
+      "a": 0,
+      "zh": "你会游泳吗？",
+      "tip": "问会不会用 Can you ...?"
+    },
+    {
+      "q": "The leaves ___ green.",
+      "options": [
+        "are",
+        "is",
+        "am",
+        "be"
+      ],
+      "a": 0,
+      "zh": "叶子是绿色的。",
+      "tip": "复数主语后面用 are。"
+    },
+    {
+      "q": "This is ___ book.",
+      "options": [
+        "my",
+        "I",
+        "me",
+        "mine"
+      ],
+      "a": 0,
+      "zh": "这是我的书。",
+      "tip": "「我的」用 my，后面跟名词。"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "How many books do you have?",
+      "zh": "你有多少本书？",
+      "tip": "问数量"
+    },
+    {
+      "en": "This is my pen.",
+      "zh": "这是我的钢笔。",
+      "tip": "介绍自己的东西"
+    },
+    {
+      "en": "The sky is blue.",
+      "zh": "天空是蓝色的。",
+      "tip": "说颜色"
+    },
+    {
+      "en": "I have two cats.",
+      "zh": "我有两只猫。",
+      "tip": "数字 + 复数"
+    },
+    {
+      "en": "Look at the flower!",
+      "zh": "看那朵花！",
+      "tip": "引起注意"
+    },
+    {
+      "en": "Thank you very much.",
+      "zh": "非常感谢。",
+      "tip": "表达感谢"
+    }
+  ]
+}

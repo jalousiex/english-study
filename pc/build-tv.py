@@ -13,9 +13,14 @@ PC 调试版（本目录）是唯一源码，以下产物由脚本生成，三�
 """
 import os
 import re
+import subprocess
+import sys
 
 PC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(PC)
+
+# 0) 先编译题库：content/grade-*.json -> pc/content.js（生成文件，禁止手改）
+subprocess.check_call([sys.executable, os.path.join(ROOT, "scripts", "build-content.py")], cwd=ROOT)
 
 html = open(os.path.join(PC, "index.html"), encoding="utf-8").read()
 css = open(os.path.join(PC, "style.css"), encoding="utf-8").read()

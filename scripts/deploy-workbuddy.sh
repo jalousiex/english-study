@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # 英语冒险岛 · WorkBuddy 托管部署 / 状态脚本
-# 由 WorkBuddy 定时任务、技能动作（/english-quest 发布|状态）或人工调用。
-# 逻辑：main 有新提交才 pull → 重建 → 同步 deploy/app → 发布 → 校验 → 记录 sha 与链接。
+# 由技能动作（/english-quest 发布|状态）或人工调用。
+# 发布闸门：常规流程是先给 main 打 tag（v*）再发布，便于按 tag 回滚；
+# 脚本本身幂等：main 无新提交时跳过。
+# 逻辑：main 有新提交才 pull → 编译题库与产物 → 同步 deploy/app → 发布 → 校验 → 记录 sha 与链接。
 # 用法：
 #   bash scripts/deploy-workbuddy.sh          # 部署（幂等：无新提交跳过）
 #   bash scripts/deploy-workbuddy.sh status   # 只输出状态，不发布
