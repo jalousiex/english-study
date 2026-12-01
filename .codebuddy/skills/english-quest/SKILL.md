@@ -63,7 +63,7 @@ level: project
 ### `发布` 执行步骤
 
 1. 运行 `bash scripts/deploy-workbuddy.sh`（比较 `origin/main` 与上次部署 sha → 无新提交直接退出；有则 pull、重建、同步 `deploy/app/`、发布、校验线上、写回状态文件）。
-2. 报告脚本输出的 shareLink 与二维码路径（`线上入口-二维码.png`，gitignore，每次发布自动重新生成）；失败时如实报告失败阶段，不要盲目重试。
+2. 报告脚本输出的 shareLink；失败时如实报告失败阶段，不要盲目重试。
 
 ## 构建（改完 pc/ 必做）
 

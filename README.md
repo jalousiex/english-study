@@ -5,7 +5,7 @@
 - **终端**：极光盒子 5Pro（Android TV / 遥控器 D-pad）、Win11 PC 浏览器（可断点调试）、手机横屏、在线多人
 - **线上站点**：随每次发布变化，不在此固化；部署后由 `scripts/deploy-workbuddy.sh` 写入 `.github/last-deploy-link.txt`（gitignore），或用技能动作 `/english-quest 状态` 查询。
   - App 内置浏览器打开后无法复制地址？线上站顶栏有 **🔗 按钮**：弹出系统分享面板，可选「在浏览器中打开」或复制链接。
-  - 发布脚本同时生成 `线上入口-二维码.png`（gitignore），用系统相机扫码即可在系统浏览器打开。- **代码仓库**：<https://github.com/jalousiex/english-study>
+- **代码仓库**：<https://github.com/jalousiex/english-study>
   复制用：`https://github.com/jalousiex/english-study`
 - **技术栈**：原生 JavaScript + 零 npm 依赖的 Node 单端口服务 + SSE 实时推送 + PWA + Android WebView 壳
 
