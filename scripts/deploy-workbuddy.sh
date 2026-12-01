@@ -75,6 +75,16 @@ if [[ ! -f "$PUBLISH_SCRIPT" ]]; then
   echo "发布脚本不存在：$PUBLISH_SCRIPT" >&2
   exit 1
 fi
+
+# 部署戳：写入发布目录，随应用一起发布；前端从 /api/health 读到后显示在角落。
+DEPLOY_DATE="$(date '+%Y-%m-%d %H:%M')"
+python3 - "$ROOT/online/deploy-info.json" "$DEPLOY_DATE" "$REMOTE" <<'PYI'
+import json, sys
+path, deployed_at, sha = sys.argv[1], sys.argv[2], sys.argv[3]
+with open(path, "w", encoding="utf-8") as f:
+    json.dump({"deployedAt": deployed_at, "sha": sha[:12]}, f, ensure_ascii=False)
+PYI
+
 OUTPUT="$(node "$PUBLISH_SCRIPT" --dir "$ROOT/online" --language node)"
 echo "$OUTPUT"
 SHARE_LINK="$(echo "$OUTPUT" | tail -1 | python3 -c 'import json,sys; print(json.load(sys.stdin).get("shareLink",""))')"
@@ -87,5 +97,10 @@ curl -fsS --max-time 30 -X POST "$(api_url "$SHARE_LINK" /api/user/login)" \
 
 echo "$REMOTE" > "$STATE"
 echo "$SHARE_LINK" > "$LINK_STATE"
+
+# AB 域名版本记录：每次发布追加一行（域名 | 部署时间 | main 短 sha），便于多账号/多域名对照
+DOMAIN="${SHARE_LINK%%\?*}"
+echo "${DOMAIN#https://} | ${DEPLOY_DATE} | ${REMOTE:0:12}" >> "$ROOT/.github/deploy-history.log"
+
 echo "Deployed and verified: $SHARE_LINK"
 print_status
