@@ -39,6 +39,7 @@ jobs:
 
       - name: 后端接口冒烟
         run: |
+          rm -rf online/data && mkdir -p online/data
           PORT=3101 node online/server.js &
           SRV=$!
           for i in $(seq 1 20); do
@@ -46,9 +47,23 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:3101/api/health
+          # 新账号须带 4/6 位密码；无密码登录应被拒
+          code=$(curl -s -o /tmp/nopass.json -w '%{http_code}' -X POST http://127.0.0.1:3101/api/user/login \
+            -H 'Content-Type: application/json' -d '{"username":"ci_smoke"}')
+          test "$code" = "400" && grep -q 'need_pass' /tmp/nopass.json
+          # 带密码建号，再重登；错密码应 403
           curl -fsS -X POST http://127.0.0.1:3101/api/user/login \
             -H 'Content-Type: application/json' \
-            -d '{"username":"ci_smoke","nick":"CI检查"}' | grep -q 'CI检查（ci_smoke）'
+            -d '{"username":"ci_smoke","pass":"1234","grade":3}' | grep -q '"hasPass":true'
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:3101/api/user/login \
+            -H 'Content-Type: application/json' -d '{"username":"ci_smoke","pass":"9999"}')
+          test "$code" = "403"
+          curl -fsS -X POST http://127.0.0.1:3101/api/user/login \
+            -H 'Content-Type: application/json' -d '{"username":"ci_smoke","pass":"1234"}' | grep -q 'ci_smoke（ci_smoke）'
+          # 四周期排行榜接口可用
+          for p in day week month total; do
+            curl -fsS "http://127.0.0.1:3101/api/leaderboard?period=$p" | grep -q '"period"'
+          done
           kill "$SRV"
 
       - name: 打包部署产物（生成物只存在于本次构建，不入库）

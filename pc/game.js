@@ -121,6 +121,7 @@ const state = {
   voiceSrc:SRC_ORDER.includes(cfg.voiceSrc)?cfg.voiceSrc:"auto",
   slow:cfg.slow===true,
   asrMode:ASR_ORDER.includes(cfg.asrMode)?cfg.asrMode:"auto",
+  spellDiff:cfg.spellDiff==="easy"?"easy":"normal",  // 拼词难度：easy 仅目标字母，normal 含干扰字母
   smart:cfg.smart!==false,              // 智能出题：自动混入到期复习词与易错词
   best:load(LS_BEST,0), memory:memDB,
   focusWords:focusValid?_focus.keys:[], focusScene:focusValid?_focus.scene:null, usedFocus:false,
@@ -136,7 +137,7 @@ const state = {
   spelling:[], letterPool:[], usedIdx:[]
 };
 state.level=gradeLevel();          // 年级决定旧版难度索引（干扰项 / 补位词）
-function saveSettings(){save(LS_SET,{sound:state.sound,voice:state.voice,voiceSrc:state.voiceSrc,slow:state.slow,asrMode:state.asrMode,smart:state.smart,grade:state.grade})}
+function saveSettings(){save(LS_SET,{sound:state.sound,voice:state.voice,voiceSrc:state.voiceSrc,slow:state.slow,asrMode:state.asrMode,spellDiff:state.spellDiff,smart:state.smart,grade:state.grade})}
 function saveMemory(){save(LS_MEM,state.memory)}
 function setFocusWords(keys,sceneId){
   state.focusWords=keys.slice();state.focusScene=sceneId;
@@ -536,10 +537,11 @@ function renderHud(){
   }
 }
 function renderSettings(){
-  const a=$("#set-src"),b=$("#set-slow"),c=$("#set-asr"),d=$("#help-voice"),e=$("#help-sound");
+  const a=$("#set-src"),b=$("#set-slow"),c=$("#set-asr"),d=$("#help-voice"),e=$("#help-sound"),f=$("#set-spell");
   if(a)a.textContent="🔊 发音源："+SRC_NAMES[state.voiceSrc];
   if(b)b.textContent="🐢 朗读语速："+(state.slow?"慢速 0.6×":"正常 0.9×");
   if(c)c.textContent="🎤 语音输入："+ASR_NAMES[state.asrMode];
+  if(f)f.textContent="🔤 拼词难度："+(state.spellDiff==="easy"?"简单（仅单词字母）":"标准（含干扰字母）");
   if(d)d.textContent="🗣️ 朗读："+(state.voice?"开":"关");
   if(e)e.textContent="🔊 音效："+(state.sound?"开":"关");
 }
@@ -717,8 +719,7 @@ function renderQuestion(){
 }
 function renderSpell(){
   const w=state.q,letters=w[0].toUpperCase().split("");
-  const extra=shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(c=>!letters.includes(c))).slice(0,Math.max(3,14-letters.length));
-  state.letterPool=shuffle(letters.concat(extra));
+  state.letterPool=buildLetterPool(w[0],state.spellDiff);   // 难度决定字母池（core/quiz.js）
   const aa=$("#answer-area");aa.className="spell-area";
   aa.style.cssText="display:flex;flex-direction:column;align-items:center";
   aa.innerHTML='<div class="slots" id="slots">'+letters.map(()=>'<div class="slot"></div>').join("")+'</div>'+
@@ -849,7 +850,19 @@ function onWrong(fromSpell,badIdx){
   renderHud();
   setTimeout(nextQuestion,2250);
 }
-function showFeedback(cls,title,sub){const f=$("#feedback");f.className="feedback show "+cls;f.innerHTML=title+'<span class="sub">'+sub+"</span>"}
+function showFeedback(cls,title,sub){
+  // 底部滚动字幕：主标题 + 明细，不遮挡题干/选项
+  const f=$("#feedback");
+  f.className="feedback show "+cls;
+  $("#fb-icon").textContent=cls==="bad"?"💥":"✨";
+  $("#fb-text").innerHTML=title+'<span class="sub">'+sub+"</span>";
+  // 中间轻量特效：闪一下即淡出，不再是覆盖式大卡片
+  const fx=$("#feedback-fx");
+  fx.textContent=cls==="bad"?"💥":"🎉";
+  fx.className="feedback-fx show "+cls;
+  clearTimeout(state._fxTimer);
+  state._fxTimer=setTimeout(()=>{if(fx)fx.className="feedback-fx"},720);
+}
 function nextQuestion(){
   state.qi++;
   if(state.lives<=0||state.qi>=state.total){finish();return}
@@ -947,6 +960,7 @@ function activate(el){
     case "setsrc": state.voiceSrc=SRC_ORDER[(SRC_ORDER.indexOf(state.voiceSrc)+1)%SRC_ORDER.length];state.onlineFailed=false;saveSettings();renderSettings();toast("发音源："+SRC_NAMES[state.voiceSrc]);break;
     case "setslow": state.slow=!state.slow;saveSettings();renderSettings();toast("语速："+(state.slow?"慢速 0.6×":"正常 0.9×"));break;
     case "setasr": state.asrMode=ASR_ORDER[(ASR_ORDER.indexOf(state.asrMode)+1)%ASR_ORDER.length];saveSettings();renderSettings();toast("语音输入："+ASR_NAMES[state.asrMode]);break;
+    case "setspell": state.spellDiff=state.spellDiff==="easy"?"normal":"easy";saveSettings();renderSettings();toast("拼词难度："+(state.spellDiff==="easy"?"简单，只用单词里的字母":"标准，含干扰字母"));break;
     case "listen": if(state.q)speak(state.q[0]);break;
     case "listenslow": if(state.q)speak(state.q[0],{slow:true});break;
     case "sayexample": if(state.q)speakSentence(state.q[4]);break;

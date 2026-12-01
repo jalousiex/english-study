@@ -15,7 +15,8 @@
     "house",
     "body",
     "weather",
-    "temp"
+    "temp",
+    "size"
   ],
   "words": [
     [
@@ -101,6 +102,90 @@
       "🥶",
       "/kəʊld/",
       "It is cold in winter."
+    ],
+    [
+      "sunny",
+      "晴朗的",
+      "☀️",
+      "/ˈsʌn.i/",
+      "It is sunny today."
+    ],
+    [
+      "rainy",
+      "下雨的",
+      "🌧️",
+      "/ˈreɪn.i/",
+      "It is rainy today."
+    ],
+    [
+      "windy",
+      "有风的",
+      "🌬️",
+      "/ˈwɪn.di/",
+      "It is windy outside."
+    ],
+    [
+      "snowy",
+      "下雪的",
+      "❄️",
+      "/ˈsnoʊ.i/",
+      "It is snowy in winter."
+    ],
+    [
+      "nose",
+      "鼻子",
+      "👃",
+      "/noʊz/",
+      "I have a big nose."
+    ],
+    [
+      "face",
+      "脸",
+      "😊",
+      "/feɪs/",
+      "Wash your face."
+    ],
+    [
+      "arm",
+      "胳膊",
+      "💪",
+      "/ɑːm/",
+      "My arm is strong."
+    ],
+    [
+      "leg",
+      "腿",
+      "🦵",
+      "/leɡ/",
+      "The boy has long legs."
+    ],
+    [
+      "cool",
+      "凉爽的",
+      "🍃",
+      "/kuːl/",
+      "It is cool in autumn."
+    ],
+    [
+      "warm",
+      "温暖的",
+      "🌤️",
+      "/wɔːm/",
+      "It is warm in spring."
+    ],
+    [
+      "reader",
+      "读者",
+      "📖",
+      "/ˈriː.də/",
+      "I am a reader."
+    ],
+    [
+      "helpful",
+      "乐于助人的",
+      "🤝",
+      "/ˈhelp.fəl/",
+      "He is helpful."
     ]
   ],
   "notes": [
@@ -224,6 +309,18 @@
       "a": 0,
       "zh": "饭前洗手。",
       "tip": "祈使句用动词原形。"
+    },
+    {
+      "q": "Are there ___ apples on the table?",
+      "options": [
+        "any",
+        "some",
+        "a",
+        "an"
+      ],
+      "a": 0,
+      "zh": "桌上有苹果吗？",
+      "tip": "疑问句一般用 any"
     }
   ],
   "sentences": [
@@ -256,6 +353,21 @@
       "en": "Open the window, please.",
       "zh": "请把窗户打开。",
       "tip": "礼貌请求"
+    },
+    {
+      "en": "It is sunny today.",
+      "zh": "今天是晴天。",
+      "tip": "描述天气"
+    },
+    {
+      "en": "It is cool in autumn.",
+      "zh": "秋天很凉爽。",
+      "tip": "描述季节"
+    },
+    {
+      "en": "The train is faster than the bike.",
+      "zh": "火车比自行车快。",
+      "tip": "作比较"
     }
   ]
 }

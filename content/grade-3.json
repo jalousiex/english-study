@@ -14,7 +14,8 @@
   "scenes": [
     "family",
     "jobs",
-    "house"
+    "house",
+    "study"
   ],
   "words": [
     [
@@ -100,6 +101,90 @@
       "🚪",
       "/dɔːr/",
       "Close the door, please."
+    ],
+    [
+      "grandpa",
+      "爷爷",
+      "👴",
+      "/ˈɡræn.pɑː/",
+      "My grandpa is old."
+    ],
+    [
+      "grandma",
+      "奶奶",
+      "👵",
+      "/ˈɡræn.mɑː/",
+      "My grandma is kind."
+    ],
+    [
+      "uncle",
+      "叔叔",
+      "👨",
+      "/ˈʌŋ.kəl/",
+      "He is my uncle."
+    ],
+    [
+      "aunt",
+      "阿姨",
+      "👩",
+      "/ɑːnt/",
+      "She is my aunt."
+    ],
+    [
+      "nurse",
+      "护士",
+      "👩‍⚕️",
+      "/nɜːs/",
+      "My aunt is a nurse."
+    ],
+    [
+      "driver",
+      "司机",
+      "🚗",
+      "/ˈdraɪ.və/",
+      "My uncle is a driver."
+    ],
+    [
+      "classroom",
+      "教室",
+      "🏫",
+      "/ˈklɑːs.ruːm/",
+      "This is our classroom."
+    ],
+    [
+      "desk",
+      "课桌",
+      "🪑",
+      "/desk/",
+      "My book is on the desk."
+    ],
+    [
+      "pencil",
+      "铅笔",
+      "✏️",
+      "/ˈpensəl/",
+      "I write with a pencil."
+    ],
+    [
+      "window",
+      "窗户",
+      "🪟",
+      "/ˈwɪn.doʊ/",
+      "Open the window."
+    ],
+    [
+      "kitchen",
+      "厨房",
+      "🍳",
+      "/ˈkɪtʃ.ɪn/",
+      "Mum is in the kitchen."
+    ],
+    [
+      "sofa",
+      "沙发",
+      "🛋️",
+      "/ˈsoʊ.fə/",
+      "The cat is on the sofa."
     ]
   ],
   "notes": [
@@ -125,6 +210,15 @@
       "eg": [
         "There is a book on the desk.",
         "There are two chairs."
+      ]
+    },
+    {
+      "title": "Who 与 Where",
+      "body": "Who 问人（谁），Where 问地点（哪里），What 问东西（什么）。",
+      "eg": [
+        "Who is he?",
+        "Where is my bag?",
+        "What is this?"
       ]
     }
   ],
@@ -224,6 +318,66 @@
       "a": 0,
       "zh": "我们坐公交车上学。",
       "tip": "乘交通工具用 by bus / by bike。"
+    },
+    {
+      "q": "He ___ to school every day.",
+      "options": [
+        "goes",
+        "go",
+        "going",
+        "gone"
+      ],
+      "a": 0,
+      "zh": "他每天去上学。",
+      "tip": "第三人称单数动词加 es"
+    },
+    {
+      "q": "___ she like apples?",
+      "options": [
+        "Does",
+        "Do",
+        "Is",
+        "Are"
+      ],
+      "a": 0,
+      "zh": "她喜欢苹果吗？",
+      "tip": "第三人称疑问句用 Does"
+    },
+    {
+      "q": "___ is that woman? — She is my mother.",
+      "options": [
+        "Who",
+        "What",
+        "Where",
+        "How"
+      ],
+      "a": 0,
+      "zh": "那位女士是谁？——我妈妈。",
+      "tip": "问人用 Who"
+    },
+    {
+      "q": "There ___ two books on the desk.",
+      "options": [
+        "are",
+        "is",
+        "am",
+        "be"
+      ],
+      "a": 0,
+      "zh": "桌上有两本书。",
+      "tip": "复数用 There are"
+    },
+    {
+      "q": "___ the window, please.",
+      "options": [
+        "Open",
+        "Opens",
+        "Opening",
+        "Opened"
+      ],
+      "a": 0,
+      "zh": "请打开窗户。",
+      "tip": "祈使句用动词原形"
     }
   ],
   "sentences": [
@@ -256,6 +410,36 @@
       "en": "Nice to meet you.",
       "zh": "很高兴认识你。",
       "tip": "初次见面"
+    },
+    {
+      "en": "Who is that boy?",
+      "zh": "那个男孩是谁？",
+      "tip": "询问人物身份"
+    },
+    {
+      "en": "He is my brother.",
+      "zh": "他是我哥哥。",
+      "tip": "介绍家人"
+    },
+    {
+      "en": "Where is my pencil?",
+      "zh": "我的铅笔在哪儿？",
+      "tip": "找东西"
+    },
+    {
+      "en": "It is on the desk.",
+      "zh": "在桌子上。",
+      "tip": "说明位置"
+    },
+    {
+      "en": "My mother is a doctor.",
+      "zh": "我妈妈是医生。",
+      "tip": "介绍职业"
+    },
+    {
+      "en": "Glad to meet you!",
+      "zh": "很高兴见到你！",
+      "tip": "见面问候"
     }
   ]
 }

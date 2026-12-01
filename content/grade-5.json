@@ -14,7 +14,8 @@
   "scenes": [
     "actions",
     "study",
-    "feelings"
+    "feelings",
+    "travel"
   ],
   "words": [
     [
@@ -100,6 +101,83 @@
       "😴",
       "/ˈtaɪəd/",
       "I am tired after work."
+    ],
+    [
+      "walk",
+      "走路",
+      "🚶",
+      "/wɔːk/",
+      "I walk to school."
+    ],
+    [
+      "climb",
+      "爬",
+      "🧗",
+      "/klaɪm/",
+      "We climb the hill."
+    ],
+    [
+      "draw",
+      "画画",
+      "🎨",
+      "/drɔː/",
+      "I can draw a cat."
+    ],
+    [
+      "excited",
+      "兴奋的",
+      "🤩",
+      "/ɪkˈsaɪ.tɪd/",
+      "I am excited."
+    ],
+    [
+      "worried",
+      "担心的",
+      "😟",
+      "/ˈwʌr.iːd/",
+      "She looks worried."
+    ],
+    [
+      "proud",
+      "自豪的",
+      "😌",
+      "/praʊd/",
+      "I am proud of you."
+    ],
+    [
+      "afraid",
+      "害怕的",
+      "😨",
+      "/əˈfreɪd/",
+      "The boy is afraid."
+    ],
+    [
+      "yesterday",
+      "昨天",
+      "📅",
+      "/ˈjes.tə.deɪ/",
+      "I was busy yesterday."
+    ],
+    [
+      "tomorrow",
+      "明天",
+      "📆",
+      "/təˈmɒr.oʊ/",
+      "See you tomorrow!"
+    ],
+    [
+      "homework",
+      "家庭作业",
+      "📝",
+      "/ˈhoʊm.wɜːk/",
+      "I do my homework."
+    ],
+    [
+      "together",
+      "一起",
+      "👫",
+      "/təˈɡeð.ə/",
+      "We play together."
     ]
   ],
   "notes": [
@@ -124,6 +202,14 @@
       "eg": [
         "A train is faster than a bike.",
         "She is more careful than me."
+      ]
+    },
+    {
+      "title": "be going to 将来时",
+      "body": "be going to + 动词原形，表示打算或将要做的事。",
+      "eg": [
+        "I am going to swim.",
+        "We are going to the beach."
       ]
     }
   ],
@@ -223,6 +309,30 @@
       "a": 0,
       "zh": "我们周日踢足球。",
       "tip": "具体某一天用 on。"
+    },
+    {
+      "q": "We ___ to the park last Sunday.",
+      "options": [
+        "went",
+        "go",
+        "goes",
+        "going"
+      ],
+      "a": 0,
+      "zh": "上周日我们去了公园。",
+      "tip": "go 的过去式是 went"
+    },
+    {
+      "q": "She dances very ___ .",
+      "options": [
+        "well",
+        "good",
+        "better",
+        "best"
+      ],
+      "a": 0,
+      "zh": "她舞跳得很好。",
+      "tip": "修饰动词用副词 well"
     }
   ],
   "sentences": [
@@ -255,6 +365,16 @@
       "en": "I like singing but I cannot dance.",
       "zh": "我喜欢唱歌，但不会跳舞。",
       "tip": "表达转折"
+    },
+    {
+      "en": "I am excited about the trip.",
+      "zh": "我对这次旅行很兴奋。",
+      "tip": "表达心情"
+    },
+    {
+      "en": "Let us play together!",
+      "zh": "我们一起玩吧！",
+      "tip": "邀请伙伴"
     }
   ]
 }

@@ -2,8 +2,8 @@
    英语冒险岛 · 在线层  online.js
    ------------------------------------------------------------
    · 自动探测后端：/api/health 通 → 显示在线入口；不通 → 完全单机
-   · 无密码账号：唯一用户名登录，昵称可改；界面显示「昵称（用户名）」
-   · 积分上报、分年级排行榜
+   · 账号：用户名 + 4/6 位数字密码；本机记住登录态免密，换设备要密码；界面显示「昵称（用户名）」
+   · 积分上报、分年级四周期排行榜（总/月/周/日）
    · 实时对战：房间 + SSE 服务端推送 + 同题竞速
    依赖 game.js 的全局：state / $ / showScreen / renderHud / toast / esc
    ============================================================ */
@@ -68,16 +68,17 @@ var NET = (function () {
       if (localCv && remoteCv && localCv !== remoteCv && typeof toast === "function") {
         toast("🔄 题库已更新（" + localCv + " → " + remoteCv + "），建议刷新页面获取新内容");
       }
-      if (S.local.username) return doLogin(S.local.username, true);
-      if (S.uid) {
-        /* 旧版设备：保留原积分，服务端自动分配一个用户名 */
-        return req("/api/user/register", "POST", {
-          uid: S.uid, nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade
+      /* 本机已登录：用服务端下发的 sessionToken 静默登录，密码只在换设备/重登时输入 */
+      if (S.local.username && S.local.token) {
+        return req("/api/user/session", "POST", {
+          username: S.local.username, token: S.local.token
         }).then(function (rr) {
-          if (rr.status !== 200) throw new Error("register_failed");
-          finishLogin(rr.data.user);
-        });
+          if (rr.status === 200) { finishLogin(rr.data.user); return; }
+          /* token 失效（改密/过期）：退回登录页，预填用户名 */
+          showLogin("登录状态已失效，请输入密码重新登录", S.local.username);
+        }).catch(function () { showLogin("", S.local.username); });
       }
+      /* 旧版设备无 token：保留原 uid 用于迁移，但账号需重新用用户名+密码登录 */
       showLogin("");
       return null;
     }).catch(function () {
@@ -87,46 +88,50 @@ var NET = (function () {
     });
   }
 
-  function showLogin(msg) {
+  function showLogin(msg, prefill) {
     el("login-body").innerHTML =
       '<div class="form-card" data-no-key-capture>' +
         '<div class="fc-title">🔑 登录英语冒险岛</div>' +
-        '<label>唯一用户名（2–16 位字母、数字、下划线或汉字，不区分大小写）</label>' +
+        '<label>用户名（2–16 位字母、数字、下划线或汉字，不区分大小写）</label>' +
         '<input id="login-username" class="net-input" maxlength="16" autocomplete="username" ' +
-          'placeholder="例如：xiaoming2026" value="' + esc((el("login-username") || {}).value || "") + '">' +
-        '<div class="fc-hint">这是无密码账号：第一次输入自动创建，之后输入同一个用户名就能拿回积分与排名。' +
-          '用户名全网唯一，不能和别人重复；昵称可以在「我的资料」里随时改。</div>' +
+          'placeholder="例如：xiaoming2026" value="' + esc(prefill || (el("login-username") || {}).value || "") + '">' +
+        '<label>密码（4 位或 6 位数字；新用户名即设置，老用户输入已有密码）</label>' +
+        '<input id="login-pass" class="net-input" type="password" inputmode="numeric" pattern="[0-9]*" ' +
+          'maxlength="6" autocomplete="current-password" placeholder="例如：1234">' +
+        '<div class="fc-hint">用户名是唯一账号、全网通用；第一次输入即创建账号并设密码，之后同一用户名+密码拿回积分与排名。' +
+          '本机登录后会记住你，下次免密；换设备或退出后需要重新输入密码。昵称可在「我的资料」里随时改。</div>' +
         '<div class="login-err" id="login-err">' + esc(msg || "") + "</div>" +
         '<button class="btn-primary focusable" data-net="login" id="login-go">进入游戏 ▶</button>' +
       "</div>";
     bindInputs();
     if (typeof showScreen === "function") showScreen("login", "#login-username");
   }
-  function doLogin(name, silent) {
+  function doLogin(name, pass) {
     name = String(name || "").toLowerCase().replace(/\s+/g, "").slice(0, 16);
+    pass = String(pass == null ? "" : pass).replace(/\D/g, "").slice(0, 6);
     var hint = /^[a-z0-9_\u4e00-\u9fa5]{2,16}$/.test(name) ? "" : "用户名只能填 2–16 位字母、数字、下划线或汉字";
-    if (!silent) {
-      var box = el("login-err"); if (box) box.textContent = hint;
-    }
+    if (!hint && !/^\d{4}$|^\d{6}$/.test(pass)) hint = "密码请填 4 位或 6 位数字";
+    var box = el("login-err"); if (box) box.textContent = hint;
     if (hint) return;
     return req("/api/user/login", "POST", {
-      username: name, nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade
+      username: name, pass: pass, grade: S.local.grade
     }).then(function (r) {
       if (r.status !== 200) {
-        if (!silent) { var box = el("login-err"); if (box) box.textContent = r.data.message || "登录失败，请重试"; }
+        var box = el("login-err"); if (box) box.textContent = r.data.message || "登录失败，请重试";
         return;
       }
-      finishLogin(r.data.user);
+      finishLogin(r.data.user, r.data.token);
       toast((r.data.isNew ? "🎉 账号已创建：" : "👋 欢迎回来：") + label(r.data.user));
     }).catch(function () {
-      if (!silent) { var box = el("login-err"); if (box) box.textContent = "网络异常，请稍后重试"; }
+      var box = el("login-err"); if (box) box.textContent = "网络异常，请稍后重试";
     });
   }
-  function finishLogin(user) {
+  function finishLogin(user, token) {
     S.user = user;
     S.uid = user.uid;
     S.local.uid = user.uid;
     S.local.username = user.username;
+    if (token) S.local.token = token;
     S.local.nick = user.nick;
     S.local.avatar = user.avatar;
     S.local.grade = user.grade;
@@ -144,7 +149,11 @@ var NET = (function () {
     console.info("%c[英语冒险岛] 在线服务已连接", "color:#4ff0d0;font-weight:bold", user);
   }
   function logout() {
-    S.local.username = ""; S.local.uid = ""; S.user = null; saveLocal();
+    /* 身份解耦关键：退出时清掉整套 profile，避免下一个账号继承前一个账号的昵称/头像 */
+    S.local.username = ""; S.local.uid = ""; S.local.token = "";
+    S.local.nick = "小探险家" + Math.floor(100 + Math.random() * 900);
+    S.local.avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
+    S.user = null; saveLocal();
     closeStream(); S.room = null;
     showLogin("");
     toast("已退出账号，可以换一个用户名登录");
@@ -197,8 +206,17 @@ var NET = (function () {
           '<label>年级（学习、闯关、对战都限定在这个年级）</label>' +
           '<div class="grade-pick" id="pf-grades">' + gp + "</div>" +
           '<button class="btn-primary focusable" data-net="save">💾 保存并同步</button>' +
+          '<div class="pass-box">' +
+            '<div class="pb-title">🔒 账号密码' + (u.hasPass ? "（已设置）" : "（尚未设置，建议设置）") + "</div>" +
+            (u.hasPass ? '<input id="pf-oldpass" class="net-input" type="password" inputmode="numeric" maxlength="6" placeholder="当前密码">' : "") +
+            '<input id="pf-newpass" class="net-input" type="password" inputmode="numeric" maxlength="6" placeholder="' +
+              (u.hasPass ? "新密码（4/6 位数字）" : "设置密码（4/6 位数字）") + '">' +
+            '<button class="btn-ghost focusable" data-net="setpass" style="height:58px;width:100%;font-size:20px">' +
+              (u.hasPass ? "修改密码" : "设置密码") + "</button>" +
+          "</div>" +
           '<button class="btn-ghost focusable" data-net="logout" style="height:62px;width:100%;margin-top:12px;font-size:21px">🔑 切换账号 / 退出登录</button>' +
-          '<div class="fc-hint">账号由用户名唯一确定，昵称与年级可以随时改；积分、胜场与排名按账号保存在服务器。</div>' +
+          '<div class="fc-hint">账号由用户名+密码唯一确定，昵称与年级可以随时改；积分、胜场与排名按账号保存在服务器。' +
+            '改密后本机免密会失效，需要用新密码重新登录一次。</div>' +
         "</div>" +
         '<div class="stat-card">' +
           '<div class="sc-big">🌟 我的累计积分</div>' +
@@ -233,6 +251,22 @@ var NET = (function () {
         toast("✅ 已保存：" + label(S.user) + " · " + CONTENT.byId(S.local.grade).name);
       }
     });
+  }
+
+  function setPassword() {
+    var next = String((el("pf-newpass") || {}).value || "").replace(/\D/g, "");
+    var old = String((el("pf-oldpass") || {}).value || "").replace(/\D/g, "");
+    if (!/^\d{4}$|^\d{6}$/.test(next)) { toast("密码需 4 位或 6 位数字"); return; }
+    req("/api/user/setpass", "POST", { uid: S.uid, pass: next, oldPass: old }).then(function (r) {
+      if (r.status !== 200) { toast(r.data.message || "设置失败，请检查旧密码"); return; }
+      /* 改密成功：同步服务端新 token；若无 token 返回则清本地强制重新登录 */
+      if (r.data.token) S.local.token = r.data.token;
+      else S.local.token = "";
+      S.user = r.data.user;
+      saveLocal();
+      toast("✅ 密码已设置，请用新密码重新登录一次");
+      logout();
+    }).catch(function () { toast("网络异常，请稍后重试"); });
   }
 
   /* ---------------- 在线大厅 ---------------- */
@@ -311,9 +345,11 @@ var NET = (function () {
       '" data-net="rg" data-g="0">全部</button>' + CONTENT.GRADES.map(function (g) {
         return '<button class="rf focusable' + (S.rankGrade === +g.id ? " sel" : "") + '" data-net="rg" data-g="' + g.id + '">' + g.icon + " " + g.name + "</button>";
       }).join("") + "</div>";
-    var pf = '<div class="rf-group"><span>榜单</span>' +
-      '<button class="rf focusable' + (S.rankPeriod === "total" ? " sel" : "") + '" data-net="rp" data-p="total">🌟 总积分</button>' +
-      '<button class="rf focusable' + (S.rankPeriod === "week" ? " sel" : "") + '" data-net="rp" data-p="week">📅 本周</button></div>';
+    var PERIODS = [["total", "🌟 总榜"], ["month", "🗓️ 本月"], ["week", "📅 本周"], ["day", "☀️ 今日"]];
+    var pf = '<div class="rf-group"><span>榜单</span>' + PERIODS.map(function (p) {
+      return '<button class="rf focusable' + (S.rankPeriod === p[0] ? " sel" : "") +
+        '" data-net="rp" data-p="' + p[0] + '">' + p[1] + "</button>";
+    }).join("") + "</div>";
     el("rank-filters").innerHTML = gf + pf;
     el("rank-body").innerHTML = '<div class="room-empty">正在加载榜单…</div>';
     el("rank-me").textContent = "";
@@ -334,9 +370,10 @@ var NET = (function () {
           }).join("");
         }
         var me = d.me;
+        var pname = { total: "总榜", month: "本月", week: "本周", day: "今日" }[d.period] || "总榜";
         el("rank-me").innerHTML = me && me.rank
           ? "📍 我的名次：<b>第 " + me.rank + " 名</b> / 共 " + d.total + " 人 · " + esc(me.label || label(me)) +
-            " · " + me.score + " 分 · " + me.wins + " 胜（" + (S.rankPeriod === "week" ? "本周" : "总榜") + "）"
+            " · " + me.score + " 分 · " + me.wins + " 胜（" + pname + "）"
           : "📍 还没有你的成绩，去闯关或对战一局就上榜啦";
       }).catch(function () { el("rank-body").innerHTML = '<div class="net-msg">榜单加载失败，请稍后重试</div>'; });
   }
@@ -507,8 +544,9 @@ var NET = (function () {
       } else if (a === "grade") {
         document.querySelectorAll("#pf-grades .gp").forEach(function (x) { x.classList.remove("sel"); });
         t.classList.add("sel");
-      } else if (a === "save") saveProfile();
-      else if (a === "login") doLogin((el("login-username") || {}).value);
+      }       else if (a === "save") saveProfile();
+      else if (a === "setpass") setPassword();
+      else if (a === "login") doLogin((el("login-username") || {}).value, (el("login-pass") || {}).value);
       else if (a === "logout") logout();
       else if (a === "create") createRoom();
       else if (a === "join") joinRoom((el("lb-code") || {}).value);
@@ -537,9 +575,24 @@ var NET = (function () {
       uname.dataset.bound = "1";
       uname.addEventListener("keydown", function (e) {
         e.stopPropagation();
-        if (e.key === "Enter") doLogin(this.value);
+        if (e.key === "Enter") { var p = el("login-pass"); if (p) p.focus(); }
       });
     }
+    var passIn = el("login-pass");
+    if (passIn && !passIn.dataset.bound) {
+      passIn.dataset.bound = "1";
+      passIn.addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Enter") doLogin((el("login-username") || {}).value, this.value);
+      });
+    }
+    var oldP = el("pf-oldpass"), newP = el("pf-newpass");
+    [oldP, newP].forEach(function (inp) {
+      if (inp && !inp.dataset.bound) {
+        inp.dataset.bound = "1";
+        inp.addEventListener("keydown", function (e) { e.stopPropagation(); });
+      }
+    });
     var code = el("lb-code");
     if (code && !code.dataset.bound) {
       code.dataset.bound = "1";
