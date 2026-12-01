@@ -64,6 +64,7 @@ git pull --ff-only origin main
 
 # pc/ 是唯一源码；产物由脚本重建，禁止手改
 python3 pc/build-online.py
+mkdir -p deploy/app/public
 cp online/server.js deploy/app/server.js
 cp online/content.js deploy/app/content.js
 cp online/package.json deploy/app/package.json

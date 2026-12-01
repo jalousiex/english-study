@@ -53,6 +53,7 @@ jobs:
 
       - name: 打包部署产物（生成物只存在于本次构建，不入库）
         run: |
+          mkdir -p deploy/app/public
           cp online/server.js deploy/app/server.js
           cp online/content.js deploy/app/content.js
           cp online/package.json deploy/app/package.json
