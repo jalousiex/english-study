@@ -97,6 +97,6 @@ cd /workspace && node online/server.js
 
 - 权威源见 `git remote get-url origin`。token 只走环境变量（`GH_TOKEN` 或 `EQ_GH_TOKEN`），输出脱敏，不写入任何文件。
 - **需求池 Issue 编号不写死**：`gh api repos/<owner>/<repo>/issues --jq '.[] | select(.title|startswith("需求池")) | .number'`；查不到就提示用户创建。
-- 协作流程：功能分支 → PR → 发起人合并 `main`；Actions 自动验证；WorkBuddy 定时任务或「发布」动作完成托管发布。
+- 协作流程：功能分支 → PR → 发起人合并 `main`；Actions 自动验证；在发起人的主动会话里用「发布」动作完成托管发布（**不建定时任务**，只在用户主动触发时运行）。
 - 硬约束变更先问项目发起人；开放区改动交付时写明理由。
 - 归档分工：Git 存源码与规范，团队空间存成品与导航，个人空间不再使用（H12）。

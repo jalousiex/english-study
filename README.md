@@ -14,7 +14,7 @@
 ```
 english-study/
 ├── README.md                  本文件：项目总览、快速开始、目录导航
-├── AGENTS.md                  智能体开发说明书（硬约束 H1–H12 / 开放区 O1–O12）
+├── AGENTS.md                  智能体开发说明书（硬约束 H1–H13 / 开放区 O1–O12）
 ├── .gitignore
 ├── index.html                 离线 / 手机 / 电视单文件版（内联全部模块，无外链）
 ├── docs/
@@ -91,13 +91,13 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 - 发起人可在 Issue 正文按格式追加一行：`- [ ] R编号 | 需求描述 | P0/P1/P2 | 验收标准（可选）`。
 - 其他人没有正文编辑权限也没关系，直接在 Issue 评论区按同样格式留言即可。
 - 查看待处理需求：`/english-quest 刷新需求`（只列不做）；处理一条：`/english-quest 处理需求 R编号`；手动追加：`/english-quest 新需求 <描述>`。
-- 可选：在 WorkBuddy 项目里建定时任务调用同一技能的「处理需求」动作，实现无人值守扫描。任务定义不进 Git，沙箱重建后需重新创建。
+- **不建定时任务**：项目决定只在发起人的主动会话里手动触发技能，避免每次定时运行产生新的任务实例。
 
 ## 自动部署（main）
 
 - `.github/workflows/main.yml`：`push`/合并到 `main` 时自动重建产物、校验源码与产物一致、跑 JS 语法检查和后端接口冒烟，并打包 `online/` 与 `deploy/` 作为 Actions 产物。
 - 若仓库 Secret 配置了 `DEPLOY_WEBHOOK`，验证通过后会自动 POST 该钩子触发真实部署；未配置则跳过并给出提示，不会静默失败。
-- WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检。触发方式：手动 `/english-quest 发布`，或 WorkBuddy 定时任务调用。
+- WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检。触发方式：在主动会话里手动 `/english-quest 发布`（不建定时任务）。
 - 发布状态记录在 `.github/last-deployed-sha`，发布链接记录在 `.github/last-deploy-link.txt`（均已 gitignore，是线上地址的唯一存放处）。
 
 ---
@@ -106,7 +106,7 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 
 `content.js` 为前后端共用内容库：小学 **1–6 年级**，每年级 12 个单词、8 道语法题、知识点与 6 个情景句；**学习与对战严格限制在所选年级内**。
 
-根目录 `AGENTS.md` 是给后续 AI 智能体的开发说明书：`H1–H12` 是用户明确拍板或纠正过的硬约束（不得推翻，要改先确认），`O1–O12` 是开放区（可自主决定，但需在交付说明写明取舍与理由）。**改动需求、部署形态、产物形态前请先读它。**
+根目录 `AGENTS.md` 是给后续 AI 智能体的开发说明书：`H1–H13` 是用户明确拍板或纠正过的硬约束（不得推翻，要改先确认），`O1–O12` 是开放区（可自主决定，但需在交付说明写明取舍与理由）。**改动需求、部署形态、产物形态前请先读它。**
 
 ---
 
@@ -118,7 +118,7 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 |---|---|---|---|
 | **Git · 本仓库**（权威源） | 代码与规范文档 | 全部源码、构建脚本、`AGENTS.md`、`README.md`、`docs/` 全部规范文档 | 大体积二进制成品、验收截图 |
 | **团队空间「李家」/「英语冒险岛」** | 家人可看的成品与入口 | 导航链接（本仓库 / 线上站点）、部署包 zip、验收截图 | 源码、`AGENTS.md`、说明书、协作约定、验收记录正文（都在 Git） |
-| **WorkBuddy 项目「英语冒险岛」** | 协作上下文 | 项目指令、连接器、Skill、定时任务、成员 | 任何文件副本 |
+| **WorkBuddy 项目「英语冒险岛」** | 协作上下文 | 项目指令、连接器、Skill、成员 | 任何文件副本 |
 
 - 规范文档（说明书 / 协作约定 / 验收记录 / 运维说明）**只在 Git 改并 push**；团队空间用链接指向这里。
 - 交付包、截图这类**不可从 Git 派生的成品**放团队空间，供家人直接下载。

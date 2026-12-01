@@ -83,4 +83,4 @@ jobs:
         if: env.DEPLOY_WEBHOOK == ''
         run: |
           echo "::warning::未配置 DEPLOY_WEBHOOK，外部部署钩子跳过（不影响验证）。"
-          echo "WorkBuddy 托管发布需在沙箱内运行 scripts/deploy-workbuddy.sh（手动 /english-quest 发布 或定时任务）；本 runner 无发布通道。"
+          echo "WorkBuddy 托管发布需在沙箱内运行 scripts/deploy-workbuddy.sh（在主动会话里手动 /english-quest 发布）；本 runner 无发布通道。"
