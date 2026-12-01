@@ -3,7 +3,7 @@
 面向小学阶段的英语学习游戏：先按年级「学单词 / 语法 / 句子」，再进入闯关冒险；用艾宾浩斯记忆安排复习与错题重出；在线版本支持昵称、积分排行与同年级实时对战。
 
 - **终端**：极光盒子 5Pro（Android TV / 遥控器 D-pad）、Win11 PC 浏览器（可断点调试）、手机横屏、在线多人
-- **线上站点**：随每次发布变化，不在此固化；部署后由 `scripts/deploy-workbuddy.sh` 写入 `.github/last-deploy-link.txt`（gitignore），或用技能动作 `/english-quest 状态` 查询。
+- **线上站点**：随每次发布变化，不写进任何文档或指令；发布时新地址在会话中直接打印，状态文件 `.github/last-deploy-link.txt`（gitignore，只留最新）与 `/english-quest 状态` 供复查。
   - App 内置浏览器打开后无法复制地址？线上站顶栏有 **🔗 按钮**：弹出系统分享面板，可选「在浏览器中打开」或复制链接。
 - **代码仓库**：<https://github.com/jalousiex/english-study>
   复制用：`https://github.com/jalousiex/english-study`
@@ -16,7 +16,7 @@
 ```
 english-study/
 ├── README.md                  本文件：项目总览、快速开始、目录导航
-├── AGENTS.md                  智能体开发说明书（硬约束 H1–H13 / 开放区 O1–O12）
+├── AGENTS.md                  智能体开发说明书（硬约束 H1–H16 / 开放区 O1–O12）
 ├── .gitignore
 ├── content/                   题库数据层（题库编辑者唯一写入点）
 │   ├── grade-1.json … grade-6.json   每年级一份数据
@@ -101,13 +101,15 @@ python3 pc/build-online.py         # 生成 online/public/index.html（自包含
 - 其他人没有正文编辑权限也没关系，直接在 Issue 评论区按同样格式留言即可。
 - 查看待处理需求：`/english-quest 刷新需求`（只列不做）；处理一条：`/english-quest 处理需求 R编号`；手动追加：`/english-quest 新需求 <描述>`。
 - **不建定时任务**：项目决定只在发起人的主动会话里手动触发技能，避免每次定时运行产生新的任务实例。
+- **PR 不逐次提交都提**（H14）：紧相关的日常改动合并成一个 PR，独立功能/需求单独一个；`main` 由发起人合并。
+- **能力只引用不创建**（H15）：需要技能 / 专家 / 连接器时由智能体明确列出、发起人添加引用，智能体不自建。
 
 ## 自动部署（发布闸门）
 
 - `.github/workflows/main.yml`：`main` 合并与 PR 都会跑 **题库契约校验 → 从源码重建产物 → JS 语法检查 → 后端接口冒烟**，并打包 `online/` 与 `deploy/` 作为 Actions 产物；产物不入库，以构建结果为准（不再做产物 diff 一致性检查）。
 - **发布闸门**：外部部署钩子只在推送 `v*` tag 或手动 `workflow_dispatch` 时触发——合并 `main` 只做验证，避免并行开发中半成品上线；回滚 = 重新部署上一个 tag。
 - WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检（幂等）。触发方式：在主动会话里手动 `/english-quest 发布`（不建定时任务）；建议发布前先给 `main` 打 `v*` tag。
-- 发布状态记录在 `.github/last-deployed-sha`，发布链接记录在 `.github/last-deploy-link.txt`（均已 gitignore，是线上地址的唯一存放处）。
+- 发布状态记录在 `.github/last-deployed-sha`，最新发布链接记录在 `.github/last-deploy-link.txt`（均已 gitignore、只留最新）；新地址在发布会话中打印，不写进任何文档或指令。
 
 ---
 
@@ -115,7 +117,7 @@ python3 pc/build-online.py         # 生成 online/public/index.html（自包含
 
 题库数据在 `content/grade-1..6.json`（前后端共用，由 `scripts/build-content.py` 编译为 `pc/content.js`，带 `contentVersion` 内容哈希；`/api/health` 会返回该版本，前后端不一致时前端提示刷新）：小学 **1–6 年级**，每年级 12 个单词、8 道语法题、知识点与 6 个情景句；**学习与对战严格限制在所选年级内**。加题库/改词条只改 JSON 并跑校验编译，契约见 `content/schema.json`，指引见 `content/README.md`。出题与计分公式在 `pc/core/quiz.js`（纯逻辑层，改计分规则只动这一个文件）。
 
-根目录 `AGENTS.md` 是给后续 AI 智能体的开发说明书：`H1–H13` 是用户明确拍板或纠正过的硬约束（不得推翻，要改先确认），`O1–O12` 是开放区（可自主决定，但需在交付说明写明取舍与理由）。**改动需求、部署形态、产物形态前请先读它。**
+根目录 `AGENTS.md` 是给后续 AI 智能体的开发说明书：`H1–H16` 是用户明确拍板或纠正过的硬约束（不得推翻，要改先确认），`O1–O12` 是开放区（可自主决定，但需在交付说明写明取舍与理由）。**改动需求、部署形态、产物形态、PR 拆分粒度、能力引用前请先读它。**
 
 ---
 

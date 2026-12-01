@@ -63,7 +63,8 @@ level: project
 ### `发布` 执行步骤
 
 1. 运行 `bash scripts/deploy-workbuddy.sh`（比较 `origin/main` 与上次部署 sha → 无新提交直接退出；有则 pull、重建、同步 `deploy/app/`、发布、校验线上、写回状态文件）。
-2. 报告脚本输出的 shareLink；失败时如实报告失败阶段，不要盲目重试。
+2. **把脚本输出的 shareLink 直接在会话中打印给用户**（这是新地址的唯一交付方式）。失败时如实报告失败阶段，不要盲目重试。
+3. 不把链接写进 `AGENTS.md`、`README.md`、`docs/`、技能或资料库 MD；状态文件 `.github/last-deploy-link.txt` 由脚本覆盖为最新一条即可。
 
 ## 构建（改完 pc/ 必做）
 
@@ -99,5 +100,7 @@ cd /workspace && node online/server.js
 - 权威源见 `git remote get-url origin`。token 只走环境变量（`GH_TOKEN` 或 `EQ_GH_TOKEN`），输出脱敏，不写入任何文件。
 - **需求池 Issue 编号不写死**：`gh api repos/<owner>/<repo>/issues --jq '.[] | select(.title|startswith("需求池")) | .number'`；查不到就提示用户创建。
 - 协作流程：功能分支 → PR → 发起人合并 `main`；Actions 自动验证；在发起人的主动会话里用「发布」动作完成托管发布（**不建定时任务**，只在用户主动触发时运行）。
+- **PR 粒度（H14）**：不逐次提交都提 PR。紧相关的日常文档/配置改动合并成一个 PR；独立功能、独立需求才单独拆 PR。一条需求对应一个 PR，`处理需求` 仍按此执行。
 - 硬约束变更先问项目发起人；开放区改动交付时写明理由。
-- 归档分工：Git 存源码与规范，团队空间存成品与导航，个人空间不再使用（H12）。
+- 归档分工：Git 存源码、智能体指令与规范（H16），团队空间存成品与导航，个人空间不再使用（H12）；资料库只放需求说明书 / 架构设计思路 / 全局会话指令这类描述性内容。
+- **能力只引用不创建（H15）**：会话中若需要技能 / 专家 / 连接器，只明确列出名称与用途并请求发起人添加引用；智能体不得自行创建或声称已挂载。当前项目用到：`english-quest`（技能）、`requirement-handler`（专家）；GitHub 走环境变量 PAT，无平台连接器。

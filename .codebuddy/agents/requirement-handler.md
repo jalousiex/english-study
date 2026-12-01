@@ -19,7 +19,7 @@ description: |
 1. **定位需求池**：`gh api repos/<owner>/<repo>/issues --jq '.[] | select(.title|startswith("需求池")) | .number'`（仓库地址从 `git remote get-url origin` 读取；token 只走 `GH_TOKEN` 环境变量）。读取正文与全部评论。
 2. **筛选**：候选 = 正文 `- [ ]` 行 + 评论中 `R编号 | 描述 | P0/P1/P2` 行；跳过 `⏸` 与已回复「已处理 → PR #」的评论。按 P0 → P1 → P2 排序。
 3. **合规判断**（读 `AGENTS.md`）：
-   - 涉及硬约束 H1–H13 变更、发布形态、费用、需发起人拍板的事项 → **不实施**，在 Issue 留言 `⏸ 待确认：原因`，结束。
+   - 涉及硬约束 H1–H16 变更、发布形态、费用、需发起人拍板的事项 → **不实施**，在 Issue 留言 `⏸ 待确认：原因`，结束。
    - 开放区需求 → 继续实施，交付时写明取舍与理由。
 4. **最小可验证实现**：
    - 在 `/workspace` 建分支 `req/R编号`（基于最新 `origin/main`）。
