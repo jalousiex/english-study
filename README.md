@@ -3,8 +3,10 @@
 面向小学阶段的英语学习游戏：先按年级「学单词 / 语法 / 句子」，再进入闯关冒险；用艾宾浩斯记忆安排复习与错题重出；在线版本支持昵称、积分排行与同年级实时对战。
 
 - **终端**：极光盒子 5Pro（Android TV / 遥控器 D-pad）、Win11 PC 浏览器（可断点调试）、手机横屏、在线多人
-- **线上站点**：<https://a69da309d91c04f53.app.workbuddy.host/?sharecode=SOGRIEZKNY>
+- **线上站点**：随每次发布变化，不在此固化；部署后由 `scripts/deploy-workbuddy.sh` 写入 `.github/last-deploy-link.txt`（gitignore），或用技能动作 `/english-quest 状态` 查询。
+  - App 内置浏览器打开后无法复制地址？线上站顶栏有 **🔗 按钮**：弹出系统分享面板，可选「在浏览器中打开」或复制链接。
 - **代码仓库**：<https://github.com/jalousiex/english-study>
+  复制用：`https://github.com/jalousiex/english-study`
 - **技术栈**：原生 JavaScript + 零 npm 依赖的 Node 单端口服务 + SSE 实时推送 + PWA + Android WebView 壳
 
 ---
@@ -14,7 +16,7 @@
 ```
 english-study/
 ├── README.md                  本文件：项目总览、快速开始、目录导航
-├── AGENTS.md                  智能体开发说明书（硬约束 H1–H12 / 开放区 O1–O12）
+├── AGENTS.md                  智能体开发说明书（硬约束 H1–H13 / 开放区 O1–O12）
 ├── .gitignore
 ├── index.html                 离线 / 手机 / 电视单文件版（内联全部模块，无外链）
 ├── docs/
@@ -85,20 +87,20 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 
 ---
 
-## 需求池与定时处理
+## 需求池
 
-- 需求 / 问题统一记录在 [GitHub Issue #3「需求池（定时扫描处理）」](https://github.com/jalousiex/english-study/issues/3)，不在团队空间或项目网盘另存副本。
+- 需求 / 问题统一记录在仓库里标题以「需求池」开头的 Issue（用 `gh api` 按标题查，文档里不写死编号），不在团队空间或项目网盘另存副本。
 - 发起人可在 Issue 正文按格式追加一行：`- [ ] R编号 | 需求描述 | P0/P1/P2 | 验收标准（可选）`。
-- 其他人没有正文编辑权限也没关系，直接在 Issue 评论区按同样格式留言即可；自动化会同时扫描正文和所有人的评论，处理后原评论下会收到「已处理 → PR #编号」回复。
-- WorkBuddy 项目中的自动化任务「英语冒险岛 需求池扫描处理」每小时扫描一次，按优先级处理一条未勾选需求：完成后开 PR 到 `main` 并回写 Issue；涉及硬约束或需拍板的事项会改为 `⏸ 待确认` 并留言。
-- 另一个自动化任务「英语冒险岛 main 自动部署」每小时检查 `main`：有新提交时拉取、重建、发布到 WorkBuddy 托管并线上自检。
+- 其他人没有正文编辑权限也没关系，直接在 Issue 评论区按同样格式留言即可。
+- 查看待处理需求：`/english-quest 刷新需求`（只列不做）；处理一条：`/english-quest 处理需求 R编号`；手动追加：`/english-quest 新需求 <描述>`。
+- **不建定时任务**：项目决定只在发起人的主动会话里手动触发技能，避免每次定时运行产生新的任务实例。
 
 ## 自动部署（main）
 
 - `.github/workflows/main.yml`：`push`/合并到 `main` 时自动重建产物、校验源码与产物一致、跑 JS 语法检查和后端接口冒烟，并打包 `online/` 与 `deploy/` 作为 Actions 产物。
 - 若仓库 Secret 配置了 `DEPLOY_WEBHOOK`，验证通过后会自动 POST 该钩子触发真实部署；未配置则跳过并给出提示，不会静默失败。
-- WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`，由 WorkBuddy 项目里的每小时自动化任务调用：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检，避免无意义重发。
-- 发布状态记录在 `.github/last-deployed-sha`（已 gitignore）；发布链接记录在 `.github/last-deploy-link.txt`（已 gitignore）。
+- WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检。触发方式：在主动会话里手动 `/english-quest 发布`（不建定时任务）。
+- 发布状态记录在 `.github/last-deployed-sha`，发布链接记录在 `.github/last-deploy-link.txt`（均已 gitignore，是线上地址的唯一存放处）。
 
 ---
 
@@ -106,7 +108,7 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 
 `content.js` 为前后端共用内容库：小学 **1–6 年级**，每年级 12 个单词、8 道语法题、知识点与 6 个情景句；**学习与对战严格限制在所选年级内**。
 
-根目录 `AGENTS.md` 是给后续 AI 智能体的开发说明书：`H1–H12` 是用户明确拍板或纠正过的硬约束（不得推翻，要改先确认），`O1–O12` 是开放区（可自主决定，但需在交付说明写明取舍与理由）。**改动需求、部署形态、产物形态前请先读它。**
+根目录 `AGENTS.md` 是给后续 AI 智能体的开发说明书：`H1–H13` 是用户明确拍板或纠正过的硬约束（不得推翻，要改先确认），`O1–O12` 是开放区（可自主决定，但需在交付说明写明取舍与理由）。**改动需求、部署形态、产物形态前请先读它。**
 
 ---
 
@@ -118,7 +120,7 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 |---|---|---|---|
 | **Git · 本仓库**（权威源） | 代码与规范文档 | 全部源码、构建脚本、`AGENTS.md`、`README.md`、`docs/` 全部规范文档 | 大体积二进制成品、验收截图 |
 | **团队空间「李家」/「英语冒险岛」** | 家人可看的成品与入口 | 导航链接（本仓库 / 线上站点）、部署包 zip、验收截图 | 源码、`AGENTS.md`、说明书、协作约定、验收记录正文（都在 Git） |
-| **WorkBuddy 项目「英语冒险岛」** | 协作上下文 | 项目指令、连接器、Skill、定时任务、成员 | 任何文件副本 |
+| **WorkBuddy 项目「英语冒险岛」** | 协作上下文 | 项目指令、连接器、Skill、成员 | 任何文件副本 |
 
 - 规范文档（说明书 / 协作约定 / 验收记录 / 运维说明）**只在 Git 改并 push**；团队空间用链接指向这里。
 - 交付包、截图这类**不可从 Git 派生的成品**放团队空间，供家人直接下载。
@@ -126,12 +128,9 @@ python3 pc/build-online.py   # 生成 online/public/index.html（自包含 + PWA
 
 ---
 
-## 验证基线
+## 验证
 
-后端集成 48/48、PC 调试版 44/44、离线单文件版 15/15、在线版 16/16、线上 SSE 实时推送 6/6；部署包冒烟测试（health、静态资源、注册、建房间、SSE 快照、分年级排行榜）全通。详见 `docs/发布与验收记录.md`。
-
----
-
+每次合并到 `main` 由 GitHub Actions 自动重建并冒烟；历史验收数据见 `docs/发布与验收记录.md`，以最新一次记录为准。
 ## 数据与提交注意
 
 - `data/db.json`、日志、`.env`、token、构建产物 `*.zip` / `*.apk` 均**不要**提交（见 `.gitignore`）。

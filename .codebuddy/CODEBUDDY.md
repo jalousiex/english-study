@@ -1,7 +1,7 @@
 # 英语冒险岛 · 项目级记忆（随 Git 同步）
 
 > 本文件是「薄指令」：只放红线和指针，**唯一权威说明书是仓库根目录 `AGENTS.md`**。
-> 开工前先读 `AGENTS.md`；不要把它的 12 条硬约束复制到这里，避免多处同步（H12）。
+> 开工前先读 `AGENTS.md`；不要把它的硬约束复制到这里，避免多处同步（H12）。
 
 ## 红线（不可推翻，变更先问项目发起人）
 
@@ -9,13 +9,16 @@
 - 内容按小学 1–6 年级隔离，含单词 + 语法 + 句子；先学后玩。
 - 后端不编译成 exe，用主流、可运维、低占用的标准组件。
 - 归档单一权威源：Git = 源码 + 规范；团队空间 = 成品 + 导航；个人空间不用。
+- 指令文件不写易变实例（托管链接、commit 号、PR 号、测试计数）；要查当前值用技能动作。
+- 不创建 WorkBuddy 定时自动化任务（H13）：部署与需求扫描只在发起人主动会话里手动触发技能。
 
 ## 常用入口
 
 - 仓库：`https://github.com/jalousiex/english-study`（main）
-- 线上：`https://a69da309d91c04f53.app.workbuddy.host/?sharecode=SOGRIEZKNY`
-- 构建 / 发布 / 验收的具体命令：见 `.codebuddy/skills/english-quest/SKILL.md`
+- 线上地址 / 部署版本 / 需求池状态：技能动作 `/english-quest 状态`
+- 构建 / 发布 / 需求处理：技能 `english-quest`（`.codebuddy/skills/english-quest/SKILL.md`）
 - 工程约定：见 `.codebuddy/rules/工程约定.md`
+- 协作分工：见 `docs/多人协作约定与目录说明.md`
 
 ## 权限边界
 
