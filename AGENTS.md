@@ -137,13 +137,13 @@
 | `/workspace/EnglishQuest-oldpc-deploy.zip` | 上述部署包的 85 KB 压缩包 |
 | `/workspace/AGENTS.md` | 本说明书；同时是 Git 仓库根目录，随代码版本化 |
 | `/workspace/README.md`、`docs/` | 快速开始、载体分工与同步规则、协作约定、验收记录、运维说明 |
-| 线上 | `https://a69da309d91c04f53.app.workbuddy.host/?sharecode=SOGRIEZKNY` |
-| **Git 仓库（唯一权威源）** | `https://github.com/jalousiex/english-study`；`/workspace` 为 `main` 分支工作副本，PR #1（无密码用户名账号 + 全屏按钮）已合并 |
-| **团队空间（交付/导航）** | 「李家」→「英语冒险岛」：`https://www.workbuddy.cn/space/d/xKmUJYznlT7LC8OpikTvsM` |
+| 线上 | 托管链接随发布变化，**不写进指令**；用技能动作 `/english-quest 状态` 查询，或读 `.github/last-deploy-link.txt`（gitignore） |
+| **Git 仓库（唯一权威源）** | `https://github.com/jalousiex/english-study`；`/workspace` 为 `main` 分支工作副本，功能走功能分支 + PR，`main` 由发起人合并 |
+| **团队空间（交付/导航）** | 「李家」→「英语冒险岛」节点，只放成品与导航链接 |
 | **WorkBuddy 项目（协作上下文）** | 用户新建的「英语冒险岛」项目，只放指令/资料/连接器，不放文件副本 |
 | 个人空间 | 「项目资料库」文件夹已由用户删除，不再使用 |
 
-**验证记录**：后端集成 48/48、PC 调试版 44/44、离线单文件版 15/15、在线版 16/16、线上 SSE 实时推送 6/6；部署包冒烟测试（health、静态资源、注册、建房间、SSE 快照、分年级排行榜）全通。截图验收覆盖电视首页、语法/句子题、学堂三板块、磨砂反馈、手机横屏与旋转前后、在线大厅/排行/资料/对战/结算、PC 调试面板。
+**验证基线**：以 GitHub Actions（合并到 `main` 自动跑）与 `docs/发布与验收记录.md` 的最新记录为准，不在指令里固化具体测试数。
 
 ---
 
@@ -154,7 +154,6 @@
 3. ~~是否补完整项目归档包~~ → 已由 Git 仓库（全量源码与规范文档）承接，不再单独打归档包。
 4. 电视 APK 真机移植与遥控器语音识别实测（H1 中排在后续）。
 5. 托管网站长期使用后的数据备份与账号清理策略。
-6. ~~GitHub 推送~~ → 已完成：classic PAT（`repo` scope）推送 `main`，远端文件核对齐全；`main` 推送触发构建验证，WorkBuddy 托管由定时自动化在 `main` 更新后发布。
 
 ---
 
