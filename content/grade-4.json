@@ -1,0 +1,261 @@
+{
+  "id": 4,
+  "name": "四年级",
+  "en": "GRADE 4",
+  "icon": "🌤️",
+  "tint": "#a9b4ff",
+  "level": 1,
+  "topic": "天气身体 · 现在进行时",
+  "goals": [
+    "描述天气与身体",
+    "掌握 be + 动词 ing",
+    "会用 some / any 与 because"
+  ],
+  "scenes": [
+    "house",
+    "body",
+    "weather",
+    "temp"
+  ],
+  "words": [
+    [
+      "window",
+      "窗户",
+      "🪟",
+      "/ˈwɪn.dəʊ/",
+      "Open the window."
+    ],
+    [
+      "hand",
+      "手",
+      "✋",
+      "/hænd/",
+      "Wash your hands."
+    ],
+    [
+      "eye",
+      "眼睛",
+      "👁️",
+      "/aɪ/",
+      "She has big eyes."
+    ],
+    [
+      "ear",
+      "耳朵",
+      "👂",
+      "/ɪər/",
+      "Rabbits have long ears."
+    ],
+    [
+      "mouth",
+      "嘴",
+      "👄",
+      "/maʊθ/",
+      "Open your mouth."
+    ],
+    [
+      "foot",
+      "脚",
+      "🦶",
+      "/fʊt/",
+      "My foot hurts."
+    ],
+    [
+      "rain",
+      "雨",
+      "🌧️",
+      "/reɪn/",
+      "The rain is heavy today."
+    ],
+    [
+      "snow",
+      "雪",
+      "❄️",
+      "/snəʊ/",
+      "Children love the snow."
+    ],
+    [
+      "wind",
+      "风",
+      "🌬️",
+      "/wɪnd/",
+      "The wind is cold."
+    ],
+    [
+      "cloud",
+      "云",
+      "☁️",
+      "/klaʊd/",
+      "A white cloud is in the sky."
+    ],
+    [
+      "hot",
+      "热的",
+      "🥵",
+      "/hɒt/",
+      "It is hot in summer."
+    ],
+    [
+      "cold",
+      "冷的",
+      "🥶",
+      "/kəʊld/",
+      "It is cold in winter."
+    ]
+  ],
+  "notes": [
+    {
+      "title": "现在进行时",
+      "body": "表示「正在做」：be (am/is/are) + 动词-ing。",
+      "eg": [
+        "I am reading a book.",
+        "It is raining now."
+      ]
+    },
+    {
+      "title": "some 与 any",
+      "body": "肯定句常用 some，疑问句和否定句常用 any。",
+      "eg": [
+        "There are some clouds.",
+        "Are there any clouds?"
+      ]
+    },
+    {
+      "title": "用 because 说原因",
+      "body": "because 后面接原因，回答 Why 的提问。",
+      "eg": [
+        "I am happy because it is sunny."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "q": "Look! It ___ now.",
+      "options": [
+        "is raining",
+        "rains",
+        "rain",
+        "rained"
+      ],
+      "a": 0,
+      "zh": "看！现在正在下雨。",
+      "tip": "now / Look! 提示用现在进行时。"
+    },
+    {
+      "q": "There ___ some clouds in the sky.",
+      "options": [
+        "are",
+        "is",
+        "am",
+        "be"
+      ],
+      "a": 0,
+      "zh": "天空中有一些云。",
+      "tip": "clouds 是复数，用 There are。"
+    },
+    {
+      "q": "Are there ___ apples?",
+      "options": [
+        "any",
+        "some",
+        "a",
+        "much"
+      ],
+      "a": 0,
+      "zh": "有苹果吗？",
+      "tip": "疑问句里用 any。"
+    },
+    {
+      "q": "I ___ go to school at seven.",
+      "options": [
+        "often",
+        "am",
+        "is",
+        "yesterday"
+      ],
+      "a": 0,
+      "zh": "我经常七点去上学。",
+      "tip": "often 是频度副词，放在动词前。"
+    },
+    {
+      "q": "It ___ cold yesterday.",
+      "options": [
+        "was",
+        "is",
+        "are",
+        "will be"
+      ],
+      "a": 0,
+      "zh": "昨天很冷。",
+      "tip": "yesterday 用过去式 was。"
+    },
+    {
+      "q": "A train is ___ than a bike.",
+      "options": [
+        "faster",
+        "fast",
+        "fastest",
+        "slow"
+      ],
+      "a": 0,
+      "zh": "火车比自行车快。",
+      "tip": "两者比较用比较级 + than。"
+    },
+    {
+      "q": "I am happy ___ it is sunny.",
+      "options": [
+        "because",
+        "but",
+        "so",
+        "and"
+      ],
+      "a": 0,
+      "zh": "我很开心，因为天气晴朗。",
+      "tip": "说原因用 because。"
+    },
+    {
+      "q": "___ your hands before lunch.",
+      "options": [
+        "Wash",
+        "Washes",
+        "Washing",
+        "Washed"
+      ],
+      "a": 0,
+      "zh": "饭前洗手。",
+      "tip": "祈使句用动词原形。"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "It is raining today.",
+      "zh": "今天在下雨。",
+      "tip": "说天气"
+    },
+    {
+      "en": "I am reading a book.",
+      "zh": "我正在读书。",
+      "tip": "正在做的事"
+    },
+    {
+      "en": "There are some clouds in the sky.",
+      "zh": "天空中有一些云。",
+      "tip": "描述某地有某物"
+    },
+    {
+      "en": "Wash your hands before lunch.",
+      "zh": "午饭前洗洗手。",
+      "tip": "生活提醒"
+    },
+    {
+      "en": "I am happy because it is sunny.",
+      "zh": "我很开心，因为天晴了。",
+      "tip": "说明原因"
+    },
+    {
+      "en": "Open the window, please.",
+      "zh": "请把窗户打开。",
+      "tip": "礼貌请求"
+    }
+  ]
+}

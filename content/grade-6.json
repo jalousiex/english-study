@@ -1,0 +1,260 @@
+{
+  "id": 6,
+  "name": "六年级",
+  "en": "GRADE 6",
+  "icon": "🎓",
+  "tint": "#c39bff",
+  "level": 2,
+  "topic": "旅行与比较 · 时态综合",
+  "goals": [
+    "描述地点与交通",
+    "掌握一般将来时与最高级",
+    "能读简单复合句"
+  ],
+  "scenes": [
+    "size",
+    "travel",
+    "places"
+  ],
+  "words": [
+    [
+      "big",
+      "大的",
+      "🐘",
+      "/bɪɡ/",
+      "An elephant is big."
+    ],
+    [
+      "small",
+      "小的",
+      "🐭",
+      "/smɔːl/",
+      "A mouse is small."
+    ],
+    [
+      "fast",
+      "快的",
+      "⚡",
+      "/fɑːst/",
+      "The train is fast."
+    ],
+    [
+      "slow",
+      "慢的",
+      "🐢",
+      "/sləʊ/",
+      "A turtle is slow."
+    ],
+    [
+      "train",
+      "火车",
+      "🚆",
+      "/treɪn/",
+      "The train is coming."
+    ],
+    [
+      "plane",
+      "飞机",
+      "✈️",
+      "/pleɪn/",
+      "The plane flies high."
+    ],
+    [
+      "ship",
+      "轮船",
+      "🚢",
+      "/ʃɪp/",
+      "A big ship is on the sea."
+    ],
+    [
+      "bike",
+      "自行车",
+      "🚲",
+      "/baɪk/",
+      "I ride a bike to school."
+    ],
+    [
+      "beach",
+      "沙滩",
+      "🏖️",
+      "/biːtʃ/",
+      "We play on the beach."
+    ],
+    [
+      "mountain",
+      "山",
+      "⛰️",
+      "/ˈmaʊn.tɪn/",
+      "The mountain is very high."
+    ],
+    [
+      "forest",
+      "森林",
+      "🌲",
+      "/ˈfɒr.ɪst/",
+      "Many trees are in the forest."
+    ],
+    [
+      "city",
+      "城市",
+      "🏙️",
+      "/ˈsɪt.i/",
+      "Shanghai is a big city."
+    ]
+  ],
+  "notes": [
+    {
+      "title": "一般将来时 will",
+      "body": "说将来会发生的事用 will + 动词原形，常搭配 tomorrow / next week。",
+      "eg": [
+        "I will visit the city next week.",
+        "It will rain tomorrow."
+      ]
+    },
+    {
+      "title": "最高级",
+      "body": "三者以上比较用 the + 形容词-est（长词用 the most ...）。",
+      "eg": [
+        "This is the biggest mountain.",
+        "She is the most careful student."
+      ]
+    },
+    {
+      "title": "if 条件句",
+      "body": "「如果……就……」：if 引导的条件用一般现在时，主句用 will。",
+      "eg": [
+        "If it rains, we will stay at home."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "q": "I ___ visit the city next week.",
+      "options": [
+        "will",
+        "was",
+        "am",
+        "did"
+      ],
+      "a": 0,
+      "zh": "下周我要去参观那座城市。",
+      "tip": "next week 用 will + 动词原形。"
+    },
+    {
+      "q": "This is the ___ mountain here.",
+      "options": [
+        "biggest",
+        "bigger",
+        "big",
+        "most big"
+      ],
+      "a": 0,
+      "zh": "这是这里最大的山。",
+      "tip": "the + 最高级 -est。"
+    },
+    {
+      "q": "If it ___, we will stay at home.",
+      "options": [
+        "rains",
+        "will rain",
+        "rained",
+        "raining"
+      ],
+      "a": 0,
+      "zh": "如果下雨，我们就待在家里。",
+      "tip": "if 从句用一般现在时。"
+    },
+    {
+      "q": "Have you ever ___ to a forest?",
+      "options": [
+        "been",
+        "be",
+        "being",
+        "went"
+      ],
+      "a": 0,
+      "zh": "你去过森林吗？",
+      "tip": "have been to 表示「去过」。"
+    },
+    {
+      "q": "The plane is ___ than the ship.",
+      "options": [
+        "faster",
+        "fast",
+        "fastest",
+        "slow"
+      ],
+      "a": 0,
+      "zh": "飞机比轮船快。",
+      "tip": "than 前用比较级。"
+    },
+    {
+      "q": "Could you tell me where the station ___ ?",
+      "options": [
+        "is",
+        "are",
+        "does",
+        "do"
+      ],
+      "a": 0,
+      "zh": "你能告诉我车站在哪里吗？",
+      "tip": "宾语从句用陈述语序。"
+    },
+    {
+      "q": "The room ___ cleaned every day.",
+      "options": [
+        "is",
+        "are",
+        "was cleaning",
+        "has"
+      ],
+      "a": 0,
+      "zh": "房间每天都被打扫。",
+      "tip": "被动语态 be + 过去分词。"
+    },
+    {
+      "q": "___ did you go last summer? — To the beach.",
+      "options": [
+        "Where",
+        "What",
+        "Who",
+        "How"
+      ],
+      "a": 0,
+      "zh": "去年夏天你去哪儿了？",
+      "tip": "问地点用 Where。"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "I will visit the city next week.",
+      "zh": "下周我要去参观那座城市。",
+      "tip": "说将来计划"
+    },
+    {
+      "en": "This is the biggest mountain.",
+      "zh": "这是最大的一座山。",
+      "tip": "最高级"
+    },
+    {
+      "en": "If it rains, we will stay at home.",
+      "zh": "如果下雨，我们就待在家里。",
+      "tip": "条件句"
+    },
+    {
+      "en": "Have you ever been to a forest?",
+      "zh": "你去过森林吗？",
+      "tip": "询问经历"
+    },
+    {
+      "en": "The train is faster than the bike.",
+      "zh": "火车比自行车快。",
+      "tip": "两者比较"
+    },
+    {
+      "en": "Could you tell me where the station is?",
+      "zh": "你能告诉我车站在哪里吗？",
+      "tip": "礼貌问路"
+    }
+  ]
+}

@@ -56,6 +56,12 @@ var NET = (function () {
       S.ready = true;
       document.body.classList.add("online");
       bindNetClicks();
+      /* 内容版本比对：服务端题库与本地页面不一致时提示刷新（缓存了旧单文件的场景） */
+      var localCv = (typeof CONTENT !== "undefined" && CONTENT.contentVersion) || "";
+      var remoteCv = r.data.contentVersion || "";
+      if (localCv && remoteCv && localCv !== remoteCv && typeof toast === "function") {
+        toast("🔄 题库已更新（" + localCv + " → " + remoteCv + "），建议刷新页面获取新内容");
+      }
       if (S.local.username) return doLogin(S.local.username, true);
       if (S.uid) {
         /* 旧版设备：保留原积分，服务端自动分配一个用户名 */

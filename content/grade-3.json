@@ -1,0 +1,261 @@
+{
+  "id": 3,
+  "name": "三年级",
+  "en": "GRADE 3",
+  "icon": "🌿",
+  "tint": "#ffcf8b",
+  "level": 1,
+  "topic": "家庭与学校 · 一般现在时",
+  "goals": [
+    "介绍家人和职业",
+    "掌握第三人称单数",
+    "会用 Where / Who / What 提问"
+  ],
+  "scenes": [
+    "family",
+    "jobs",
+    "house"
+  ],
+  "words": [
+    [
+      "mother",
+      "妈妈",
+      "👩",
+      "/ˈmʌð.ər/",
+      "My mother is cooking."
+    ],
+    [
+      "father",
+      "爸爸",
+      "👨",
+      "/ˈfɑː.ðər/",
+      "My father reads a book."
+    ],
+    [
+      "sister",
+      "姐妹",
+      "👧",
+      "/ˈsɪs.tər/",
+      "My sister is happy."
+    ],
+    [
+      "brother",
+      "兄弟",
+      "👦",
+      "/ˈbrʌð.ər/",
+      "My brother is tall."
+    ],
+    [
+      "friend",
+      "朋友",
+      "🤝",
+      "/frend/",
+      "He is my best friend."
+    ],
+    [
+      "teacher",
+      "老师",
+      "👩‍🏫",
+      "/ˈtiː.tʃər/",
+      "Our teacher is kind."
+    ],
+    [
+      "doctor",
+      "医生",
+      "👨‍⚕️",
+      "/ˈdɒk.tər/",
+      "The doctor helps people."
+    ],
+    [
+      "school",
+      "学校",
+      "🏫",
+      "/skuːl/",
+      "We go to school by bus."
+    ],
+    [
+      "home",
+      "家",
+      "🏠",
+      "/həʊm/",
+      "I go home at five."
+    ],
+    [
+      "bed",
+      "床",
+      "🛏️",
+      "/bed/",
+      "The cat is on the bed."
+    ],
+    [
+      "chair",
+      "椅子",
+      "🪑",
+      "/tʃeər/",
+      "Please sit on the chair."
+    ],
+    [
+      "door",
+      "门",
+      "🚪",
+      "/dɔːr/",
+      "Close the door, please."
+    ]
+  ],
+  "notes": [
+    {
+      "title": "第三人称单数",
+      "body": "主语是 He / She / It 或一个人时，一般现在时动词要加 -s / -es。",
+      "eg": [
+        "I like apples. → She likes apples.",
+        "We read. → He reads."
+      ]
+    },
+    {
+      "title": "特殊疑问词",
+      "body": "What 问东西、Who 问人、Where 问地点、How 问方式。",
+      "eg": [
+        "Who is she?",
+        "Where is my bag?"
+      ]
+    },
+    {
+      "title": "There is / There are",
+      "body": "表示「某地有某物」：单数用 There is，复数用 There are。",
+      "eg": [
+        "There is a book on the desk.",
+        "There are two chairs."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "q": "She ___ to school every day.",
+      "options": [
+        "goes",
+        "go",
+        "going",
+        "went"
+      ],
+      "a": 0,
+      "zh": "她每天去上学。",
+      "tip": "She 后面动词加 -es。"
+    },
+    {
+      "q": "___ he like milk?",
+      "options": [
+        "Does",
+        "Do",
+        "Is",
+        "Are"
+      ],
+      "a": 0,
+      "zh": "他喜欢牛奶吗？",
+      "tip": "He 提问用 Does，动词回到原形。"
+    },
+    {
+      "q": "___ is my bag? — It is on the bed.",
+      "options": [
+        "Where",
+        "What",
+        "Who",
+        "How"
+      ],
+      "a": 0,
+      "zh": "我的书包在哪里？",
+      "tip": "问地点用 Where。"
+    },
+    {
+      "q": "___ is that man? — He is my father.",
+      "options": [
+        "Who",
+        "What",
+        "Where",
+        "Whose"
+      ],
+      "a": 0,
+      "zh": "那个男人是谁？",
+      "tip": "问人用 Who。"
+    },
+    {
+      "q": "There ___ a book on the desk.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "a": 0,
+      "zh": "桌上有一本书。",
+      "tip": "单数用 There is。"
+    },
+    {
+      "q": "___ the door, please.",
+      "options": [
+        "Close",
+        "Closes",
+        "Closing",
+        "Closed"
+      ],
+      "a": 0,
+      "zh": "请关门。",
+      "tip": "祈使句用动词原形开头。"
+    },
+    {
+      "q": "This is ___ mother.",
+      "options": [
+        "my",
+        "I",
+        "me",
+        "mine"
+      ],
+      "a": 0,
+      "zh": "这是我妈妈。",
+      "tip": "「我的」用 my + 名词。"
+    },
+    {
+      "q": "We go to school ___ bus.",
+      "options": [
+        "by",
+        "on",
+        "in",
+        "with"
+      ],
+      "a": 0,
+      "zh": "我们坐公交车上学。",
+      "tip": "乘交通工具用 by bus / by bike。"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "Who is she?",
+      "zh": "她是谁？",
+      "tip": "问人"
+    },
+    {
+      "en": "She is my teacher.",
+      "zh": "她是我的老师。",
+      "tip": "介绍身份"
+    },
+    {
+      "en": "Where is my school bag?",
+      "zh": "我的书包在哪里？",
+      "tip": "问位置"
+    },
+    {
+      "en": "We go to school by bus.",
+      "zh": "我们坐公交车去上学。",
+      "tip": "说出行方式"
+    },
+    {
+      "en": "My father is a doctor.",
+      "zh": "我爸爸是一名医生。",
+      "tip": "说职业"
+    },
+    {
+      "en": "Nice to meet you.",
+      "zh": "很高兴认识你。",
+      "tip": "初次见面"
+    }
+  ]
+}

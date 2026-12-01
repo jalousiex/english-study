@@ -1,0 +1,260 @@
+{
+  "id": 5,
+  "name": "五年级",
+  "en": "GRADE 5",
+  "icon": "🌟",
+  "tint": "#ffb36b",
+  "level": 2,
+  "topic": "动作心情 · 过去时与将来时",
+  "goals": [
+    "描述动作与情绪",
+    "掌握一般过去时",
+    "会用 be going to 与比较级"
+  ],
+  "scenes": [
+    "actions",
+    "study",
+    "feelings"
+  ],
+  "words": [
+    [
+      "run",
+      "跑",
+      "🏃",
+      "/rʌn/",
+      "I run in the park."
+    ],
+    [
+      "jump",
+      "跳",
+      "🤸",
+      "/dʒʌmp/",
+      "Frogs can jump high."
+    ],
+    [
+      "swim",
+      "游泳",
+      "🏊",
+      "/swɪm/",
+      "Fish can swim."
+    ],
+    [
+      "fly",
+      "飞",
+      "🛫",
+      "/flaɪ/",
+      "Birds fly in the sky."
+    ],
+    [
+      "read",
+      "阅读",
+      "📚",
+      "/riːd/",
+      "I read a story every night."
+    ],
+    [
+      "write",
+      "写",
+      "✍️",
+      "/raɪt/",
+      "Write your name here."
+    ],
+    [
+      "sing",
+      "唱歌",
+      "🎤",
+      "/sɪŋ/",
+      "Let's sing a song."
+    ],
+    [
+      "dance",
+      "跳舞",
+      "💃",
+      "/dɑːns/",
+      "She can dance well."
+    ],
+    [
+      "happy",
+      "开心的",
+      "😄",
+      "/ˈhæp.i/",
+      "I am happy today."
+    ],
+    [
+      "sad",
+      "难过的",
+      "😢",
+      "/sæd/",
+      "Don't be sad."
+    ],
+    [
+      "angry",
+      "生气的",
+      "😠",
+      "/ˈæŋ.ɡri/",
+      "He looks angry."
+    ],
+    [
+      "tired",
+      "疲惫的",
+      "😴",
+      "/ˈtaɪəd/",
+      "I am tired after work."
+    ]
+  ],
+  "notes": [
+    {
+      "title": "一般过去时",
+      "body": "说过去发生的事，动词要用过去式；be 动词过去式是 was / were。",
+      "eg": [
+        "I was tired yesterday.",
+        "We played on the beach."
+      ]
+    },
+    {
+      "title": "be going to",
+      "body": "表示打算、计划做的事：be going to + 动词原形。",
+      "eg": [
+        "We are going to the beach tomorrow."
+      ]
+    },
+    {
+      "title": "比较级",
+      "body": "两者比较用「形容词-er + than」，部分长词用 more + 形容词。",
+      "eg": [
+        "A train is faster than a bike.",
+        "She is more careful than me."
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "q": "I ___ tired yesterday.",
+      "options": [
+        "was",
+        "am",
+        "is",
+        "will be"
+      ],
+      "a": 0,
+      "zh": "昨天我很累。",
+      "tip": "yesterday + I → was。"
+    },
+    {
+      "q": "We ___ to the beach last Sunday.",
+      "options": [
+        "went",
+        "go",
+        "goes",
+        "going"
+      ],
+      "a": 0,
+      "zh": "上周日我们去了沙滩。",
+      "tip": "go 的过去式是 went。"
+    },
+    {
+      "q": "We are ___ to the beach tomorrow.",
+      "options": [
+        "going",
+        "go",
+        "went",
+        "goes"
+      ],
+      "a": 0,
+      "zh": "我们明天打算去沙滩。",
+      "tip": "be going to 表示计划。"
+    },
+    {
+      "q": "Can you swim ___ than me?",
+      "options": [
+        "faster",
+        "fast",
+        "fastest",
+        "slow"
+      ],
+      "a": 0,
+      "zh": "你能游得比我快吗？",
+      "tip": "than 前面用比较级。"
+    },
+    {
+      "q": "You ___ finish your homework first.",
+      "options": [
+        "should",
+        "are",
+        "do",
+        "did"
+      ],
+      "a": 0,
+      "zh": "你应该先完成作业。",
+      "tip": "提建议用 should + 动词原形。"
+    },
+    {
+      "q": "I like singing ___ I cannot dance.",
+      "options": [
+        "but",
+        "and",
+        "so",
+        "because"
+      ],
+      "a": 0,
+      "zh": "我喜欢唱歌，但不会跳舞。",
+      "tip": "转折用 but。"
+    },
+    {
+      "q": "___ do you go swimming? — Twice a week.",
+      "options": [
+        "How often",
+        "How many",
+        "What",
+        "Where"
+      ],
+      "a": 0,
+      "zh": "你多久游一次泳？",
+      "tip": "问频率用 How often。"
+    },
+    {
+      "q": "We play football ___ Sunday.",
+      "options": [
+        "on",
+        "in",
+        "at",
+        "of"
+      ],
+      "a": 0,
+      "zh": "我们周日踢足球。",
+      "tip": "具体某一天用 on。"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "I was tired yesterday.",
+      "zh": "昨天我很累。",
+      "tip": "说过去的感受"
+    },
+    {
+      "en": "We are going to the beach.",
+      "zh": "我们打算去沙滩。",
+      "tip": "说计划"
+    },
+    {
+      "en": "Can you swim faster than me?",
+      "zh": "你能游得比我快吗？",
+      "tip": "比较"
+    },
+    {
+      "en": "You should finish your homework.",
+      "zh": "你应该先完成作业。",
+      "tip": "提建议"
+    },
+    {
+      "en": "She dances very well.",
+      "zh": "她舞跳得很好。",
+      "tip": "夸奖别人"
+    },
+    {
+      "en": "I like singing but I cannot dance.",
+      "zh": "我喜欢唱歌，但不会跳舞。",
+      "tip": "表达转折"
+    }
+  ]
+}

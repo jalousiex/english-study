@@ -5,6 +5,13 @@ data/db.json
 *.log
 
 # ---- 构建与打包产物（可由源码重新生成）----
+# 生成产物一律不入库（scripts/build-*.py 重建），禁止手改：
+/index.html
+/tv-app/app/src/main/assets/index.html
+/online/public/index.html
+/online/content.js
+/pc/content.js
+/deploy/app/
 *.zip
 *.apk
 __pycache__/

@@ -337,6 +337,7 @@ async function api(req, res, pathname, query) {
 
   if (pathname === "/api/health") {
     return json(res, 200, { ok: true, name: "英语冒险岛 · 在线版", version: 2,
+                            contentVersion: CONTENT.contentVersion || null,
                             users: Object.keys(DB.users).length, rooms: Object.keys(ROOMS).length,
                             grades: CONTENT.GRADES.length });
   }
