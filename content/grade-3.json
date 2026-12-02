@@ -242,36 +242,36 @@
     {
       "q": "___ he like milk?",
       "options": [
-        "Does",
         "Do",
+        "Does",
         "Is",
         "Are"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "他喜欢牛奶吗？",
       "tip": "He 提问用 Does，动词回到原形。"
     },
     {
       "q": "___ is my bag? — It is on the bed.",
       "options": [
-        "Where",
         "What",
         "Who",
+        "Where",
         "How"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "我的书包在哪里？",
       "tip": "问地点用 Where。"
     },
     {
       "q": "___ is that man? — He is my father.",
       "options": [
-        "Who",
         "What",
         "Where",
-        "Whose"
+        "Whose",
+        "Who"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "那个男人是谁？",
       "tip": "问人用 Who。"
     },
@@ -290,36 +290,36 @@
     {
       "q": "___ the door, please.",
       "options": [
-        "Close",
         "Closes",
+        "Close",
         "Closing",
         "Closed"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "请关门。",
       "tip": "祈使句用动词原形开头。"
     },
     {
       "q": "This is ___ mother.",
       "options": [
-        "my",
         "I",
         "me",
+        "my",
         "mine"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "这是我妈妈。",
       "tip": "「我的」用 my + 名词。"
     },
     {
       "q": "We go to school ___ bus.",
       "options": [
-        "by",
         "on",
         "in",
-        "with"
+        "with",
+        "by"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "我们坐公交车上学。",
       "tip": "乘交通工具用 by bus / by bike。"
     },
@@ -338,36 +338,36 @@
     {
       "q": "___ she like apples?",
       "options": [
-        "Does",
         "Do",
+        "Does",
         "Is",
         "Are"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "她喜欢苹果吗？",
       "tip": "第三人称疑问句用 Does"
     },
     {
       "q": "___ is that woman? — She is my mother.",
       "options": [
-        "Who",
         "What",
         "Where",
+        "Who",
         "How"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "那位女士是谁？——我妈妈。",
       "tip": "问人用 Who"
     },
     {
       "q": "There ___ two books on the desk.",
       "options": [
-        "are",
         "is",
         "am",
-        "be"
+        "be",
+        "are"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "桌上有两本书。",
       "tip": "复数用 There are"
     },

@@ -244,36 +244,36 @@
     {
       "q": "___ are my books.",
       "options": [
-        "These",
         "This",
+        "These",
         "That",
         "It"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "这些是我的书。",
       "tip": "复数用 These are ..."
     },
     {
       "q": "She ___ a new pen.",
       "options": [
-        "has",
         "have",
         "is",
+        "has",
         "are"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "她有一支新钢笔。",
       "tip": "She / He 后面用 has。"
     },
     {
       "q": "The cat is ___ the box.",
       "options": [
-        "in",
         "of",
         "to",
-        "at"
+        "at",
+        "in"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "猫在盒子里。",
       "tip": "「在……里面」用 in。"
     },
@@ -292,36 +292,36 @@
     {
       "q": "___ you swim?",
       "options": [
-        "Can",
         "Are",
+        "Can",
         "Do",
         "Is"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "你会游泳吗？",
       "tip": "问会不会用 Can you ...?"
     },
     {
       "q": "The leaves ___ green.",
       "options": [
-        "are",
         "is",
         "am",
+        "are",
         "be"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "叶子是绿色的。",
       "tip": "复数主语后面用 are。"
     },
     {
       "q": "This is ___ book.",
       "options": [
-        "my",
         "I",
         "me",
-        "mine"
+        "mine",
+        "my"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "这是我的书。",
       "tip": "「我的」用 my，后面跟名词。"
     },
@@ -340,36 +340,36 @@
     {
       "q": "These ___ my pencils.",
       "options": [
-        "are",
         "is",
+        "are",
         "am",
         "be"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "这些是我的铅笔。",
       "tip": "These 后面用 are"
     },
     {
       "q": "___ is the book? — It is on the desk.",
       "options": [
-        "Where",
         "What",
         "Who",
+        "Where",
         "How"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "书在哪里？——在桌子上。",
       "tip": "问地点用 Where"
     },
     {
       "q": "___ many apples do you have?",
       "options": [
-        "How",
         "What",
         "Who",
-        "Where"
+        "Where",
+        "How"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "你有几个苹果？",
       "tip": "问数量用 How many"
     },
@@ -388,12 +388,12 @@
     {
       "q": "It is a ___ day.",
       "options": [
-        "sunny",
         "sun",
+        "sunny",
         "suns",
         "sunning"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "今天是晴天。",
       "tip": "描述天气用形容词 sunny"
     }

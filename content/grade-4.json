@@ -233,36 +233,36 @@
     {
       "q": "There ___ some clouds in the sky.",
       "options": [
-        "are",
         "is",
+        "are",
         "am",
         "be"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "天空中有一些云。",
       "tip": "clouds 是复数，用 There are。"
     },
     {
       "q": "Are there ___ apples?",
       "options": [
-        "any",
         "some",
         "a",
+        "any",
         "much"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "有苹果吗？",
       "tip": "疑问句里用 any。"
     },
     {
       "q": "I ___ go to school at seven.",
       "options": [
-        "often",
         "am",
         "is",
-        "yesterday"
+        "yesterday",
+        "often"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "我经常七点去上学。",
       "tip": "often 是频度副词，放在动词前。"
     },
@@ -281,36 +281,36 @@
     {
       "q": "A train is ___ than a bike.",
       "options": [
-        "faster",
         "fast",
+        "faster",
         "fastest",
         "slow"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "火车比自行车快。",
       "tip": "两者比较用比较级 + than。"
     },
     {
       "q": "I am happy ___ it is sunny.",
       "options": [
-        "because",
         "but",
         "so",
+        "because",
         "and"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "我很开心，因为天气晴朗。",
       "tip": "说原因用 because。"
     },
     {
       "q": "___ your hands before lunch.",
       "options": [
-        "Wash",
         "Washes",
         "Washing",
-        "Washed"
+        "Washed",
+        "Wash"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "饭前洗手。",
       "tip": "祈使句用动词原形。"
     },

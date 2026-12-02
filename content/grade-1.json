@@ -244,36 +244,36 @@
     {
       "q": "This ___ a cat.",
       "options": [
-        "is",
         "are",
+        "is",
         "am",
         "be"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "这是一只猫。",
       "tip": "This 是单数，后面跟 is。"
     },
     {
       "q": "___ is my mother.",
       "options": [
-        "She",
         "He",
         "It",
+        "She",
         "They"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "她是我妈妈。",
       "tip": "女性用 She，男性用 He。"
     },
     {
       "q": "I have ___ apple.",
       "options": [
-        "an",
         "a",
         "two",
-        "the"
+        "the",
+        "an"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "我有一个苹果。",
       "tip": "apple 以元音音素开头，用 an。"
     },
@@ -292,36 +292,36 @@
     {
       "q": "___ you like milk?",
       "options": [
-        "Do",
         "Are",
+        "Do",
         "Is",
         "Does"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "你喜欢牛奶吗？",
       "tip": "问「你喜不喜欢」用 Do you like ...?"
     },
     {
       "q": "The sky ___ blue.",
       "options": [
-        "is",
         "are",
         "am",
+        "is",
         "be"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "天空是蓝色的。",
       "tip": "单数事物后面用 is。"
     },
     {
       "q": "___ morning, Miss Li!",
       "options": [
-        "Good",
         "Nice",
         "Fine",
-        "Hello"
+        "Hello",
+        "Good"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "早上好，李老师！",
       "tip": "早上问候固定说 Good morning!"
     },
@@ -340,36 +340,36 @@
     {
       "q": "I ___ a pupil.",
       "options": [
-        "am",
         "is",
+        "am",
         "are",
         "be"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "我是一名小学生。",
       "tip": "I 后面用 am"
     },
     {
       "q": "___ is a dog.",
       "options": [
-        "It",
         "I",
         "You",
+        "It",
         "They"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "它是一只狗。",
       "tip": "说动物用 It"
     },
     {
       "q": "I like ___ .",
       "options": [
-        "bananas",
         "banana",
         "a banana",
-        "bananases"
+        "bananases",
+        "bananas"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "我喜欢香蕉。",
       "tip": "泛指一类东西用复数"
     },
@@ -388,24 +388,24 @@
     {
       "q": "Good ___, Miss Li!",
       "options": [
-        "morning",
         "mornings",
+        "morning",
         "a morning",
         "the morning"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "早上好，李老师！",
       "tip": "Good morning 固定问候"
     },
     {
       "q": "___ name is Tom.",
       "options": [
-        "My",
         "I",
         "Me",
+        "My",
         "Mine"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "我叫汤姆。",
       "tip": "我的名字用 My name"
     }
