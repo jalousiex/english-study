@@ -5,7 +5,8 @@
 题库编辑者只改 content/grade-N.json；本脚本负责：
   1) 按 content/README.md 的契约逐项校验（不依赖第三方库，CI 免安装）
   2) 交叉校验 scenes 引用必须存在于 pc/learn.js 的 SCENES 表
-  3) 确定性编译生成 pc/content.js（同一输入永远同一字节），供前端内联与后端 require
+  3) 同年级 emoji 唯一性（看图识词按 emoji 文本判正确项，重复会出现两个正确答案）
+  4) 确定性编译生成 pc/content.js（同一输入永远同一字节），供前端内联与后端 require
 
 用法： python3 scripts/build-content.py            # 校验并生成 pc/content.js
       python3 scripts/build-content.py --check     # 只校验，不写文件（CI 用）
@@ -74,12 +75,16 @@ def validate(g, n, known_scenes):
     if not (isinstance(words, list) and WORD_MIN <= len(words) <= WORD_MAX):
         err(path, "words 数量须在 %d–%d，当前 %s" % (WORD_MIN, WORD_MAX, len(words) if isinstance(words, list) else "?"))
     seen = set()
+    emojis = {}
     for w in words:
         if not (isinstance(w, list) and len(w) == WORD_FIELDS and all(isinstance(x, str) and x for x in w)):
             err(path, "词条必须是 %d 元非空字符串数组: %r" % (WORD_FIELDS, w))
         if w[0].lower() in seen:
             err(path, "词条英文重复: %s" % w[0])
         seen.add(w[0].lower())
+        if w[2] in emojis:
+            err(path, "同年级 emoji 重复: %s（%s / %s）" % (w[2], emojis[w[2]], w[0]))
+        emojis[w[2]] = w[0]
 
     grammar = g.get("grammar")
     if not (isinstance(grammar, list) and GRAMMAR_MIN <= len(grammar) <= GRAMMAR_MAX):
