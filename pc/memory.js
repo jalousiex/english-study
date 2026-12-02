@@ -137,7 +137,7 @@ var MEM = (function () {
     Object.keys(db).forEach(function (k) {
       var r = db[k];
       if (!r || !r.seen) return;
-      learned++; ok += r.ok; bad += r.bad; sum += Math.max(0, r.s);
+      learned++; ok += r.ok; bad += r.bad; sum += Math.max(0, r.s) + 1;
       byStage[Math.max(0, Math.min(MAX, r.s))]++;
       if (isDue(r, t)) due++;
       if (isWeak(r)) weak++;
@@ -148,7 +148,7 @@ var MEM = (function () {
       learned: learned, due: due, weak: weak, mastered: mastered,
       pending: pending, ok: ok, bad: bad, byStage: byStage,
       accuracy: (ok + bad) ? Math.round(ok / (ok + bad) * 100) : 0,
-      avgStrength: learned ? Math.round(sum / learned / MAX * 100) : 0
+      avgStrength: learned ? Math.round(sum / learned / (MAX + 1) * 100) : 0
     };
   }
 
