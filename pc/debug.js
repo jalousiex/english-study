@@ -93,7 +93,7 @@
       log("切换年级 → " + gradeName()); refresh();
       if (window.NET && NET.ready) NET.setGrade(state.grade);
     },
-    level: l => { state.grade = (+l) * 2 || 1; state.level = gradeLevel(); saveSettings(); renderHome(); log("难度→年级 " + gradeName()); refresh(); },
+    level: l => { state.grade = Math.max(1, Math.min(6, (+l || 0) * 2 + 1)); state.level = gradeLevel(); saveSettings(); renderHome(); log("难度→年级 " + gradeName()); refresh(); },
     screen: n => window.showScreen(n),
     /* 联网调试 */
     net: () => window.NET ? { ready: NET.ready, user: NET.user, uid: NET.uid, room: NET.room } : null,

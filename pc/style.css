@@ -42,8 +42,8 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 .icon-btn{width:64px;height:64px;border-radius:20px;font-size:30px;font-weight:800;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#dbe7ff;display:grid;place-items:center;cursor:pointer;position:relative}
 
 /* ---------- 屏幕容器 ---------- */
-.screen{position:absolute;left:72px;right:72px;top:138px;bottom:96px;opacity:0;pointer-events:none;transform:translateY(18px);transition:opacity .26s ease,transform .26s ease}
-.screen.active{opacity:1;pointer-events:auto;transform:none}
+.screen{position:absolute;left:72px;right:72px;top:138px;bottom:96px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(18px);transition:opacity .26s ease,transform .26s ease,visibility .26s ease}
+.screen.active{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .section-label{font-size:24px;font-weight:800;letter-spacing:6px;color:#8ba1d0;margin-bottom:20px;display:flex;align-items:center;gap:14px}
 .section-label::before{content:"";width:8px;height:26px;border-radius:4px;background:linear-gradient(#4ff0d0,#3b6cff)}
 
@@ -185,7 +185,7 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 .stat{padding:22px;border-radius:22px;background:rgba(0,0,0,.20);text-align:center}
 .stat b{display:block;font-size:48px;font-weight:900;color:#6df0d6}
 .stat span{font-size:20px;color:#93a8d2;letter-spacing:2px}
-.wrong-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;max-height:210px;overflow:hidden}
+.wrong-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;max-height:210px;overflow-y:auto;overflow-x:hidden}
 .wchip{height:60px;padding:0 22px;border-radius:16px;border:1px solid rgba(255,139,154,.35);background:rgba(255,107,125,.10);font-size:23px;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer;position:relative}
 .wchip em{font-style:normal;color:#ff9aa8}
 .wchip i{font-style:normal;color:#9fb4dc;font-size:19px}
@@ -534,3 +534,8 @@ body.online .chip.net-only{display:flex}
 .bt-res-sub{font-size:24px;color:#6df0d6;margin-bottom:22px}
 #deploy-stamp{display:none;position:absolute;left:76px;top:104px;font-size:14px;color:#7f94c4;letter-spacing:1px;font-weight:700;z-index:6;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 题库缺失时的持久横幅：新克隆未跑 start-pc.bat 时显式提示，避免静默退回演示库 */
+#content-warning{position:fixed;left:0;right:0;top:0;z-index:100;padding:16px 32px;
+  background:linear-gradient(100deg,rgba(126,24,44,.97),rgba(58,14,30,.97));
+  border-bottom:3px solid #ff8f9c;color:#ffe4ea;font-size:22px;font-weight:800;
+  line-height:1.5;letter-spacing:1px;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.55)}
