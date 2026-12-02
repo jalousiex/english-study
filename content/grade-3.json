@@ -15,7 +15,11 @@
     "family",
     "jobs",
     "house",
-    "study"
+    "study",
+    "family2",
+    "jobs2",
+    "classroom",
+    "rooms"
   ],
   "words": [
     [
@@ -119,14 +123,14 @@
     [
       "uncle",
       "叔叔",
-      "👨",
+      "🧔",
       "/ˈʌŋ.kəl/",
       "He is my uncle."
     ],
     [
       "aunt",
       "阿姨",
-      "👩",
+      "👩‍🦱",
       "/ɑːnt/",
       "She is my aunt."
     ],
@@ -147,14 +151,14 @@
     [
       "classroom",
       "教室",
-      "🏫",
+      "🎓",
       "/ˈklɑːs.ruːm/",
       "This is our classroom."
     ],
     [
       "desk",
       "课桌",
-      "🪑",
+      "🖥️",
       "/desk/",
       "My book is on the desk."
     ],

@@ -16,7 +16,11 @@
     "body",
     "weather",
     "temp",
-    "size"
+    "size",
+    "weather2",
+    "body2",
+    "temp2",
+    "traits"
   ],
   "words": [
     [
@@ -113,21 +117,21 @@
     [
       "rainy",
       "下雨的",
-      "🌧️",
+      "🌦️",
       "/ˈreɪn.i/",
       "It is rainy today."
     ],
     [
       "windy",
       "有风的",
-      "🌬️",
+      "🎐",
       "/ˈwɪn.di/",
       "It is windy outside."
     ],
     [
       "snowy",
       "下雪的",
-      "❄️",
+      "🌨️",
       "/ˈsnoʊ.i/",
       "It is snowy in winter."
     ],
