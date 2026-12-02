@@ -14,7 +14,11 @@
   "scenes": [
     "size",
     "travel",
-    "places"
+    "places",
+    "describe",
+    "transport2",
+    "nature2",
+    "places2"
   ],
   "words": [
     [

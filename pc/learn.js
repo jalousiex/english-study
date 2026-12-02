@@ -1,7 +1,7 @@
 /* ============================================================
    英语冒险岛 · 单词学堂（先学后玩） learn.js
    ------------------------------------------------------------
-   把 72 个单词按「生活场景」重新组织，每个词配：
+   把 141 个单词按「生活场景」重新组织，每个词配：
      大图 emoji / 单词 / 音标 / 中文 / 常用例句(英+中) / 场景小对话
    学习进度独立持久化，不污染答题用的艾宾浩斯记忆档案。
    学完一键「去冒险」：把本场景词设为本局优先词池，形成先学后练闭环。
@@ -12,7 +12,7 @@ var LEARN = (function () {
 
   var LS = "eq_learn_v1";
 
-  /* 18 个场景，每个场景的词均来自同一难度（保证冒险时干扰项合法） */
+  /* 39 个场景，每个场景的词均来自同一难度（保证冒险时干扰项合法） */
   var SCENES = [
     /* ---- 启蒙 ---- */
     { id:"food", lv:0, name:"水果与早餐", en:"FOOD & BREAKFAST", icon:"🍎", tint:"#ffb36b",
@@ -40,6 +40,28 @@ var LEARN = (function () {
       tip:"打开书包，看看每天陪你上学的好朋友。",
       dialog:[["What is in your bag?","书包里有什么？"],["A book and a pen.","一本书和一支笔。"]] },
 
+    /* ---- 启蒙 · 补充场景 ---- */
+    { id:"food2", lv:0, name:"主食与甜点", en:"RICE & CAKES", icon:"🍰", tint:"#ffc78a",
+      words:["cake","rice"],
+      tip:"米饭和蛋糕都是常吃的食物，什么时候会吃到它们？",
+      dialog:[["What do you like to eat?","你喜欢吃什么？"],["I like cake and rice.","我喜欢蛋糕和米饭。"]] },
+    { id:"zoo", lv:0, name:"动物园", en:"AT THE ZOO", icon:"🐼", tint:"#8fd98a",
+      words:["rabbit","panda","tiger"],
+      tip:"兔子跳、熊猫吃竹子、老虎吼，一起认识它们。",
+      dialog:[["Look at the panda!","看那只熊猫！"],["It is black and white.","它是黑白色的。"]] },
+    { id:"fruit2", lv:0, name:"水果与饮品", en:"FRUIT & DRINKS", icon:"🍊", tint:"#ff9ab0",
+      words:["orange","grape","milk"],
+      tip:"橙子、葡萄和牛奶，哪些是水果，哪些是饮品？",
+      dialog:[["Would you like some milk?","你想喝点牛奶吗？"],["Yes, please. I like grapes too.","好的，我也喜欢葡萄。"]] },
+    { id:"stationery2", lv:0, name:"文具盒", en:"PENCIL CASE", icon:"✏️", tint:"#6fe0d0",
+      words:["pencil","ruler","bag"],
+      tip:"铅笔写字、尺子画线、书包装好所有文具。",
+      dialog:[["Where is my ruler?","我的尺子在哪里？"],["It is in your bag.","在你的书包里。"]] },
+    { id:"numbers2", lv:0, name:"数到六", en:"NUMBERS 4-6", icon:"4️⃣", tint:"#6fc9ff",
+      words:["four","five","six"],
+      tip:"接着从一数到六，数数天空中有几只小鸟。",
+      dialog:[["How many birds can you see?","你能看见几只鸟？"],["I can see five birds.","我能看见五只鸟。"]] },
+
     /* ---- 进阶 ---- */
     { id:"family", lv:1, name:"我的家人", en:"FAMILY", icon:"👨‍👩‍👧", tint:"#ff9ab0",
       words:["mother","father","sister","brother","friend"],
@@ -58,13 +80,47 @@ var LEARN = (function () {
       tip:"指一指自己的手、眼睛、耳朵、嘴巴和脚。",
       dialog:[["Wash your hands.","洗洗你的手。"],["OK, Mom!","好的，妈妈！"]] },
     { id:"weather", lv:1, name:"天气变化", en:"WEATHER", icon:"🌦️", tint:"#86d8ff",
-      words:["rain","snow","wind","cloud"],
+      words:["rain","snow","wind","cloud","rainbow"],
       tip:"今天下雨还是下雪？天上有没有云？用英文说给妈妈听。",
       dialog:[["How is the weather today?","今天天气怎么样？"],["It is rainy and cloudy.","又下雨又多云。"]] },
     { id:"temp", lv:1, name:"冷和热", en:"HOT & COLD", icon:"🌡️", tint:"#ff9a6b",
       words:["hot","cold"],
       tip:"夏天热、冬天冷，摸摸杯子说说自己的感觉。",
       dialog:[["Is it hot today?","今天热吗？"],["Yes, it is very hot.","是的，非常热。"]] },
+
+    /* ---- 进阶 · 补充场景 ---- */
+    { id:"family2", lv:1, name:"长辈与亲戚", en:"FAMILY & RELATIVES", icon:"👴", tint:"#ff9ab0",
+      words:["grandpa","grandma","uncle","aunt"],
+      tip:"爷爷、奶奶、叔叔、阿姨，都是家里的亲人。",
+      dialog:[["Who is that man?","那位男士是谁？"],["He is my uncle.","他是我叔叔。"]] },
+    { id:"jobs2", lv:1, name:"更多职业", en:"MORE JOBS", icon:"🩺", tint:"#9fb4ff",
+      words:["nurse","driver"],
+      tip:"护士照顾病人，司机带我们去想去的地方。",
+      dialog:[["What does your aunt do?","你阿姨做什么工作？"],["She is a nurse.","她是护士。"]] },
+    { id:"classroom", lv:1, name:"在教室里", en:"IN THE CLASSROOM", icon:"🎓", tint:"#ffcf8b",
+      words:["classroom","desk","pencil"],
+      tip:"走进教室，看看课桌和铅笔，准备开始上课。",
+      dialog:[["What is on your desk?","你的课桌上有什么？"],["My pencil is on the desk.","我的铅笔在课桌上。"]] },
+    { id:"rooms", lv:1, name:"家里的房间", en:"ROOMS AT HOME", icon:"🛋️", tint:"#ffcf8b",
+      words:["kitchen","sofa"],
+      tip:"妈妈在厨房做饭，猫咪在沙发上睡觉。",
+      dialog:[["Where is Mum?","妈妈在哪里？"],["She is in the kitchen.","她在厨房里。"]] },
+    { id:"weather2", lv:1, name:"天气怎么样", en:"WEATHER WORDS", icon:"🌦️", tint:"#86d8ff",
+      words:["sunny","rainy","windy","snowy"],
+      tip:"晴天、雨天、刮风、下雪，今天的天气是哪一种？",
+      dialog:[["Is it sunny today?","今天是晴天吗？"],["No, it is rainy.","不，今天下雨。"]] },
+    { id:"body2", lv:1, name:"更多身体部位", en:"MORE BODY PARTS", icon:"👃", tint:"#8fe0a8",
+      words:["nose","face","arm","leg"],
+      tip:"指指鼻子、小脸、胳膊和腿，说说它们的英文。",
+      dialog:[["Touch your nose.","摸摸你的鼻子。"],["This is my face.","这是我的脸。"]] },
+    { id:"temp2", lv:1, name:"凉爽与温暖", en:"COOL & WARM", icon:"🌤️", tint:"#ff9a6b",
+      words:["cool","warm"],
+      tip:"秋天的风很凉爽，春天的阳光很温暖。",
+      dialog:[["How is the weather in autumn?","秋天天气怎么样？"],["It is cool.","很凉爽。"]] },
+    { id:"traits", lv:1, name:"人与特点", en:"PEOPLE & TRAITS", icon:"🤝", tint:"#a98bff",
+      words:["reader","helpful"],
+      tip:"爱读书的人是 reader，乐于帮助别人的人是 helpful。",
+      dialog:[["Are you helpful at home?","你在家乐于助人吗？"],["Yes, I help my mum.","是的，我帮妈妈。"]] },
 
     /* ---- 挑战 ---- */
     { id:"actions", lv:2, name:"动起来", en:"ACTIONS", icon:"🏃", tint:"#ff9a6b",
@@ -90,7 +146,41 @@ var LEARN = (function () {
     { id:"places", lv:2, name:"去哪里玩", en:"PLACES", icon:"🏖️", tint:"#8fd98a",
       words:["beach","mountain","forest","city"],
       tip:"沙滩、高山、森林、城市，下次想去哪儿？",
-      dialog:[["Where do you want to go?","你想去哪里？"],["Let us go to the beach!","我们去沙滩吧！"]] }
+      dialog:[["Where do you want to go?","你想去哪里？"],["Let us go to the beach!","我们去沙滩吧！"]] },
+
+    /* ---- 挑战 · 补充场景 ---- */
+    { id:"actions2", lv:2, name:"更多动作", en:"MORE ACTIONS", icon:"🚶", tint:"#ff9a6b",
+      words:["walk","climb","draw"],
+      tip:"走路、爬山、画画，你今天做了哪个动作？",
+      dialog:[["Can you climb the hill?","你能爬上小山吗？"],["Yes, I can walk and climb.","能，我会走也会爬。"]] },
+    { id:"feelings2", lv:2, name:"更多心情", en:"MORE FEELINGS", icon:"🤩", tint:"#ffcb5c",
+      words:["excited","worried","proud","afraid"],
+      tip:"兴奋、担心、自豪、害怕，用英文说说你现在的心情。",
+      dialog:[["Why are you excited?","你为什么这么兴奋？"],["I am proud of my work.","我为自己的作品自豪。"]] },
+    { id:"time", lv:2, name:"昨天和明天", en:"TIME WORDS", icon:"📅", tint:"#6fc9ff",
+      words:["yesterday","tomorrow"],
+      tip:"昨天已经过去，明天就要到来，今天要好好努力。",
+      dialog:[["What did you do yesterday?","你昨天做了什么？"],["See you tomorrow!","明天见！"]] },
+    { id:"schoollife", lv:2, name:"校园生活", en:"SCHOOL LIFE", icon:"📝", tint:"#a98bff",
+      words:["homework","together"],
+      tip:"放学后写作业，和小伙伴一起玩，都是校园生活。",
+      dialog:[["Do your homework first.","先写作业。"],["Then we play together.","然后我们一起玩。"]] },
+    { id:"describe", lv:2, name:"描述人和物", en:"DESCRIBING THINGS", icon:"📏", tint:"#6fd8c0",
+      words:["tall","short","long","expensive"],
+      tip:"高矮、长短、贵不贵，试着用英文比较身边的东西。",
+      dialog:[["Is the boy tall?","这个男孩高吗？"],["Yes, but the tree is short.","是的，不过这棵树很矮。"]] },
+    { id:"transport2", lv:2, name:"更多交通工具", en:"MORE TRANSPORT", icon:"🚇", tint:"#7fb2ff",
+      words:["subway","bus","rocket"],
+      tip:"地铁、公交车在城里跑，火箭飞向太空。",
+      dialog:[["How do you go to school?","你怎么去上学？"],["I take the subway.","我坐地铁。"]] },
+    { id:"nature2", lv:2, name:"河流与岛屿", en:"RIVER & ISLAND", icon:"🏝️", tint:"#8fd98a",
+      words:["island","river"],
+      tip:"河水弯弯流过，海中间有一座小岛。",
+      dialog:[["Is the river long?","这条河长吗？"],["Yes, and the island is small.","是的，而且岛很小。"]] },
+    { id:"places2", lv:2, name:"城市里的地点", en:"PLACES IN TOWN", icon:"🏛️", tint:"#8fd98a",
+      words:["museum","hospital","library"],
+      tip:"博物馆看展览，医院看病，图书馆读书。",
+      dialog:[["Where is the library?","图书馆在哪里？"],["It is near the museum.","在博物馆附近。"]] }
   ];
 
   /* 常用例句的中文对照（按单词），帮助孩子理解句子而不只是背单词 */
@@ -112,7 +202,21 @@ var LEARN = (function () {
     happy:"我今天很开心。", sad:"别难过。", angry:"他看起来很生气。", tired:"忙完之后我很累。",
     big:"大象很大。", small:"老鼠很小。", fast:"火车很快。", slow:"乌龟很慢。",
     train:"火车来了。", plane:"飞机飞得很高。", ship:"海上有一艘大船。", bike:"我骑自行车去上学。",
-    beach:"我们在沙滩上玩。", mountain:"这座山很高。", forest:"森林里有很多树。", city:"上海是一座大城市。"
+    beach:"我们在沙滩上玩。", mountain:"这座山很高。", forest:"森林里有很多树。", city:"上海是一座大城市。",
+    /* 扩充词条：中文例句对照（覆盖 141 词表） */
+    cake:"我喜欢吃蛋糕。", rice:"我吃米饭。", rabbit:"兔子会跳。", panda:"熊猫很可爱。", tiger:"老虎很大。",
+    orange:"这个橙子很甜。", grape:"我喜欢葡萄。", milk:"我喝牛奶。", pencil:"这是我的铅笔。", ruler:"我有一把尺子。",
+    bag:"我的书包是新的。", four:"我看见四只鸟。", five:"我有五支钢笔。", six:"有六只猫。", rainbow:"看那道彩虹！",
+    grandpa:"我爷爷年纪大了。", grandma:"我奶奶很和蔼。", uncle:"他是我叔叔。", aunt:"她是我阿姨。",
+    nurse:"我阿姨是护士。", driver:"我叔叔是司机。", classroom:"这是我们的教室。", desk:"我的书在课桌上。",
+    kitchen:"妈妈在厨房里。", sofa:"猫在沙发上。", sunny:"今天是晴天。", rainy:"今天下雨。", windy:"外面刮风。",
+    snowy:"冬天会下雪。", nose:"我有一个大鼻子。", face:"洗洗你的脸。", arm:"我的胳膊很强壮。", leg:"这个男孩腿很长。",
+    cool:"秋天很凉爽。", warm:"春天很温暖。", reader:"我是一个爱读书的人。", helpful:"他很乐于助人。",
+    walk:"我走路去上学。", climb:"我们爬山。", draw:"我会画一只猫。", excited:"我很兴奋。", worried:"她看起来很担心。",
+    proud:"我为你感到自豪。", afraid:"这个男孩害怕了。", yesterday:"我昨天很忙。", tomorrow:"明天见！",
+    homework:"我写作业。", together:"我们一起玩。", tall:"这个男孩很高。", short:"这棵树很矮。", long:"这条河很长。",
+    expensive:"这辆车很贵。", subway:"我坐地铁。", bus:"公交车很慢。", rocket:"火箭很快。", island:"我们去参观小岛。",
+    river:"这条河很长。", museum:"我们去参观博物馆。", hospital:"医院就在附近。", library:"我在图书馆读书。"
   };
 
   /* 私有状态：tab 0=单词场景 1=语法小课堂 2=常用句型；sc 为按当前年级过滤后的场景 */
@@ -124,7 +228,12 @@ var LEARN = (function () {
   function reset(){ save({}); }
 
   function index(){
-    if(!_idx){ _idx = {}; WORDS.flat().forEach(function(w){ _idx[w[0]] = w; }); }
+    if(!_idx){
+      _idx = {};
+      /* 词库已扩到 141 词；WORDS 只是旧版兜底，优先用契约层的 CONTENT */
+      var list = (typeof CONTENT !== "undefined" && CONTENT.allWords) ? CONTENT.allWords() : WORDS.flat();
+      list.forEach(function(w){ _idx[w[0]] = w; });
+    }
     return _idx;
   }
   function findWord(k){ return index()[k] || [k,"","📕","",""]; }
@@ -154,7 +263,8 @@ var LEARN = (function () {
       if(n === sc.words.length) finished++;
       (db[sc.id] || []).forEach(function(k){ learned[k] = 1; });
     });
-    return { learned:Object.keys(learned).length, total:72, scenes:SCENES.length, finished:finished };
+    var total = (typeof CONTENT !== "undefined" && CONTENT.allWords) ? CONTENT.allWords().length : WORDS.flat().length;
+    return { learned:Object.keys(learned).length, total:total, scenes:SCENES.length, finished:finished };
   }
   function markAll(){
     var db = {};
