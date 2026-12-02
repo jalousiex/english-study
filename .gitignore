@@ -33,6 +33,9 @@ EnglishQuest-oldpc-deploy.zip
 !.codebuddy/agents/
 !.codebuddy/commands/
 
+# ---- 本地会话工作目录（WorkBuddy 私有数据，不入库）----
+.workbuddy/
+
 # ---- 环境、编辑器与敏感信息 ----
 .cloudstudio
 .DS_Store

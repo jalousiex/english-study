@@ -12,7 +12,10 @@ android {
         minSdk 21
         targetSdk 34
         versionCode 1
-        versionName "1.0"
+        // 版本号追溯内容哈希与构建 commit：CI 通过 -PcontentVersion / -PgitSha 注入；本地无参数时为 dev/unknown
+        def cv = project.findProperty('contentVersion') ?: 'dev'
+        def sha = project.findProperty('gitSha') ?: 'unknown'
+        versionName "1.0-cv${cv}-${sha}"
     }
 
     buildTypes {
