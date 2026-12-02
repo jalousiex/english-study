@@ -2,15 +2,19 @@
 # -*- coding: utf-8 -*-
 """题库内容校验 + 编译：content/grade-*.json -> pc/content.js
 
-题库编辑者只改 content/grade-N.json；本脚本负责：
-  1) 按 content/README.md 的契约逐项校验（不依赖第三方库，CI 免安装）
-  2) 交叉校验 scenes 引用必须存在于 pc/learn.js 的 SCENES 表
-  3) 同年级 emoji 唯一性（看图识词按 emoji 文本判正确项，重复会出现两个正确答案）
+题库编辑者只改 content/grade-N.json；本脚本按 content/schema.json 结构契约
++ content/README.md 编辑约定校验，不依赖第三方库，CI 免安装：
+  1) 用 schema.json 做结构校验（类型 / 必填 / 未知字段 / 数量上下限 / 格式）
+  2) Python 跨字段与交叉规则：id、level、scenes⊆learn.js、词条英文/中文/emoji
+     同年级唯一、语法挖空句与选项互异，以及 R8「先学后玩」场景词覆盖（fail）
+  3) R9 一致性告警（warning，不阻断 CI）：同年级中文重复、跨年级 emoji 重复、
+     语法答案下标分布过于集中（当前题库 a 全为 0 的历史数据）
   4) 确定性编译生成 pc/content.js（同一输入永远同一字节），供前端内联与后端 require
 
 用法： python3 scripts/build-content.py            # 校验并生成 pc/content.js
       python3 scripts/build-content.py --check     # 只校验，不写文件（CI 用）
 """
+import collections
 import hashlib
 import json
 import os
@@ -20,16 +24,17 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT_DIR = os.path.join(ROOT, "content")
 OUT = os.path.join(ROOT, "pc", "content.js")
+SCHEMA_PATH = os.path.join(CONTENT_DIR, "schema.json")
 
 GRADE_IDS = list(range(1, 7))
-WORD_MIN, WORD_MAX = 8, 24
-GRAMMAR_MIN, GRAMMAR_MAX = 4, 32
-SENT_MIN, SENT_MAX = 4, 12
-WORD_FIELDS = 5  # en, zh, emoji, ipa, sentence
 
 
 def err(path, msg):
     sys.exit("校验失败 %s: %s" % (path, msg))
+
+
+def warn(path, msg):
+    print("校验警告 %s: %s" % (path, msg), file=sys.stderr)
 
 
 def load_grade(n):
@@ -43,88 +48,134 @@ def load_grade(n):
             err(path, "JSON 语法错误：%s" % e)
 
 
+def load_schema():
+    with open(SCHEMA_PATH, encoding="utf-8") as f:
+        try:
+            return json.load(f)
+        except json.JSONDecodeError as e:
+            err("schema.json", "JSON 语法错误：%s" % e)
+
+
+def check_schema(node, schema, where):
+    """按 content/schema.json 的 draft-07 子集递归校验结构；失败沿用 err()。
+
+    支持本 schema 用到的关键字：type / required / additionalProperties /
+    properties / items / minItems / maxItems / minLength / maxLength /
+    minimum / maximum / pattern。bool 是 int 子类，integer 判定需排除 bool。
+    """
+    t = schema.get("type")
+    if t == "object":
+        if not isinstance(node, dict):
+            err(where, "应为对象")
+        for k in schema.get("required", []):
+            if k not in node:
+                err(where, "缺必填字段 %s" % k)
+        props = schema.get("properties", {})
+        if schema.get("additionalProperties") is False:
+            extra = set(node) - set(props)
+            if extra:
+                err(where, "多余字段（additionalProperties:false）: %s" % ", ".join(sorted(extra)))
+        for k, sub in props.items():
+            if k in node:
+                check_schema(node[k], sub, "%s.%s" % (where, k))
+    elif t == "array":
+        if not isinstance(node, list):
+            err(where, "应为数组")
+        if "minItems" in schema and len(node) < schema["minItems"]:
+            err(where, "元素数量少于 %d" % schema["minItems"])
+        if "maxItems" in schema and len(node) > schema["maxItems"]:
+            err(where, "元素数量多于 %d" % schema["maxItems"])
+        item = schema.get("items")
+        if item:
+            for i, x in enumerate(node):
+                check_schema(x, item, "%s[%d]" % (where, i))
+    elif t == "string":
+        if not isinstance(node, str):
+            err(where, "应为字符串")
+        if "minLength" in schema and len(node) < schema["minLength"]:
+            err(where, "字符串长度少于 %d" % schema["minLength"])
+        if "maxLength" in schema and len(node) > schema["maxLength"]:
+            err(where, "字符串长度大于 %d" % schema["maxLength"])
+        if "pattern" in schema and not re.search(schema["pattern"], node):
+            err(where, "不匹配 pattern %s，当前 %r" % (schema["pattern"], node))
+    elif t == "integer":
+        if not isinstance(node, int) or isinstance(node, bool):
+            err(where, "应为整数")
+        if "minimum" in schema and node < schema["minimum"]:
+            err(where, "小于最小值 %s" % schema["minimum"])
+        if "maximum" in schema and node > schema["maximum"]:
+            err(where, "大于最大值 %s" % schema["maximum"])
+
+
 def scene_ids_from_learn():
+    """解析 pc/learn.js 的 SCENES：返回 {scene_id: set(words)}。
+
+    正则从每个 ``{ id:"..."`` 块非贪婪匹配到该块的 ``words:[...]``；words 是
+    扁平字符串数组且 dialog 在其后，``[^\\]]*`` 正好停在 words 的 ``]``。
+    断言解析到 39 个场景，防止正则失配导致 R8 覆盖检查误判。
+    """
     src = open(os.path.join(ROOT, "pc", "learn.js"), encoding="utf-8").read()
-    return set(re.findall(r'\{\s*id:\s*"([a-z][a-z0-9-]*)"', src))
+    pattern = r'\{\s*id:\s*"([a-z][a-z0-9-]*)"[\s\S]*?words:\s*\[([^\]]*)\]'
+    scenes = {}
+    for scene_id, words_part in re.findall(pattern, src):
+        scenes[scene_id] = set(re.findall(r'"([^"]+)"', words_part))
+    if len(scenes) != 39:
+        err("pc/learn.js", "SCENES 场景数应为 39，实际解析到 %d（正则可能失配）" % len(scenes))
+    return scenes
 
 
-def validate(g, n, known_scenes):
+def validate(g, n, scene_words):
+    """按 content/schema.json 结构契约 + content/README.md 编辑约定校验单个年级。"""
     path = "grade-%d.json" % n
-    if g.get("id") != n:
-        err(path, "id 必须为 %d，当前 %r" % (n, g.get("id")))
-    for k, types in (("name", str), ("en", str), ("icon", str), ("topic", str)):
-        if not isinstance(g.get(k), types) or not g.get(k):
-            err(path, "字段 %s 必须为非空字符串" % k)
-    if not re.match(r"^#[0-9a-fA-F]{6}$", g.get("tint", "")):
-        err(path, "tint 必须为 6 位 hex 颜色")
-    if g.get("level") != (n - 1) // 2:
-        err(path, "level 必须为 %d（每两个年级共用一个难度档），当前 %r" % ((n - 1) // 2, g.get("level")))
-    if not (isinstance(g.get("goals"), list) and 1 <= len(g["goals"]) <= 6
-            and all(isinstance(x, str) and x for x in g["goals"])):
-        err(path, "goals 必须为 1–6 条非空字符串")
+    check_schema(g, load_schema(), path)
 
-    scenes = g.get("scenes")
-    if not (isinstance(scenes, list) and scenes
-            and all(isinstance(s, str) and re.match(r"^[a-z][a-z0-9-]*$", s) for s in scenes)):
-        err(path, "scenes 必须为非空 id 数组")
-    unknown = [s for s in scenes if s not in known_scenes]
+    if g["id"] != n:
+        err(path, "id 必须为 %d，当前 %r" % (n, g["id"]))
+    if g["level"] != (n - 1) // 2:
+        err(path, "level 必须为 %d（每两个年级共用一个难度档），当前 %r" % ((n - 1) // 2, g["level"]))
+
+    scenes = g["scenes"]
+    unknown = [s for s in scenes if s not in scene_words]
     if unknown:
         err(path, "scenes 引用了 learn.js 中不存在的场景: %s" % ", ".join(unknown))
 
-    words = g.get("words")
-    if not (isinstance(words, list) and WORD_MIN <= len(words) <= WORD_MAX):
-        err(path, "words 数量须在 %d–%d，当前 %s" % (WORD_MIN, WORD_MAX, len(words) if isinstance(words, list) else "?"))
+    words = g["words"]
     seen = set()
+    seen_zh = set()
     emojis = {}
     for w in words:
-        if not (isinstance(w, list) and len(w) == WORD_FIELDS and all(isinstance(x, str) and x for x in w)):
-            err(path, "词条必须是 %d 元非空字符串数组: %r" % (WORD_FIELDS, w))
         if w[0].lower() in seen:
             err(path, "词条英文重复: %s" % w[0])
         seen.add(w[0].lower())
+        if w[1] in seen_zh:
+            warn(path, "同年级中文重复: %s（%s）" % (w[1], w[0]))
+        seen_zh.add(w[1])
         if w[2] in emojis:
             err(path, "同年级 emoji 重复: %s（%s / %s）" % (w[2], emojis[w[2]], w[0]))
         emojis[w[2]] = w[0]
 
-    grammar = g.get("grammar")
-    if not (isinstance(grammar, list) and GRAMMAR_MIN <= len(grammar) <= GRAMMAR_MAX):
-        err(path, "grammar 数量须在 %d–%d，当前 %s" % (GRAMMAR_MIN, GRAMMAR_MAX, len(grammar) if isinstance(grammar, list) else "?"))
+    # R8：先学后玩覆盖（fail）。每个词条必须能被本年级启用场景的词表覆盖，
+    # 否则「先学」阶段学不到该词却能进「后玩」词池。R22 后 6 年级覆盖 100%。
+    covered = set()
+    for s in scenes:
+        covered |= scene_words[s]
+    missing = [w[0] for w in words if w[0] not in covered]
+    if missing:
+        err(path, "场景未覆盖词条（先学后玩无法学到）: %s" % ", ".join(missing))
+
+    grammar = g["grammar"]
     for i, q in enumerate(grammar):
-        if not isinstance(q, dict):
-            err(path, "grammar[%d] 必须为对象" % i)
-        missing = {"q", "options", "a", "zh", "tip"} - set(q)
-        if missing:
-            err(path, "grammar[%d] 缺字段: %s" % (i, ",".join(sorted(missing))))
-        extra = set(q) - {"q", "options", "a", "zh", "tip"}
-        if extra:
-            err(path, "grammar[%d] 多余字段（如需扩展先改 schema）: %s" % (i, ",".join(sorted(extra))))
         if "___" not in q["q"]:
             err(path, "grammar[%d].q 挖空句必须包含 ___" % i)
         opts = q["options"]
-        if not (isinstance(opts, list) and len(opts) == 4 and len(set(opts)) == 4
-                and all(isinstance(o, str) and o for o in opts)):
-            err(path, "grammar[%d].options 必须为 4 个互不相同的非空字符串" % i)
-        if not isinstance(q["a"], int) or not 0 <= q["a"] <= 3:
-            err(path, "grammar[%d].a 必须为 0–3 的整数" % i)
-        for k in ("zh", "tip"):
-            if not isinstance(q[k], str) or not q[k]:
-                err(path, "grammar[%d].%s 必须为非空字符串" % (i, k))
+        if len(set(opts)) != len(opts):
+            err(path, "grammar[%d].options 4 个选项必须互不相同" % i)
 
-    notes = g.get("notes")
-    if not (isinstance(notes, list) and notes):
-        err(path, "notes 至少 1 条")
-    for i, nt in enumerate(notes):
-        if not isinstance(nt, dict) or not all(isinstance(nt.get(k), str) and nt[k] for k in ("title", "body")):
-            err(path, "notes[%d] 需要 title/body 非空字符串" % i)
-        if not (isinstance(nt.get("eg"), list) and nt["eg"] and all(isinstance(x, str) and x for x in nt["eg"])):
-            err(path, "notes[%d].eg 必须为非空例句数组" % i)
-
-    sents = g.get("sentences")
-    if not (isinstance(sents, list) and SENT_MIN <= len(sents) <= SENT_MAX):
-        err(path, "sentences 数量须在 %d–%d，当前 %s" % (SENT_MIN, SENT_MAX, len(sents) if isinstance(sents, list) else "?"))
-    for i, s in enumerate(sents):
-        if not isinstance(s, dict) or not all(isinstance(s.get(k), str) and s[k] for k in ("en", "zh", "tip")):
-            err(path, "sentences[%d] 需要 en/zh/tip 非空字符串" % i)
+    # R9：语法答案分布只 warn 不 fail。当前 6 年级 70 题 a 全为 0（占位数据），
+    # 题库数据禁改；若将来题库按 a=i%4 修正，可将此告警升级为 fail。
+    dist = collections.Counter(q["a"] for q in grammar)
+    if len(dist) < 2:
+        warn(path, "语法答案下标分布过于集中: %s（题库修好后可升级为 fail）" % dict(sorted(dist.items())))
 
 
 TEMPLATE = '''/* ============================================================
@@ -178,10 +229,27 @@ TEMPLATE = '''/* ============================================================
 
 def main():
     only_check = "--check" in sys.argv
-    known_scenes = scene_ids_from_learn()
+    scene_words = scene_ids_from_learn()
     grades = [load_grade(n) for n in GRADE_IDS]
     for n, g in zip(GRADE_IDS, grades):
-        validate(g, n, known_scenes)
+        validate(g, n, scene_words)
+
+    # R9 跨年级 emoji 重复：仅统计「同一 emoji 被不同英文词共用」的组；同一
+    # 英文词螺旋复现（如 grade-1/2 的 red 都用 🔴）属正常，不计入。年级隔离下
+    # 是否算 bug 需产品决策，且题库数据禁改，因此只 warn 不 fail（实测 5 组）。
+    emoji_words = {}
+    for n, g in zip(GRADE_IDS, grades):
+        for w in g["words"]:
+            emoji_words.setdefault(w[2], {}).setdefault(w[0], set()).add(n)
+    dup = []
+    for e, by_word in sorted(emoji_words.items()):
+        if len(by_word) > 1:
+            detail = ", ".join("%s(grade-%s)" % (word, "/".join(map(str, sorted(ns))))
+                               for word, ns in sorted(by_word.items()))
+            dup.append("%s %s" % (e, detail))
+    if dup:
+        warn("跨年级", "emoji 被不同英文词共用 %d 组（年级隔离下是否算 bug 需产品决策，不阻断）: %s"
+             % (len(dup), " | ".join(dup)))
 
     canonical = json.dumps(grades, ensure_ascii=False, sort_keys=True).encode("utf-8")
     cver = hashlib.sha1(canonical).hexdigest()[:10]
