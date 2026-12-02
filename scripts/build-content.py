@@ -188,11 +188,17 @@ def validate(g, n, scene_words):
         if len(set(opts)) != len(opts):
             err(path, "grammar[%d].options 4 个选项必须互不相同" % i)
 
-    # R9：语法答案分布只 warn 不 fail。当前 6 年级 70 题 a 全为 0（占位数据），
-    # 题库数据禁改；若将来题库按 a=i%4 修正，可将此告警升级为 fail。
+    # R25：语法答案下标分布校验（fail，与 R8 场景覆盖同级）。
+    # 要求 0-3 均衡：题库按 a=i%4 排布（正确项轮转位置，其余选项相对顺序不变），
+    # 每年级各下标出现次数极差不超过 1；全 0 或严重偏斜直接构建失败。
     dist = collections.Counter(q["a"] for q in grammar)
     if len(dist) < 2:
-        warn(path, "语法答案下标分布过于集中: %s（题库修好后可升级为 fail）" % dict(sorted(dist.items())))
+        err(path, "语法答案下标分布过于集中（全为同一值）: %s（应按 a=i%%4 轮转）" % dict(sorted(dist.items())))
+    else:
+        cap = len(grammar) // 4 + 1
+        if max(dist.values()) > cap:
+            err(path, "语法答案下标分布不均衡: %s（某下标超过 %d 次，应按 a=i%%4 轮转）"
+                % (dict(sorted(dist.items())), cap))
 
 
 TEMPLATE = '''/* ============================================================

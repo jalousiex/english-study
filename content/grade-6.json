@@ -231,36 +231,36 @@
     {
       "q": "This is the ___ mountain here.",
       "options": [
-        "biggest",
         "bigger",
+        "biggest",
         "big",
         "most big"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "这是这里最大的山。",
       "tip": "the + 最高级 -est。"
     },
     {
       "q": "If it ___, we will stay at home.",
       "options": [
-        "rains",
         "will rain",
         "rained",
+        "rains",
         "raining"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "如果下雨，我们就待在家里。",
       "tip": "if 从句用一般现在时。"
     },
     {
       "q": "Have you ever ___ to a forest?",
       "options": [
-        "been",
         "be",
         "being",
-        "went"
+        "went",
+        "been"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "你去过森林吗？",
       "tip": "have been to 表示「去过」。"
     },
@@ -279,36 +279,36 @@
     {
       "q": "Could you tell me where the station ___ ?",
       "options": [
-        "is",
         "are",
+        "is",
         "does",
         "do"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "你能告诉我车站在哪里吗？",
       "tip": "宾语从句用陈述语序。"
     },
     {
       "q": "The room ___ cleaned every day.",
       "options": [
-        "is",
         "are",
         "was cleaning",
+        "is",
         "has"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "房间每天都被打扫。",
       "tip": "被动语态 be + 过去分词。"
     },
     {
       "q": "___ did you go last summer? — To the beach.",
       "options": [
-        "Where",
         "What",
         "Who",
-        "How"
+        "How",
+        "Where"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "去年夏天你去哪儿了？",
       "tip": "问地点用 Where。"
     },

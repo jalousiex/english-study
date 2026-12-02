@@ -233,36 +233,36 @@
     {
       "q": "We ___ to the beach last Sunday.",
       "options": [
-        "went",
         "go",
+        "went",
         "goes",
         "going"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "上周日我们去了沙滩。",
       "tip": "go 的过去式是 went。"
     },
     {
       "q": "We are ___ to the beach tomorrow.",
       "options": [
-        "going",
         "go",
         "went",
+        "going",
         "goes"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "我们明天打算去沙滩。",
       "tip": "be going to 表示计划。"
     },
     {
       "q": "Can you swim ___ than me?",
       "options": [
-        "faster",
         "fast",
         "fastest",
-        "slow"
+        "slow",
+        "faster"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "你能游得比我快吗？",
       "tip": "than 前面用比较级。"
     },
@@ -281,36 +281,36 @@
     {
       "q": "I like singing ___ I cannot dance.",
       "options": [
-        "but",
         "and",
+        "but",
         "so",
         "because"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "我喜欢唱歌，但不会跳舞。",
       "tip": "转折用 but。"
     },
     {
       "q": "___ do you go swimming? — Twice a week.",
       "options": [
-        "How often",
         "How many",
         "What",
+        "How often",
         "Where"
       ],
-      "a": 0,
+      "a": 2,
       "zh": "你多久游一次泳？",
       "tip": "问频率用 How often。"
     },
     {
       "q": "We play football ___ Sunday.",
       "options": [
-        "on",
         "in",
         "at",
-        "of"
+        "of",
+        "on"
       ],
-      "a": 0,
+      "a": 3,
       "zh": "我们周日踢足球。",
       "tip": "具体某一天用 on。"
     },
@@ -329,12 +329,12 @@
     {
       "q": "She dances very ___ .",
       "options": [
-        "well",
         "good",
+        "well",
         "better",
         "best"
       ],
-      "a": 0,
+      "a": 1,
       "zh": "她舞跳得很好。",
       "tip": "修饰动词用副词 well"
     }
