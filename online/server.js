@@ -22,6 +22,8 @@ const PUBLIC = path.join(ROOT, "public");
 const DATA_DIR = path.join(ROOT, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const CONTENT = require(path.join(ROOT, "content.js"));
+const battle = require("./core/battle.js");
+const rules = require("./core/rules.js");
 const PORT = Number(process.env.PORT || 3000);
 
 const MIME = {
@@ -92,6 +94,65 @@ function displayName(u) {
   return (u && u.nick ? u.nick : "小探险家") + (u && u.username ? "（" + u.username + "）" : "");
 }
 
+/* ---------------- 会话 token：库里只存哈希 ---------------- */
+/* 明文 token 仅在登录/改密/注册的响应里出现一次；db.json 泄露也不会
+   直接拿到可冒充的 token。前端零改动：同源 fetch / EventSource 自动带 cookie。 */
+function tokHash(t) {
+  return crypto.createHash("sha256").update(PB_SALT + "|session|" + String(t)).digest("hex");
+}
+function hashEquals(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  try { return crypto.timingSafeEqual(Buffer.from(a, "hex"), Buffer.from(b, "hex")); } catch (e) { return false; }
+}
+function sessionCookie(raw) {
+  return "eqtok=" + raw + "; HttpOnly; SameSite=Strict; Path=/";
+}
+/* token 候选：cookie eqtok 优先，body.token / X-EQ-Token 作可选兜底 */
+function tokenCandidates(req, body) {
+  const out = [];
+  const cookie = (req.headers && req.headers.cookie) || "";
+  const re = /(?:^|;\s*)eqtok=([^;\s]+)/g;
+  let m;
+  while ((m = re.exec(cookie))) out.push(clean(decodeURIComponent(m[1]), 64));
+  if (body && body.token) out.push(clean(body.token, 64));
+  const hdr = req.headers && req.headers["x-eq-token"];
+  if (hdr) out.push(clean(hdr, 64));
+  return out.filter(Boolean);
+}
+/* 按 token 反查用户；旧版明文 sessionToken 在此就地升级为哈希并删除明文 */
+function userByToken(raw) {
+  if (!raw) return null;
+  const h = tokHash(raw);
+  const users = Object.keys(DB.users).map(k => DB.users[k]);
+  for (const u of users) {
+    if (hashEquals(u.sessionTokenHash, h)) return u;
+    if (u.sessionToken && u.sessionToken === raw) {   /* 旧明文迁移，保留一版 */
+      u.sessionTokenHash = h;
+      delete u.sessionToken;
+      saveNow();
+      return u;
+    }
+  }
+  return null;
+}
+function uidFromToken(req, body) {
+  for (const raw of tokenCandidates(req, body)) {
+    const u = userByToken(raw);
+    if (u) return u.uid;
+  }
+  return "";
+}
+/* 写操作鉴权：claim 的 uid 必须能被某个有效 token 反查得到，否则返回 null */
+function authUid(req, body) {
+  const claimed = clean(body && body.uid, 64);
+  if (!uidOK(claimed) || !DB.users[claimed]) return null;
+  for (const raw of tokenCandidates(req, body)) {
+    const u = userByToken(raw);
+    if (u && u.uid === claimed) return claimed;
+  }
+  return null;
+}
+
 function makeUser(uid, body) {
   const avatars = ["🐱", "🐶", "🐼", "🦊", "🐯", "🦄", "🐸", "🐧", "🚀", "⭐"];
   const name = usernameOK(normUsername(body.username)) ? normUsername(body.username) : "";
@@ -143,13 +204,25 @@ function addScore(u, n) {
 }
 
 /* ---------------- HTTP 辅助 ---------------- */
+/* CORS 收窄：同源（Origin host === Host）回显该 Origin；ALLOWED_ORIGINS
+   逗号分隔白名单里的也回显；其余一律不发 Access-Control-Allow-Origin。
+   与 SameSite=Strict 配合，避免任意站点携带凭证跨域调用。 */
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
+function corsOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return null;
+  let host = "";
+  try { host = new URL(origin).host; } catch (e) { return null; }
+  if (host === (req.headers.host || "")) return origin;
+  if (ALLOWED_ORIGINS.indexOf(origin) >= 0) return origin;
+  return null;
+}
 function json(res, code, obj) {
   const body = JSON.stringify(obj);
   res.writeHead(code, {
     "Content-Type": "application/json; charset=utf-8",
     "Content-Length": Buffer.byteLength(body),
-    "Cache-Control": "no-store",
-    "Access-Control-Allow-Origin": "*"
+    "Cache-Control": "no-store"
   });
   res.end(body);
 }
@@ -171,8 +244,7 @@ function serveStatic(req, res, pathname) {
     if (err) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); res.end("404 Not Found"); return; }
     res.writeHead(200, {
       "Content-Type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream",
-      "Cache-Control": "no-cache",
-      "Access-Control-Allow-Origin": "*"
+      "Cache-Control": "no-cache"
     });
     res.end(data);
   });
@@ -183,7 +255,6 @@ function serveStatic(req, res, pathname) {
    ============================================================ */
 const ROOMS = {};
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const Q_PER_BATTLE = 10;
 const Q_TIMEOUT = 15000;
 const AVATARS = ["🐱", "🐶", "🐼", "🦊", "🐯", "🦄", "🐸", "🐧", "🚀", "⭐"];
 
@@ -210,9 +281,7 @@ function writeSSE(res, obj) { try { res.write("data: " + JSON.stringify(obj) + "
 function broadcast(r, obj, exclude) {
   r.players.forEach(uid => { if (uid !== exclude && r.sse[uid]) writeSSE(r.sse[uid], obj); });
 }
-function publicQuestion(q, qi, total) {
-  return { qi, total, type: q.type, q: q.q, sub: q.sub, options: q.options };
-}
+const publicQuestion = battle.publicQuestion;
 function snapshot(r, uid) {
   const opUid = r.players.find(x => x !== uid);
   return {
@@ -225,38 +294,10 @@ function snapshot(r, uid) {
   };
 }
 
-/* 生成同年级、双方完全一致的 10 道题（单词 / 语法 / 句子混合） */
-function makeBattleQuestions(grade) {
-  const g = CONTENT.byId(grade), bank = [];
-  g.words.forEach(w => {
-    const others = shuffle(g.words.filter(x => x[0] !== w[0])).slice(0, 3).map(x => x[0]);
-    const options = shuffle(others.concat([w[0]]));
-    bank.push({ type: "word", q: w[2] + "  " + w[1], sub: "看图片与中文，选出正确的英文单词",
-                options, a: options.indexOf(w[0]), tip: w[0] + " " + w[3] + " · " + w[1] });
-  });
-  g.grammar.forEach(x => {
-    const options = shuffle(x.options);
-    bank.push({ type: "grammar", q: x.q, sub: x.zh + " · 选出正确的词补全句子",
-                options, a: options.indexOf(x.options[x.a]), tip: x.tip });
-  });
-  g.sentences.forEach((s, i) => {
-    const others = shuffle(g.sentences.filter((_, j) => j !== i)).slice(0, 3).map(y => y.en);
-    const options = shuffle(others.concat([s.en]));
-    bank.push({ type: "sentence", q: s.zh, sub: "情景：" + s.tip + " · 选出对应的英文句子",
-                options, a: options.indexOf(s.en), tip: s.en });
-  });
-  /* 三类各取一部分，尽量覆盖；不足补随机 */
-  const out = [];
-  ["word", "grammar", "sentence"].forEach(tp => {
-    shuffle(bank.filter(x => x.type === tp)).slice(0, tp === "word" ? 4 : 3).forEach(x => out.push(x));
-  });
-  while (out.length < Q_PER_BATTLE) out.push(bank[Math.floor(Math.random() * bank.length)]);
-  return shuffle(out.slice(0, Q_PER_BATTLE));
-}
-
+/* 出题规则已下沉到 online/core/battle.js（自带 shuffle，服务端注入 CONTENT） */
 function startBattle(r) {
   r.state = "playing";
-  r.questions = makeBattleQuestions(r.grade);
+  r.questions = battle.makeBattleQuestions(r.grade, CONTENT, shuffle);
   r.qi = 0; r.answers = {}; r.scores = {}; r.correct = {};
   r.players.forEach(uid => { r.scores[uid] = 0; r.correct[uid] = 0; });
   r.startedAt = Date.now();
@@ -402,18 +443,29 @@ async function api(req, res, pathname, query) {
       /* 身份与资料解耦：登录不再用本地残留昵称覆盖服务端昵称，昵称只能通过 /api/user/update 改 */
     }
     refreshPeriods(u);
-    u.sessionToken = newToken();
+    const raw = newToken();
+    u.sessionTokenHash = tokHash(raw);      /* 库里只存哈希 */
+    delete u.sessionToken;                  /* 清掉旧版明文字段 */
     u.updatedAt = Date.now(); saveNow();
-    return json(res, 200, { user: publicUser(u), token: u.sessionToken, isNew: isNew, needSetupPass: !u.passHash });
+    res.setHeader("Set-Cookie", sessionCookie(raw));
+    return json(res, 200, { user: publicUser(u), token: raw, isNew: isNew, needSetupPass: !u.passHash });
   }
   /* 本机免密：用户名 + 服务端下发的 token 匹配即登录；改密会使旧 token 失效 */
   if (pathname === "/api/user/session" && req.method === "POST") {
     const username = normUsername(body.username);
     const u = userByUsername(username);
-    const token = clean(body.token, 64);
-    if (!u || !token || !u.sessionToken || u.sessionToken !== token) return json(res, 401, {
+    /* 按哈希比对；cookie eqtok 与 body.token 均可，旧明文在此就地迁移 */
+    let raw = "";
+    if (u) {
+      for (const t of tokenCandidates(req, body)) {
+        const cand = userByToken(t);
+        if (cand && cand.uid === u.uid) { raw = t; break; }
+      }
+    }
+    if (!u || !raw) return json(res, 401, {
       error: "bad_session", message: "登录状态已失效"
     });
+    res.setHeader("Set-Cookie", sessionCookie(raw));
     refreshPeriods(u);
     return json(res, 200, { user: publicUser(u) });
   }
@@ -421,6 +473,7 @@ async function api(req, res, pathname, query) {
   if (pathname === "/api/user/setpass" && req.method === "POST") {
     const uid = clean(body.uid, 64);
     if (!uidOK(uid) || !DB.users[uid]) return json(res, 400, { error: "bad_uid" });
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     const u = DB.users[uid];
     const next = body.pass;
     if (!passOK(next)) return json(res, 400, { error: "bad_pass", message: "密码需 4 位或 6 位数字" });
@@ -428,17 +481,28 @@ async function api(req, res, pathname, query) {
       error: "bad_old_pass", message: "旧密码不对"
     });
     u.passHash = passHash(u.username, next);
-    u.sessionToken = newToken();   // 改密后旧的免密 token 立即失效
+    const raw = newToken();        // 改密后旧的免密 token 立即失效
+    u.sessionTokenHash = tokHash(raw);
+    delete u.sessionToken;
     u.updatedAt = Date.now(); saveNow();
-    return json(res, 200, { user: publicUser(u), token: u.sessionToken, message: "密码已设置，请用新密码重新登录" });
+    res.setHeader("Set-Cookie", sessionCookie(raw));
+    return json(res, 200, { user: publicUser(u), token: raw, message: "密码已设置，请用新密码重新登录" });
   }
   /* 旧版设备仍用随机 uid 注册：首次访问时为其分配一个可用用户名，保留原有积分 */
   if (pathname === "/api/user/register" && req.method === "POST") {
     const uid = clean(body.uid, 64);
     if (!uidOK(uid)) return json(res, 400, { error: "bad_uid" });
     let u = DB.users[uid];
-    if (!u) { u = makeUser(uid, body); DB.users[uid] = u; }
-    else {
+    let token = "";
+    if (!u) {
+      /* 首次注册仍按无密码用户名逻辑放行（H7 不可动）；同时下发会话 token，
+         保证后面所有写接口都能带上 cookie。 */
+      u = makeUser(uid, body); DB.users[uid] = u;
+      token = newToken();
+      u.sessionTokenHash = tokHash(token);
+    } else {
+      /* 已存在的 uid 是冒充入口：必须带匹配 token 才允许操作 */
+      if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
       if (body.nick !== undefined) u.nick = clean(body.nick, 12) || u.nick;
       if (body.avatar !== undefined && AVATARS.indexOf(body.avatar) >= 0) u.avatar = body.avatar;
       if (body.grade !== undefined) u.grade = CONTENT.byId(body.grade).id;
@@ -451,12 +515,14 @@ async function api(req, res, pathname, query) {
       while (userByUsername(name) && userByUsername(name).uid !== uid) name = "guest" + uid.slice(-6) + i++;
       u.username = name;
     }
+    if (token) res.setHeader("Set-Cookie", sessionCookie(token));
     saveNow();
-    return json(res, 200, { user: publicUser(u) });
+    return json(res, 200, { user: publicUser(u), token: token || undefined });
   }
   if (pathname === "/api/user/update" && req.method === "POST") {
     const uid = clean(body.uid, 64);
     if (!uidOK(uid) || !DB.users[uid]) return json(res, 400, { error: "bad_uid" });
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     const u = getUser(uid);
     if (body.nick !== undefined) u.nick = clean(body.nick, 12) || u.nick;
     if (body.avatar !== undefined && AVATARS.indexOf(body.avatar) >= 0) u.avatar = body.avatar;
@@ -474,11 +540,22 @@ async function api(req, res, pathname, query) {
   if (pathname === "/api/score" && req.method === "POST") {
     const uid = clean(body.uid, 64);
     if (!uidOK(uid) || !DB.users[uid]) return json(res, 400, { error: "bad_uid" });
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     const u = getUser(uid);
-    const score = clamp(Math.round(Number(body.score) || 0), 0, 50000);
-    const total = clamp(Math.round(Number(body.total) || 0), 1, 30);
-    const correct = clamp(Math.round(Number(body.correct) || 0), 0, total);
     const grade = CONTENT.byId(body.grade).id;
+    /* 双轨兼容：带 details 时服务端逐题复算；不带 details 时完整保留旧的
+       自报分支（前端禁改，旧格式必须继续可用；clamp 0..50000 与 2.5s 限频不变）。 */
+    let score, total, correct;
+    const details = Array.isArray(body.details) ? body.details.slice(0, 30) : null;
+    if (details && details.length) {
+      const r = rules.recomputeScore(details);
+      score = clamp(r.score, 0, 50000);
+      correct = r.correct; total = r.total;
+    } else {
+      score = clamp(Math.round(Number(body.score) || 0), 0, 50000);
+      total = clamp(Math.round(Number(body.total) || 0), 1, 30);
+      correct = clamp(Math.round(Number(body.correct) || 0), 0, total);
+    }
     if (Date.now() - (u.lastReportAt || 0) < 2500) return json(res, 429, { error: "too_fast" });
     u.lastReportAt = Date.now();
     u.plays++; u.correct += correct; u.answered += total;
@@ -533,6 +610,7 @@ async function api(req, res, pathname, query) {
   if (pathname === "/api/room/create" && req.method === "POST") {
     const uid = clean(body.uid, 64);
     if (!uidOK(uid) || !DB.users[uid]) return json(res, 400, { error: "bad_uid" });
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     const old = roomOf(uid); if (old) leaveRoom(uid, old.code, true);
     const grade = CONTENT.byId(body.grade || getUser(uid).grade).id;
     const code = newCode();
@@ -547,6 +625,7 @@ async function api(req, res, pathname, query) {
   if (pathname === "/api/room/join" && req.method === "POST") {
     const uid = clean(body.uid, 64), code = clean(body.code, 8).toUpperCase();
     if (!uidOK(uid) || !DB.users[uid]) return json(res, 400, { error: "bad_uid" });
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     const r = ROOMS[code];
     if (!r) return json(res, 404, { error: "no_room", message: "房间不存在或已结束" });
     if (r.state !== "waiting") return json(res, 409, { error: "started", message: "这局已经开始了" });
@@ -565,21 +644,24 @@ async function api(req, res, pathname, query) {
   }
   if (pathname === "/api/room/leave" && req.method === "POST") {
     const uid = clean(body.uid, 64), code = clean(body.code, 8).toUpperCase();
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     leaveRoom(uid, code, false);
     return json(res, 200, { ok: true });
   }
 
   /* ---- SSE 事件流 ---- */
   if (pathname === "/api/room/stream" && req.method === "GET") {
-    const uid = clean(query.get("uid"), 64), code = clean(query.get("code"), 8).toUpperCase();
+    const code = clean(query.get("code"), 8).toUpperCase();
+    /* 身份只认 cookie/token 反查得到的 uid，不再信任 query 里的 uid */
+    const uid = uidFromToken(req, null);
+    if (!uid) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     const r = ROOMS[code];
     if (!r || r.players.indexOf(uid) < 0) return json(res, 404, { error: "not_in_room" });
     res.writeHead(200, {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-cache, no-transform",
       "Connection": "keep-alive",
-      "X-Accel-Buffering": "no",
-      "Access-Control-Allow-Origin": "*"
+      "X-Accel-Buffering": "no"
     });
     res.write(": connected\n\n");
     r.sse[uid] = res;
@@ -604,6 +686,7 @@ async function api(req, res, pathname, query) {
   /* ---- 对战答题 ---- */
   if (pathname === "/api/battle/answer" && req.method === "POST") {
     const uid = clean(body.uid, 64), code = clean(body.code, 8).toUpperCase();
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     const r = ROOMS[code];
     if (!r || r.state !== "playing" || r.players.indexOf(uid) < 0) return json(res, 409, { error: "not_playing" });
     const qi = Math.round(Number(body.qi));
@@ -615,8 +698,7 @@ async function api(req, res, pathname, query) {
     const choice = clamp(Math.round(Number(body.choice)), -1, q.options.length - 1);
     const ms = clamp(Math.round(Number(body.ms) || 0), 0, Q_TIMEOUT);
     const ok = choice === q.a;
-    const speed = ok ? Math.round((Q_TIMEOUT - ms) / Q_TIMEOUT * 60) : 0;
-    const score = ok ? 100 + speed : 0;
+    const score = battle.battleScore(ok, ms, Q_TIMEOUT);   /* 公式仍在服务端执行 */
     r.answers[qi][uid] = { choice, ok, score, ms };
     r.scores[uid] = (r.scores[uid] || 0) + score;
     if (ok) r.correct[uid] = (r.correct[uid] || 0) + 1;
@@ -632,10 +714,12 @@ async function api(req, res, pathname, query) {
 
 /* ---------------- 服务器 ---------------- */
 const server = http.createServer((req, res) => {
+  const origin = corsOrigin(req);
+  if (origin) res.setHeader("Access-Control-Allow-Origin", origin);
   let u;
   try { u = new URL(req.url, "http://localhost"); } catch (e) { res.writeHead(400); res.end(); return; }
   if (req.method === "OPTIONS") {
-    res.writeHead(204, { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+    res.writeHead(204, { "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
                          "Access-Control-Allow-Headers": "Content-Type" });
     res.end(); return;
   }
