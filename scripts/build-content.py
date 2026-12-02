@@ -112,15 +112,32 @@ def scene_ids_from_learn():
 
     正则从每个 ``{ id:"..."`` 块非贪婪匹配到该块的 ``words:[...]``；words 是
     扁平字符串数组且 dialog 在其后，``[^\\]]*`` 正好停在 words 的 ``]``。
-    断言解析到 39 个场景，防止正则失配导致 R8 覆盖检查误判。
+    先按 ``var SCENES = [`` 起始标记与数组结束标记截出 SCENES 块，再用两种
+    互相独立的方式计数自检：场景 id 声明数 vs 成功解析出 words 的场景数；
+    任一对不上说明正则失配或存在重复 id，直接报错。不写死场景总数，任意
+    场景数量的基线（含 main 的少量场景与未来增补）都能跑，不会因加场景误挂。
     """
     src = open(os.path.join(ROOT, "pc", "learn.js"), encoding="utf-8").read()
     pattern = r'\{\s*id:\s*"([a-z][a-z0-9-]*)"[\s\S]*?words:\s*\[([^\]]*)\]'
-    scenes = {}
-    for scene_id, words_part in re.findall(pattern, src):
-        scenes[scene_id] = set(re.findall(r'"([^"]+)"', words_part))
-    if len(scenes) != 39:
-        err("pc/learn.js", "SCENES 场景数应为 39，实际解析到 %d（正则可能失配）" % len(scenes))
+    start = src.find("var SCENES = [")
+    if start < 0:
+        err("pc/learn.js", "找不到 var SCENES = [")
+    end = src.find("\n  ];", start)
+    if end < 0:
+        err("pc/learn.js", "找不到 SCENES 数组结束标记")
+    block = src[start:end]
+
+    declared = re.findall(r'\{\s*id:\s*"([a-z][a-z0-9-]*)"', block)
+    pairs = re.findall(pattern, block)
+    scenes = {sid: set(re.findall(r'"([^"]+)"', part)) for sid, part in pairs}
+
+    if not declared:
+        err("pc/learn.js", "SCENES 未解析到任何场景声明")
+    if len(declared) != len(pairs):
+        err("pc/learn.js", "SCENES 场景声明 %d 个，成功解析 %d 个（正则可能失配）"
+            % (len(declared), len(pairs)))
+    if len(pairs) != len(scenes):
+        err("pc/learn.js", "SCENES 存在重复场景 id")
     return scenes
 
 
