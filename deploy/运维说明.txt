@@ -145,6 +145,10 @@ Windows（任务计划程序）：
   防火墙 Windows 首次弹窗勾选「专用网络」；Linux 用 3000 端口无需开 80/443
   停服务 Ctrl+C / 关闭窗口 / systemctl stop english-quest
   健康检查 curl http://localhost:3000/api/health  应返回 {"ok":true,...}
+  临时外网演示（无公网 IP/域名时）：
+    cloudflared tunnel --url http://localhost:3000
+    给出 https://xxx.trycloudflare.com 临时地址，全 HTTPS、PWA 可安装；
+    地址每次重启会变，固定域名见方案 D 与 Caddyfile。
 
 
 八、三个容易踩的坑

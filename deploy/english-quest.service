@@ -11,14 +11,26 @@ Environment=NODE_ENV=production
 # 用 Node（约 52MB）：ExecStart=/usr/bin/node server.js
 # 用 Bun（约 40MB，更省）：ExecStart=/usr/local/bin/bun server.js
 # 若移植成 Python 版，改成：ExecStart=/usr/bin/python3 /opt/english-quest/app/server.py
+# 非 root 专用账号运行（R18）：useradd -r -s /usr/sbin/nologin englishquest
+#   && chown -R englishquest:englishquest /opt/english-quest
+User=englishquest
+Group=englishquest
+# 数据目录先建好并归属服务账号（node 需要写 app/data/db.json）
+ExecStartPre=/bin/mkdir -p /opt/english-quest/app/data
+ExecStartPre=/bin/chown englishquest:englishquest /opt/english-quest/app/data
 ExecStart=/usr/bin/node server.js
 Restart=always
 RestartSec=3
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=english-quest
+# 加固（R18）：非特权用户 + 文件系统只读，仅数据目录可写
 NoNewPrivileges=true
 PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/english-quest/app/data
+PrivateDevices=true
 
 [Install]
 WantedBy=multi-user.target
