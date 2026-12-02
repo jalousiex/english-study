@@ -168,9 +168,12 @@ var NET = (function () {
   }
   function submitScore(p) {
     if (!S.ready) return;
+    /* details：闯关逐题明细 [{ok,combo,bonus?,mode}]，服务端按 quiz 公式复算为准；
+       公式同源约束见 online/core/rules.js 与 pc/core/quiz.js 的同步注释（R24）。 */
     req("/api/score", "POST", {
       uid: S.uid, score: p.score, correct: p.correct, total: p.total,
-      mode: p.mode, grade: p.grade, review: p.review
+      mode: p.mode, grade: p.grade, review: p.review,
+      details: Array.isArray(p.details) ? p.details : undefined
     }).then(function (r) {
       if (r.status === 200) {
         S.user = r.data.user;

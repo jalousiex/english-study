@@ -667,6 +667,7 @@ function startGame(review=false){
   const built=makeDeck(review);
   state.deck=built.words;state.tags=built.tags;state.total=state.deck.length;
   state.retryCount={};state.session={fresh:0,due:0,weak:0,again:0,wrong:0};
+  state.details=[];   // 逐题明细：结算时随分数上报，服务端按 quiz 公式复算（R16/R24）
   state.qi=0;state.score=0;state.combo=0;state.maxCombo=0;state.lives=3;state.correct=0;
   state.locked=false;state.voiceTries=0;
   showScreen("game");renderQuestion();
@@ -828,12 +829,14 @@ function answerText(i){
   if(ok){
     state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
     const gain=textScoreGain(state.combo);state.score+=gain;
+    state.details.push({ok:true,combo:state.combo,mode:state.mode});   // 文本题 bonus=1，与 textScoreGain 同口径
     sfx("right");
     recordAnswer(key,true);
     if(t.type==="sentence")speakSentence(right);
     showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>💡 "+esc(t.tip));
   }else{
     state.combo=0;state.lives--;state.session.wrong++;sfx("wrong");
+    state.details.push({ok:false,mode:state.mode});   // 逐题明细：答错 0 分
     recordAnswer(key,false);
     requeueText(t,key);
     showFeedback("bad","✕ 答错了","正确答案："+en(right)+"<br>💡 "+esc(t.tip));
@@ -882,6 +885,8 @@ function onCorrect(bonus){
   const w=state.q;
   state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
   const gain=scoreGain(state.combo,bonus||1);state.score+=gain;   // 计分公式在 core/quiz.js
+  /* 逐题明细：combo 是本题作答后的连击值，与 gain 的计算口径一致（R24 上报复算） */
+  state.details.push({ok:true,combo:state.combo,bonus:bonus||1,mode:state.mode});
   state.locked=true;stopVoiceInput();sfx("right");speak(w[0]);
   const m=recordAnswer(w[0],true);              // 记忆等级 +1，安排下次复习
   $$(".opt").forEach((el,i)=>{if(state.options&&state.options[i].ok)el.classList.add("correct")});
@@ -894,6 +899,7 @@ function onCorrect(bonus){
 function onWrong(fromSpell,badIdx){
   const w=state.q;
   state.combo=0;state.lives--;state.locked=true;stopVoiceInput();sfx("wrong");speak(w[0]);
+  state.details.push({ok:false,mode:state.mode});   // 逐题明细：答错 0 分，服务端复算不计入
   const m=recordAnswer(w[0],false);             // 等级归零，5 分钟后强制重练
   state.session.wrong++;
   const again=requeueWord(w);                  // 本局内隔 2 题自动重新出题
@@ -956,7 +962,8 @@ function finish(){
   /* 联网版：把本局成绩上报服务端累计积分与排行榜（离线时 NET.ready 为 false，自动跳过） */
   if(window.NET&&NET.ready){
     NET.submitScore({score:state.score,correct:state.correct,total:state.total,
-                     mode:state.mode,grade:state.grade,review:!!state.review});
+                     mode:state.mode,grade:state.grade,review:!!state.review,
+                     details:state.details});   // 逐题明细：服务端复算为准（R24）
   }
   showScreen("result",'[data-act="again"]');
 }
