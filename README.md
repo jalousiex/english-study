@@ -60,9 +60,27 @@ winget install OpenJS.NodeJS.LTS
 
 电视端另需 Android Studio。离线单文件版只需任意现代浏览器，无额外前置。
 
+### 0. 克隆后先构建（第一次必做）
+
+仓库只存源码，**运行用的 HTML / content.js 都不入库**，克隆下来是不存在的。一条命令全部生成：
+
+```bash
+python3 pc/build-online.py   # 自动先校验编译题库，再生成单文件版 + 在线版
+```
+
+| 产物（已 gitignore） | 生成方式 | 用途 |
+|---|---|---|
+| 根目录 `index.html` | `pc/build-tv.py`（`build-online.py` 自动调用） | 离线单文件版 / 电视 WebView 内嵌页源 |
+| `tv-app/app/src/main/assets/index.html` | 同上 | 电视壳内嵌页 |
+| `pc/content.js` | `scripts/build-content.py` | PC 调试版读取题库 |
+| `online/content.js`、`online/public/index.html` | `pc/build-online.py` | 在线版运行与托管部署 |
+| `deploy/app/`（部署快照） | 发布脚本 / CI 打包时现拷，或手动 `bash scripts/deploy-workbuddy.sh` 前由脚本生成 | 老电脑部署包 |
+
+只改题库：`python3 scripts/build-content.py`（加 `--check` 只校验）。改了 `pc/` 源码：重跑 `python3 pc/build-online.py`。下面各节默认这一步已完成。
+
 ### 1. 离线单文件版（最快）
 
-直接双击根目录 `index.html`，或用任意静态服务器打开。包含记忆、学堂、6 种玩法、PWA，探测不到后端时自动隐藏在线入口，退化为单机版。
+双击第 0 步生成的根目录 `index.html`，或用任意静态服务器打开。包含记忆、学堂、6 种玩法、PWA，探测不到后端时自动隐藏在线入口，退化为单机版。
 
 ### 2. PC 调试版（Win11）
 
