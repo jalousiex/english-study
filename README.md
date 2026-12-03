@@ -3,7 +3,7 @@
 面向小学阶段的英语学习游戏：先按年级「学单词 / 语法 / 句子」，再进入闯关冒险；用艾宾浩斯记忆安排复习与错题重出；在线版本支持昵称、积分排行与同年级实时对战。
 
 - **终端**：极光盒子 5Pro（Android TV / 遥控器 D-pad）、Win11 PC 浏览器（可断点调试）、手机横屏、在线多人
-- **线上站点**：随每次发布变化，不写进任何文档或指令；发布时新地址在会话中直接打印，状态文件 `.github/last-deploy-link.txt`（gitignore，只留最新）与 `/english-quest 状态` 供复查。
+- **线上站点**：随每次发布变化，不写进任何文档或指令；发布时新地址在会话中直接打印，最新一条记在 `.github/last-deploy-link.txt`（gitignore）供复查。
   - App 内置浏览器打开后无法复制地址？线上站顶栏有 **🔗 按钮**：弹出系统分享面板，可选「在浏览器中打开」或复制链接。
 - **代码仓库**：<https://github.com/jalousiex/english-study>
 - **技术栈**：原生 JavaScript + 零 npm 依赖的 Node 单端口服务 + SSE 实时推送 + PWA + Android WebView 壳
@@ -34,7 +34,8 @@ english-study/
 │   ├── server.js  package.json
 │   └── public/  manifest.json  sw.js  icon.svg
 ├── scripts/
-│   └── build-content.py       题库校验 + 编译（生成 pc/content.js）
+│   ├── build-content.py       题库校验 + 编译（生成 pc/content.js）
+│   └── deploy.sh              托管发布 / 状态查询（幂等）
 ├── tv-app/                    Android TV WebView 壳（D-pad 转发、系统 TTS、语音识别）
 │   └── app/src/main/  AndroidManifest.xml  java/.../MainActivity.java
 └── deploy/                    老电脑轻量部署包（标准组件，非 exe）
@@ -74,7 +75,7 @@ python3 pc/build-online.py   # 自动先校验编译题库，再生成单文件�
 | `tv-app/app/src/main/assets/index.html` | 同上 | 电视壳内嵌页 |
 | `pc/content.js` | `scripts/build-content.py` | PC 调试版读取题库 |
 | `online/content.js`、`online/public/index.html` | `pc/build-online.py` | 在线版运行与托管部署 |
-| `deploy/app/`（部署快照） | 发布脚本 / CI 打包时现拷，或手动 `bash scripts/deploy-workbuddy.sh` 前由脚本生成 | 老电脑部署包 |
+| `deploy/app/`（部署快照） | 发布脚本 / CI 打包时现拷，或手动 `bash scripts/deploy.sh` 前由脚本生成 | 老电脑部署包 |
 
 只改题库：`python3 scripts/build-content.py`（加 `--check` 只校验）。改了 `pc/` 源码：重跑 `python3 pc/build-online.py`。下面各节默认这一步已完成。
 
@@ -127,16 +128,15 @@ python3 pc/build-online.py         # 生成 online/public/index.html（自包含
 - 需求 / 问题统一记录在仓库里标题以「需求池」开头的 Issue（用 `gh api` 按标题查，文档里不写死编号），不另存副本。
 - 发起人可在 Issue 正文按格式追加一行：`- [ ] R编号 | 需求描述 | P0/P1/P2 | 验收标准（可选）`。
 - 其他人没有正文编辑权限也没关系，直接在 Issue 评论区按同样格式留言即可。
-- 查看待处理需求：`/english-quest 刷新需求`（只列不做）；处理一条：`/english-quest 处理需求 R编号`；手动追加：`/english-quest 新需求 <描述>`。
-- **不建定时任务**：项目决定只在发起人的主动会话里手动触发技能，避免每次定时运行产生新的任务实例。
+- 需求池的查看与追加在会话里让智能体代做（只列不做 / 追加一行 / 处理一条 R 编号），也可以自己用 `gh api` 查；处理走功能分支 + PR。
+- **不建定时任务**：只在发起人主动的会话里手动触发，避免每次定时运行产生新的任务实例。
 - **PR 不逐次提交都提**：紧相关的日常改动合并成一个 PR，独立功能/需求单独一个；`main` 由发起人合并。
-- **能力只引用不创建**：需要技能 / 专家 / 连接器时由智能体明确列出、发起人添加引用，智能体不自建。
 
 ## 自动部署（发布闸门）
 
 - `.github/workflows/main.yml`：`main` 合并与 PR 都会跑 **题库契约校验 → 从源码重建产物 → JS 语法检查 → 后端接口冒烟**，并打包 `online/` 与 `deploy/` 作为 Actions 产物；产物不入库，以构建结果为准（不再做产物 diff 一致性检查）。
 - **发布闸门**：外部部署钩子只在推送 `v*` tag 或手动 `workflow_dispatch` 时触发——合并 `main` 只做验证，避免并行开发中半成品上线；回滚 = 重新部署上一个 tag。
-- WorkBuddy 托管发布依赖沙箱内部运行时与鉴权代理，GitHub 托管 runner 无法直接调用。仓库提供 `scripts/deploy-workbuddy.sh`：只有 `main` 出现新提交时才拉取、重建、发布并做线上自检（幂等）。触发方式：在主动会话里手动 `/english-quest 发布`（不建定时任务）；建议发布前先给 `main` 打 `v*` tag。
+- 托管发布走 `scripts/deploy.sh`：只有 `main` 有新提交时才拉取、重建、发布并做线上自检（幂等）。托管平台的发布通道只在本地运行时可用，GitHub runner 无法直接调用，所以发布由维护者手动执行（不建定时任务）；建议发布前先给 `main` 打 `v*` tag。
 - 发布状态记录在 `.github/last-deployed-sha`，最新发布链接记录在 `.github/last-deploy-link.txt`（均已 gitignore、只留最新）；新地址在发布会话中打印，不写进任何文档或指令。
 
 ---
@@ -156,7 +156,7 @@ python3 pc/build-online.py         # 生成 online/public/index.html（自包含
 | 载体 | 唯一职责 | 放什么 | 不放什么 |
 |---|---|---|---|
 | **Git · 本仓库**（唯一权威源） | 代码与一切需协作的内容 | 全部源码、构建脚本、`AGENTS.md`、`README.md`、`docs/` 全部规范文档、部署配置；交付包/截图归档随 Actions artifact 或按 tag 归档 | — |
-| **WorkBuddy 项目「英语冒险岛」** | 协作上下文 + 描述性内容 | 项目指令、连接器、Skill、成员；资料库放需求说明书、架构设计思路、讨论记录 | 任何可执行的代码/指令副本、易变链接与状态 |
+| **项目资料库**（描述性内容） | 给人查阅的说明 | 需求说明书、架构设计思路、讨论记录 | 任何可执行的代码/指令副本、易变链接与状态 |
 
 - 规范文档（说明书 / 协作约定 / 验收记录 / 运维说明）只在 Git 改并 push。
 - 详见 `docs/多人协作约定与目录说明.md`。硬约束变更必须先经项目发起人确认并同步 `AGENTS.md`；开放区改动可直接提交，但需写明理由。

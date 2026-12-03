@@ -33,7 +33,7 @@ level: project
 | `状态` | 汇总线上链接、部署版本、`main` 最新提交、需求池待处理项 | 只读 |
 | `刷新需求` | 拉取需求池 Issue 正文 + 全部评论，列出未处理需求（按优先级排序），**只列不做** | GitHub token |
 | `处理需求 [R编号]` | 处理一条需求：功能分支 → 改 `pc/` → 重建 → 验证 → PR → 回写 Issue | GitHub token；无编号时取优先级最高的一条 |
-| `发布` | 把 `main` 最新提交部署到 WorkBuddy 托管并自检（幂等） | 发布脚本可用 |
+| `发布` | 把 `main` 最新提交部署到托管站并自检（幂等） | 发布脚本可用 |
 | `验收` | 跑后端冒烟 + 构建一致性检查 | 无 |
 | `新需求 <描述>` | 按格式把需求追加到需求池 Issue | GitHub token |
 
@@ -62,7 +62,7 @@ level: project
 
 ### `发布` 执行步骤
 
-1. 运行 `bash scripts/deploy-workbuddy.sh`（比较 `origin/main` 与上次部署 sha → 无新提交直接退出；有则 pull、重建、同步 `deploy/app/`、发布、校验线上、写回状态文件）。
+1. 运行 `bash scripts/deploy.sh`（比较 `origin/main` 与上次部署 sha → 无新提交直接退出；有则 pull、重建、同步 `deploy/app/`、发布、校验线上、写回状态文件）。
 2. **把脚本输出的 shareLink 直接在会话中打印给用户**（这是新地址的唯一交付方式）。失败时如实报告失败阶段，不要盲目重试。
 3. 不把链接写进 `AGENTS.md`、`README.md`、`docs/`、技能或资料库 MD；状态文件 `.github/last-deploy-link.txt` 由脚本覆盖为最新一条即可。
 
