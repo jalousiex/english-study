@@ -6,7 +6,6 @@
 - **线上站点**：随每次发布变化，不写进任何文档或指令；发布时新地址在会话中直接打印，状态文件 `.github/last-deploy-link.txt`（gitignore，只留最新）与 `/english-quest 状态` 供复查。
   - App 内置浏览器打开后无法复制地址？线上站顶栏有 **🔗 按钮**：弹出系统分享面板，可选「在浏览器中打开」或复制链接。
 - **代码仓库**：<https://github.com/jalousiex/english-study>
-  复制用：`https://github.com/jalousiex/english-study`
 - **技术栈**：原生 JavaScript + 零 npm 依赖的 Node 单端口服务 + SSE 实时推送 + PWA + Android WebView 壳
 
 ---
@@ -49,6 +48,8 @@ english-study/
 ---
 
 ## 快速开始
+
+> **前置要求**：构建题库与产物需要 **Python 3**（`scripts/build-content.py`、`pc/build-*.py`，只用标准库，无需 pip 安装）；运行 PC 调试版与在线完整版需要 **Node.js 18+**（`node server.js`，零 npm 依赖，无需 `npm install`）。电视端另需 Android Studio。离线单文件版只需任意现代浏览器，无额外前置。
 
 ### 1. 离线单文件版（最快）
 
@@ -127,12 +128,11 @@ python3 pc/build-online.py         # 生成 online/public/index.html（自包含
 
 | 载体 | 唯一职责 | 放什么 | 不放什么 |
 |---|---|---|---|
-| **Git · 本仓库**（权威源） | 代码与规范文档 | 全部源码、构建脚本、`AGENTS.md`、`README.md`、`docs/` 全部规范文档 | 大体积二进制成品、验收截图 |
-| **团队空间「李家」/「英语冒险岛」** | 家人可看的成品与入口 | 导航链接（本仓库 / 线上站点）、部署包 zip、验收截图 | 源码、`AGENTS.md`、说明书、协作约定、验收记录正文（都在 Git） |
-| **WorkBuddy 项目「英语冒险岛」** | 协作上下文 | 项目指令、连接器、Skill、成员 | 任何文件副本 |
+| **Git · 本仓库**（唯一权威源） | 代码与一切需协作的内容 | 全部源码、构建脚本、`AGENTS.md`、`README.md`、`docs/` 全部规范文档、部署配置；交付包/截图归档随 Actions artifact 或按 tag 归档 | — |
+| **WorkBuddy 项目「英语冒险岛」** | 协作上下文 + 描述性内容 | 项目指令、连接器、Skill、成员；资料库放需求说明书、架构设计思路、讨论记录 | 任何可执行的代码/指令副本、易变链接与状态 |
 
-- 规范文档（说明书 / 协作约定 / 验收记录 / 运维说明）**只在 Git 改并 push**；团队空间用链接指向这里。
-- 交付包、截图这类**不可从 Git 派生的成品**放团队空间，供家人直接下载。
+- ~~团队空间「李家」~~ **已弃用（2026-12-03，H12 更新）**：不再放任何内容；过去放这里的导航/部署包/截图，随 Git 归档（发布产物由 CI 打包为 Actions artifact）。
+- 规范文档（说明书 / 协作约定 / 验收记录 / 运维说明）只在 Git 改并 push。
 - 详见 `docs/多人协作约定与目录说明.md`。硬约束变更必须先经项目发起人确认并同步 `AGENTS.md`；开放区改动可直接提交，但需写明理由。
 
 ---
