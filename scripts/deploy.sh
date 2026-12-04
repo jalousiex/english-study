@@ -79,8 +79,8 @@ live_check() { # $1=分享链接
 }
 
 # 在指定 sha 上重建产物并发布，输出分享链接；失败/链接为空返回非 0。
-build_and_publish() { # $1=目标 sha
-  local sha="$1"
+build_and_publish() { # $1=目标 sha  $2=写入 deploy-info 的 tag 标签（回滚时留空，避免显示失败版本的 tag）
+  local sha="$1" deploy_tag="${2:-}"
   git checkout --detach --force "$sha" >&2
   # pc/ 是唯一源码；产物由脚本重建，禁止手改
   python3 pc/build-online.py >&2
@@ -99,7 +99,7 @@ build_and_publish() { # $1=目标 sha
   # 部署戳：写入发布目录，随应用一起发布；前端从 /api/health 读到后显示在角落。
   local deploy_date
   deploy_date="$(date '+%Y-%m-%d %H:%M')"
-  EQ_TAG="${TAG:-}" python3 - "$ROOT/online/deploy-info.json" "$deploy_date" "$sha" <<'PYI'
+  EQ_TAG="$deploy_tag" python3 - "$ROOT/online/deploy-info.json" "$deploy_date" "$sha" <<'PYI'
 import json, os, sys
 path, deployed_at, sha = sys.argv[1], sys.argv[2], sys.argv[3]
 with open(path, "w", encoding="utf-8") as f:
@@ -127,7 +127,7 @@ fi
 
 echo "Deploying ${TAG:-main head} $TARGET_SHA (previous: ${LAST:-none})"
 
-NEW_LINK="$(build_and_publish "$TARGET_SHA")" || {
+NEW_LINK="$(build_and_publish "$TARGET_SHA" "${TAG:-}")" || {
   echo "构建/发布失败，未切流（线上仍是 ${LAST:-旧版本}）。" >&2
   exit 1
 }
@@ -151,7 +151,7 @@ if [[ -z "$LAST" ]]; then
   exit 1
 fi
 
-ROLLBACK_LINK="$(build_and_publish "$LAST")" || {
+ROLLBACK_LINK="$(build_and_publish "$LAST" "")" || {
   echo "回滚构建/发布失败；线上指向坏版本，请立即人工处理。" >&2
   echo "ROLLBACK-FAILED | $(date '+%Y-%m-%d %H:%M') | target=${TARGET_SHA:0:12} | ${TAG:-main}" >> "$HISTORY"
   exit 1

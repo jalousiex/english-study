@@ -16,8 +16,10 @@ Environment=NODE_ENV=production
 User=englishquest
 Group=englishquest
 # 数据目录先建好并归属服务账号（node 需要写 app/data/db.json）
-ExecStartPre=/bin/mkdir -p /opt/english-quest/app/data
-ExecStartPre=/bin/chown englishquest:englishquest /opt/english-quest/app/data
+# 注意：+ 前缀表示以 root 执行这两条前置命令。若省略，systemd 会以 User=englishquest
+# 身份执行，非 root 用户没有 chown 改 owner 的权限，服务会启动失败。
+ExecStartPre=+/bin/mkdir -p /opt/english-quest/app/data
+ExecStartPre=+/bin/chown englishquest:englishquest /opt/english-quest/app/data
 ExecStart=/usr/bin/node server.js
 Restart=always
 RestartSec=3
