@@ -31,11 +31,18 @@ jobs:
       - name: 从源码重建全部产物（不入库）
         run: python3 pc/build-online.py
 
-      - name: JavaScript 语法检查
+      - name: JavaScript 语法检查（源码全量 + 生成产物，R13）
         run: |
           node --check pc/game.js
           node --check pc/online.js
+          node --check pc/learn.js
+          node --check pc/memory.js
+          node --check pc/debug.js
+          node --check pc/core/quiz.js
           node --check online/server.js
+          # 生成产物也在构建之后纳入检查（坏了 CI 不能绿）
+          node --check pc/content.js
+          node --check online/content.js
 
       - name: 后端接口冒烟
         run: |
