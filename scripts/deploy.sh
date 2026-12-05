@@ -103,7 +103,8 @@ build_and_publish() { # $1=目标 sha  $2=写入 deploy-info 的 tag 标签（�
   git worktree add --detach "$work_dir" "$sha" >&2 || {
     echo "创建临时 worktree 失败（$sha）。" >&2; rm -rf "$work_dir"; return 1;
   }
-  # 无论成功失败都清理 worktree，避免残留占用
+  # 无论成功失败都清理 worktree 注册与目录；注意：发布目录必须是稳定的 $ROOT/online，
+  # 不能是临时目录——否则服务 cwd 指向被删的临时目录，deploy-info 读不到、data 写入丢失。
   trap 'git worktree remove --force "$work_dir" 2>/dev/null || true; rm -rf "$work_dir"' RETURN
 
   # pc/ 是唯一源码；产物由脚本重建，禁止手改。在临时 worktree 内构建。
@@ -115,15 +116,26 @@ build_and_publish() { # $1=目标 sha  $2=写入 deploy-info 的 tag 标签（�
   cp "$work_dir/online/package-lock.json" "$work_dir/deploy/app/package-lock.json"
   cp "$work_dir/online/public/index.html" "$work_dir/deploy/app/public/index.html"
 
+  # 把构建产物同步回主工作区稳定的 online/（发布与服务 cwd 都在这里）。
+  # data/ 是运行时用户数据（积分/对战），必须保留，绝不覆盖。
+  mkdir -p "$ROOT/online/core" "$ROOT/online/public"
+  cp "$work_dir/online/server.js" "$ROOT/online/server.js"
+  cp "$work_dir/online/content.js" "$ROOT/online/content.js"
+  cp "$work_dir/online/package.json" "$ROOT/online/package.json"
+  cp "$work_dir/online/package-lock.json" "$ROOT/online/package-lock.json"
+  cp "$work_dir/online/core/battle.js" "$ROOT/online/core/battle.js"
+  cp "$work_dir/online/core/rules.js" "$ROOT/online/core/rules.js"
+  cp "$work_dir/online/public/"* "$ROOT/online/public/"
+
   if [[ ! -f "$PUBLISH_SCRIPT" ]]; then
     echo "发布脚本不存在：$PUBLISH_SCRIPT" >&2
     return 1
   fi
 
-  # 部署戳：写入发布目录，随应用一起发布；前端从 /api/health 读到后显示在角落。
+  # 部署戳：写入稳定的发布目录，随应用一起发布；前端从 /api/health 读到后显示在角落。
   local deploy_date
   deploy_date="$(date '+%Y-%m-%d %H:%M')"
-  EQ_TAG="$deploy_tag" python3 - "$work_dir/online/deploy-info.json" "$deploy_date" "$sha" <<'PYI'
+  EQ_TAG="$deploy_tag" python3 - "$ROOT/online/deploy-info.json" "$deploy_date" "$sha" <<'PYI'
 import json, os, sys
 path, deployed_at, sha = sys.argv[1], sys.argv[2], sys.argv[3]
 with open(path, "w", encoding="utf-8") as f:
@@ -133,7 +145,7 @@ PYI
   local output share_link
   # 本项目零 npm 依赖（online/ 只有 server.js + 内置模块），显式跳过依赖安装，
   # 避免未装 npm 的机器发布失败；publish.js 收到空 install-cmd 会直接跳过。
-  output="$(node "$PUBLISH_SCRIPT" --dir "$work_dir/online" --language node --install-cmd "")"
+  output="$(node "$PUBLISH_SCRIPT" --dir "$ROOT/online" --language node --install-cmd "")"
   echo "$output" >&2
   share_link="$(echo "$output" | tail -1 | python3 -c 'import json,sys; print(json.load(sys.stdin).get("shareLink",""))')"
   [[ -n "$share_link" ]] || { echo "发布脚本未返回 shareLink" >&2; return 1; }
