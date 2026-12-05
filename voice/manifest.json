@@ -1,0 +1,5561 @@
+{
+ "version": 1,
+ "source": "libre",
+ "voice": "en-US-AvaNeural",
+ "items": {
+  "A big ship is on the sea.": {
+   "file": "37b63d64f5aa.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11520,
+   "at": "2026-12-05T10:01:09.509Z",
+   "rms": 0.04409,
+   "gain": 1.9278
+  },
+  "A book and a pen.": {
+   "file": "7e33e25ef4dc.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:45.249Z",
+   "rms": 0.03681,
+   "gain": 2.3092
+  },
+  "A fish lives in water.": {
+   "file": "cd4759829607.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12384,
+   "at": "2026-12-05T09:51:37.679Z",
+   "rms": 0.03472,
+   "gain": 2.4483
+  },
+  "A mouse is small.": {
+   "file": "edbe3ce89c26.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:00.296Z",
+   "rms": 0.03801,
+   "gain": 2.236
+  },
+  "A tall tree is in the garden.": {
+   "file": "3f55d8915791.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12816,
+   "at": "2026-12-05T09:54:10.074Z",
+   "rms": 0.04419,
+   "gain": 1.9235
+  },
+  "A train is ___ than a bike.": {
+   "file": "86ab1dd566dd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 21456,
+   "at": "2026-12-05T09:59:16.499Z",
+   "rms": 0.05258,
+   "gain": 1.6165
+  },
+  "A train is faster than a bike.": {
+   "file": "0877b948aa2f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13680,
+   "at": "2026-12-05T10:00:24.965Z",
+   "rms": 0.0426,
+   "gain": 1.9952
+  },
+  "A turtle is slow.": {
+   "file": "b23348e2084a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:04.004Z",
+   "rms": 0.04385,
+   "gain": 1.9384
+  },
+  "A white cloud is in the sky.": {
+   "file": "ddf0eeb08257.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12528,
+   "at": "2026-12-05T09:58:13.157Z",
+   "rms": 0.04767,
+   "gain": 1.7832
+  },
+  "An apple, please.": {
+   "file": "25cbf4483be9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:29.410Z",
+   "rms": 0.03583,
+   "gain": 2.3722
+  },
+  "An elephant is big.": {
+   "file": "0428a0c9dfc3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11520,
+   "at": "2026-12-05T10:00:57.166Z",
+   "rms": 0.04203,
+   "gain": 2.0222
+  },
+  "Are": {
+   "file": "2d7528850c50.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9261,
+   "at": "2026-12-05T09:53:37.441Z",
+   "rms": 0.1458,
+   "gain": 0.583
+  },
+  "Are there ___ apples on the table?": {
+   "file": "da8f2a36e18a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 19872,
+   "at": "2026-12-05T09:59:26.504Z",
+   "rms": 0.04998,
+   "gain": 1.7006
+  },
+  "Are there ___ apples?": {
+   "file": "df9a2a4386ca.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 17568,
+   "at": "2026-12-05T09:59:09.173Z",
+   "rms": 0.04958,
+   "gain": 1.7143
+  },
+  "Are there any clouds?": {
+   "file": "5a7e5174dcfa.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:00.872Z",
+   "rms": 0.04024,
+   "gain": 2.1125
+  },
+  "Are you happy today?": {
+   "file": "e84d6152319e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:53.906Z",
+   "rms": 0.03892,
+   "gain": 2.1839
+  },
+  "Are you helpful at home?": {
+   "file": "96a4c55a1b69.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:44.512Z",
+   "rms": 0.04322,
+   "gain": 1.9667
+  },
+  "Birds fly in the sky.": {
+   "file": "479aa72c0847.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:33.291Z",
+   "rms": 0.0477,
+   "gain": 1.782
+  },
+  "Can": {
+   "file": "5557c2280541.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:55:45.704Z",
+   "rms": 0.15529,
+   "gain": 0.5473
+  },
+  "Can you ___ ?": {
+   "file": "eb3853ec4af6.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 14688,
+   "at": "2026-12-05T09:56:05.261Z",
+   "rms": 0.04757,
+   "gain": 1.7867
+  },
+  "Can you climb the hill?": {
+   "file": "ac1666e1c6da.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:06.086Z",
+   "rms": 0.03363,
+   "gain": 2.5275
+  },
+  "Can you jump?": {
+   "file": "2be49fef5599.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:46.961Z",
+   "rms": 0.02595,
+   "gain": 3.276
+  },
+  "Can you swim ___ than me?": {
+   "file": "4f8d80de319c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18864,
+   "at": "2026-12-05T10:00:39.759Z",
+   "rms": 0.05024,
+   "gain": 1.6919
+  },
+  "Can you swim faster than me?": {
+   "file": "663e8dd447dc.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:12.432Z",
+   "rms": 0.04346,
+   "gain": 1.9558
+  },
+  "Can you swim?": {
+   "file": "6d6734d83073.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:02.775Z",
+   "rms": 0.02657,
+   "gain": 3.1996
+  },
+  "Children love the snow.": {
+   "file": "cb394c834d6f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11376,
+   "at": "2026-12-05T09:58:09.468Z",
+   "rms": 0.04743,
+   "gain": 1.792
+  },
+  "Close": {
+   "file": "657807536259.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:57:42.247Z",
+   "rms": 0.14065,
+   "gain": 0.6043
+  },
+  "Close the door, please.": {
+   "file": "ac60a4b6a0ef.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11808,
+   "at": "2026-12-05T09:56:36.651Z",
+   "rms": 0.04341,
+   "gain": 1.958
+  },
+  "Closed": {
+   "file": "ab014ff641c1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:57:42.519Z",
+   "rms": 0.15584,
+   "gain": 0.5454
+  },
+  "Closes": {
+   "file": "c1e1775c95e1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:07:12.051Z",
+   "note": "真人录音缺失，改为 TTS 兜底",
+   "rms": 0.03068,
+   "gain": 2.7705
+  },
+  "Closing": {
+   "file": "cc35a4f1c7d3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 16320,
+   "at": "2026-12-05T09:57:42.385Z",
+   "rms": 0.07149,
+   "gain": 1.1889
+  },
+  "Could you tell me where the station ___ ?": {
+   "file": "3dad88fd2350.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20880,
+   "at": "2026-12-05T10:02:15.848Z",
+   "rms": 0.04574,
+   "gain": 1.8583
+  },
+  "Could you tell me where the station is?": {
+   "file": "da0118f69f13.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12096,
+   "at": "2026-12-05T10:01:52.479Z",
+   "rms": 0.04338,
+   "gain": 1.9595
+  },
+  "Do": {
+   "file": "8c0840064857.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8685,
+   "at": "2026-12-05T09:53:37.572Z",
+   "rms": 0.17423,
+   "gain": 0.4879
+  },
+  "Do your homework first.": {
+   "file": "89c03b9ab936.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:15.615Z",
+   "rms": 0.03793,
+   "gain": 2.2412
+  },
+  "Does": {
+   "file": "5da7a50455fa.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10560,
+   "at": "2026-12-05T09:53:37.872Z",
+   "rms": 0.07083,
+   "gain": 1.2
+  },
+  "Don't be sad.": {
+   "file": "229320d08a4f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:43.551Z",
+   "rms": 0.0327,
+   "gain": 2.599
+  },
+  "Drink a glass of milk.": {
+   "file": "c6f9824bf92d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11376,
+   "at": "2026-12-05T09:52:12.565Z",
+   "rms": 0.03837,
+   "gain": 2.2155
+  },
+  "Fine": {
+   "file": "14d53805d12e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 12000,
+   "at": "2026-12-05T09:53:41.524Z",
+   "rms": 0.08017,
+   "gain": 1.0603
+  },
+  "Fish can swim.": {
+   "file": "df83a368ee95.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:31.632Z",
+   "rms": 0.02919,
+   "gain": 2.9124
+  },
+  "Frogs can jump high.": {
+   "file": "4d09358983fc.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11376,
+   "at": "2026-12-05T09:59:30.234Z",
+   "rms": 0.04744,
+   "gain": 1.7919
+  },
+  "Glad to meet you!": {
+   "file": "3f8455e7163a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:18.295Z",
+   "rms": 0.03747,
+   "gain": 2.2687
+  },
+  "Good": {
+   "file": "d69702221682.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8109,
+   "at": "2026-12-05T09:53:41.776Z",
+   "rms": 0.14749,
+   "gain": 0.5763
+  },
+  "Good ___, Miss Li!": {
+   "file": "846102374592.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 17424,
+   "at": "2026-12-05T09:53:54.266Z",
+   "rms": 0.05108,
+   "gain": 1.6641
+  },
+  "Good afternoon!": {
+   "file": "39bb2cf472c3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:51.438Z",
+   "rms": 0.03347,
+   "gain": 2.5396
+  },
+  "Good morning!": {
+   "file": "9191dbd282d6.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:42.063Z",
+   "rms": 0.03717,
+   "gain": 2.2865
+  },
+  "Green leaves are on the tree.": {
+   "file": "8c8365c3e30b.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:13.651Z",
+   "rms": 0.04498,
+   "gain": 1.8897
+  },
+  "Have you ever ___ to a forest?": {
+   "file": "fca6a77dec26.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20880,
+   "at": "2026-12-05T10:02:11.142Z",
+   "rms": 0.0477,
+   "gain": 1.782
+  },
+  "Have you ever been to a forest?": {
+   "file": "af8bb9371bdd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12384,
+   "at": "2026-12-05T10:01:50.938Z",
+   "rms": 0.04693,
+   "gain": 1.8114
+  },
+  "He": {
+   "file": "499d9a6d4953.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:53:23.692Z",
+   "rms": 0.16709,
+   "gain": 0.5087
+  },
+  "He ___ to school every day.": {
+   "file": "90f0d4f796f8.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22320,
+   "at": "2026-12-05T09:57:47.555Z",
+   "rms": 0.05349,
+   "gain": 1.589
+  },
+  "He is helpful.": {
+   "file": "1d02d90f0406.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:40.333Z",
+   "rms": 0.03225,
+   "gain": 2.6355
+  },
+  "He is my best friend.": {
+   "file": "f86488edc90a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:18.216Z",
+   "rms": 0.0387,
+   "gain": 2.1963
+  },
+  "He is my brother.": {
+   "file": "14fd1b47e70a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:12.501Z",
+   "rms": 0.03152,
+   "gain": 2.6967
+  },
+  "He is my uncle.": {
+   "file": "492bace58135.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:41.620Z",
+   "rms": 0.03778,
+   "gain": 2.2499
+  },
+  "He looks angry.": {
+   "file": "a49e278482fa.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:46.296Z",
+   "rms": 0.03741,
+   "gain": 2.2721
+  },
+  "Hello": {
+   "file": "30a90e2160bc.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:53:41.650Z",
+   "rms": 0.17587,
+   "gain": 0.4833
+  },
+  "How": {
+   "file": "e085c23250a7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:55:42.927Z",
+   "rms": 0.14642,
+   "gain": 0.5805
+  },
+  "How are you?": {
+   "file": "53af8d1d139c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:43.527Z",
+   "rms": 0.03451,
+   "gain": 2.4628
+  },
+  "How do you go to school?": {
+   "file": "968fb1d41c89.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:00.081Z",
+   "rms": 0.03652,
+   "gain": 2.3276
+  },
+  "How is the weather in autumn?": {
+   "file": "696c52026ef5.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:40.563Z",
+   "rms": 0.03903,
+   "gain": 2.178
+  },
+  "How is the weather today?": {
+   "file": "63fe340ceefe.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:13.002Z",
+   "rms": 0.04084,
+   "gain": 2.0812
+  },
+  "How many": {
+   "file": "21d19b03667c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:46.715Z",
+   "rms": 0.03585,
+   "gain": 2.3708
+  },
+  "How many birds can you see?": {
+   "file": "b25960bce47d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:59.971Z",
+   "rms": 0.0501,
+   "gain": 1.6967
+  },
+  "How many books do you have?": {
+   "file": "dab91620e35f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:51.501Z",
+   "rms": 0.03954,
+   "gain": 2.1499
+  },
+  "How many books? — Two books.": {
+   "file": "19976e542817.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 15840,
+   "at": "2026-12-05T09:55:17.761Z",
+   "rms": 0.03739,
+   "gain": 2.2736
+  },
+  "How many cats?": {
+   "file": "81294094f2a4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:35.407Z",
+   "rms": 0.03244,
+   "gain": 2.6205
+  },
+  "How many pencils do you have?": {
+   "file": "e34bfd85ad6a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:58.052Z",
+   "rms": 0.04161,
+   "gain": 2.0429
+  },
+  "How often": {
+   "file": "d879be306350.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:50.916Z",
+   "rms": 0.02952,
+   "gain": 2.8798
+  },
+  "I": {
+   "file": "9f6eb3bf3bc6.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:53:23.429Z",
+   "rms": 0.1083,
+   "gain": 0.7849
+  },
+  "I ___ a pupil.": {
+   "file": "8860c6d1f6f8.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18576,
+   "at": "2026-12-05T09:53:46.009Z",
+   "rms": 0.04968,
+   "gain": 1.7108
+  },
+  "I ___ go to school at seven.": {
+   "file": "af0b208586a0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22464,
+   "at": "2026-12-05T09:59:10.725Z",
+   "rms": 0.05287,
+   "gain": 1.6078
+  },
+  "I ___ tired yesterday.": {
+   "file": "593cf2542ab4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20736,
+   "at": "2026-12-05T10:00:31.987Z",
+   "rms": 0.04977,
+   "gain": 1.708
+  },
+  "I ___ visit the city next week.": {
+   "file": "db0f352945b0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 23184,
+   "at": "2026-12-05T10:02:02.247Z",
+   "rms": 0.0504,
+   "gain": 1.6865
+  },
+  "I am a pupil.": {
+   "file": "a051e9ff5dcf.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:16.944Z",
+   "rms": 0.03707,
+   "gain": 2.2927
+  },
+  "I am a reader.": {
+   "file": "fb7ffcacd20f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:37.499Z",
+   "rms": 0.0353,
+   "gain": 2.408
+  },
+  "I am a student.": {
+   "file": "84e91f6b087e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:03.578Z",
+   "rms": 0.03416,
+   "gain": 2.4881
+  },
+  "I am excited about the trip.": {
+   "file": "f623a8347f90.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12816,
+   "at": "2026-12-05T10:00:18.910Z",
+   "rms": 0.04181,
+   "gain": 2.0328
+  },
+  "I am excited.": {
+   "file": "ecf11ba490dd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:55.963Z",
+   "rms": 0.03832,
+   "gain": 2.2179
+  },
+  "I am fine, thank you.": {
+   "file": "a62e722837b4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11808,
+   "at": "2026-12-05T09:52:44.688Z",
+   "rms": 0.04865,
+   "gain": 1.7472
+  },
+  "I am going to swim.": {
+   "file": "8d7aac8ba7c4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:29.206Z",
+   "rms": 0.04127,
+   "gain": 2.0595
+  },
+  "I am happy ___ it is sunny.": {
+   "file": "34d7501eeb4f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 21600,
+   "at": "2026-12-05T09:59:20.489Z",
+   "rms": 0.04701,
+   "gain": 1.8081
+  },
+  "I am happy because it is sunny.": {
+   "file": "a325f445adc2.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13248,
+   "at": "2026-12-05T09:58:50.660Z",
+   "rms": 0.04469,
+   "gain": 1.9019
+  },
+  "I am happy today.": {
+   "file": "2e0f8b5e4824.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:42.346Z",
+   "rms": 0.04217,
+   "gain": 2.0157
+  },
+  "I am proud of my work.": {
+   "file": "dc937408defa.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11664,
+   "at": "2026-12-05T10:04:11.403Z",
+   "rms": 0.04468,
+   "gain": 1.9024
+  },
+  "I am proud of you.": {
+   "file": "64e6d15aee09.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:00.963Z",
+   "rms": 0.04828,
+   "gain": 1.7606
+  },
+  "I am reading a book.": {
+   "file": "8334f89cfb49.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:46.256Z",
+   "rms": 0.03989,
+   "gain": 2.1311
+  },
+  "I am tired after work.": {
+   "file": "97e83363b970.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12096,
+   "at": "2026-12-05T09:59:47.686Z",
+   "rms": 0.04042,
+   "gain": 2.1028
+  },
+  "I can draw a cat.": {
+   "file": "39a83de94fc8.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:53.884Z",
+   "rms": 0.04543,
+   "gain": 1.8709
+  },
+  "I can see a star.": {
+   "file": "b4ade6ac430a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:06.045Z",
+   "rms": 0.03991,
+   "gain": 2.1298
+  },
+  "I can see five birds.": {
+   "file": "d919cf3a73a1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:01.161Z",
+   "rms": 0.04051,
+   "gain": 2.0984
+  },
+  "I can see the moon and stars.": {
+   "file": "264bcb9a0985.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13824,
+   "at": "2026-12-05T10:02:40.683Z",
+   "rms": 0.04173,
+   "gain": 2.0368
+  },
+  "I do my homework.": {
+   "file": "0e28358345b5.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:06.795Z",
+   "rms": 0.04349,
+   "gain": 1.9544
+  },
+  "I drink milk.": {
+   "file": "edb224296ca3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:29.216Z",
+   "rms": 0.03226,
+   "gain": 2.6345
+  },
+  "I eat an apple every day.": {
+   "file": "cfcea758cffc.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13536,
+   "at": "2026-12-05T09:51:28.745Z",
+   "rms": 0.04549,
+   "gain": 1.8686
+  },
+  "I eat rice.": {
+   "file": "ced451d06c78.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:28.884Z",
+   "rms": 0.03213,
+   "gain": 2.6455
+  },
+  "I go home at five.": {
+   "file": "ca0ea3e77cbb.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:24.739Z",
+   "rms": 0.04525,
+   "gain": 1.8784
+  },
+  "I have ___ apple.": {
+   "file": "61299d3a896f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18720,
+   "at": "2026-12-05T09:53:30.970Z",
+   "rms": 0.04838,
+   "gain": 1.7568
+  },
+  "I have a big nose.": {
+   "file": "e76bafa88598.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:26.546Z",
+   "rms": 0.04296,
+   "gain": 1.9785
+  },
+  "I have a ruler.": {
+   "file": "3cfb055d5b2e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:35.137Z",
+   "rms": 0.03664,
+   "gain": 2.3202
+  },
+  "I have an egg for breakfast.": {
+   "file": "4f4850f4a5a3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12096,
+   "at": "2026-12-05T09:52:09.659Z",
+   "rms": 0.04035,
+   "gain": 2.1064
+  },
+  "I have five books.": {
+   "file": "fe01fca386a2.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:00.193Z",
+   "rms": 0.03519,
+   "gain": 2.4156
+  },
+  "I have five pens.": {
+   "file": "24978d5e10ce.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:41.713Z",
+   "rms": 0.0374,
+   "gain": 2.2729
+  },
+  "I have one book.": {
+   "file": "a8070b609d03.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:16.116Z",
+   "rms": 0.03375,
+   "gain": 2.5189
+  },
+  "I have three ___ .": {
+   "file": "9e00ba97a227.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 17712,
+   "at": "2026-12-05T09:55:55.408Z",
+   "rms": 0.04493,
+   "gain": 1.8918
+  },
+  "I have two ___ .": {
+   "file": "d817efb23e47.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 16704,
+   "at": "2026-12-05T09:55:29.649Z",
+   "rms": 0.04428,
+   "gain": 1.9195
+  },
+  "I have two cats.": {
+   "file": "f7a09f39bdcb.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:54.060Z",
+   "rms": 0.0349,
+   "gain": 2.4357
+  },
+  "I like ___ .": {
+   "file": "14051ad0ad97.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 16272,
+   "at": "2026-12-05T09:53:49.149Z",
+   "rms": 0.04682,
+   "gain": 1.8153
+  },
+  "I like apples.": {
+   "file": "6bf32350410a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:48.824Z",
+   "rms": 0.03695,
+   "gain": 2.3007
+  },
+  "I like apples. → She likes apples.": {
+   "file": "53982e12a646.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18576,
+   "at": "2026-12-05T09:57:20.351Z",
+   "rms": 0.03846,
+   "gain": 2.2103
+  },
+  "I like bananas.": {
+   "file": "b18b504f6b8d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:58.513Z",
+   "rms": 0.0419,
+   "gain": 2.0284
+  },
+  "I like cake and rice.": {
+   "file": "bd19c4ccd350.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:47.998Z",
+   "rms": 0.04243,
+   "gain": 2.0035
+  },
+  "I like cake.": {
+   "file": "6fb7b6959a54.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:27.427Z",
+   "rms": 0.03823,
+   "gain": 2.2231
+  },
+  "I like grapes.": {
+   "file": "a506c0574232.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:27.696Z",
+   "rms": 0.03731,
+   "gain": 2.2783
+  },
+  "I like singing ___ I cannot dance.": {
+   "file": "8eda3752d903.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 24624,
+   "at": "2026-12-05T10:00:43.007Z",
+   "rms": 0.04715,
+   "gain": 1.8029
+  },
+  "I like singing but I cannot dance.": {
+   "file": "ec518a5ca052.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 15840,
+   "at": "2026-12-05T10:00:17.421Z",
+   "rms": 0.04467,
+   "gain": 1.9027
+  },
+  "I read a story every night.": {
+   "file": "874e486fd09a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12960,
+   "at": "2026-12-05T09:59:34.779Z",
+   "rms": 0.05284,
+   "gain": 1.6087
+  },
+  "I read a story.": {
+   "file": "25fc3349b6a9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:52.636Z",
+   "rms": 0.04714,
+   "gain": 1.8031
+  },
+  "I read in the library.": {
+   "file": "d9ee85d21b29.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12240,
+   "at": "2026-12-05T10:01:40.716Z",
+   "rms": 0.04839,
+   "gain": 1.7564
+  },
+  "I ride a bike to school.": {
+   "file": "03fc32c05ce0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11664,
+   "at": "2026-12-05T10:01:11.829Z",
+   "rms": 0.04385,
+   "gain": 1.9385
+  },
+  "I ride a bike.": {
+   "file": "ce51eae830ff.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:01.635Z",
+   "rms": 0.03828,
+   "gain": 2.2205
+  },
+  "I run in the park.": {
+   "file": "0d7c807c170a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:28.000Z",
+   "rms": 0.04085,
+   "gain": 2.081
+  },
+  "I see a star.": {
+   "file": "415bbabb70b1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:38.372Z",
+   "rms": 0.04124,
+   "gain": 2.0609
+  },
+  "I see four birds.": {
+   "file": "ea2df4a9a3a1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11376,
+   "at": "2026-12-05T09:54:37.997Z",
+   "rms": 0.04223,
+   "gain": 2.0128
+  },
+  "I take the subway.": {
+   "file": "21a1881f05c8.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:30.019Z",
+   "rms": 0.0407,
+   "gain": 2.0886
+  },
+  "I walk to school.": {
+   "file": "e67ab271d656.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:49.767Z",
+   "rms": 0.03936,
+   "gain": 2.1595
+  },
+  "I was busy yesterday.": {
+   "file": "f240f3c30305.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:03.650Z",
+   "rms": 0.04877,
+   "gain": 1.743
+  },
+  "I was tired yesterday.": {
+   "file": "08e481582f70.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:09.418Z",
+   "rms": 0.04674,
+   "gain": 1.8188
+  },
+  "I will visit the city next week.": {
+   "file": "51635baff3b3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13248,
+   "at": "2026-12-05T10:01:43.501Z",
+   "rms": 0.04582,
+   "gain": 1.8551
+  },
+  "I write with a pen.": {
+   "file": "cfa0d0c25cef.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:23.582Z",
+   "rms": 0.04052,
+   "gain": 2.0976
+  },
+  "I write with a pencil.": {
+   "file": "7208afa54546.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:51.996Z",
+   "rms": 0.04191,
+   "gain": 2.0279
+  },
+  "If it ___, we will stay at home.": {
+   "file": "13e5ee0dd9f7.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22896,
+   "at": "2026-12-05T10:02:07.585Z",
+   "rms": 0.0492,
+   "gain": 1.7278
+  },
+  "If it rains, we will stay at home.": {
+   "file": "91450d3c4751.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 14688,
+   "at": "2026-12-05T10:01:49.501Z",
+   "rms": 0.0473,
+   "gain": 1.7972
+  },
+  "Is": {
+   "file": "319b3111ea2e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 27554,
+   "at": "2026-12-05T09:53:37.743Z",
+   "rms": 0.10507,
+   "gain": 0.809
+  },
+  "Is an elephant big?": {
+   "file": "ca5abcc3b50d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:57.283Z",
+   "rms": 0.03682,
+   "gain": 2.3085
+  },
+  "Is it hot today?": {
+   "file": "5c77a0344f7e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:16.731Z",
+   "rms": 0.03501,
+   "gain": 2.428
+  },
+  "Is it sunny today?": {
+   "file": "f6238a70ff6f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:34.002Z",
+   "rms": 0.03738,
+   "gain": 2.274
+  },
+  "Is the boy tall?": {
+   "file": "2b05fd58f07b.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:19.105Z",
+   "rms": 0.03246,
+   "gain": 2.6183
+  },
+  "Is the river long?": {
+   "file": "3a252e4f7f6f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:22.998Z",
+   "rms": 0.04131,
+   "gain": 2.0578
+  },
+  "It": {
+   "file": "8e13e46ccfbb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8301,
+   "at": "2026-12-05T09:53:28.494Z",
+   "rms": 0.11383,
+   "gain": 0.7468
+  },
+  "It ___ cold yesterday.": {
+   "file": "0b378c2299c3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20016,
+   "at": "2026-12-05T09:59:12.120Z",
+   "rms": 0.05471,
+   "gain": 1.5538
+  },
+  "It is a ___ day.": {
+   "file": "84fb37567840.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18144,
+   "at": "2026-12-05T09:56:07.999Z",
+   "rms": 0.05348,
+   "gain": 1.5893
+  },
+  "It is a cat.": {
+   "file": "a831eeb7955e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:47.728Z",
+   "rms": 0.02888,
+   "gain": 2.943
+  },
+  "It is a rabbit.": {
+   "file": "d7e9a08dace3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:00.280Z",
+   "rms": 0.03553,
+   "gain": 2.3921
+  },
+  "It is black and white.": {
+   "file": "c48ce109a241.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:51.544Z",
+   "rms": 0.03475,
+   "gain": 2.446
+  },
+  "It is blue.": {
+   "file": "af6e6a3c1479.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:33.415Z",
+   "rms": 0.0389,
+   "gain": 2.1853
+  },
+  "It is cold in winter.": {
+   "file": "8557d49c0340.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:18.862Z",
+   "rms": 0.044,
+   "gain": 1.9317
+  },
+  "It is cool in autumn.": {
+   "file": "eb20a5e94068.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:34.328Z",
+   "rms": 0.04576,
+   "gain": 1.8575
+  },
+  "It is cool.": {
+   "file": "b42a009fdd8a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:42.900Z",
+   "rms": 0.03416,
+   "gain": 2.4881
+  },
+  "It is hot in summer.": {
+   "file": "cdc48629bf4e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:15.403Z",
+   "rms": 0.03963,
+   "gain": 2.1448
+  },
+  "It is in your bag.": {
+   "file": "0074a8444c93.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:57.519Z",
+   "rms": 0.03892,
+   "gain": 2.184
+  },
+  "It is near the museum.": {
+   "file": "66612553b552.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:29.741Z",
+   "rms": 0.04902,
+   "gain": 1.7339
+  },
+  "It is on the bed.": {
+   "file": "ecd419869abe.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:09.230Z",
+   "rms": 0.03455,
+   "gain": 2.4602
+  },
+  "It is on the desk.": {
+   "file": "32ebba3b03b7.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:15.148Z",
+   "rms": 0.03288,
+   "gain": 2.5848
+  },
+  "It is raining now.": {
+   "file": "b8c219f2a038.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:57.055Z",
+   "rms": 0.04507,
+   "gain": 1.8861
+  },
+  "It is raining today.": {
+   "file": "c23dd84e288e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:42.651Z",
+   "rms": 0.0456,
+   "gain": 1.8639
+  },
+  "It is rainy and cloudy.": {
+   "file": "d90717cb021e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11952,
+   "at": "2026-12-05T10:03:14.631Z",
+   "rms": 0.04647,
+   "gain": 1.8292
+  },
+  "It is rainy today.": {
+   "file": "f4118b7d5048.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:22.028Z",
+   "rms": 0.0463,
+   "gain": 1.8359
+  },
+  "It is snowy in winter.": {
+   "file": "8b3e45ac2d88.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11520,
+   "at": "2026-12-05T09:58:24.786Z",
+   "rms": 0.03975,
+   "gain": 2.1386
+  },
+  "It is sunny today.": {
+   "file": "862098869f2a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:20.774Z",
+   "rms": 0.03975,
+   "gain": 2.1386
+  },
+  "It is warm in spring.": {
+   "file": "0a1bffeb7d5f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:35.538Z",
+   "rms": 0.04177,
+   "gain": 2.0351
+  },
+  "It is windy outside.": {
+   "file": "224dd871b5c1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:23.267Z",
+   "rms": 0.04837,
+   "gain": 1.7574
+  },
+  "It will rain tomorrow.": {
+   "file": "54f1cf0a4876.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:57.791Z",
+   "rms": 0.05159,
+   "gain": 1.6475
+  },
+  "Let us go to the beach!": {
+   "file": "5f829299afd8.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:04.261Z",
+   "rms": 0.03893,
+   "gain": 2.1833
+  },
+  "Let us play together!": {
+   "file": "17f59cd74d86.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:20.415Z",
+   "rms": 0.03567,
+   "gain": 2.3829
+  },
+  "Let us take the subway.": {
+   "file": "df5f37189a88.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:54.761Z",
+   "rms": 0.04201,
+   "gain": 2.0232
+  },
+  "Let us visit the museum.": {
+   "file": "cc18656632ee.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11952,
+   "at": "2026-12-05T10:01:37.390Z",
+   "rms": 0.04138,
+   "gain": 2.0539
+  },
+  "Let's sing a song.": {
+   "file": "7855d36ae9c9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:38.801Z",
+   "rms": 0.03693,
+   "gain": 2.3018
+  },
+  "Look at the flower!": {
+   "file": "4c756dcc3282.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:55.452Z",
+   "rms": 0.0321,
+   "gain": 2.6483
+  },
+  "Look at the panda!": {
+   "file": "a1b295087364.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:50.216Z",
+   "rms": 0.03497,
+   "gain": 2.431
+  },
+  "Look at the rainbow!": {
+   "file": "935d999ed553.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:49.883Z",
+   "rms": 0.03829,
+   "gain": 2.2198
+  },
+  "Look at the sky at night.": {
+   "file": "7fc4a50f95c9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:38.756Z",
+   "rms": 0.03409,
+   "gain": 2.4937
+  },
+  "Look! A cat!": {
+   "file": "fdfa4cdb8613.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11520,
+   "at": "2026-12-05T10:02:30.859Z",
+   "rms": 0.03322,
+   "gain": 2.5588
+  },
+  "Look! It ___ now.": {
+   "file": "f3c666eac218.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 21168,
+   "at": "2026-12-05T09:59:02.412Z",
+   "rms": 0.05046,
+   "gain": 1.6844
+  },
+  "Many trees are in the forest.": {
+   "file": "3888b108813b.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11952,
+   "at": "2026-12-05T10:01:21.252Z",
+   "rms": 0.04527,
+   "gain": 1.8777
+  },
+  "Me": {
+   "file": "06f2174dd8eb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:54:04.253Z",
+   "rms": 0.18477,
+   "gain": 0.46
+  },
+  "Mine": {
+   "file": "c8cc383b1cbe.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 14880,
+   "at": "2026-12-05T09:54:04.521Z",
+   "rms": 0.07736,
+   "gain": 1.0988
+  },
+  "Mum is in the kitchen.": {
+   "file": "4ca4d4f67836.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:56.123Z",
+   "rms": 0.03564,
+   "gain": 2.385
+  },
+  "My": {
+   "file": "00ec6be601b8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:54:04.382Z",
+   "rms": 0.17547,
+   "gain": 0.4844
+  },
+  "My arm is strong.": {
+   "file": "8f2196bd7b8e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:30.195Z",
+   "rms": 0.04109,
+   "gain": 2.0686
+  },
+  "My aunt is a nurse.": {
+   "file": "7e7adb7ed273.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:44.907Z",
+   "rms": 0.03543,
+   "gain": 2.3988
+  },
+  "My bag is new.": {
+   "file": "e3a953a610e1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:36.364Z",
+   "rms": 0.03703,
+   "gain": 2.2952
+  },
+  "My book is on the desk.": {
+   "file": "ae6d22f22794.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:50.871Z",
+   "rms": 0.03787,
+   "gain": 2.2446
+  },
+  "My brother is tall.": {
+   "file": "a2a2192efd09.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:15.635Z",
+   "rms": 0.03576,
+   "gain": 2.3769
+  },
+  "My dog can run fast.": {
+   "file": "7e782b36b291.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12240,
+   "at": "2026-12-05T09:51:35.102Z",
+   "rms": 0.04519,
+   "gain": 1.8811
+  },
+  "My father is a doctor.": {
+   "file": "0cc5e14ebbb1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:07.598Z",
+   "rms": 0.04055,
+   "gain": 2.0961
+  },
+  "My father reads a book.": {
+   "file": "35fe4a61c385.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:12.449Z",
+   "rms": 0.04003,
+   "gain": 2.1235
+  },
+  "My foot hurts.": {
+   "file": "8311f4a6de71.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:04.299Z",
+   "rms": 0.02971,
+   "gain": 2.8612
+  },
+  "My grandma is kind.": {
+   "file": "e8d28d4fb29d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:39.897Z",
+   "rms": 0.04101,
+   "gain": 2.0725
+  },
+  "My grandpa is old.": {
+   "file": "65b91f3f9abf.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:38.258Z",
+   "rms": 0.03764,
+   "gain": 2.2581
+  },
+  "My mother is a doctor.": {
+   "file": "befabe21aa48.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:16.695Z",
+   "rms": 0.04037,
+   "gain": 2.1055
+  },
+  "My mother is cooking.": {
+   "file": "4c8306feb26d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:10.815Z",
+   "rms": 0.0393,
+   "gain": 2.1626
+  },
+  "My name is Lily.": {
+   "file": "e0259e1a98e9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:54.063Z",
+   "rms": 0.04528,
+   "gain": 1.8772
+  },
+  "My pencil is on the desk.": {
+   "file": "5712a85ed83e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11664,
+   "at": "2026-12-05T10:03:28.658Z",
+   "rms": 0.03883,
+   "gain": 2.1892
+  },
+  "My sister is happy.": {
+   "file": "43c0edc81866.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:14.087Z",
+   "rms": 0.03989,
+   "gain": 2.1309
+  },
+  "My uncle is a driver.": {
+   "file": "8ec7bb271498.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:46.432Z",
+   "rms": 0.0411,
+   "gain": 2.0679
+  },
+  "Nice": {
+   "file": "322948673753.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:53:41.392Z",
+   "rms": 0.15965,
+   "gain": 0.5324
+  },
+  "Nice to meet you!": {
+   "file": "403ae3267268.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:55.654Z",
+   "rms": 0.04168,
+   "gain": 2.0393
+  },
+  "Nice to meet you.": {
+   "file": "729771f77fdb.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:08.674Z",
+   "rms": 0.03805,
+   "gain": 2.2337
+  },
+  "No, it is rainy.": {
+   "file": "9729f6f99622.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:35.677Z",
+   "rms": 0.046,
+   "gain": 1.848
+  },
+  "OK, Mom!": {
+   "file": "4b8aee9b1f4f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:10.893Z",
+   "rms": 0.0385,
+   "gain": 2.208
+  },
+  "Open": {
+   "file": "dcbf16ae2ee4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:57:55.837Z",
+   "rms": 0.14978,
+   "gain": 0.5675
+  },
+  "Open the window, please.": {
+   "file": "5a86b04dd8b0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11376,
+   "at": "2026-12-05T09:58:51.928Z",
+   "rms": 0.04617,
+   "gain": 1.841
+  },
+  "Open the window.": {
+   "file": "ec06fec7f0f9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:54.934Z",
+   "rms": 0.04355,
+   "gain": 1.9516
+  },
+  "Open your mouth.": {
+   "file": "3d5839ed3bf6.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:02.312Z",
+   "rms": 0.04094,
+   "gain": 2.0762
+  },
+  "Opened": {
+   "file": "1834a0a63660.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 14400,
+   "at": "2026-12-05T09:57:56.242Z",
+   "rms": 0.07406,
+   "gain": 1.1477
+  },
+  "Opening": {
+   "file": "bce05bcfcef7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 14880,
+   "at": "2026-12-05T09:57:56.113Z",
+   "rms": 0.07316,
+   "gain": 1.1618
+  },
+  "Opens": {
+   "file": "c943f1114721.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 14880,
+   "at": "2026-12-05T09:57:55.975Z",
+   "rms": 0.07554,
+   "gain": 1.1252
+  },
+  "Our teacher is kind.": {
+   "file": "612c24e8a595.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:20.493Z",
+   "rms": 0.03999,
+   "gain": 2.1254
+  },
+  "Please give me some water.": {
+   "file": "a1f6bb493ac4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:16.038Z",
+   "rms": 0.03717,
+   "gain": 2.2866
+  },
+  "Please sit on the chair.": {
+   "file": "eac51518a1fc.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:31.313Z",
+   "rms": 0.03449,
+   "gain": 2.4644
+  },
+  "Rabbits have long ears.": {
+   "file": "119cc2cb1289.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11664,
+   "at": "2026-12-05T09:58:00.702Z",
+   "rms": 0.03692,
+   "gain": 2.302
+  },
+  "See you tomorrow!": {
+   "file": "1773295b354e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:05.487Z",
+   "rms": 0.03907,
+   "gain": 2.1758
+  },
+  "Shanghai is a big city.": {
+   "file": "77fdd23dc57f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12528,
+   "at": "2026-12-05T10:01:22.861Z",
+   "rms": 0.04374,
+   "gain": 1.9434
+  },
+  "She": {
+   "file": "bb525ff77a51.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:53:28.623Z",
+   "rms": 0.15888,
+   "gain": 0.535
+  },
+  "She ___ a new pen.": {
+   "file": "e3b12ff94738.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 19584,
+   "at": "2026-12-05T09:55:37.416Z",
+   "rms": 0.04974,
+   "gain": 1.709
+  },
+  "She ___ to school every day.": {
+   "file": "257321c9c055.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22752,
+   "at": "2026-12-05T09:57:29.579Z",
+   "rms": 0.05384,
+   "gain": 1.5789
+  },
+  "She can dance well.": {
+   "file": "7b32ec9351dd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:40.181Z",
+   "rms": 0.0373,
+   "gain": 2.2788
+  },
+  "She dances very ___ .": {
+   "file": "a55c827a22b8.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20736,
+   "at": "2026-12-05T10:00:55.195Z",
+   "rms": 0.04947,
+   "gain": 1.7182
+  },
+  "She dances very well.": {
+   "file": "10d64fd5c72d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11376,
+   "at": "2026-12-05T10:00:15.856Z",
+   "rms": 0.04366,
+   "gain": 1.9467
+  },
+  "She has big eyes.": {
+   "file": "a2cd87062cb5.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:59.008Z",
+   "rms": 0.03539,
+   "gain": 2.4021
+  },
+  "She has three pens.": {
+   "file": "7d15235a9c34.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:19.321Z",
+   "rms": 0.03458,
+   "gain": 2.458
+  },
+  "She is a nurse.": {
+   "file": "f1d281b2c5ad.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:26.182Z",
+   "rms": 0.02861,
+   "gain": 2.9714
+  },
+  "She is in the kitchen.": {
+   "file": "a690486b9986.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:31.872Z",
+   "rms": 0.02896,
+   "gain": 2.9351
+  },
+  "She is more careful than me.": {
+   "file": "c906d4d3276f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12384,
+   "at": "2026-12-05T10:00:27.921Z",
+   "rms": 0.04737,
+   "gain": 1.7945
+  },
+  "She is my aunt.": {
+   "file": "72900fe71074.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:43.335Z",
+   "rms": 0.03276,
+   "gain": 2.5948
+  },
+  "She is my mother.": {
+   "file": "a877936a12b7.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:06.756Z",
+   "rms": 0.03518,
+   "gain": 2.4164
+  },
+  "She is my teacher.": {
+   "file": "3d0ce44cc5a4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:04.922Z",
+   "rms": 0.03463,
+   "gain": 2.4546
+  },
+  "She is the most careful student.": {
+   "file": "48125436f075.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 14400,
+   "at": "2026-12-05T10:01:59.717Z",
+   "rms": 0.03636,
+   "gain": 2.3376
+  },
+  "She looks worried.": {
+   "file": "0ae294a4b900.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:57.399Z",
+   "rms": 0.03575,
+   "gain": 2.3778
+  },
+  "Thank you very much.": {
+   "file": "a202063e3ad3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:56.731Z",
+   "rms": 0.04139,
+   "gain": 2.0539
+  },
+  "That": {
+   "file": "e55ff0e4efc4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:55:34.606Z",
+   "rms": 0.10824,
+   "gain": 0.7853
+  },
+  "The apple is red.": {
+   "file": "5b1183998e88.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:21.757Z",
+   "rms": 0.03979,
+   "gain": 2.136
+  },
+  "The ball is under the chair.": {
+   "file": "cf598311cf32.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11952,
+   "at": "2026-12-05T09:55:16.083Z",
+   "rms": 0.04129,
+   "gain": 2.0588
+  },
+  "The banana is yellow.": {
+   "file": "d46715558e19.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:51:31.744Z",
+   "rms": 0.04772,
+   "gain": 1.7814
+  },
+  "The bird can fly.": {
+   "file": "c32bf0f634e5.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:51:39.707Z",
+   "rms": 0.04733,
+   "gain": 1.7959
+  },
+  "The book is on the desk.": {
+   "file": "d5542626ca5c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:14.924Z",
+   "rms": 0.03543,
+   "gain": 2.3992
+  },
+  "The boy has long legs.": {
+   "file": "e49797670ae7.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:31.731Z",
+   "rms": 0.0389,
+   "gain": 2.1851
+  },
+  "The boy is afraid.": {
+   "file": "3ea9d75eac3c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:02.489Z",
+   "rms": 0.04418,
+   "gain": 1.9239
+  },
+  "The boy is tall.": {
+   "file": "dda6e92d6f7c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:24.137Z",
+   "rms": 0.03653,
+   "gain": 2.3266
+  },
+  "The bus is slow.": {
+   "file": "b38ed1344ee2.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:31.816Z",
+   "rms": 0.03445,
+   "gain": 2.4672
+  },
+  "The car is expensive.": {
+   "file": "b0aa77616676.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:28.743Z",
+   "rms": 0.04015,
+   "gain": 2.1171
+  },
+  "The cat is ___ the box.": {
+   "file": "d6924ca69801.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22608,
+   "at": "2026-12-05T09:55:40.691Z",
+   "rms": 0.05037,
+   "gain": 1.6875
+  },
+  "The cat is in the box.": {
+   "file": "683e1f509dc4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11520,
+   "at": "2026-12-05T09:55:12.064Z",
+   "rms": 0.03651,
+   "gain": 2.3282
+  },
+  "The cat is on the bed.": {
+   "file": "d71a8da7a5d9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:26.042Z",
+   "rms": 0.03322,
+   "gain": 2.5585
+  },
+  "The cat is on the sofa.": {
+   "file": "46953d00a648.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11376,
+   "at": "2026-12-05T09:56:59.785Z",
+   "rms": 0.03951,
+   "gain": 2.1516
+  },
+  "The cat is sleeping.": {
+   "file": "9067bdacfd16.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:51:33.577Z",
+   "rms": 0.03773,
+   "gain": 2.2526
+  },
+  "The cat is under the chair.": {
+   "file": "34cd7e6e0028.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12672,
+   "at": "2026-12-05T09:55:01.677Z",
+   "rms": 0.03817,
+   "gain": 2.2268
+  },
+  "The cloud is white.": {
+   "file": "d2b3d833c124.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:47.265Z",
+   "rms": 0.03406,
+   "gain": 2.4959
+  },
+  "The doctor does.": {
+   "file": "56e0cebcbab1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:04.674Z",
+   "rms": 0.03548,
+   "gain": 2.396
+  },
+  "The doctor helps people.": {
+   "file": "feb5c9da0b32.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11664,
+   "at": "2026-12-05T09:56:21.902Z",
+   "rms": 0.03738,
+   "gain": 2.2738
+  },
+  "The flower smells good.": {
+   "file": "994a49492c68.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:11.469Z",
+   "rms": 0.03852,
+   "gain": 2.2067
+  },
+  "The hospital is nearby.": {
+   "file": "5361d8625508.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11808,
+   "at": "2026-12-05T10:01:39.134Z",
+   "rms": 0.04508,
+   "gain": 1.8855
+  },
+  "The leaf is green.": {
+   "file": "6510594e2f58.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:24.516Z",
+   "rms": 0.03632,
+   "gain": 2.3404
+  },
+  "The leaves ___ green.": {
+   "file": "2329ef2913de.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20304,
+   "at": "2026-12-05T09:55:49.942Z",
+   "rms": 0.04952,
+   "gain": 1.7163
+  },
+  "The moon comes out at night.": {
+   "file": "dc6a8eeea86f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11808,
+   "at": "2026-12-05T09:52:19.713Z",
+   "rms": 0.04947,
+   "gain": 1.7183
+  },
+  "The mountain is very high.": {
+   "file": "5233c6ef2cee.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12528,
+   "at": "2026-12-05T10:01:17.528Z",
+   "rms": 0.04889,
+   "gain": 1.7386
+  },
+  "The museum is near the library.": {
+   "file": "73cecbc6ada5.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 15264,
+   "at": "2026-12-05T10:01:56.486Z",
+   "rms": 0.04606,
+   "gain": 1.8455
+  },
+  "The orange is sweet.": {
+   "file": "5e8e005192ee.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:26.303Z",
+   "rms": 0.03799,
+   "gain": 2.2376
+  },
+  "The panda is cute.": {
+   "file": "fa7342fd8a1a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:34.373Z",
+   "rms": 0.03726,
+   "gain": 2.2815
+  },
+  "The plane flies high.": {
+   "file": "922ef5af4d74.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:07.743Z",
+   "rms": 0.03984,
+   "gain": 2.1337
+  },
+  "The plane is ___ than the ship.": {
+   "file": "300aab3d120b.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22176,
+   "at": "2026-12-05T10:02:13.668Z",
+   "rms": 0.04798,
+   "gain": 1.7714
+  },
+  "The plane is ___ than the train.": {
+   "file": "2513f5f2f2c7.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22752,
+   "at": "2026-12-05T10:02:24.657Z",
+   "rms": 0.05069,
+   "gain": 1.6768
+  },
+  "The rabbit can jump.": {
+   "file": "de82d8f9cf26.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:31.520Z",
+   "rms": 0.03537,
+   "gain": 2.4029
+  },
+  "The rain is heavy today.": {
+   "file": "79f72d07834c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:05.818Z",
+   "rms": 0.04513,
+   "gain": 1.8836
+  },
+  "The river is long.": {
+   "file": "5c89bd17af9d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:27.294Z",
+   "rms": 0.04219,
+   "gain": 2.0145
+  },
+  "The rocket is fast.": {
+   "file": "9541ae255b17.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:34.194Z",
+   "rms": 0.03808,
+   "gain": 2.232
+  },
+  "The room ___ cleaned every day.": {
+   "file": "899b4f17d8a3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 23472,
+   "at": "2026-12-05T10:02:17.532Z",
+   "rms": 0.05262,
+   "gain": 1.6155
+  },
+  "The sky ___ blue.": {
+   "file": "df47bad30823.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 19584,
+   "at": "2026-12-05T09:53:39.746Z",
+   "rms": 0.04826,
+   "gain": 1.7615
+  },
+  "The sky is blue.": {
+   "file": "d58aacd12fe2.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:23.299Z",
+   "rms": 0.03431,
+   "gain": 2.4777
+  },
+  "The sun is very bright.": {
+   "file": "e75a48516122.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11808,
+   "at": "2026-12-05T09:52:17.618Z",
+   "rms": 0.04076,
+   "gain": 2.0855
+  },
+  "The sun is yellow.": {
+   "file": "d0c53579434d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:26.032Z",
+   "rms": 0.03992,
+   "gain": 2.1294
+  },
+  "The tiger is big.": {
+   "file": "20d311fd95dd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:36.037Z",
+   "rms": 0.03861,
+   "gain": 2.2016
+  },
+  "The train is coming.": {
+   "file": "af2ca129d82b.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:06.277Z",
+   "rms": 0.03826,
+   "gain": 2.2215
+  },
+  "The train is fast.": {
+   "file": "83dfdfd46520.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:02.601Z",
+   "rms": 0.03575,
+   "gain": 2.3775
+  },
+  "The train is faster than the bike.": {
+   "file": "0f736f971dec.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13536,
+   "at": "2026-12-05T09:58:55.224Z",
+   "rms": 0.03965,
+   "gain": 2.1436
+  },
+  "The tree is short.": {
+   "file": "9b1c12360bdd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:25.696Z",
+   "rms": 0.03222,
+   "gain": 2.6384
+  },
+  "The tree is tall.": {
+   "file": "ce2058448001.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:40.347Z",
+   "rms": 0.02854,
+   "gain": 2.9782
+  },
+  "The wind is cold.": {
+   "file": "e1ad1370cfab.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:10.968Z",
+   "rms": 0.03998,
+   "gain": 2.1263
+  },
+  "Then we play together.": {
+   "file": "2515f87c83c4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:16.830Z",
+   "rms": 0.03998,
+   "gain": 2.1259
+  },
+  "There ___ a book on the desk.": {
+   "file": "35e2177cd005.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 21456,
+   "at": "2026-12-05T09:57:39.486Z",
+   "rms": 0.04961,
+   "gain": 1.7133
+  },
+  "There ___ some clouds in the sky.": {
+   "file": "8951375eeae1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 23040,
+   "at": "2026-12-05T09:59:06.467Z",
+   "rms": 0.05243,
+   "gain": 1.6212
+  },
+  "There ___ two books on the desk.": {
+   "file": "c7edf1872e40.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22032,
+   "at": "2026-12-05T09:57:54.298Z",
+   "rms": 0.05054,
+   "gain": 1.6819
+  },
+  "There are six cats.": {
+   "file": "1e288a944761.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:44.717Z",
+   "rms": 0.03659,
+   "gain": 2.3231
+  },
+  "There are some clouds in the sky.": {
+   "file": "f29f938b4aac.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11808,
+   "at": "2026-12-05T09:58:47.700Z",
+   "rms": 0.04567,
+   "gain": 1.8611
+  },
+  "There are some clouds.": {
+   "file": "521e281acad4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:58.769Z",
+   "rms": 0.03615,
+   "gain": 2.3512
+  },
+  "There are two cats.": {
+   "file": "99d0e72addbb.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:17.870Z",
+   "rms": 0.03455,
+   "gain": 2.4604
+  },
+  "There are two chairs.": {
+   "file": "87ef63ba385e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:26.688Z",
+   "rms": 0.03791,
+   "gain": 2.2421
+  },
+  "There is a book on the desk.": {
+   "file": "3d8ff6f1de54.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:25.286Z",
+   "rms": 0.04027,
+   "gain": 2.1106
+  },
+  "These": {
+   "file": "d8903b7fbec7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T09:55:34.482Z",
+   "rms": 0.14175,
+   "gain": 0.5996
+  },
+  "These ___ my pencils.": {
+   "file": "966a27cab3e9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 21168,
+   "at": "2026-12-05T09:55:59.300Z",
+   "rms": 0.05163,
+   "gain": 1.6462
+  },
+  "They": {
+   "file": "d2b4a07df5b6.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:53:23.819Z",
+   "rms": 0.15531,
+   "gain": 0.5473
+  },
+  "This": {
+   "file": "2e10db984b0c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:55:34.348Z",
+   "rms": 0.12522,
+   "gain": 0.6788
+  },
+  "This ___ a cat.": {
+   "file": "c4fb52480602.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18000,
+   "at": "2026-12-05T09:53:26.775Z",
+   "rms": 0.05152,
+   "gain": 1.6497
+  },
+  "This ___ an apple.": {
+   "file": "a9655d2c85ac.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18576,
+   "at": "2026-12-05T09:53:44.632Z",
+   "rms": 0.05108,
+   "gain": 1.664
+  },
+  "This book is interesting.": {
+   "file": "b45c52495ff4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:21.505Z",
+   "rms": 0.03755,
+   "gain": 2.2634
+  },
+  "This bread is soft.": {
+   "file": "eea3aa19ce1d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:14.532Z",
+   "rms": 0.03564,
+   "gain": 2.3848
+  },
+  "This is ___ book.": {
+   "file": "47b500af57cb.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18720,
+   "at": "2026-12-05T09:55:53.456Z",
+   "rms": 0.04922,
+   "gain": 1.7271
+  },
+  "This is ___ mother.": {
+   "file": "fed76839a8b9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 19440,
+   "at": "2026-12-05T09:57:43.894Z",
+   "rms": 0.04891,
+   "gain": 1.7381
+  },
+  "This is a cat.": {
+   "file": "b48dd6bbb115.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:11.775Z",
+   "rms": 0.02893,
+   "gain": 2.938
+  },
+  "This is my face.": {
+   "file": "fce318a04243.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:39.013Z",
+   "rms": 0.03403,
+   "gain": 2.4976
+  },
+  "This is my pen.": {
+   "file": "b2b9480bcd82.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:52.967Z",
+   "rms": 0.03372,
+   "gain": 2.5209
+  },
+  "This is my pencil.": {
+   "file": "8a3daa4061b7.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:31.990Z",
+   "rms": 0.03378,
+   "gain": 2.5161
+  },
+  "This is our classroom.": {
+   "file": "0d3f2b2c3f19.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:56:49.227Z",
+   "rms": 0.0353,
+   "gain": 2.4079
+  },
+  "This is the ___ mountain here.": {
+   "file": "1d5bf92dda12.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 23040,
+   "at": "2026-12-05T10:02:03.945Z",
+   "rms": 0.05199,
+   "gain": 1.635
+  },
+  "This is the biggest mountain.": {
+   "file": "831abead26ef.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13392,
+   "at": "2026-12-05T10:01:46.420Z",
+   "rms": 0.03652,
+   "gain": 2.3277
+  },
+  "Touch your nose.": {
+   "file": "daf8d4aa0305.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:37.703Z",
+   "rms": 0.03749,
+   "gain": 2.2673
+  },
+  "Two cats!": {
+   "file": "21af3165d6b1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:36.729Z",
+   "rms": 0.02378,
+   "gain": 3.5742
+  },
+  "Wash": {
+   "file": "09f5fe056eee.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:59:24.952Z",
+   "rms": 0.11413,
+   "gain": 0.7448
+  },
+  "Wash your face.": {
+   "file": "b8801cf22e67.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:58:28.160Z",
+   "rms": 0.03579,
+   "gain": 2.3752
+  },
+  "Wash your hands before lunch.": {
+   "file": "cdedf23ac682.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12816,
+   "at": "2026-12-05T09:58:49.221Z",
+   "rms": 0.03823,
+   "gain": 2.2234
+  },
+  "Wash your hands.": {
+   "file": "9e71961a8e77.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:57.592Z",
+   "rms": 0.03683,
+   "gain": 2.3076
+  },
+  "Washed": {
+   "file": "60b626b6b43e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:07:14.837Z",
+   "note": "真人录音缺失，改为 TTS 兜底",
+   "rms": 0.02447,
+   "gain": 3.4739
+  },
+  "Washes": {
+   "file": "dfa07b55d4ed.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 16800,
+   "at": "2026-12-05T09:59:24.536Z",
+   "rms": 0.07476,
+   "gain": 1.137
+  },
+  "Washing": {
+   "file": "376e1ff54dbf.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 15840,
+   "at": "2026-12-05T09:59:24.674Z",
+   "rms": 0.07267,
+   "gain": 1.1697
+  },
+  "We ___ to the beach last Sunday.": {
+   "file": "6216cef9a3b9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22896,
+   "at": "2026-12-05T10:00:34.057Z",
+   "rms": 0.0501,
+   "gain": 1.6966
+  },
+  "We ___ to the park last Sunday.": {
+   "file": "3f7e65d8e41f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 23040,
+   "at": "2026-12-05T10:00:53.990Z",
+   "rms": 0.05131,
+   "gain": 1.6565
+  },
+  "We are ___ to the beach tomorrow.": {
+   "file": "3b71649c5cdc.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22464,
+   "at": "2026-12-05T10:00:35.549Z",
+   "rms": 0.05291,
+   "gain": 1.6064
+  },
+  "We are going to the beach tomorrow.": {
+   "file": "b519cfb43955.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12240,
+   "at": "2026-12-05T10:00:23.169Z",
+   "rms": 0.05208,
+   "gain": 1.6321
+  },
+  "We are going to the beach.": {
+   "file": "ec533892c2e9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:11.279Z",
+   "rms": 0.03799,
+   "gain": 2.2374
+  },
+  "We climb the hill.": {
+   "file": "c467518e996e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:52.214Z",
+   "rms": 0.03147,
+   "gain": 2.701
+  },
+  "We go to school ___ bus.": {
+   "file": "035d1efab1ed.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20736,
+   "at": "2026-12-05T09:57:45.360Z",
+   "rms": 0.04666,
+   "gain": 1.8218
+  },
+  "We go to school by bus.": {
+   "file": "0cbd8f5fa684.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11520,
+   "at": "2026-12-05T09:56:23.535Z",
+   "rms": 0.04189,
+   "gain": 2.0292
+  },
+  "We play football ___ Sunday.": {
+   "file": "d39953c507b7.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 21744,
+   "at": "2026-12-05T10:00:52.309Z",
+   "rms": 0.04844,
+   "gain": 1.7547
+  },
+  "We play on the beach.": {
+   "file": "372d3d12d380.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:13.351Z",
+   "rms": 0.03501,
+   "gain": 2.4281
+  },
+  "We play together.": {
+   "file": "3b7a8c76fe66.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:08.219Z",
+   "rms": 0.03792,
+   "gain": 2.2413
+  },
+  "We played on the beach.": {
+   "file": "03fec7a407e0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:00:21.997Z",
+   "rms": 0.03741,
+   "gain": 2.2722
+  },
+  "We read. → He reads.": {
+   "file": "41782658fac3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13968,
+   "at": "2026-12-05T09:57:22.541Z",
+   "rms": 0.03896,
+   "gain": 2.1818
+  },
+  "We visit the island.": {
+   "file": "939ecf2467f0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:01:35.863Z",
+   "rms": 0.03952,
+   "gain": 2.1508
+  },
+  "What": {
+   "file": "02cc7d7d4d0a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:55:43.055Z",
+   "rms": 0.14233,
+   "gain": 0.5972
+  },
+  "What ___ this?": {
+   "file": "8ffee7b6af32.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 16272,
+   "at": "2026-12-05T09:53:52.797Z",
+   "rms": 0.04965,
+   "gain": 1.7119
+  },
+  "What ___ your name?": {
+   "file": "cdb11c7870cf.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 17424,
+   "at": "2026-12-05T09:53:34.594Z",
+   "rms": 0.0524,
+   "gain": 1.6222
+  },
+  "What color is the sky?": {
+   "file": "65bde609521e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:32.005Z",
+   "rms": 0.04345,
+   "gain": 1.9563
+  },
+  "What did you do yesterday?": {
+   "file": "828984e6f0bd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:13.634Z",
+   "rms": 0.04191,
+   "gain": 2.0283
+  },
+  "What do you do at night?": {
+   "file": "316dec2aa470.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:51.380Z",
+   "rms": 0.0368,
+   "gain": 2.3096
+  },
+  "What do you like to eat?": {
+   "file": "ae20deb5b968.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:46.560Z",
+   "rms": 0.03982,
+   "gain": 2.1345
+  },
+  "What does your aunt do?": {
+   "file": "059d47dbf39f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:23.022Z",
+   "rms": 0.03994,
+   "gain": 2.128
+  },
+  "What is in your bag?": {
+   "file": "f29d94a9d6b6.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:43.922Z",
+   "rms": 0.03882,
+   "gain": 2.1896
+  },
+  "What is on your desk?": {
+   "file": "06499ed6683b.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:27.194Z",
+   "rms": 0.03798,
+   "gain": 2.2381
+  },
+  "What is this?": {
+   "file": "b6fe1136fd1f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:45.779Z",
+   "rms": 0.02649,
+   "gain": 3.209
+  },
+  "What is this? — It is a book.": {
+   "file": "bc49700ad376.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 14256,
+   "at": "2026-12-05T09:53:13.402Z",
+   "rms": 0.0356,
+   "gain": 2.3873
+  },
+  "What is your name?": {
+   "file": "f5fa0042ce4d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:52:52.711Z",
+   "rms": 0.04027,
+   "gain": 2.1109
+  },
+  "What would you like to eat?": {
+   "file": "cc843c292031.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:28.032Z",
+   "rms": 0.04284,
+   "gain": 1.984
+  },
+  "Where": {
+   "file": "49755b802e3e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:55:43.185Z",
+   "rms": 0.14529,
+   "gain": 0.585
+  },
+  "Where do you want to go?": {
+   "file": "d8fc479b3009.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:03.097Z",
+   "rms": 0.04169,
+   "gain": 2.0389
+  },
+  "Where is Mum?": {
+   "file": "4009523a531a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:30.694Z",
+   "rms": 0.03103,
+   "gain": 2.7389
+  },
+  "Where is my bag?": {
+   "file": "f843887122d5.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:23.827Z",
+   "rms": 0.03917,
+   "gain": 2.1703
+  },
+  "Where is my pencil?": {
+   "file": "41bec9339a1c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:13.802Z",
+   "rms": 0.03644,
+   "gain": 2.3324
+  },
+  "Where is my ruler?": {
+   "file": "d0684f46623d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:56.286Z",
+   "rms": 0.03872,
+   "gain": 2.195
+  },
+  "Where is my school bag?": {
+   "file": "be121eb92511.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:06.346Z",
+   "rms": 0.04248,
+   "gain": 2.001
+  },
+  "Where is the cat?": {
+   "file": "0ccec9ae62d6.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:08.006Z",
+   "rms": 0.03077,
+   "gain": 2.7622
+  },
+  "Where is the library?": {
+   "file": "0f5532c4b323.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:27.272Z",
+   "rms": 0.04241,
+   "gain": 2.0045
+  },
+  "Who": {
+   "file": "36dcf4cc8176.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:55:43.315Z",
+   "rms": 0.16529,
+   "gain": 0.5142
+  },
+  "Who helps sick people?": {
+   "file": "5091a937bcd6.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:03.257Z",
+   "rms": 0.03072,
+   "gain": 2.7673
+  },
+  "Who is he?": {
+   "file": "406fcd020269.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:28.152Z",
+   "rms": 0.03055,
+   "gain": 2.7826
+  },
+  "Who is she?": {
+   "file": "d02722604bc3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:03.417Z",
+   "rms": 0.03083,
+   "gain": 2.757
+  },
+  "Who is that boy?": {
+   "file": "127704b21f75.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:57:10.204Z",
+   "rms": 0.0412,
+   "gain": 2.0631
+  },
+  "Who is that man?": {
+   "file": "5a303d7e4610.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:21.000Z",
+   "rms": 0.03103,
+   "gain": 2.7393
+  },
+  "Whose": {
+   "file": "76581d153103.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:57:38.122Z",
+   "rms": 0.16334,
+   "gain": 0.5204
+  },
+  "Why are you excited?": {
+   "file": "fb595082f903.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:04:09.669Z",
+   "rms": 0.0394,
+   "gain": 2.1572
+  },
+  "Would you like some milk?": {
+   "file": "0ce1fa4c1bcd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:52.803Z",
+   "rms": 0.03721,
+   "gain": 2.2846
+  },
+  "Write your name here.": {
+   "file": "74fc84b41031.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:36.985Z",
+   "rms": 0.03377,
+   "gain": 2.5167
+  },
+  "Yes, I am happy!": {
+   "file": "01c3d57b668e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:03:55.983Z",
+   "rms": 0.04024,
+   "gain": 2.1123
+  },
+  "Yes, I can jump high!": {
+   "file": "a6a3cefd70ee.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11376,
+   "at": "2026-12-05T10:03:48.157Z",
+   "rms": 0.046,
+   "gain": 1.8478
+  },
+  "Yes, I can walk and climb.": {
+   "file": "b675b939db80.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12816,
+   "at": "2026-12-05T10:04:08.372Z",
+   "rms": 0.04268,
+   "gain": 1.9917
+  },
+  "Yes, I can.": {
+   "file": "3711fd8d8a43.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:04.950Z",
+   "rms": 0.03355,
+   "gain": 2.5335
+  },
+  "Yes, I help my mum.": {
+   "file": "f68875a76f93.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11520,
+   "at": "2026-12-05T10:03:45.740Z",
+   "rms": 0.03764,
+   "gain": 2.2583
+  },
+  "Yes, and the island is small.": {
+   "file": "296c06f32626.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 13536,
+   "at": "2026-12-05T10:04:24.764Z",
+   "rms": 0.04203,
+   "gain": 2.0222
+  },
+  "Yes, but the tree is short.": {
+   "file": "bf129e407b2b.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 14688,
+   "at": "2026-12-05T10:04:21.486Z",
+   "rms": 0.03786,
+   "gain": 2.2454
+  },
+  "Yes, it is very big.": {
+   "file": "a472c65b6234.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12672,
+   "at": "2026-12-05T10:03:58.469Z",
+   "rms": 0.04481,
+   "gain": 1.8967
+  },
+  "Yes, it is very hot.": {
+   "file": "e335a637e078.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12528,
+   "at": "2026-12-05T10:03:19.918Z",
+   "rms": 0.04265,
+   "gain": 1.9931
+  },
+  "Yes, please. I like grapes too.": {
+   "file": "f937997fde0a.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 19152,
+   "at": "2026-12-05T10:02:54.217Z",
+   "rms": 0.0432,
+   "gain": 1.9678
+  },
+  "You": {
+   "file": "f6fee6b6e664.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T09:53:23.557Z",
+   "rms": 0.18522,
+   "gain": 0.4589
+  },
+  "You ___ finish your homework first.": {
+   "file": "daa657fa05ce.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 23616,
+   "at": "2026-12-05T10:00:41.145Z",
+   "rms": 0.04829,
+   "gain": 1.7601
+  },
+  "You are my friend.": {
+   "file": "bbd541d3e481.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:05.577Z",
+   "rms": 0.03968,
+   "gain": 2.142
+  },
+  "You should finish your homework.": {
+   "file": "a4534a3e2004.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11808,
+   "at": "2026-12-05T10:00:13.815Z",
+   "rms": 0.04027,
+   "gain": 2.1109
+  },
+  "___ am a student.": {
+   "file": "d395854dd032.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 19008,
+   "at": "2026-12-05T09:53:23.294Z",
+   "rms": 0.054,
+   "gain": 1.5742
+  },
+  "___ are my books.": {
+   "file": "fa52146e7645.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18720,
+   "at": "2026-12-05T09:55:34.216Z",
+   "rms": 0.05279,
+   "gain": 1.61
+  },
+  "___ did you go last summer? — To the beach.": {
+   "file": "f61d47bb20e6.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 26928,
+   "at": "2026-12-05T10:02:23.074Z",
+   "rms": 0.046,
+   "gain": 1.8479
+  },
+  "___ do you go swimming? — Twice a week.": {
+   "file": "23d0d7126a48.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 26064,
+   "at": "2026-12-05T10:00:45.435Z",
+   "rms": 0.04551,
+   "gain": 1.8679
+  },
+  "___ he like milk?": {
+   "file": "a9551c9a20c5.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 16992,
+   "at": "2026-12-05T09:57:31.683Z",
+   "rms": 0.04996,
+   "gain": 1.7013
+  },
+  "___ is a dog.": {
+   "file": "3ce3837ef8ca.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 17856,
+   "at": "2026-12-05T09:53:47.734Z",
+   "rms": 0.05527,
+   "gain": 1.5378
+  },
+  "___ is my bag? — It is on the bed.": {
+   "file": "179a9d790254.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 25200,
+   "at": "2026-12-05T09:57:35.456Z",
+   "rms": 0.04914,
+   "gain": 1.7299
+  },
+  "___ is my mother.": {
+   "file": "6c77a82f24cf.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 17856,
+   "at": "2026-12-05T09:53:28.358Z",
+   "rms": 0.04915,
+   "gain": 1.7293
+  },
+  "___ is that man? — He is my father.": {
+   "file": "d4fb9b25d3c2.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 24912,
+   "at": "2026-12-05T09:57:37.988Z",
+   "rms": 0.04795,
+   "gain": 1.7725
+  },
+  "___ is that woman? — She is my mother.": {
+   "file": "71b491a730a6.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 25056,
+   "at": "2026-12-05T09:57:51.526Z",
+   "rms": 0.04586,
+   "gain": 1.8533
+  },
+  "___ is the book? — It is on the desk.": {
+   "file": "efc439eebfb1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 24336,
+   "at": "2026-12-05T09:56:00.677Z",
+   "rms": 0.045,
+   "gain": 1.8887
+  },
+  "___ many apples do you have?": {
+   "file": "38d7c8b4c37f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 19872,
+   "at": "2026-12-05T09:56:03.080Z",
+   "rms": 0.04777,
+   "gain": 1.7794
+  },
+  "___ many stars can you see?": {
+   "file": "8e80b55bb143.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 21600,
+   "at": "2026-12-05T09:55:42.794Z",
+   "rms": 0.05135,
+   "gain": 1.6553
+  },
+  "___ morning, Miss Li!": {
+   "file": "90203ef5e330.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 19152,
+   "at": "2026-12-05T09:53:41.261Z",
+   "rms": 0.0528,
+   "gain": 1.6099
+  },
+  "___ name is Tom.": {
+   "file": "85ab808087c1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18288,
+   "at": "2026-12-05T09:54:04.131Z",
+   "rms": 0.05303,
+   "gain": 1.603
+  },
+  "___ she like apples?": {
+   "file": "2e0b2e5cdf38.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 18432,
+   "at": "2026-12-05T09:57:50.102Z",
+   "rms": 0.04876,
+   "gain": 1.7431
+  },
+  "___ the door, please.": {
+   "file": "fc60fc2f3624.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20592,
+   "at": "2026-12-05T09:57:41.985Z",
+   "rms": 0.04986,
+   "gain": 1.7049
+  },
+  "___ the window, please.": {
+   "file": "fffa8cdb0760.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 20736,
+   "at": "2026-12-05T09:57:55.703Z",
+   "rms": 0.05251,
+   "gain": 1.6188
+  },
+  "___ you like milk?": {
+   "file": "15ea91791937.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 16704,
+   "at": "2026-12-05T09:53:37.316Z",
+   "rms": 0.04899,
+   "gain": 1.7349
+  },
+  "___ you swim?": {
+   "file": "8930379be9ed.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 15408,
+   "at": "2026-12-05T09:55:45.575Z",
+   "rms": 0.04993,
+   "gain": 1.7022
+  },
+  "___ your hands before lunch.": {
+   "file": "3b271c03f836.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 22752,
+   "at": "2026-12-05T09:59:24.402Z",
+   "rms": 0.05253,
+   "gain": 1.618
+  },
+  "a": {
+   "file": "3d87be350a19.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7725,
+   "at": "2026-12-05T09:53:31.099Z",
+   "rms": 0.12394,
+   "gain": 0.6858
+  },
+  "a banana": {
+   "file": "efd9ffe8fe2f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:50.455Z",
+   "rms": 0.03169,
+   "gain": 2.682
+  },
+  "a book": {
+   "file": "592e75d75e7f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:57.459Z",
+   "rms": 0.02476,
+   "gain": 3.4333
+  },
+  "a cat": {
+   "file": "d43daf2dfab2.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:33.023Z",
+   "rms": 0.02546,
+   "gain": 3.3391
+  },
+  "a cat / a dog": {
+   "file": "de7c1e8d2ad4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11952,
+   "at": "2026-12-05T09:53:08.183Z",
+   "rms": 0.0395,
+   "gain": 2.1519
+  },
+  "a dog": {
+   "file": "6f01c1c22c45.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:18.323Z",
+   "rms": 0.03415,
+   "gain": 2.4887
+  },
+  "a morning": {
+   "file": "e35da6887142.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:56.777Z",
+   "rms": 0.04264,
+   "gain": 1.9935
+  },
+  "afraid": {
+   "file": "b2f35a86a35f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11181,
+   "at": "2026-12-05T10:00:01.093Z",
+   "rms": 0.14763,
+   "gain": 0.5758
+  },
+  "am": {
+   "file": "d4df79990b5e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:53:27.147Z",
+   "rms": 0.15389,
+   "gain": 0.5524
+  },
+  "an": {
+   "file": "7e47e739951f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:53:31.483Z",
+   "rms": 0.14267,
+   "gain": 0.5958
+  },
+  "an apple": {
+   "file": "ba4d989a5c78.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:21.616Z",
+   "rms": 0.02895,
+   "gain": 2.9359
+  },
+  "an apple / an egg": {
+   "file": "2c0960fd0795.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 12816,
+   "at": "2026-12-05T09:53:09.615Z",
+   "rms": 0.03933,
+   "gain": 2.1614
+  },
+  "an egg": {
+   "file": "24e296ae59c9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:53:19.446Z",
+   "rms": 0.0313,
+   "gain": 2.716
+  },
+  "and": {
+   "file": "76b81da94e39.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:59:21.036Z",
+   "rms": 0.16225,
+   "gain": 0.5239
+  },
+  "angry": {
+   "file": "4e0dca2a8042.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11565,
+   "at": "2026-12-05T09:59:43.680Z",
+   "rms": 0.17032,
+   "gain": 0.499
+  },
+  "any": {
+   "file": "9eee41e416e1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8685,
+   "at": "2026-12-05T09:59:09.438Z",
+   "rms": 0.16386,
+   "gain": 0.5187
+  },
+  "apple": {
+   "file": "7fa57024dba5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:51:27.556Z",
+   "rms": 0.11966,
+   "gain": 0.7103
+  },
+  "are": {
+   "file": "b9aeabe9ea3c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9261,
+   "at": "2026-12-05T09:53:26.898Z",
+   "rms": 0.1458,
+   "gain": 0.583
+  },
+  "arm": {
+   "file": "aca88bc9dcda.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:58:28.285Z",
+   "rms": 0.13527,
+   "gain": 0.6284
+  },
+  "at": {
+   "file": "315d9527305a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T09:55:41.086Z",
+   "rms": 0.10314,
+   "gain": 0.8241
+  },
+  "aunt": {
+   "file": "7c713d83a575.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T09:56:41.753Z",
+   "rms": 0.11841,
+   "gain": 0.7178
+  },
+  "bag": {
+   "file": "918bc2b024bf.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:54:35.271Z",
+   "rms": 0.12913,
+   "gain": 0.6582
+  },
+  "banana": {
+   "file": "1114205332f6.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:51:28.876Z",
+   "rms": 0.16474,
+   "gain": 0.516
+  },
+  "bananas": {
+   "file": "93970ee54579.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7533,
+   "at": "2026-12-05T09:53:50.713Z",
+   "rms": 0.06621,
+   "gain": 1.2838
+  },
+  "bananases": {
+   "file": "8cb7bad3e9c9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:07:06.056Z",
+   "note": "真人录音缺失，改为 TTS 兜底",
+   "rms": 0.03169,
+   "gain": 2.682
+  },
+  "be": {
+   "file": "ffa2d798f9c0.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:53:27.277Z",
+   "rms": 0.14345,
+   "gain": 0.5925
+  },
+  "beach": {
+   "file": "787ee49a095b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T10:01:11.966Z",
+   "rms": 0.12532,
+   "gain": 0.6783
+  },
+  "because": {
+   "file": "2e87879a2e75.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 19853,
+   "at": "2026-12-05T09:59:20.909Z",
+   "rms": 0.1414,
+   "gain": 0.6011
+  },
+  "bed": {
+   "file": "5cf010ee3881.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8877,
+   "at": "2026-12-05T09:56:24.865Z",
+   "rms": 0.11871,
+   "gain": 0.716
+  },
+  "been": {
+   "file": "c56737f358cf.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 2717,
+   "at": "2026-12-05T10:02:11.389Z",
+   "rms": 0.15093,
+   "gain": 0.5632
+  },
+  "being": {
+   "file": "b16171346478.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T10:02:11.268Z",
+   "rms": 0.14957,
+   "gain": 0.5683
+  },
+  "best": {
+   "file": "5b8ad3f5b6b1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T10:00:55.714Z",
+   "rms": 0.08962,
+   "gain": 0.9484
+  },
+  "better": {
+   "file": "34a8ed95103f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T10:00:55.588Z",
+   "rms": 0.12408,
+   "gain": 0.685
+  },
+  "big": {
+   "file": "fe7b6cfac8ef.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8685,
+   "at": "2026-12-05T10:00:55.843Z",
+   "rms": 0.10808,
+   "gain": 0.7865
+  },
+  "bigger": {
+   "file": "565bc5cbf61e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 31582,
+   "at": "2026-12-05T10:02:04.123Z",
+   "rms": 0.08025,
+   "gain": 1.0592
+  },
+  "biggest": {
+   "file": "5a965560940f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 42600,
+   "at": "2026-12-05T10:02:04.300Z",
+   "rms": 0.06355,
+   "gain": 1.3375
+  },
+  "bike": {
+   "file": "d4627310174f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T10:01:09.636Z",
+   "rms": 0.11466,
+   "gain": 0.7413
+  },
+  "bird": {
+   "file": "d6c2db33c5f8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:51:37.815Z",
+   "rms": 0.15837,
+   "gain": 0.5367
+  },
+  "blue": {
+   "file": "a81f00f3c3ec.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:52:21.888Z",
+   "rms": 0.14715,
+   "gain": 0.5776
+  },
+  "book": {
+   "file": "d96c3e81f86f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:54:19.445Z",
+   "rms": 0.10704,
+   "gain": 0.7941
+  },
+  "bookes": {
+   "file": "c5c10d01d88d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:07:10.268Z",
+   "note": "真人录音缺失，改为 TTS 兜底",
+   "rms": 0.02385,
+   "gain": 3.5641
+  },
+  "books": {
+   "file": "a13211dd88a3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7341,
+   "at": "2026-12-05T09:55:55.538Z",
+   "rms": 0.03869,
+   "gain": 2.1969
+  },
+  "box→boxes": {
+   "file": "b1b00b75456e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:24.233Z",
+   "rms": 0.03032,
+   "gain": 2.8038
+  },
+  "bread": {
+   "file": "da289d813269.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:52:12.689Z",
+   "rms": 0.10491,
+   "gain": 0.8102
+  },
+  "brother": {
+   "file": "b3ab0d8e0cc0.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:56:14.204Z",
+   "rms": 0.12034,
+   "gain": 0.7063
+  },
+  "bus": {
+   "file": "3e4edc9064ff.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T10:01:30.144Z",
+   "rms": 0.07773,
+   "gain": 1.0936
+  },
+  "bus→buses": {
+   "file": "2513f6c2d6de.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:22.937Z",
+   "rms": 0.0254,
+   "gain": 3.3466
+  },
+  "but": {
+   "file": "6588b77631c3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T09:59:20.619Z",
+   "rms": 0.09323,
+   "gain": 0.9117
+  },
+  "by": {
+   "file": "27270a618aa7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:57:45.764Z",
+   "rms": 0.12761,
+   "gain": 0.6661
+  },
+  "cake": {
+   "file": "62c4cc03c993.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T09:52:26.160Z",
+   "rms": 0.11108,
+   "gain": 0.7652
+  },
+  "cat": {
+   "file": "133cdf3ca73d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10080,
+   "at": "2026-12-05T09:51:31.872Z",
+   "rms": 0.05411,
+   "gain": 1.5708
+  },
+  "cates": {
+   "file": "83f685d0a903.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7437,
+   "at": "2026-12-05T09:55:29.904Z",
+   "rms": 0.04183,
+   "gain": 2.0322
+  },
+  "cats": {
+   "file": "1efec2b9eb8c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7341,
+   "at": "2026-12-05T09:55:29.775Z",
+   "rms": 0.03252,
+   "gain": 2.6139
+  },
+  "cat→cats": {
+   "file": "aae83c5fbfb9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:19.745Z",
+   "rms": 0.02198,
+   "gain": 3.8677
+  },
+  "chair": {
+   "file": "782d4dfe59c4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:56:26.173Z",
+   "rms": 0.13678,
+   "gain": 0.6215
+  },
+  "city": {
+   "file": "f892af311baf.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T10:01:21.379Z",
+   "rms": 0.13522,
+   "gain": 0.6286
+  },
+  "classroom": {
+   "file": "d656a9708e58.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 12525,
+   "at": "2026-12-05T09:56:46.566Z",
+   "rms": 0.17064,
+   "gain": 0.4981
+  },
+  "climb": {
+   "file": "d48d0c321095.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:59:49.896Z",
+   "rms": 0.16158,
+   "gain": 0.526
+  },
+  "cloud": {
+   "file": "2e758b4649b3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:54:44.844Z",
+   "rms": 0.1648,
+   "gain": 0.5158
+  },
+  "cold": {
+   "file": "5e3d21702e79.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:58:15.537Z",
+   "rms": 0.15252,
+   "gain": 0.5573
+  },
+  "cool": {
+   "file": "140b4dd692a1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:58:31.867Z",
+   "rms": 0.16039,
+   "gain": 0.53
+  },
+  "dance": {
+   "file": "59e4f18ba7f6.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:59:38.928Z",
+   "rms": 0.08949,
+   "gain": 0.9498
+  },
+  "desk": {
+   "file": "1fd809b39375.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:56:49.355Z",
+   "rms": 0.09339,
+   "gain": 0.9101
+  },
+  "did": {
+   "file": "9ab0f52b4bea.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 6381,
+   "at": "2026-12-05T10:00:41.397Z",
+   "rms": 0.05477,
+   "gain": 1.5519
+  },
+  "do": {
+   "file": "51dad684ce93.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8685,
+   "at": "2026-12-05T09:53:34.724Z",
+   "rms": 0.17423,
+   "gain": 0.4879
+  },
+  "doctor": {
+   "file": "bf5e97cc9648.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T09:56:20.628Z",
+   "rms": 0.13245,
+   "gain": 0.6418
+  },
+  "does": {
+   "file": "b5d3939a4541.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7149,
+   "at": "2026-12-05T10:02:15.973Z",
+   "rms": 0.04921,
+   "gain": 1.7272
+  },
+  "dog": {
+   "file": "527ab9f9cce1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:51:33.703Z",
+   "rms": 0.14867,
+   "gain": 0.5718
+  },
+  "door": {
+   "file": "7aa7e0302cb9.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9261,
+   "at": "2026-12-05T09:56:31.438Z",
+   "rms": 0.14153,
+   "gain": 0.6006
+  },
+  "draw": {
+   "file": "e447f9f9d60b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:59:52.341Z",
+   "rms": 0.14512,
+   "gain": 0.5857
+  },
+  "driver": {
+   "file": "945291bb1ee0.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11373,
+   "at": "2026-12-05T09:56:45.040Z",
+   "rms": 0.15364,
+   "gain": 0.5532
+  },
+  "ear": {
+   "file": "10eded0fb2fd.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T09:57:59.144Z",
+   "rms": 0.17389,
+   "gain": 0.4888
+  },
+  "egg": {
+   "file": "1fccdcdc7132.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8685,
+   "at": "2026-12-05T09:52:07.907Z",
+   "rms": 0.1357,
+   "gain": 0.6264
+  },
+  "excited": {
+   "file": "d378bab6ede4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:59:54.017Z",
+   "rms": 0.13102,
+   "gain": 0.6488
+  },
+  "expensive": {
+   "file": "50a06e5354d9.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 47564,
+   "at": "2026-12-05T10:01:27.490Z",
+   "rms": 0.05109,
+   "gain": 1.6639
+  },
+  "eye": {
+   "file": "745ae2bdec79.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:57:57.726Z",
+   "rms": 0.1083,
+   "gain": 0.7849
+  },
+  "face": {
+   "file": "510cf95d3c25.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:58:26.670Z",
+   "rms": 0.1214,
+   "gain": 0.7002
+  },
+  "fast": {
+   "file": "165878d4e77e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:59:16.630Z",
+   "rms": 0.09834,
+   "gain": 0.8643
+  },
+  "faster": {
+   "file": "5a2814910af4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 43817,
+   "at": "2026-12-05T09:59:16.805Z",
+   "rms": 0.0388,
+   "gain": 2.1909
+  },
+  "fastest": {
+   "file": "862f4179acfe.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8109,
+   "at": "2026-12-05T09:59:16.936Z",
+   "rms": 0.04671,
+   "gain": 1.8196
+  },
+  "father": {
+   "file": "8b1ae1928f9c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:56:10.948Z",
+   "rms": 0.13483,
+   "gain": 0.6304
+  },
+  "fish": {
+   "file": "da6511b60b87.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:51:35.236Z",
+   "rms": 0.11384,
+   "gain": 0.7467
+  },
+  "five": {
+   "file": "ce46a21c75af.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:54:38.130Z",
+   "rms": 0.11945,
+   "gain": 0.7116
+  },
+  "flower": {
+   "file": "12045cd6fa96.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11757,
+   "at": "2026-12-05T09:54:10.204Z",
+   "rms": 0.16469,
+   "gain": 0.5161
+  },
+  "fly": {
+   "file": "b6c06df1339b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:59:31.764Z",
+   "rms": 0.15749,
+   "gain": 0.5397
+  },
+  "foot": {
+   "file": "85f653a0f58e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:58:02.434Z",
+   "rms": 0.07755,
+   "gain": 1.0961
+  },
+  "forest": {
+   "file": "d3b4d8bb6864.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T10:01:17.665Z",
+   "rms": 0.1301,
+   "gain": 0.6533
+  },
+  "four": {
+   "file": "3ddc67e1ab24.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:54:36.488Z",
+   "rms": 0.1317,
+   "gain": 0.6454
+  },
+  "friend": {
+   "file": "2b631ffec0f5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:56:15.763Z",
+   "rms": 0.1325,
+   "gain": 0.6415
+  },
+  "go": {
+   "file": "3b512cf1caf3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:57:29.837Z",
+   "rms": 0.15121,
+   "gain": 0.5621
+  },
+  "goes": {
+   "file": "9c09f23a8d6b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7533,
+   "at": "2026-12-05T09:57:29.707Z",
+   "rms": 0.0519,
+   "gain": 1.6379
+  },
+  "going": {
+   "file": "9e31e056c733.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 25886,
+   "at": "2026-12-05T09:57:30.005Z",
+   "rms": 0.0849,
+   "gain": 1.0012
+  },
+  "gone": {
+   "file": "35a0dc748c82.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7341,
+   "at": "2026-12-05T09:57:47.681Z",
+   "rms": 0.04142,
+   "gain": 2.052
+  },
+  "good": {
+   "file": "ae22e0d60dcc.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8109,
+   "at": "2026-12-05T10:00:55.322Z",
+   "rms": 0.14749,
+   "gain": 0.5763
+  },
+  "grandma": {
+   "file": "6a23b13a22c6.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:56:38.390Z",
+   "rms": 0.16164,
+   "gain": 0.5259
+  },
+  "grandpa": {
+   "file": "7b114847b5b2.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:56:36.785Z",
+   "rms": 0.14644,
+   "gain": 0.5805
+  },
+  "grape": {
+   "file": "6599c04b8df5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:54:26.436Z",
+   "rms": 0.14064,
+   "gain": 0.6044
+  },
+  "green": {
+   "file": "186e6808754f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:52:23.432Z",
+   "rms": 0.14857,
+   "gain": 0.5721
+  },
+  "hand": {
+   "file": "72b440c48b34.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:57:56.366Z",
+   "rms": 0.15574,
+   "gain": 0.5458
+  },
+  "happy": {
+   "file": "5600320f6776.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:59:40.306Z",
+   "rms": 0.12755,
+   "gain": 0.6664
+  },
+  "has": {
+   "file": "aac8e94a8a89.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:55:37.688Z",
+   "rms": 0.13385,
+   "gain": 0.635
+  },
+  "have": {
+   "file": "7a17a5096db5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 17240,
+   "at": "2026-12-05T09:55:37.561Z",
+   "rms": 0.08955,
+   "gain": 0.9492
+  },
+  "helpful": {
+   "file": "7bd39b7f370d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11949,
+   "at": "2026-12-05T09:58:37.621Z",
+   "rms": 0.13087,
+   "gain": 0.6495
+  },
+  "home": {
+   "file": "ea5db0d143ab.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 30056,
+   "at": "2026-12-05T09:56:23.705Z",
+   "rms": 0.09719,
+   "gain": 0.8746
+  },
+  "homework": {
+   "file": "f8a99c57dc7c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T10:00:05.615Z",
+   "rms": 0.14531,
+   "gain": 0.585
+  },
+  "hospital": {
+   "file": "c540152b89b8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11565,
+   "at": "2026-12-05T10:01:37.521Z",
+   "rms": 0.13356,
+   "gain": 0.6364
+  },
+  "hot": {
+   "file": "78bb9544b4c8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 29222,
+   "at": "2026-12-05T09:58:13.334Z",
+   "rms": 0.07989,
+   "gain": 1.064
+  },
+  "in": {
+   "file": "f34b5cfcbf83.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 27554,
+   "at": "2026-12-05T09:55:41.255Z",
+   "rms": 0.07984,
+   "gain": 1.0646
+  },
+  "in the box": {
+   "file": "b8ece100897f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:25.625Z",
+   "rms": 0.03333,
+   "gain": 2.5502
+  },
+  "is": {
+   "file": "51fe013df289.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8685,
+   "at": "2026-12-05T09:53:27.020Z",
+   "rms": 0.15664,
+   "gain": 0.5426
+  },
+  "is raining": {
+   "file": "e2ec45bc81ce.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:04.652Z",
+   "rms": 0.03591,
+   "gain": 2.3673
+  },
+  "island": {
+   "file": "b66200d3445a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T10:01:34.321Z",
+   "rms": 0.15389,
+   "gain": 0.5523
+  },
+  "jump": {
+   "file": "a0c9d8f145af.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:59:28.131Z",
+   "rms": 0.11549,
+   "gain": 0.736
+  },
+  "kitchen": {
+   "file": "a15467e9e429.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:56:55.063Z",
+   "rms": 0.14303,
+   "gain": 0.5943
+  },
+  "leg": {
+   "file": "4680aa320ad5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:58:30.323Z",
+   "rms": 0.14803,
+   "gain": 0.5742
+  },
+  "library": {
+   "file": "6f8b830b94d5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 12717,
+   "at": "2026-12-05T10:01:39.267Z",
+   "rms": 0.16268,
+   "gain": 0.5225
+  },
+  "long": {
+   "file": "c9dde69a3b05.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11181,
+   "at": "2026-12-05T10:01:25.825Z",
+   "rms": 0.14934,
+   "gain": 0.5692
+  },
+  "me": {
+   "file": "a0f6085f9618.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:55:53.585Z",
+   "rms": 0.18477,
+   "gain": 0.46
+  },
+  "milk": {
+   "file": "f1cbddd7531a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:52:09.785Z",
+   "rms": 0.15267,
+   "gain": 0.5567
+  },
+  "mine": {
+   "file": "7467cdd07510.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 29639,
+   "at": "2026-12-05T09:55:53.766Z",
+   "rms": 0.06361,
+   "gain": 1.3362
+  },
+  "moon": {
+   "file": "223babea2696.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:52:17.750Z",
+   "rms": 0.18093,
+   "gain": 0.4698
+  },
+  "more fast": {
+   "file": "6c00583592fa.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:26.590Z",
+   "rms": 0.03084,
+   "gain": 2.7562
+  },
+  "morning": {
+   "file": "31430efe3325.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 26720,
+   "at": "2026-12-05T09:53:54.575Z",
+   "rms": 0.05052,
+   "gain": 1.6826
+  },
+  "mornings": {
+   "file": "1631841165a4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 8205,
+   "at": "2026-12-05T09:53:54.400Z",
+   "rms": 0.059,
+   "gain": 1.4407
+  },
+  "most big": {
+   "file": "3944c3f102bd.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:05.782Z",
+   "rms": 0.03044,
+   "gain": 2.7927
+  },
+  "mother": {
+   "file": "9948fbedcd4b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:56:08.515Z",
+   "rms": 0.15854,
+   "gain": 0.5361
+  },
+  "mountain": {
+   "file": "52cdda71d576.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 12525,
+   "at": "2026-12-05T10:01:13.489Z",
+   "rms": 0.17111,
+   "gain": 0.4967
+  },
+  "mouth": {
+   "file": "138454671c3b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:58:00.831Z",
+   "rms": 0.15758,
+   "gain": 0.5394
+  },
+  "much": {
+   "file": "49be49a9c6d6.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:59:09.576Z",
+   "rms": 0.14981,
+   "gain": 0.5674
+  },
+  "museum": {
+   "file": "88906ac5d1a8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 12525,
+   "at": "2026-12-05T10:01:36.123Z",
+   "rms": 0.16647,
+   "gain": 0.5106
+  },
+  "my": {
+   "file": "d1a1695cc6e2.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:55:53.898Z",
+   "rms": 0.17547,
+   "gain": 0.4844
+  },
+  "nose": {
+   "file": "c2c82a2aa71e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:58:24.918Z",
+   "rms": 0.15948,
+   "gain": 0.533
+  },
+  "nurse": {
+   "file": "2af26fc40953.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:56:43.466Z",
+   "rms": 0.1507,
+   "gain": 0.564
+  },
+  "of": {
+   "file": "0e538d1eece3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:55:40.820Z",
+   "rms": 0.1339,
+   "gain": 0.6348
+  },
+  "often": {
+   "file": "bf62b034707a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:59:10.981Z",
+   "rms": 0.11697,
+   "gain": 0.7267
+  },
+  "on": {
+   "file": "a4d9a1153b57.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:57:45.492Z",
+   "rms": 0.08703,
+   "gain": 0.9767
+  },
+  "on the desk": {
+   "file": "74b325da89f0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:27.118Z",
+   "rms": 0.03225,
+   "gain": 2.6356
+  },
+  "one": {
+   "file": "ef3a4bd6bf94.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:54:13.774Z",
+   "rms": 0.12407,
+   "gain": 0.6851
+  },
+  "one cat → two cats": {
+   "file": "4657cb77390f.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:07.417Z",
+   "rms": 0.03549,
+   "gain": 2.3953
+  },
+  "one pen → three pens": {
+   "file": "2ea65a1a2976.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:10.157Z",
+   "rms": 0.0413,
+   "gain": 2.0583
+  },
+  "orange": {
+   "file": "cf4a28249d68.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:54:23.719Z",
+   "rms": 0.16013,
+   "gain": 0.5308
+  },
+  "panda": {
+   "file": "da780c8507d7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:52:31.646Z",
+   "rms": 0.15678,
+   "gain": 0.5422
+  },
+  "pen": {
+   "file": "0ec06caf8224.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:54:21.639Z",
+   "rms": 0.16536,
+   "gain": 0.514
+  },
+  "pencil": {
+   "file": "2e5111a5d26b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T09:54:29.350Z",
+   "rms": 0.16012,
+   "gain": 0.5309
+  },
+  "plane": {
+   "file": "ec5742631ef7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 34501,
+   "at": "2026-12-05T10:01:06.458Z",
+   "rms": 0.06737,
+   "gain": 1.2617
+  },
+  "proud": {
+   "file": "0d3a46cebccd.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:59:57.518Z",
+   "rms": 0.11542,
+   "gain": 0.7365
+  },
+  "rabbit": {
+   "file": "3824f1cc5667.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:52:29.012Z",
+   "rms": 0.13125,
+   "gain": 0.6476
+  },
+  "rain": {
+   "file": "ac7075624a0e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:58:04.424Z",
+   "rms": 0.17205,
+   "gain": 0.494
+  },
+  "rainbow": {
+   "file": "28d70819a558.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 12717,
+   "at": "2026-12-05T09:54:47.395Z",
+   "rms": 0.18782,
+   "gain": 0.4526
+  },
+  "rained": {
+   "file": "71bf123439f3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7437,
+   "at": "2026-12-05T09:59:04.896Z",
+   "rms": 0.05324,
+   "gain": 1.5964
+  },
+  "raining": {
+   "file": "0db4ceaf7028.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 35762,
+   "at": "2026-12-05T10:02:09.485Z",
+   "rms": 0.08263,
+   "gain": 1.0287
+  },
+  "rains": {
+   "file": "8c95227f0118.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7725,
+   "at": "2026-12-05T09:59:04.777Z",
+   "rms": 0.05564,
+   "gain": 1.5276
+  },
+  "rainy": {
+   "file": "93f3e6d6d530.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T09:58:20.904Z",
+   "rms": 0.1832,
+   "gain": 0.464
+  },
+  "read": {
+   "file": "278c1627bfbb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:59:33.427Z",
+   "rms": 0.17531,
+   "gain": 0.4849
+  },
+  "reader": {
+   "file": "c0473ba4336e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9261,
+   "at": "2026-12-05T09:58:35.660Z",
+   "rms": 0.16883,
+   "gain": 0.5035
+  },
+  "red": {
+   "file": "7502ab2ef1d8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:52:19.847Z",
+   "rms": 0.13777,
+   "gain": 0.617
+  },
+  "rice": {
+   "file": "681056189544.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:52:27.560Z",
+   "rms": 0.14429,
+   "gain": 0.5891
+  },
+  "river": {
+   "file": "d9c3c861091d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T10:01:35.991Z",
+   "rms": 0.15856,
+   "gain": 0.5361
+  },
+  "rocket": {
+   "file": "932484032f62.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T10:01:31.947Z",
+   "rms": 0.14016,
+   "gain": 0.6064
+  },
+  "ruler": {
+   "file": "bb7564327022.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:54:32.115Z",
+   "rms": 0.17726,
+   "gain": 0.4795
+  },
+  "run": {
+   "file": "c37334c86956.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 28805,
+   "at": "2026-12-05T09:59:26.676Z",
+   "rms": 0.08584,
+   "gain": 0.9902
+  },
+  "sad": {
+   "file": "cd38eebe1005.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11181,
+   "at": "2026-12-05T09:59:42.475Z",
+   "rms": 0.13467,
+   "gain": 0.6312
+  },
+  "school": {
+   "file": "e03a2c95ff7d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11181,
+   "at": "2026-12-05T09:56:22.033Z",
+   "rms": 0.15098,
+   "gain": 0.563
+  },
+  "ship": {
+   "file": "67b518c1dddb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9261,
+   "at": "2026-12-05T10:01:07.874Z",
+   "rms": 0.11603,
+   "gain": 0.7326
+  },
+  "short": {
+   "file": "707238e1dfbb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T10:01:24.269Z",
+   "rms": 0.12134,
+   "gain": 0.7005
+  },
+  "should": {
+   "file": "c05546bd6ae3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T10:00:41.275Z",
+   "rms": 0.1421,
+   "gain": 0.5982
+  },
+  "sing": {
+   "file": "a6b2bf979fcf.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:59:37.120Z",
+   "rms": 0.16597,
+   "gain": 0.5121
+  },
+  "sister": {
+   "file": "8b14f0e0d48a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11181,
+   "at": "2026-12-05T09:56:12.579Z",
+   "rms": 0.13403,
+   "gain": 0.6342
+  },
+  "six": {
+   "file": "26dd984c0a96.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:54:41.849Z",
+   "rms": 0.10276,
+   "gain": 0.8272
+  },
+  "slow": {
+   "file": "eb34d579af8f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T09:59:17.065Z",
+   "rms": 0.14869,
+   "gain": 0.5716
+  },
+  "small": {
+   "file": "010364b5cb04.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T10:00:57.299Z",
+   "rms": 0.1408,
+   "gain": 0.6037
+  },
+  "snow": {
+   "file": "e1ba059286af.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10221,
+   "at": "2026-12-05T09:58:05.954Z",
+   "rms": 0.14011,
+   "gain": 0.6067
+  },
+  "snowy": {
+   "file": "e561975af189.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:58:23.393Z",
+   "rms": 0.15091,
+   "gain": 0.5632
+  },
+  "so": {
+   "file": "81fd8e21ced9.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:59:20.754Z",
+   "rms": 0.14756,
+   "gain": 0.576
+  },
+  "sofa": {
+   "file": "53128299dfbc.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:56:56.257Z",
+   "rms": 0.12702,
+   "gain": 0.6692
+  },
+  "some": {
+   "file": "c4682eff7231.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:59:09.305Z",
+   "rms": 0.15064,
+   "gain": 0.5643
+  },
+  "star": {
+   "file": "00964ffe9225.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:52:36.168Z",
+   "rms": 0.11714,
+   "gain": 0.7256
+  },
+  "subway": {
+   "file": "c762d7906a8a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11373,
+   "at": "2026-12-05T10:01:28.879Z",
+   "rms": 0.13539,
+   "gain": 0.6278
+  },
+  "sun": {
+   "file": "d0e572932652.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9453,
+   "at": "2026-12-05T09:52:16.170Z",
+   "rms": 0.14294,
+   "gain": 0.5947
+  },
+  "sunning": {
+   "file": "42182e540c55.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7341,
+   "at": "2026-12-05T09:56:08.387Z",
+   "rms": 0.04982,
+   "gain": 1.7063
+  },
+  "sunny": {
+   "file": "ccc099d7f7d8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9645,
+   "at": "2026-12-05T09:56:08.127Z",
+   "rms": 0.13545,
+   "gain": 0.6275
+  },
+  "suns": {
+   "file": "64161e991392.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7533,
+   "at": "2026-12-05T09:56:08.259Z",
+   "rms": 0.0479,
+   "gain": 1.7746
+  },
+  "swam": {
+   "file": "099bc11c03fa.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 31724,
+   "at": "2026-12-05T09:56:05.827Z",
+   "rms": 0.06571,
+   "gain": 1.2936
+  },
+  "swim": {
+   "file": "9a726eca6f95.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T09:56:05.393Z",
+   "rms": 0.14886,
+   "gain": 0.571
+  },
+  "swimming": {
+   "file": "4355bd1afb9b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11181,
+   "at": "2026-12-05T09:56:05.653Z",
+   "rms": 0.17441,
+   "gain": 0.4874
+  },
+  "swims": {
+   "file": "234da23389b1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7821,
+   "at": "2026-12-05T09:56:05.526Z",
+   "rms": 0.05171,
+   "gain": 1.6437
+  },
+  "tall": {
+   "file": "fc8560fc0368.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T10:01:22.989Z",
+   "rms": 0.11977,
+   "gain": 0.7097
+  },
+  "teacher": {
+   "file": "7848fe63bdb4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:56:18.348Z",
+   "rms": 0.1622,
+   "gain": 0.524
+  },
+  "the": {
+   "file": "5a1388f1fd2b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9069,
+   "at": "2026-12-05T09:53:31.359Z",
+   "rms": 0.11948,
+   "gain": 0.7114
+  },
+  "the morning": {
+   "file": "48b7df3e6fe7.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:54:01.979Z",
+   "rms": 0.03769,
+   "gain": 2.255
+  },
+  "three": {
+   "file": "177122a8d847.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:54:17.999Z",
+   "rms": 0.14507,
+   "gain": 0.5859
+  },
+  "tiger": {
+   "file": "3454b2b193d9.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:52:34.504Z",
+   "rms": 0.12297,
+   "gain": 0.6912
+  },
+  "tired": {
+   "file": "868a3abefe22.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11373,
+   "at": "2026-12-05T09:59:46.429Z",
+   "rms": 0.15398,
+   "gain": 0.552
+  },
+  "to": {
+   "file": "6672917f3b90.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9261,
+   "at": "2026-12-05T09:55:40.948Z",
+   "rms": 0.17433,
+   "gain": 0.4876
+  },
+  "together": {
+   "file": "13b5a5798bac.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T10:00:06.923Z",
+   "rms": 0.12125,
+   "gain": 0.701
+  },
+  "tomorrow": {
+   "file": "fe5e8fd43e73.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11373,
+   "at": "2026-12-05T10:00:03.783Z",
+   "rms": 0.1758,
+   "gain": 0.4835
+  },
+  "train": {
+   "file": "a29dc0ddf24a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 7149,
+   "at": "2026-12-05T10:01:04.128Z",
+   "rms": 0.05884,
+   "gain": 1.4446
+  },
+  "tree": {
+   "file": "cec20567933e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:52:38.533Z",
+   "rms": 0.16784,
+   "gain": 0.5064
+  },
+  "two": {
+   "file": "ca6b88b69bad.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 9837,
+   "at": "2026-12-05T09:53:31.232Z",
+   "rms": 0.17861,
+   "gain": 0.4759
+  },
+  "uncle": {
+   "file": "e5010402522c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:56:40.021Z",
+   "rms": 0.1679,
+   "gain": 0.5062
+  },
+  "under the chair": {
+   "file": "3e33cfbdf4e0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:55:28.279Z",
+   "rms": 0.03619,
+   "gain": 2.3488
+  },
+  "walk": {
+   "file": "ab7abbd44112.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:59:47.810Z",
+   "rms": 0.11863,
+   "gain": 0.7165
+  },
+  "warm": {
+   "file": "d517394a5dfb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:58:34.461Z",
+   "rms": 0.16014,
+   "gain": 0.5308
+  },
+  "was": {
+   "file": "0271b98a0d78.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10029,
+   "at": "2026-12-05T09:59:12.254Z",
+   "rms": 0.14632,
+   "gain": 0.5809
+  },
+  "was cleaning": {
+   "file": "7177299e7ba1.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:19.854Z",
+   "rms": 0.03331,
+   "gain": 2.5517
+  },
+  "water": {
+   "file": "2427af8ba6c9.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:52:14.669Z",
+   "rms": 0.15933,
+   "gain": 0.5335
+  },
+  "well": {
+   "file": "ce032c2742ec.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T10:00:55.461Z",
+   "rms": 0.13187,
+   "gain": 0.6446
+  },
+  "went": {
+   "file": "09bd150ee8f2.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 6765,
+   "at": "2026-12-05T09:57:30.134Z",
+   "rms": 0.04402,
+   "gain": 1.931
+  },
+  "will": {
+   "file": "1e96c88611ed.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T10:02:02.376Z",
+   "rms": 0.1588,
+   "gain": 0.5353
+  },
+  "will be": {
+   "file": "a69b68c1fcd9.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T09:59:14.901Z",
+   "rms": 0.03238,
+   "gain": 2.6254
+  },
+  "will rain": {
+   "file": "bb20f01d4ac0.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "bytes": 11232,
+   "at": "2026-12-05T10:02:09.304Z",
+   "rms": 0.03336,
+   "gain": 2.5479
+  },
+  "wind": {
+   "file": "00a84423335f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10989,
+   "at": "2026-12-05T09:58:09.602Z",
+   "rms": 0.13896,
+   "gain": 0.6117
+  },
+  "window": {
+   "file": "1427d8cd0bea.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 12141,
+   "at": "2026-12-05T09:56:52.130Z",
+   "rms": 0.1476,
+   "gain": 0.5759
+  },
+  "windy": {
+   "file": "b22db0a55704.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:58:22.159Z",
+   "rms": 0.17572,
+   "gain": 0.4837
+  },
+  "with": {
+   "file": "310122829415.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 18808,
+   "at": "2026-12-05T09:57:45.633Z",
+   "rms": 0.13506,
+   "gain": 0.6294
+  },
+  "worried": {
+   "file": "1395d3494825.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10605,
+   "at": "2026-12-05T09:59:56.095Z",
+   "rms": 0.13946,
+   "gain": 0.6095
+  },
+  "write": {
+   "file": "ae728a77000a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10413,
+   "at": "2026-12-05T09:59:34.908Z",
+   "rms": 0.15042,
+   "gain": 0.5651
+  },
+  "yellow": {
+   "file": "5de6b62603be.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 10797,
+   "at": "2026-12-05T09:52:24.640Z",
+   "rms": 0.15994,
+   "gain": 0.5315
+  },
+  "yesterday": {
+   "file": "3c1c2b552884.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "bytes": 11757,
+   "at": "2026-12-05T09:59:10.854Z",
+   "rms": 0.1503,
+   "gain": 0.5655
+  }
+ },
+ "updatedAt": "2026-12-05T10:07:14.838Z",
+ "loudness": {
+  "targetRms": 0.085,
+  "maxGain": 4.0,
+  "calibratedAt": "2026-12-05T18:30:44.004555"
+ }
+}

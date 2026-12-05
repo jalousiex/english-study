@@ -539,3 +539,37 @@ body.online .chip.net-only{display:flex}
   background:linear-gradient(100deg,rgba(126,24,44,.97),rgba(58,14,30,.97));
   border-bottom:3px solid #ff8f9c;color:#ffe4ea;font-size:22px;font-weight:800;
   line-height:1.5;letter-spacing:1px;text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.55)}
+
+/* ==========================================================
+   小喇叭：任意英语文本旁的一键发音按钮
+   内联在文字后面，不参与遥控器焦点（tabindex=-1），鼠标/触屏点击即读。
+   ========================================================== */
+.spk{display:inline-flex;align-items:center;justify-content:center;
+  /* 固定 40px：儿童手指点击需要足够大的热区（实测 25px 太难点准）。
+     用 px 而非 em，避免被父级 font-size 压缩导致热区缩水。 */
+  width:40px;height:40px;min-width:40px;min-height:40px;flex:0 0 40px;
+  padding:0;margin:0 .3em;
+  border-radius:50%;border:1.5px solid rgba(109,240,214,.5);
+  background:rgba(109,240,214,.14);color:#6df0d6;
+  font-size:19px;line-height:1;cursor:pointer;vertical-align:middle;
+  transition:transform .14s ease,background .14s ease,box-shadow .14s ease;
+  -webkit-tap-highlight-color:transparent;user-select:none}
+.spk:hover{background:rgba(109,240,214,.28);transform:scale(1.14);
+  box-shadow:0 0 14px rgba(109,240,214,.45)}
+.spk:active{transform:scale(.94)}
+.spk.playing{background:rgba(255,210,116,.30);border-color:rgba(255,210,116,.75);
+  box-shadow:0 0 18px rgba(255,210,116,.55);animation:spkPulse .65s ease}
+@keyframes spkPulse{0%{transform:scale(1)}40%{transform:scale(1.26)}100%{transform:scale(1)}}
+/* 嵌在可点击卡片里时，避免被卡片的 flex 拉伸 */
+.spk{align-self:center}
+/* 语法题干里的喇叭（题干含下划线占位）稍微收小，避免挤占题干文字 */
+.q-sentence .spk{width:34px;height:34px;min-width:34px;min-height:34px;flex-basis:34px;
+  font-size:17px;vertical-align:middle}
+/* 卡片内小字号场景：例句 chip、场景对话、句型卡，保持可点热区 */
+.nc-eg .spk,.lc-dialog .spk,.sent-card .spk{width:34px;height:34px;min-width:34px;min-height:34px;flex-basis:34px;font-size:17px}
+
+/* 含小喇叭的卡片/选项改用 div+role=button（button 不能嵌套 button）。
+   div 不像 button 那样有浏览器默认字体与边框，这里补齐并保持可聚焦。 */
+.note-card,.sent-card,.opt,.bt-opt{font-family:inherit;-webkit-appearance:none;appearance:none}
+.note-card:focus-visible,.sent-card:focus-visible,.opt:focus-visible,.bt-opt:focus-visible{
+  outline:3px solid rgba(109,240,214,.75);outline-offset:2px}
