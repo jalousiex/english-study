@@ -16,11 +16,13 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const https = require("https");
 
 const ROOT = __dirname;
 const PUBLIC = path.join(ROOT, "public");
 const DATA_DIR = path.join(ROOT, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
+const TTS_DIR = path.join(DATA_DIR, "tts");          // 服务端语音缓存（运行时生成，持久化）
 const CONTENT = require(path.join(ROOT, "content.js"));
 const battle = require("./core/battle.js");
 const rules = require("./core/rules.js");
@@ -30,6 +32,7 @@ const MIME = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
   ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon",
+  ".mp3": "audio/mpeg",
   ".webmanifest": "application/manifest+json; charset=utf-8"
 };
 
@@ -242,9 +245,12 @@ function serveStatic(req, res, pathname) {
   if (!file.startsWith(PUBLIC)) { res.writeHead(403); res.end("forbidden"); return; }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); res.end("404 Not Found"); return; }
+    /* 语音文件内容不可变（文件名即内容哈希），可长期缓存；其余保持 no-cache 以便发版即时生效 */
+    const isVoice = safe.startsWith("/voice/") || safe.startsWith(path.sep + "voice" + path.sep);
     res.writeHead(200, {
       "Content-Type": MIME[path.extname(file).toLowerCase()] || "application/octet-stream",
-      "Cache-Control": "no-cache"
+      "Cache-Control": isVoice && safe.endsWith(".mp3")
+        ? "public, max-age=31536000, immutable" : "no-cache"
     });
     res.end(data);
   });
@@ -397,10 +403,143 @@ setInterval(() => {
 }, 60000).unref();
 
 /* ============================================================
+   语音合成 /api/tts
+   ------------------------------------------------------------
+   设计：在线 API 优先 + 服务端落盘缓存。
+     1) 命中缓存（data/tts/<key>.mp3）→ 直接返回，零额度消耗、零延迟
+     2) 未命中 → 调在线 API 合成，成功后立即写盘缓存，之后永久复用
+     3) API 失败 → 返回 502，前端降级到本地预生成音频 / 系统 TTS
+
+   为什么要服务端缓存：新单词、新例句随时可能出现，前端拿不到的文本
+   走这个接口生成一次后就存下来，不会反复消耗免费额度。
+
+   缓存键含文本 + 音源 + 音色 + 语速，任一变化即视为新条目。
+   ============================================================ */
+const TTS_SOURCES = {
+  /* 有道 dictvoice：真人录音，免费免 key。长句会返回 500。 */
+  youdao: { env: null, url: (t) => "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(t) + "&type=2" },
+  /* LibreTTS：Azure Neural 音色转接，免费免 key。 */
+  libre: { env: null, url: (t, v) => "https://libretts.is-an.org/api/tts?t=" + encodeURIComponent(t) + "&v=" + encodeURIComponent(v || "en-US-AvaNeural") },
+  /* 豆包语音合成：需 VOLC_APPID / VOLC_TOKEN。试用额度 20000 字符/半年。 */
+  doubao: { env: "VOLC_APPID" }
+};
+const TTS_DEFAULT_VOICE = process.env.TTS_VOICE || "en-US-AvaNeural";
+const TTS_DEFAULT_SOURCE = process.env.TTS_SOURCE || "libre";
+const WORD_RE = /^[A-Za-z][A-Za-z'-]{0,28}$/;
+
+function ttsKey(text, source, voice) {
+  return crypto.createHash("sha1").update([source, voice, "1.0", text].join("\u0000")).digest("hex").slice(0, 16);
+}
+
+function httpsGetBuffer(url, timeout = 30000) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, { headers: { "User-Agent": "Mozilla/5.0" } }, (res) => {
+      if (res.statusCode !== 200) { res.resume(); return reject(new Error("HTTP " + res.statusCode)); }
+      const chunks = [];
+      res.on("data", (c) => chunks.push(c));
+      res.on("end", () => resolve(Buffer.concat(chunks)));
+    });
+    req.setTimeout(timeout, () => { req.destroy(new Error("timeout")); });
+    req.on("error", reject);
+  });
+}
+
+function httpsPostJson(url, payload, headers = {}, timeout = 30000) {
+  return new Promise((resolve, reject) => {
+    const data = Buffer.from(JSON.stringify(payload));
+    const req = https.request(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Content-Length": data.length, "User-Agent": "Mozilla/5.0", ...headers }
+    }, (res) => {
+      const chunks = [];
+      res.on("data", (c) => chunks.push(c));
+      res.on("end", () => {
+        const buf = Buffer.concat(chunks);
+        if (res.statusCode !== 200) return reject(new Error("HTTP " + res.statusCode));
+        resolve(buf);
+      });
+    });
+    req.setTimeout(timeout, () => { req.destroy(new Error("timeout")); });
+    req.on("error", reject);
+    req.write(data); req.end();
+  });
+}
+
+async function ttsSynthesize(text, source, voice) {
+  if (source === "youdao") {
+    const buf = await httpsGetBuffer(TTS_SOURCES.youdao.url(text), 20000);
+    if (buf.length < 600) throw new Error("youdao audio too small");
+    return buf;
+  }
+  if (source === "doubao") {
+    const appid = process.env.VOLC_APPID, token = process.env.VOLC_TOKEN;
+    if (!appid || !token) throw new Error("missing VOLC_APPID/VOLC_TOKEN");
+    const raw = await httpsPostJson("https://openspeech.bytedance.com/api/v1/tts", {
+      app: { appid, token, cluster: process.env.VOLC_CLUSTER || "volcano_tts" },
+      user: { uid: "english-quest" },
+      audio: { voice_type: voice, encoding: "mp3", speed_ratio: 1.0 },
+      request: { reqid: crypto.randomUUID(), text, text_type: "plain", operation: "query" }
+    }, { Authorization: "Bearer;" + token });
+    const obj = JSON.parse(raw.toString("utf8"));
+    if (!obj || obj.code !== 3000 || !obj.data) throw new Error("doubao: " + (obj && obj.message ? obj.message : "bad response"));
+    return Buffer.from(obj.data, "base64");
+  }
+  const buf = await httpsGetBuffer(TTS_SOURCES.libre.url(text, voice), 40000);
+  if (buf.length < 600) throw new Error("libre audio too small");
+  return buf;
+}
+
+async function handleTts(req, res, query) {
+  const text = String(query.get("text") || "").trim();
+  if (!text || text.length > 300) {
+    return json(res, 400, { error: "bad_text", message: "text 需 1–300 字符" });
+  }
+  const isWord = WORD_RE.test(text);
+  /* 单词优先走有道真人录音；句子走所选 TTS。allow=0 时跳过真人录音（用于句子）。 */
+  const preferYoudao = isWord && query.get("youdao") !== "0";
+  const source = preferYoudao ? "youdao" : (query.get("source") || TTS_DEFAULT_SOURCE);
+  const voice = source === "youdao" ? "youdao-us" : (query.get("voice") || TTS_DEFAULT_VOICE);
+  const key = ttsKey(text, source, voice);
+  const file = path.join(TTS_DIR, key + ".mp3");
+
+  /* 1) 命中缓存 */
+  if (fs.existsSync(file)) {
+    const buf = fs.readFileSync(file);
+    res.writeHead(200, {
+      "Content-Type": "audio/mpeg", "Content-Length": buf.length,
+      "Cache-Control": "public, max-age=31536000, immutable",
+      "X-TTS-Cache": "hit", "X-TTS-Source": source
+    });
+    return res.end(buf);
+  }
+
+  /* 2) 未命中 → 在线合成，成功后立即落盘 */
+  try {
+    const buf = await ttsSynthesize(text, source, voice);
+    try { fs.mkdirSync(TTS_DIR, { recursive: true }); fs.writeFileSync(file, buf); }
+    catch (e) { console.error("[tts] 缓存写入失败（不影响本次返回）:", e.message); }
+    res.writeHead(200, {
+      "Content-Type": "audio/mpeg", "Content-Length": buf.length,
+      "Cache-Control": "public, max-age=31536000, immutable",
+      "X-TTS-Cache": "miss", "X-TTS-Source": source
+    });
+    return res.end(buf);
+  } catch (e) {
+    /* 3) 失败 → 前端降级到本地预生成音频 / 系统 TTS */
+    console.error("[tts] 合成失败:", source, text.slice(0, 40), e.message);
+    return json(res, 502, { error: "tts_failed", message: String(e.message || e) });
+  }
+}
+
+/* ============================================================
    API
    ============================================================ */
 async function api(req, res, pathname, query) {
   const body = req.method === "POST" ? await readBody(req) : {};
+
+  if (pathname === "/api/tts" && req.method === "GET") {
+    return handleTts(req, res, query);
+  }
 
   if (pathname === "/api/health") {
     let deployedAt = "";

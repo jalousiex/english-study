@@ -462,12 +462,16 @@ var NET = (function () {
     setMe(S.user || { nick: S.local.nick, avatar: S.local.avatar });
     el("bt-qcount").textContent = "第 " + (qi + 1) + " / " + total + " 题";
     var label = { word: "🖼️ 看图识词", grammar: "📐 语法小达人", sentence: "💬 情景选句" }[q.type] || "📝 题目";
+    /* 语法题干是英文（含下划线占位），其余题干是中文/emoji；只有英文题干配小喇叭 */
+    var qText = q.type === "grammar" ? esc(q.q) + spk(q.q) : esc(q.q);
     el("battle-body").innerHTML =
       '<div class="bt-q"><div class="bt-qtype">' + label + " · " + CONTENT.byId(S.local.grade).name + "限定</div>" +
-      '<div class="bt-qtext">' + esc(q.q) + "</div>" +
+      '<div class="bt-qtext">' + qText + "</div>" +
       '<div class="bt-qsub">' + esc(q.sub) + "</div>" +
       '<div class="bt-opts">' + q.options.map(function (o, i) {
-        return '<button class="bt-opt focusable" data-net="opt" data-i="' + i + '"><span class="k">' + (i + 1) + "</span><span>" + esc(o) + "</span></button>";
+        /* 选项都是英文，每个都配小喇叭（点喇叭只朗读，不提交答案）。
+           用 div+role=button：button 不能嵌套 button。 */
+        return '<div class="bt-opt focusable" role="button" tabindex="0" data-net="opt" data-i="' + i + '"><span class="k">' + (i + 1) + "</span><span>" + esc(o) + spk(o) + "</span></div>";
       }).join("") + "</div>" +
       '<div class="bt-feedback" id="bt-fb">⏱ 答得越快，奖励分越高</div></div>';
     refreshFocusSafe();
@@ -538,6 +542,16 @@ var NET = (function () {
     if (!app || app.dataset.netBound) return;
     app.dataset.netBound = "1";
     app.addEventListener("click", function (e) {
+      /* 小喇叭优先：它嵌在可点击的选项里，必须先拦下，
+         否则点喇叭会连带提交答案。 */
+      var sp = e.target.closest(".spk");
+      if (sp) {
+        e.preventDefault(); e.stopPropagation();
+        if (typeof window.speakAny === "function") window.speakAny(sp.getAttribute("data-say") || "");
+        sp.classList.add("playing");
+        setTimeout(function () { sp.classList.remove("playing"); }, 650);
+        return;
+      }
       var t = e.target.closest("[data-net]");
       if (!t) return;
       var a = t.dataset.net;

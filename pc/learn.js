@@ -10,6 +10,14 @@
 var LEARN = (function () {
   "use strict";
 
+  /* 小喇叭：game.js 里定义了 spk()，但本文件内联顺序在它之前。
+     这里做同名兜底——渲染时 game.js 早已加载，真实 spk 会覆盖本函数；
+     若极端情况下 game.js 缺失，也不会因为 undefined 把整页渲染搞崩。 */
+  function spk(text){
+    if(typeof window !== "undefined" && typeof window.spk === "function") return window.spk(text);
+    return "";
+  }
+
   var LS = "eq_learn_v1";
 
   /* 39 个场景，每个场景的词均来自同一难度（保证冒险时干扰项合法） */
@@ -320,11 +328,14 @@ var LEARN = (function () {
       }).join("")+'</div>';
     }else if(S.tab === 1){
       body = '<div class="lh-grid lh-notes">'+g.notes.map(function(n,i){
-        return '<button class="note-card focusable" data-act="learn-note" data-i="'+i+'" style="--tint:'+g.tint+'">'+
+        /* 注意：卡片不能用 <button>——HTML 规范不允许 button 嵌套 button，
+           内层的小喇叭 <button> 会被浏览器移到卡片外面。
+           所以含小喇叭的卡片统一用 div + role=button。 */
+        return '<div class="note-card focusable" role="button" tabindex="0" data-act="learn-note" data-i="'+i+'" style="--tint:'+g.tint+'">'+
           '<div class="nc-no">知识点 '+(i+1)+'</div><h3>'+esc(n.title)+'</h3>'+
           '<p>'+esc(n.body)+'</p>'+
-          '<div class="nc-eg">'+n.eg.map(function(e){ return '<span>'+esc(e)+'</span>'; }).join("")+'</div>'+
-          '<div class="sc-go">🔊 点我听例句与讲解</div></button>';
+          '<div class="nc-eg">'+n.eg.map(function(e){ return '<span>'+esc(e)+spk(e)+'</span>'; }).join("")+'</div>'+
+          '<div class="sc-go">🔊 点我听例句与讲解</div></div>';
       }).join("")+
       '<button class="note-card practice focusable" data-act="learn-practice" data-mode="grammar">'+
         '<div class="nc-no">学完练一练</div><h3>📐 语法小达人</h3>'+
@@ -332,11 +343,12 @@ var LEARN = (function () {
         '<div class="sc-go">开始练习 ▶</div></button></div>';
     }else{
       body = '<div class="lh-grid lh-sentences">'+g.sentences.map(function(s,i){
-        return '<button class="sent-card focusable" data-act="learn-sentence-say" data-i="'+i+'" style="--tint:'+g.tint+'">'+
+        /* 同样用 div + role=button，避免 button 嵌套 button */
+        return '<div class="sent-card focusable" role="button" tabindex="0" data-act="learn-sentence-say" data-i="'+i+'" style="--tint:'+g.tint+'">'+
           '<div class="nc-no">情景 '+(i+1)+' · '+esc(s.tip)+'</div>'+
-          '<div class="sc-en">“'+esc(s.en)+'”</div>'+
+          '<div class="sc-en">“'+esc(s.en)+'”'+spk(s.en)+'</div>'+
           '<div class="sc-name zh">'+esc(s.zh)+'</div>'+
-          '<div class="sc-go">🔊 点我听句子</div></button>';
+          '<div class="sc-go">🔊 点我听句子</div></div>';
       }).join("")+
       '<button class="sent-card practice focusable" data-act="learn-practice" data-mode="sentence">'+
         '<div class="nc-no">学完练一练</div><h3>💬 情景选句</h3>'+
@@ -388,17 +400,17 @@ var LEARN = (function () {
           '<div class="lc-pic-cap">'+esc(sc.en)+'</div>'+
         '</div>'+
         '<div class="lc-info">'+
-          '<div class="lc-word">'+esc(w[0])+' <span>'+esc(w[3])+'</span></div>'+
+          '<div class="lc-word">'+esc(w[0])+spk(w[0])+' <span>'+esc(w[3])+'</span></div>'+
           '<div class="lc-zh">'+esc(w[1])+'</div>'+
           '<div class="lc-mem">'+memText+'</div>'+
           '<div class="lc-sentence">'+
             '<div class="lc-lab">📖 常用句子 COMMON SENTENCE</div>'+
-            '<div class="lc-en">“'+esc(w[4])+'”</div>'+
+            '<div class="lc-en">“'+esc(w[4])+'”'+spk(w[4])+'</div>'+
             '<div class="lc-cn">'+esc(sentenceZh(k))+'</div>'+
           '</div>'+
           '<div class="lc-dialog"><b>💬 场景对话</b>'+
-            '<span>'+esc(sc.dialog[0][0])+'<i>'+esc(sc.dialog[0][1])+'</i></span>'+
-            '<span>'+esc(sc.dialog[1][0])+'<i>'+esc(sc.dialog[1][1])+'</i></span>'+
+            '<span>'+esc(sc.dialog[0][0])+spk(sc.dialog[0][0])+'<i>'+esc(sc.dialog[0][1])+'</i></span>'+
+            '<span>'+esc(sc.dialog[1][0])+spk(sc.dialog[1][0])+'<i>'+esc(sc.dialog[1][1])+'</i></span>'+
           '</div>'+
         '</div>'+
       '</div>'+

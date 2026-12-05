@@ -12,6 +12,9 @@ data/db.json
 /online/content.js
 /pc/content.js
 /deploy/app/
+# 预生成语音的构建产物副本（由 build-tv.py / build-online.py 从 /voice 同步）
+/online/public/voice/
+/tv-app/app/src/main/assets/voice/
 *.zip
 *.apk
 __pycache__/

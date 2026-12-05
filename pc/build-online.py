@@ -35,6 +35,18 @@ with open(os.path.join(PUBLIC, "index.html"), "w", encoding="utf-8") as f:
     f.write(html)
 shutil.copy(os.path.join(PC, "content.js"), os.path.join(ONLINE, "content.js"))
 
+# 预生成语音：复制 voice/ 到 public/voice/，前端按 manifest.json 查表播放。
+# 缺失时前端会自动降级到 /api/tts 与系统 TTS，不影响功能，所以这里只告警不失败。
+VOICE = os.path.join(ROOT, "voice")
+if os.path.isdir(VOICE):
+    dst = os.path.join(PUBLIC, "voice")
+    shutil.rmtree(dst, ignore_errors=True)
+    shutil.copytree(VOICE, dst)
+    n = len([f for f in os.listdir(dst) if f.endswith(".mp3")])
+    print("复制 %d 个预生成语音 -> %s" % (n, dst))
+else:
+    print("提示：未找到 voice/ 目录，跳过预生成语音（先跑 node scripts/gen-voice.js）")
+
 assert "<script src=" not in html and 'rel="manifest"' in html, "在线版构建异常"
 assert "root.CONTENT = data" in html and "var NET" in html, "模块未内联"
 print("生成 %s (%d 字符)" % (os.path.join(PUBLIC, "index.html"), len(html)))

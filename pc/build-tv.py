@@ -13,6 +13,7 @@ PC 调试版（本目录）是唯一源码，以下产物由脚本生成，三�
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -82,5 +83,20 @@ for p in outputs:
     with open(p, "w", encoding="utf-8") as f:
         f.write(html)
     print("生成 %s  (%d 字符)" % (p, len(html)))
+
+# 预生成语音：前端用相对路径 "voice/manifest.json" 查表，
+# 所以 voice/ 必须与 index.html 同级。单文件版无法内联 mp3（体积太大），
+# 因此这里把目录同步到每个产物旁边。缺失时前端自动降级到系统 TTS，只告警不失败。
+VOICE = os.path.join(ROOT, "voice")
+if os.path.isdir(VOICE):
+    for p in outputs:
+        dst = os.path.join(os.path.dirname(p), "voice")
+        if os.path.abspath(dst) == os.path.abspath(VOICE):
+            continue
+        shutil.rmtree(dst, ignore_errors=True)
+        shutil.copytree(VOICE, dst)
+        print("同步语音 -> %s" % dst)
+else:
+    print("提示：未找到 voice/ 目录，跳过预生成语音（先跑 node scripts/gen-voice.js）")
 
 print("完成：PC 源码 -> 手机 / 电视单文件版")

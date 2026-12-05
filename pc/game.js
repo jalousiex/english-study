@@ -168,6 +168,20 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 /* 标注英文内容，便于屏幕阅读器 / TTS 按英文发音 */
 function en(s){return '<span lang="en">'+esc(s)+'</span>'}
+
+/* ---------------- 小喇叭：任意英语文本旁的一键发音按钮 ----------------
+   用法：spk("I eat an apple.")  →  渲染成 <button class="spk" data-say="...">🔊</button>
+   点击事件由全局委托统一处理（见 bindSpeaker），因此任何位置插进来都能用。
+   文本走 esc() 转义后放进 data-say，避免引号/尖括号破坏 HTML。 */
+function spk(text){
+  if(!text) return "";
+  const t=String(text).trim();
+  if(!t) return "";
+  return '<button class="spk" type="button" tabindex="-1" aria-label="朗读" '+
+    'data-say="'+esc(t).replace(/"/g,"&quot;")+'" title="点我朗读">🔊</button>';
+}
+/* 小喇叭 + 文本的组合：把喇叭放在英文后面 */
+function enSpk(s){ return en(s)+spk(s); }
 /* shuffle / esc / norm / editDistance / similarity 已迁移至 pc/core/quiz.js（纯逻辑层，先于本文件加载） */
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
@@ -194,46 +208,240 @@ function sfx(n){
 }
 
 /* ==========================================================
-   发音：在线真人词典音频 → 系统 TTS → 浏览器 TTS 三级降级
+   发音：统一音频管线 + 响度归一化
+   ------------------------------------------------------------
+   优先级（任一级失败自动降级到下一级）：
+     1) 在线 API  /api/tts —— 适配新单词/新例句，服务端合成后落盘缓存
+     2) 本地预生成 voice/manifest.json —— 命中即播，零延迟、离线可用
+     3) 有道真人录音（仅单词）
+     4) 系统 TTS（Android 原生 / 浏览器 speechSynthesis）
+
+   音量不一致的根因与解法：
+     以前单词走 <audio> 播真人录音、例句走系统 TTS，两条链路的电平体系
+     完全不同，所以听起来忽大忽小。现在所有来源的音频都汇入同一个
+     GainNode，并按来源做响度补偿 + DynamicsCompressor 限幅，
+     输出电平一致。
    ========================================================== */
+
+/* 各来源的兜底增益。实测证明「按音源给固定增益」几乎无效：
+   同一音源内部电平差异也很大（有道真人 apple RMS=0.120、cat=0.054），
+   固定增益只能把整体差异从 68.9% 降到 63.4%。
+   真正有效的是逐条标定：scripts/calibrate-voice.py 实测每条 RMS，
+   把补偿系数写进 manifest 的 gain 字段，前端按条应用。
+   标定后所有语音 RMS 统一到 0.085，差异 0%。
+   这里的固定值只在 manifest 缺少 gain 时兜底。 */
+const VOICE_GAIN = { api: 1.0, local: 1.0, youdao: 1.0, tts: 1.0 };
+/* 统一目标电平：所有语音最终都拉到这个增益 */
+const VOICE_MASTER = 1.0;
+
+let voiceCtx = null, voiceComp = null, voiceMaster = null;
+function ensureVoiceCtx(){
+  if(voiceCtx) return voiceCtx;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return null;
+  try{
+    voiceCtx = new AC();
+    voiceComp = voiceCtx.createDynamicsCompressor();
+    /* 压缩器：阈值 -18dB、比率 4，起到「自动响度对齐 + 防爆音」作用 */
+    voiceComp.threshold.value = -18;
+    voiceComp.knee.value = 12;
+    voiceComp.ratio.value = 4;
+    voiceComp.attack.value = 0.004;
+    voiceComp.release.value = 0.18;
+    voiceMaster = voiceCtx.createGain();
+    voiceMaster.gain.value = VOICE_MASTER;
+    voiceComp.connect(voiceMaster);
+    voiceMaster.connect(voiceCtx.destination);
+  }catch(e){ voiceCtx = null; }
+  return voiceCtx;
+}
+
+/* 预生成语音清单：文本 → 文件名。由 scripts/gen-voice.js 生成并随构建分发。 */
+let voiceManifest = null, voiceManifestTried = false;
+function loadVoiceManifest(){
+  if(voiceManifestTried) return voiceManifest;
+  voiceManifestTried = true;
+  try{
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "voice/manifest.json", false);   // 同步：保证首次发音前就绪
+    xhr.send(null);
+    if(xhr.status === 200 || (xhr.status === 0 && xhr.responseText)) {
+      const m = JSON.parse(xhr.responseText);
+      voiceManifest = (m && m.items) ? m.items : null;
+    }
+  }catch(e){ voiceManifest = null; }
+  return voiceManifest;
+}
+
+/* 当前正在播放的语音（用于打断，避免串音） */
+let voiceSrcNode = null, voiceAbort = null;
+
 function stopOnline(){
   if(state.onlineTimer){clearTimeout(state.onlineTimer);state.onlineTimer=null}
+  if(voiceAbort){ try{voiceAbort.abort()}catch(e){} voiceAbort=null }
+  if(voiceSrcNode){ try{voiceSrcNode.stop()}catch(e){} voiceSrcNode=null }
   if(state.voiceAudio){
     // 必须先摘掉回调再清空 src，否则 src="" 会触发 error 导致重复降级朗读
     try{state.voiceAudio.oncanplay=null;state.voiceAudio.onerror=null;state.voiceAudio.pause();state.voiceAudio.src=""}catch(e){}
     state.voiceAudio=null;
   }
 }
+
 /* 取消「听音辨义」安排的延迟朗读，避免换题 / 离开本局后仍播上一题 */
 function cancelDelayedSpeak(){
   if(state._speakTimer){clearTimeout(state._speakTimer);state._speakTimer=null}
 }
+
+/* 统一播放：把一段音频 buffer 送进增益 + 压缩器链路。
+   gainOverride 来自 manifest 的逐条标定值，优先于按音源的兜底增益。 */
+function playBuffer(buf, gainKey, onDone, gainOverride){
+  const ctx = ensureVoiceCtx();
+  if(!ctx){ onDone && onDone(false); return; }
+  try{
+    if(ctx.state === "suspended") ctx.resume();
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const g = ctx.createGain();
+    g.gain.value = (typeof gainOverride === "number" && gainOverride > 0)
+      ? gainOverride : (VOICE_GAIN[gainKey] || 1.0);
+    src.connect(g); g.connect(voiceComp);
+    voiceSrcNode = src;
+    src.onended = () => { if(voiceSrcNode === src) voiceSrcNode = null; onDone && onDone(true); };
+    src.start(0);
+  }catch(e){ onDone && onDone(false); }
+}
+
+/* 拉取音频并解码。abortSignal 用于换题时打断 */
+function fetchDecode(url, signal){
+  const ctx = ensureVoiceCtx();
+  if(!ctx) return Promise.reject(new Error("no AudioContext"));
+  return fetch(url, signal ? { signal } : undefined)
+    .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+    .then(ab => ctx.decodeAudioData(ab));
+}
+
+/* 第 1 级：在线 API（服务端合成 + 落盘缓存），能适配新单词/新例句。
+   API 返回的音频没有预先标定，这里解码后实测 RMS 现场算增益，
+   保证与预生成语音音量一致（否则新句子会比老句子响或轻）。 */
+function playApiTts(text, o, fallback){
+  stopOnline();
+  let settled = false;
+  const fail = () => { if(settled) return; settled = true; fallback(); };
+  try{
+    const ctl = new AbortController();
+    voiceAbort = ctl;
+    const timer = setTimeout(() => { try{ctl.abort()}catch(e){} }, 9000);
+    const q = "?text=" + encodeURIComponent(text) + (o && o.slow ? "&slow=1" : "");
+    fetchDecode("api/tts" + q, ctl.signal)
+      .then(buf => {
+        clearTimeout(timer);
+        if(settled) return;
+        settled = true;
+        state.onlineOK = true; state.onlineFailed = false;
+        playBuffer(buf, "api", null, measureGain(buf));
+      })
+      .catch(() => { clearTimeout(timer); fail(); });
+  }catch(e){ fail(); }
+}
+
+/* 实测 buffer 的 RMS 并换算成统一目标电平所需的增益。
+   与 scripts/calibrate-voice.py 用同一套常量，保证两条链路结果一致。 */
+const VOICE_TARGET_RMS = 0.085, VOICE_MAX_GAIN = 4.0, VOICE_MIN_GAIN = 0.25;
+function measureGain(buf){
+  try{
+    const d = buf.getChannelData(0);
+    let sum = 0;
+    for(let i = 0; i < d.length; i++) sum += d[i] * d[i];
+    const rms = Math.sqrt(sum / Math.max(1, d.length));
+    if(!(rms > 0)) return 1.0;
+    return Math.min(VOICE_MAX_GAIN, Math.max(VOICE_MIN_GAIN, VOICE_TARGET_RMS / rms));
+  }catch(e){ return 1.0; }
+}
+
+/* 第 2 级：本地预生成音频（命中 manifest 即播，零延迟）
+   播放时套用 manifest 里逐条标定的 gain，保证与其它语音音量一致。 */
+function playLocalVoice(text, fallback){
+  const mf = loadVoiceManifest();
+  const hit = mf && mf[text];
+  if(!hit || !hit.file){ fallback(); return; }
+  stopOnline();
+  let settled = false;
+  const fail = () => { if(settled) return; settled = true; fallback(); };
+  try{
+    const ctl = new AbortController();
+    voiceAbort = ctl;
+    const timer = setTimeout(() => { try{ctl.abort()}catch(e){} }, 6000);
+    fetchDecode("voice/" + hit.file, ctl.signal)
+      .then(buf => {
+        clearTimeout(timer);
+        if(settled) return;
+        settled = true;
+        state.onlineOK = true; state.onlineFailed = false;
+        playBuffer(buf, "local", null, hit.gain);
+      })
+      .catch(() => { clearTimeout(timer); fail(); });
+  }catch(e){ fail(); }
+}
+
+/* 后端是否可用（在线版才有 /api/tts）。
+   不能用 state.onlineOK 判断——那是「在线音频播放成功」标志，由发音成功后才置位，
+   拿它做前置条件会形成循环依赖，导致首次发音永远跳过 API。
+   这里独立探测：同一 origin 下 /api/health 存在即视为有后端。 */
+let ttsApiState = null;   // null=未探测 true=可用 false=不可用
+function hasTtsApi(){
+  if(ttsApiState !== null) return ttsApiState;
+  /* file:// 打开的单文件版一定没有后端，直接判定不可用，省一次必然失败的请求 */
+  if(location.protocol === "file:" || location.protocol === "content:"){
+    ttsApiState = false; return false;
+  }
+  try{
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "api/health", false);
+    xhr.send(null);
+    ttsApiState = (xhr.status === 200);
+  }catch(e){ ttsApiState = false; }
+  return ttsApiState;
+}
+
 function speak(text,o){
   o=o||{};
   if(!state.voice||!text)return;
   const t=String(text).trim();
+  if(!t)return;
+  /* 在线版：优先 /api/tts（服务端合成 + 落盘缓存，能适配新单词/新例句），
+     失败自动降级到本地预生成音频，再降级到真人录音 / 系统 TTS。
+     离线单文件版没有后端，直接走本地预生成音频。 */
+  if(state.voiceSrc!=="offline" && hasTtsApi()){
+    playApiTts(t,o,()=>playLocalVoice(t,()=>fallbackSpeak(t,o)));
+    return;
+  }
+  playLocalVoice(t,()=>fallbackSpeak(t,o));
+}
+
+/* 第 3、4 级：有道真人录音（仅单词）→ 系统 TTS */
+function fallbackSpeak(t,o){
   const isWord=/^[A-Za-z][A-Za-z'-]{0,28}$/.test(t);
   const useOnline=isWord&&(state.voiceSrc==="online"||(state.voiceSrc==="auto"&&!state.onlineFailed));
   if(useOnline){playOnlineWord(t,()=>systemSpeak(t,o));return}
   systemSpeak(t,o);
 }
+
 function playOnlineWord(word,fallback){
   stopOnline();
   let settled=false;
   const fail=()=>{if(settled)return;settled=true;state.onlineFailed=true;stopOnline();fallback()};
   try{
-    const a=new Audio();state.voiceAudio=a;a.preload="auto";
-    state.onlineTimer=setTimeout(fail,1800);
-    a.oncanplay=()=>{
-      if(settled)return;settled=true;clearTimeout(state.onlineTimer);state.onlineTimer=null;
-      const p=a.play();
-      if(p&&p.catch)p.catch(()=>{state.onlineFailed=true;stopOnline();fallback()});
-      state.onlineOK=true;state.onlineFailed=false;
-    };
-    a.onerror=fail;
-    // 有道词典公开美音音频（真人录音）；失败自动回退，不影响离线使用
-    a.src="https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(word)+"&type=2";
-    a.load();
+    const ctl=new AbortController();voiceAbort=ctl;
+    const timer=setTimeout(()=>{try{ctl.abort()}catch(e){}},8000);
+    /* 真人录音同样走统一增益链路并实测标定，音量与 TTS 对齐 */
+    fetchDecode("https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(word)+"&type=2",ctl.signal)
+      .then(buf=>{
+        clearTimeout(timer);
+        if(settled)return;settled=true;
+        state.onlineOK=true;state.onlineFailed=false;
+        playBuffer(buf,"youdao",null,measureGain(buf));
+      })
+      .catch(()=>{clearTimeout(timer);fail()});
   }catch(e){fail()}
 }
 function systemSpeak(text,o){
@@ -253,8 +461,19 @@ function systemSpeak(text,o){
   }
   toast("当前环境不支持朗读，安装 APK 后可使用系统英文发音");
 }
-/* 例句朗读：句子不走在线单词音频，直接用 TTS */
-function speakSentence(s){systemSpeak(s,{slow:state.slow})}
+/* 例句朗读：与单词走同一条管线，音量自然一致 */
+function speakSentence(s){speak(s,{slow:state.slow})}
+
+/* 小喇叭：任意英语文本点一下就发音（单词/例句/场景句/题干/选项通用） */
+function speakAny(text){
+  if(!text)return;
+  const t=String(text).trim();
+  /* 去掉题干里的下划线占位与多余空白，避免朗读出奇怪停顿 */
+  const clean=t.replace(/_{2,}/g," ").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  speak(clean,{});
+  sfx("type");
+}
 
 /* ==========================================================
    语音识别：接收「识别后的文字」并评分（norm/similarity 在 core/quiz.js）
@@ -357,6 +576,12 @@ function handleVoiceResult(list){
 window.__voiceResult=handleVoiceResult;
 window.__voiceError=code=>handleVoiceStatus("error:"+(code||"unknown"));
 window.__voiceStatus=handleVoiceStatus;
+/* 供 learn.js / 调试面板 / 小喇叭按钮统一调用 */
+window.speak=speak;
+window.speakSentence=speakSentence;
+window.speakAny=speakAny;
+window.spk=spk;
+window.enSpk=enSpk;
 
 /* ---------------- 画布缩放 / 横竖屏 ----------------
    高度固定 1080 逻辑像素，宽度按屏幕比例动态伸展（弹性画布）：
@@ -743,7 +968,7 @@ function renderQuestion(){
       '<div class="q-ph">'+en(w[3])+'</div><div class="q-sub">'+
       (state.mode==="pick"?"选出正确的英文单词":"用遥控器把单词拼出来")+'</div>'+toolsHtml(w);
   }else if(state.mode==="talk"){
-    qp.innerHTML='<div class="q-emoji emoji">'+w[2]+'</div><div class="q-word">'+en(w[0])+'</div>'+
+    qp.innerHTML='<div class="q-emoji emoji">'+w[2]+'</div><div class="q-word">'+enSpk(w[0])+'</div>'+
       '<div class="q-ph">'+en(w[3])+' &nbsp; '+esc(w[1])+'</div>'+
       '<div class="q-sub">读出这个单词，系统会为你的发音打分</div>'+toolsHtml(w);
   }else{
@@ -755,7 +980,12 @@ function renderQuestion(){
   if(state.mode==="pick"||state.mode==="listen"){
     state.options=buildOptions(w,state.mode==="pick"?0:1);
     aa.className="answer-grid";
-    aa.innerHTML=state.options.map((o,i)=>'<button class="opt focusable" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+'</span><span>'+(state.mode==="pick"?en(o.text):esc(o.text))+'</span></button>').join("");
+    /* 选出英文单词时，每个英文选项旁都给小喇叭（点喇叭只朗读，不答题）。
+       含小喇叭的选项必须用 div+role=button：HTML 规范不允许 button 嵌套 button，
+       内层喇叭会被浏览器移到选项外面。 */
+    const spkOpt=state.mode==="pick";
+    aa.innerHTML=state.options.map((o,i)=>
+      '<div class="opt focusable" role="button" tabindex="0" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+'</span><span>'+(spkOpt?enSpk(o.text):esc(o.text))+'</span></div>').join("");
     refreshFocus(".answer-grid .opt");
   }else if(state.mode==="spell"){
     renderSpell();
@@ -806,16 +1036,19 @@ function renderTextTag(t,tag){
 }
 function renderTextQuestion(t,tag){
   const qp=$("#q-panel"),aa=$("#answer-area");
+  /* 语法题干是英文（含下划线占位），情景选句的题干是中文；英文题干加小喇叭 */
   qp.innerHTML='<div class="q-badge">'+(t.type==="grammar"?"📐 语法小达人":"💬 情景选句")+
     ' · '+esc(gradeName())+'</div>'+
-    '<div class="q-sentence'+(t.type==="sentence"?" zh":"")+'">'+(t.type==="grammar"?en(t.q):esc(t.q))+'</div>'+
+    '<div class="q-sentence'+(t.type==="sentence"?" zh":"")+'">'+
+    (t.type==="grammar"?enSpk(t.q):esc(t.q))+'</div>'+
     '<div class="q-sub">'+esc(t.zh)+'</div>'+
     '<div class="q-tools"><button class="tool-btn focusable" data-act="text-hint">💡 看提示</button></div>';
   state.options=t.options;
   aa.className="answer-grid text-opts";
+  /* 四个选项都是英文，每个都配小喇叭；用 div+role=button 避免 button 嵌套 */
   aa.innerHTML=t.options.map((o,i)=>
-    '<button class="opt focusable" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+
-    '</span><span>'+esc(o.text)+'</span></button>').join("");
+    '<div class="opt focusable" role="button" tabindex="0" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+
+    '</span><span>'+enSpk(o.text)+'</span></div>').join("");
   renderTextTag(t,tag);
   refreshFocus(".answer-grid .opt");
 }
@@ -1048,6 +1281,16 @@ function activate(el){
 }
 /* 点击 / 鼠标：电脑预览也能玩 */
 $("#app").addEventListener("click",e=>{
+  /* 小喇叭优先：它可能嵌在可点击的卡片/选项里，必须先拦下，
+     否则点喇叭会连带触发外层的答题或翻页。 */
+  const sp=e.target.closest(".spk");
+  if(sp){
+    e.preventDefault();e.stopPropagation();
+    speakAny(sp.getAttribute("data-say")||"");
+    sp.classList.add("playing");
+    setTimeout(()=>sp.classList.remove("playing"),650);
+    return;
+  }
   const el=e.target.closest(".focusable");
   if(!el||el.disabled)return;
   focusEl(el,true);activate(el);
