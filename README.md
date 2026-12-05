@@ -3,7 +3,7 @@
 面向小学阶段的英语学习游戏：先按年级「学单词 / 语法 / 句子」，再进入闯关冒险；用艾宾浩斯记忆安排复习与错题重出；在线版本支持昵称、积分排行与同年级实时对战。
 
 - **终端**：极光盒子 5Pro（Android TV / 遥控器 D-pad）、Win11 PC 浏览器（可断点调试）、手机横屏、在线多人
-- **线上站点**：随每次发布变化，不写进任何文档或指令；发布时新地址在会话中直接打印，最新一条记在 `.github/last-deploy-link.txt`（gitignore）供复查。
+- **线上站点**：同一运行时内链接稳定（sharecode 复用），但沙箱重建后可能变，故不写进任何文档或指令；发布时在会话中直接打印，最新一条记在 `.github/last-deploy-link.txt`（gitignore）供复查。
   - App 内置浏览器打开后无法复制地址？线上站顶栏有 **🔗 按钮**：弹出系统分享面板，可选「在浏览器中打开」或复制链接。
 - **代码仓库**：<https://github.com/jalousiex/english-study>
 - **技术栈**：原生 JavaScript + 零 npm 依赖的 Node 单端口服务 + SSE 实时推送 + PWA + Android WebView 壳

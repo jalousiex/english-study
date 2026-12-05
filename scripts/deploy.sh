@@ -94,17 +94,26 @@ live_check() { # $1=分享链接
 }
 
 # 在指定 sha 上重建产物并发布，输出分享链接；失败/链接为空返回非 0。
+# 用临时 worktree 构建，绝不 checkout 主工作区——否则会把本脚本自身还原成旧版本，
+# 导致本次刚修的 deploy.sh 下次运行时又变回旧代码（曾为此反复失败、被迫打新 tag 绕过）。
 build_and_publish() { # $1=目标 sha  $2=写入 deploy-info 的 tag 标签（回滚时留空，避免显示失败版本的 tag）
   local sha="$1" deploy_tag="${2:-}"
-  git checkout --detach --force "$sha" >&2
-  # pc/ 是唯一源码；产物由脚本重建，禁止手改
-  python3 pc/build-online.py >&2
-  mkdir -p deploy/app/public
-  cp online/server.js deploy/app/server.js
-  cp online/content.js deploy/app/content.js
-  cp online/package.json deploy/app/package.json
-  cp online/package-lock.json deploy/app/package-lock.json
-  cp online/public/index.html deploy/app/public/index.html
+  local work_dir
+  work_dir="$(mktemp -d "${TMPDIR:-/tmp}/eq-deploy.XXXXXX")"
+  git worktree add --detach "$work_dir" "$sha" >&2 || {
+    echo "创建临时 worktree 失败（$sha）。" >&2; rm -rf "$work_dir"; return 1;
+  }
+  # 无论成功失败都清理 worktree，避免残留占用
+  trap 'git worktree remove --force "$work_dir" 2>/dev/null || true; rm -rf "$work_dir"' RETURN
+
+  # pc/ 是唯一源码；产物由脚本重建，禁止手改。在临时 worktree 内构建。
+  ( cd "$work_dir" && python3 pc/build-online.py ) >&2
+  mkdir -p "$work_dir/deploy/app/public"
+  cp "$work_dir/online/server.js" "$work_dir/deploy/app/server.js"
+  cp "$work_dir/online/content.js" "$work_dir/deploy/app/content.js"
+  cp "$work_dir/online/package.json" "$work_dir/deploy/app/package.json"
+  cp "$work_dir/online/package-lock.json" "$work_dir/deploy/app/package-lock.json"
+  cp "$work_dir/online/public/index.html" "$work_dir/deploy/app/public/index.html"
 
   if [[ ! -f "$PUBLISH_SCRIPT" ]]; then
     echo "发布脚本不存在：$PUBLISH_SCRIPT" >&2
@@ -114,7 +123,7 @@ build_and_publish() { # $1=目标 sha  $2=写入 deploy-info 的 tag 标签（�
   # 部署戳：写入发布目录，随应用一起发布；前端从 /api/health 读到后显示在角落。
   local deploy_date
   deploy_date="$(date '+%Y-%m-%d %H:%M')"
-  EQ_TAG="$deploy_tag" python3 - "$ROOT/online/deploy-info.json" "$deploy_date" "$sha" <<'PYI'
+  EQ_TAG="$deploy_tag" python3 - "$work_dir/online/deploy-info.json" "$deploy_date" "$sha" <<'PYI'
 import json, os, sys
 path, deployed_at, sha = sys.argv[1], sys.argv[2], sys.argv[3]
 with open(path, "w", encoding="utf-8") as f:
@@ -124,7 +133,7 @@ PYI
   local output share_link
   # 本项目零 npm 依赖（online/ 只有 server.js + 内置模块），显式跳过依赖安装，
   # 避免未装 npm 的机器发布失败；publish.js 收到空 install-cmd 会直接跳过。
-  output="$(node "$PUBLISH_SCRIPT" --dir "$ROOT/online" --language node --install-cmd "")"
+  output="$(node "$PUBLISH_SCRIPT" --dir "$work_dir/online" --language node --install-cmd "")"
   echo "$output" >&2
   share_link="$(echo "$output" | tail -1 | python3 -c 'import json,sys; print(json.load(sys.stdin).get("shareLink",""))')"
   [[ -n "$share_link" ]] || { echo "发布脚本未返回 shareLink" >&2; return 1; }
