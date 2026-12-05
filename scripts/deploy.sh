@@ -20,7 +20,13 @@ LINK_STATE="$ROOT/.github/last-deploy-link.txt"
 HISTORY="$ROOT/.github/deploy-history.log"
 
 cd "$ROOT"
-git fetch origin main --tags
+# 网络重试：国内代理/直连偶发 429/502，fetch 失败会让整个部署 early-exit（set -e）
+i=0
+until git fetch origin main --tags; do
+  i=$((i+1))
+  if [[ $i -ge 8 ]]; then echo "git fetch 连续失败 $i 次，放弃部署。" >&2; exit 1; fi
+  sleep 10
+done
 REMOTE="$(git rev-parse origin/main)"
 LAST="$(cat "$STATE" 2>/dev/null || true)"
 LINK="$(cat "$LINK_STATE" 2>/dev/null || true)"
@@ -69,13 +75,22 @@ print_status() {
   else echo "pending=$(git rev-list --count "$LAST..$TARGET_SHA") commit(s)"; fi
 }
 
-# 线上自检：健康接口 + 无密码登录接口。成功 0 / 失败非 0。
+# 线上自检：健康接口 + 登录接口。成功 0 / 失败非 0。
+# - 网关首次发布后有预热窗口（短时 404），失败重试避免误判健康版本并触发回滚；
+# - R2 起新账号登录须带 4/6 位数字密码（need_pass），自检载荷补 pass。
 live_check() { # $1=分享链接
-  local link="$1"
-  curl -fsS --max-time 30 "$(api_url "$link" /api/health)" >/dev/null
-  curl -fsS --max-time 30 -X POST "$(api_url "$link" /api/user/login)" \
-    -H 'Content-Type: application/json' \
-    -d '{"username":"deploy_smoke","nick":"部署检查"}' >/dev/null
+  local link="$1" attempt=0
+  while :; do
+    if curl -fsS --max-time 30 "$(api_url "$link" /api/health)" >/dev/null && \
+       curl -fsS --max-time 30 -X POST "$(api_url "$link" /api/user/login)" \
+         -H 'Content-Type: application/json' \
+         -d '{"username":"deploy_smoke","nick":"部署检查","pass":"1234"}' >/dev/null; then
+      return 0
+    fi
+    attempt=$((attempt+1))
+    if [[ $attempt -ge 5 ]]; then return 1; fi
+    sleep 4
+  done
 }
 
 # 在指定 sha 上重建产物并发布，输出分享链接；失败/链接为空返回非 0。
@@ -107,7 +122,9 @@ with open(path, "w", encoding="utf-8") as f:
 PYI
 
   local output share_link
-  output="$(node "$PUBLISH_SCRIPT" --dir "$ROOT/online" --language node)"
+  # 本项目零 npm 依赖（online/ 只有 server.js + 内置模块），显式跳过依赖安装，
+  # 避免未装 npm 的机器发布失败；publish.js 收到空 install-cmd 会直接跳过。
+  output="$(node "$PUBLISH_SCRIPT" --dir "$ROOT/online" --language node --install-cmd "")"
   echo "$output" >&2
   share_link="$(echo "$output" | tail -1 | python3 -c 'import json,sys; print(json.load(sys.stdin).get("shareLink",""))')"
   [[ -n "$share_link" ]] || { echo "发布脚本未返回 shareLink" >&2; return 1; }
