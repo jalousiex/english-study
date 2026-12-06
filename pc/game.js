@@ -252,11 +252,11 @@ function sfx(n){
    固定增益只能把整体差异从 68.9% 降到 63.4%。
    真正有效的是逐条标定：scripts/calibrate-voice.py 实测每条 RMS，
    把补偿系数写进 manifest 的 gain 字段，前端按条应用。
-   标定后所有语音 RMS 统一到 0.085，差异 0%。
+   标定后所有语音 RMS 统一到 R34 新目标 0.13，差异 0%。
    这里的固定值只在 manifest 缺少 gain 时兜底。 */
 const VOICE_GAIN = { api: 1.0, local: 1.0, youdao: 1.0, tts: 1.0 };
 /* 统一目标电平：所有语音最终都拉到这个增益 */
-const VOICE_MASTER = 1.0;
+const VOICE_MASTER = 1.2;   /* R34：目标电平上调，配合 VOICE_TARGET_RMS 0.13 提升整体响度 */
 
 let voiceCtx = null, voiceComp = null, voiceMaster = null;
 function ensureVoiceCtx(){
@@ -375,7 +375,9 @@ function playApiTts(text, o, fallback){
 
 /* 实测 buffer 的 RMS 并换算成统一目标电平所需的增益。
    与 scripts/calibrate-voice.py 用同一套常量，保证两条链路结果一致。 */
-const VOICE_TARGET_RMS = 0.085, VOICE_MAX_GAIN = 4.0, VOICE_MIN_GAIN = 0.25;
+/* R34：目标 0.085 → 0.13；增益上限 4.0 → 6.0（否则 43 条达不到新目标，一致性退化到 32.4%）。
+   实测 0.13/6.0 下 616 条全部达标、压缩后峰值 max 0.81 不削波；与 calibrate-voice.py 同步。 */
+const VOICE_TARGET_RMS = 0.13, VOICE_MAX_GAIN = 6.0, VOICE_MIN_GAIN = 0.25;
 function measureGain(buf){
   try{
     const d = buf.getChannelData(0);
@@ -528,7 +530,7 @@ function speakAny(text){
   const clean=t.replace(/_{2,}/g," ").replace(/\s+/g," ").trim();
   if(!clean)return;
   speak(clean,{});
-  sfx("type");
+  /* R33：不再叠加 sfx("type")——点喇叭只出语音，避免与发音同时发声被听成「好几个声音」 */
 }
 
 /* ==========================================================

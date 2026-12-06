@@ -542,16 +542,9 @@ var NET = (function () {
     if (!app || app.dataset.netBound) return;
     app.dataset.netBound = "1";
     app.addEventListener("click", function (e) {
-      /* 小喇叭优先：它嵌在可点击的选项里，必须先拦下，
-         否则点喇叭会连带提交答案。 */
-      var sp = e.target.closest(".spk");
-      if (sp) {
-        e.preventDefault(); e.stopPropagation();
-        if (typeof window.speakAny === "function") window.speakAny(sp.getAttribute("data-say") || "");
-        sp.classList.add("playing");
-        setTimeout(function () { sp.classList.remove("playing"); }, 650);
-        return;
-      }
+      /* R33：小喇叭已由 game.js 的 #app click 委托统一处理（绑定在前、覆盖全站）。
+         此处不再重复拦截 .spk —— 同元素上的两个监听器 preventDefault/stopPropagation
+         挡不住兄弟监听器，曾导致点一次喇叭触发两次 speakAny。 */
       var t = e.target.closest("[data-net]");
       if (!t) return;
       var a = t.dataset.net;

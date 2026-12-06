@@ -20,8 +20,8 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = os.path.join(ROOT, "voice")
 MANIFEST = os.path.join(VOICE, "manifest.json")
-TARGET_RMS = 0.085   # 统一目标 RMS
-MAX_GAIN = 4.0       # 补偿上限，避免把底噪放大
+TARGET_RMS = 0.13    # 统一目标 RMS（R34：0.085 → 0.13，与 pc/game.js 的 VOICE_TARGET_RMS 同步）
+MAX_GAIN = 6.0       # 补偿上限（R34：4.0 → 6.0，0.13 目标下 43 条需 >4 倍才达标；实测无削波）
 MIN_GAIN = 0.25
 
 CHECK_ONLY = "--check" in sys.argv
