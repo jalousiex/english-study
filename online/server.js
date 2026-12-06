@@ -171,18 +171,60 @@ function makeUser(uid, body) {
     monthScore: 0, monthKey: monthKey(Date.now()),
     dayScore: 0, dayKey: dayKey(Date.now()),
     best: 0, plays: 0, wins: 0, battles: 0, correct: 0, answered: 0,
+    /* R47：积分按年级分片存储——每个年级独立四周期；顶层字段只作老数据迁移源，迁移后冻结 */
+    scoresByGrade: {},
+    legacyScoreMigrated: false,
     createdAt: Date.now(), updatedAt: Date.now(), lastReportAt: 0
   };
 }
+/* R47：年级分片。缺片自动建；周期键轮转按分片各自处理 */
+function gradeShard(u, g) {
+  if (!u.scoresByGrade) u.scoresByGrade = {};
+  if (!u.scoresByGrade[g]) u.scoresByGrade[g] = {
+    total: 0,
+    week: 0, weekKey: nowWeek(),
+    month: 0, monthKey: monthKey(Date.now()),
+    day: 0, dayKey: dayKey(Date.now()),
+    best: 0, plays: 0, wins: 0, battles: 0, correct: 0, answered: 0
+  };
+  return u.scoresByGrade[g];
+}
+function refreshShardPeriods(s) {
+  let changed = false;
+  if (s.weekKey !== nowWeek()) { s.weekKey = nowWeek(); s.week = 0; changed = true; }
+  if (s.monthKey !== monthKey(Date.now())) { s.monthKey = monthKey(Date.now()); s.month = 0; changed = true; }
+  if (s.dayKey !== dayKey(Date.now())) { s.dayKey = dayKey(Date.now()); s.day = 0; changed = true; }
+  return changed;
+}
+/* R47：老数据一次性迁移——历史积分无法按年级拆分，默认整体迁入用户当前年级分片（口径已在 PR 写明）。
+   迁移后顶层 totalScore 等字段冻结，仅作遗留兼容，不再读写计分。 */
+function migrateScores(u) {
+  if (u.legacyScoreMigrated || !u.scoresByGrade) return;
+  const had = (u.totalScore || 0) > 0 || (u.plays || 0) > 0 || (u.battles || 0) > 0 || (u.best || 0) > 0;
+  if (had) {
+    const s = gradeShard(u, u.grade);
+    s.total += u.totalScore || 0;
+    if (u.weekKey === nowWeek()) s.week += u.weekScore || 0;
+    if (u.monthKey === monthKey(Date.now())) s.month += u.monthScore || 0;
+    if (u.dayKey === dayKey(Date.now())) s.day += u.dayScore || 0;
+    s.best = Math.max(s.best, u.best || 0);
+    s.plays += u.plays || 0; s.wins += u.wins || 0; s.battles += u.battles || 0;
+    s.correct += u.correct || 0; s.answered += u.answered || 0;
+  }
+  u.legacyScoreMigrated = true;
+}
 function publicUser(u) {
+  /* R47：对外积分口径改为「当前年级分片」；best/plays/wins/battles/正确率仍是全局统计 */
+  const s = gradeShard(u, u.grade);
+  refreshShardPeriods(s);
   return {
     uid: u.uid, username: u.username || "", nick: u.nick,
     label: displayName(u), avatar: u.avatar, grade: u.grade,
     hasPass: !!u.passHash,
-    totalScore: u.totalScore,
-    weekScore: u.weekKey === nowWeek() ? u.weekScore : 0,
-    monthScore: u.monthKey === monthKey(Date.now()) ? u.monthScore : 0,
-    dayScore: u.dayKey === dayKey(Date.now()) ? u.dayScore : 0,
+    totalScore: s.total,
+    weekScore: s.weekKey === nowWeek() ? s.week : 0,
+    monthScore: s.monthKey === monthKey(Date.now()) ? s.month : 0,
+    dayScore: s.dayKey === dayKey(Date.now()) ? s.day : 0,
     best: u.best, plays: u.plays, wins: u.wins, battles: u.battles,
     accuracy: u.answered ? Math.round(u.correct / u.answered * 100) : 0
   };
@@ -197,12 +239,15 @@ function refreshPeriods(u) {
 function getUser(uid) {
   if (!DB.users[uid]) DB.users[uid] = makeUser(uid, {});
   const u = DB.users[uid];
+  migrateScores(u);   // R47：老数据一次性迁入当前年级分片
   if (refreshPeriods(u)) saveDB();
   return u;
 }
-function addScore(u, n) {
-  refreshPeriods(u);
-  u.totalScore += n; u.weekScore += n; u.monthScore += n; u.dayScore += n;
+/* R47：计分写入指定年级分片（缺省当前年级）；对战奖励必须传房间年级 */
+function addScore(u, n, g) {
+  const s = gradeShard(u, g || u.grade);
+  refreshShardPeriods(s);
+  s.total += n; s.week += n; s.month += n; s.day += n;
   u.updatedAt = Date.now(); saveDB();
 }
 
@@ -279,8 +324,9 @@ function roomBrief(r) {
 }
 function briefPlayer(uid) {
   const u = DB.users[uid];
+  /* R47：展示口径改当前年级分片积分 */
   return u ? { uid, username: u.username || "", nick: u.nick, label: displayName(u),
-               avatar: u.avatar, grade: u.grade, totalScore: u.totalScore }
+               avatar: u.avatar, grade: u.grade, totalScore: gradeShard(u, u.grade).total }
            : { uid, nick: "玩家", label: "玩家", avatar: "🙂" };
 }
 function writeSSE(res, obj) { try { res.write("data: " + JSON.stringify(obj) + "\n\n"); } catch (e) {} }
@@ -359,13 +405,15 @@ function finishBattle(r) {
     let bonus = 0;
     if (winner === uid) { u.wins++; bonus = 200; }
     else if (!winner) bonus = 80;          // 平局各得鼓励分
-    if (bonus) addScore(u, bonus);
+    if (bonus) addScore(u, bonus, r.grade);   // R47：对战奖励归房间年级分片
+    const s = gradeShard(u, r.grade);
+    s.battles++; if (winner === uid) s.wins++;
     reward[uid] = bonus;
   });
   saveNow();
   broadcast(r, {
     type: "result", scores: r.scores, correct: r.correct,
-    winner, reward, totalScore: r.players.reduce((m, uid) => { m[uid] = getUser(uid).totalScore; return m; }, {}),
+    winner, reward, totalScore: r.players.reduce((m, uid) => { m[uid] = gradeShard(getUser(uid), r.grade).total; return m; }, {}),
     questionCount: r.questions.length
   });
   r.finishedAt = Date.now();
@@ -694,7 +742,13 @@ async function api(req, res, pathname, query) {
     const u = getUser(uid);
     if (body.nick !== undefined) u.nick = clean(body.nick, 12) || u.nick;
     if (body.avatar !== undefined && AVATARS.indexOf(body.avatar) >= 0) u.avatar = body.avatar;
-    if (body.grade !== undefined) u.grade = CONTENT.byId(body.grade).id;
+    if (body.grade !== undefined) {
+      /* R47 缝隙加固：在房用户拒绝换年级（避免等待期改年级破坏房间一致性），改年级请先退房 */
+      const g = CONTENT.byId(body.grade).id;
+      const inRoom = roomOf(uid);
+      if (inRoom && g !== inRoom.grade) return json(res, 409, { error: "grade_locked", message: "在房间里不能切换年级，请先退出房间再改" });
+      u.grade = g;
+    }
     u.updatedAt = Date.now(); saveNow();
     return json(res, 200, { user: publicUser(u) });
   }
@@ -725,26 +779,43 @@ async function api(req, res, pathname, query) {
       correct = clamp(Math.round(Number(body.correct) || 0), 0, total);
     }
     if (Date.now() - (u.lastReportAt || 0) < 2500) return json(res, 429, { error: "too_fast" });
+    /* R47 缝隙加固：在房用户不允许换年级上报（与 /api/user/update 同口径） */
+    const inRoom = roomOf(uid);
+    if (inRoom && grade !== inRoom.grade) return json(res, 409, { error: "grade_locked", message: "对战中不能切换年级上报，请先退出房间" });
     u.lastReportAt = Date.now();
-    u.plays++; u.correct += correct; u.answered += total;
+    u.plays++; u.correct += correct; u.answered += total;   // 全局统计照旧
     u.best = Math.max(u.best, score);
     u.grade = grade;
-    addScore(u, score);
+    /* R47：积分与对局统计写入上报年级分片，换年级刷分不再互相污染 */
+    const s = gradeShard(u, grade);
+    s.plays++; s.correct += correct; s.answered += total;
+    s.best = Math.max(s.best, score);
+    addScore(u, score, grade);
     saveNow();
     return json(res, 200, { user: publicUser(u), gained: score });
   }
 
-  /* ---- 排行榜：四周期（日/周/月/总），按年级分榜 ---- */
+  /* ---- 排行榜：双榜（R48）+ 四周期（日/周/月/总） ----
+     board=grade：年级榜——每人的「当前年级」分片积分，按该积分排序；
+     board=total：总分榜——各年级分片之和，按总积分排序。缺省 total 兼容旧调用。 */
   if (pathname === "/api/leaderboard" && req.method === "GET") {
     const grade = clamp(Number(query.get("grade")) || 0, 0, 6);
     const p = query.get("period");
     const period = ["day", "week", "month", "total"].indexOf(p) >= 0 ? p : "total";
+    const board = query.get("board") === "grade" ? "grade" : "total";
     const uid = clean(query.get("uid"), 64);
+    const shardScore = (s) => {
+      if (!s) return 0;
+      if (period === "day") return s.dayKey === dayKey(Date.now()) ? (s.day || 0) : 0;
+      if (period === "week") return s.weekKey === nowWeek() ? (s.week || 0) : 0;
+      if (period === "month") return s.monthKey === monthKey(Date.now()) ? (s.month || 0) : 0;
+      return s.total || 0;
+    };
     const scoreOf = u => {
-      if (period === "day") return u.dayKey === dayKey(Date.now()) ? (u.dayScore || 0) : 0;
-      if (period === "week") return u.weekKey === nowWeek() ? (u.weekScore || 0) : 0;
-      if (period === "month") return u.monthKey === monthKey(Date.now()) ? (u.monthScore || 0) : 0;
-      return u.totalScore || 0;
+      if (board === "grade") return shardScore(u.scoresByGrade && u.scoresByGrade[u.grade]);
+      let t = 0; const m = u.scoresByGrade || {};
+      Object.keys(m).forEach(k => { t += shardScore(m[k]); });
+      return t;
     };
     let all = Object.keys(DB.users).map(k => {
       const u = DB.users[k];
@@ -763,7 +834,7 @@ async function api(req, res, pathname, query) {
              label: displayName(u), avatar: u.avatar, grade: u.grade, score: scoreOf(u),
              wins: u.wins, battles: u.battles, plays: u.plays };
     }
-    return json(res, 200, { grade, period, total: all.length, list, me });
+    return json(res, 200, { grade, period, board, total: all.length, list, me });
   }
 
   /* ---- 房间 ---- */

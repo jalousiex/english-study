@@ -517,6 +517,8 @@ body.online .chip.net-only{display:flex}
 .rank-row .rn{display:flex;align-items:center;gap:12px;font-weight:800}
 .rank-row .rn i{font-style:normal;font-size:28px}
 .rank-row .rs{color:#6df0d6;font-weight:900;font-size:25px}
+/* R48：年级榜分数后的小字年级标注 */
+.rank-row .rs .rg-mark{font-size:16px;font-weight:700;color:#8ba1d0;margin-left:6px;letter-spacing:0}
 .rank-row.mine{border:1px solid rgba(79,240,208,.55);background:rgba(79,240,208,.10)}
 .rank-me{margin-top:14px;padding:12px 20px;border-radius:14px;background:rgba(79,240,208,.08);
   border:1px solid rgba(79,240,208,.2);font-size:20px;color:#bfe9dd}

@@ -15,7 +15,7 @@ var NET = (function () {
   var S = {
     ready: false, uid: "", user: null, local: null,
     room: null, es: null, qStart: 0, locked: false, curQi: -1,
-    rankGrade: 0, rankPeriod: "total",
+    rankBoard: "grade", rankPeriod: "total",   // R48：双榜（年级榜/总分榜），默认年级榜
     lastResult: null
   };
 
@@ -222,7 +222,7 @@ var NET = (function () {
             '改密后本机免密会失效，需要用新密码重新登录一次。</div>' +
         "</div>" +
         '<div class="stat-card">' +
-          '<div class="sc-big">🌟 我的累计积分</div>' +
+          '<div class="sc-big">🌟 当前年级积分</div>' +
           '<div class="sc-num" id="pf-score">' + (u.totalScore || 0) + "</div>" +
           '<div class="sc-grid">' +
             "<div><b>" + (u.plays || 0) + "</b><span>闯关次数</span></div>" +
@@ -284,7 +284,7 @@ var NET = (function () {
     var u = S.user || { nick: S.local.nick, avatar: S.local.avatar, grade: S.local.grade, totalScore: 0 };
     el("lobby-side").innerHTML =
       '<div class="lobby-me"><div class="lm-avatar">' + u.avatar + "</div>" +
-        "<div><b>" + esc(label(u)) + "</b><span>" + CONTENT.byId(u.grade).name + " · 🌟 " + (u.totalScore || 0) + " 分</span></div></div>" +
+        "<div><b>" + esc(label(u)) + "</b><span>" + CONTENT.byId(u.grade).name + " · 🌟 当前年级 " + (u.totalScore || 0) + " 分</span></div></div>" +
       '<div class="lobby-rules"><b>⚔️ 对战规则</b><br>' +
         "1. 只能和<b>同一年级</b>的玩家对战，题目全部来自该年级。<br>" +
         "2. 每局 10 题，双方<b>同时做同一道题</b>，答对得 100 分，答得越快奖励越多。<br>" +
@@ -344,39 +344,46 @@ var NET = (function () {
     showScreen("rank", "#rank-filters .rf");
   }
   function renderRank() {
-    var gf = '<div class="rf-group"><span>年级</span><button class="rf focusable' + (S.rankGrade === 0 ? " sel" : "") +
-      '" data-net="rg" data-g="0">全部</button>' + CONTENT.GRADES.map(function (g) {
-        return '<button class="rf focusable' + (S.rankGrade === +g.id ? " sel" : "") + '" data-net="rg" data-g="' + g.id + '">' + g.icon + " " + g.name + "</button>";
-      }).join("") + "</div>";
+    /* R48：两个榜独立排序——年级榜按「每人当前年级分片积分」，总分榜按各分片之和；
+       双列排序歧义（发起人 20:00 原话痛点）不复存在。年级筛选按钮移除以简化。 */
+    var BOARDS = [["grade", "🏫 年级榜"], ["total", "🌟 总分榜"]];
+    var bf = '<div class="rf-group"><span>榜单</span>' + BOARDS.map(function (b) {
+      return '<button class="rf focusable' + (S.rankBoard === b[0] ? " sel" : "") +
+        '" data-net="rb" data-b="' + b[0] + '">' + b[1] + "</button>";
+    }).join("") + "</div>";
     var PERIODS = [["total", "🌟 总榜"], ["month", "🗓️ 本月"], ["week", "📅 本周"], ["day", "☀️ 今日"]];
-    var pf = '<div class="rf-group"><span>榜单</span>' + PERIODS.map(function (p) {
+    var pf = '<div class="rf-group"><span>周期</span>' + PERIODS.map(function (p) {
       return '<button class="rf focusable' + (S.rankPeriod === p[0] ? " sel" : "") +
         '" data-net="rp" data-p="' + p[0] + '">' + p[1] + "</button>";
     }).join("") + "</div>";
-    el("rank-filters").innerHTML = gf + pf;
+    el("rank-filters").innerHTML = bf + pf;
     el("rank-body").innerHTML = '<div class="room-empty">正在加载榜单…</div>';
     el("rank-me").textContent = "";
-    req("/api/leaderboard?grade=" + S.rankGrade + "&period=" + S.rankPeriod + "&uid=" + encodeURIComponent(S.uid), "GET")
+    req("/api/leaderboard?board=" + S.rankBoard + "&period=" + S.rankPeriod + "&uid=" + encodeURIComponent(S.uid), "GET")
       .then(function (r) {
         var d = r.data, list = d.list || [];
-        var head = '<div class="rank-row head"><span>名次</span><span>玩家</span><span>年级</span><span>积分</span><span>胜场</span></div>';
+        var scoreHead = d.board === "grade" ? "当前年级积分" : "总积分";
+        var head = '<div class="rank-row head"><span>名次</span><span>玩家</span><span>年级</span><span>' + scoreHead + '</span><span>胜场</span></div>';
         if (!list.length) { el("rank-body").innerHTML = head + '<div class="room-empty">这个榜还没有人，快去闯关攒积分吧！</div>'; }
         else {
           el("rank-body").innerHTML = head + list.map(function (x) {
             var cls = x.rank === 1 ? " top1" : x.rank === 2 ? " top2" : x.rank === 3 ? " top3" : "";
             var medal = x.rank <= 3 ? ["🥇", "🥈", "🥉"][x.rank - 1] : x.rank;
+            /* 年级榜：分数后小字标注该条积分所属年级（每人显示其当前年级的分片积分） */
+            var mark = d.board === "grade" ? '<small class="rg-mark">' + CONTENT.byId(x.grade).name + '</small>' : "";
             return '<div class="rank-row' + cls + (x.uid === S.uid ? " mine" : "") + '">' +
               '<span class="rk">' + medal + "</span>" +
               '<span class="rn"><i>' + x.avatar + "</i>" + esc(x.label || label(x)) + "</span>" +
               "<span>" + CONTENT.byId(x.grade).name + "</span>" +
-              '<span class="rs">' + x.score + "</span><span>" + x.wins + "</span></div>";
+              '<span class="rs">' + x.score + mark + "</span><span>" + x.wins + "</span></div>";
           }).join("");
         }
         var me = d.me;
+        var bname = { grade: "年级榜", total: "总分榜" }[d.board] || "";
         var pname = { total: "总榜", month: "本月", week: "本周", day: "今日" }[d.period] || "总榜";
         el("rank-me").innerHTML = me && me.rank
           ? "📍 我的名次：<b>第 " + me.rank + " 名</b> / 共 " + d.total + " 人 · " + esc(me.label || label(me)) +
-            " · " + me.score + " 分 · " + me.wins + " 胜（" + pname + "）"
+            " · " + me.score + " 分 · " + me.wins + " 胜（" + bname + " · " + pname + "）"
           : "📍 还没有你的成绩，去闯关或对战一局就上榜啦";
       }).catch(function () { el("rank-body").innerHTML = '<div class="net-msg">榜单加载失败，请稍后重试</div>'; });
   }
@@ -512,7 +519,7 @@ var NET = (function () {
       '<div class="bt-result"><div class="bt-res-title">' + (draw ? "🤝 平局！" : win ? "🏆 你赢了！" : "💪 差一点点") + "</div>" +
       '<div class="bt-res-score">我 ' + mine + " : " + theirs + " 对手</div>" +
       '<div class="bt-res-sub">答对 ' + ((m.correct || {})[S.uid] || 0) + " / " + m.questionCount +
-        " 题 · 积分奖励 +" + bonus + " · 累计 " + ((m.totalScore || {})[S.uid] || 0) + " 分</div>" +
+        " 题 · 积分奖励 +" + bonus + " · 本年级累计 " + ((m.totalScore || {})[S.uid] || 0) + " 分</div>" +
       '<button class="btn-primary focusable" data-net="again" style="height:70px;font-size:24px">⚔️ 再来一局</button>' +
       '<button class="btn-ghost focusable" data-net="lobby" style="height:70px;font-size:22px">返回大厅</button></div>';
     if (typeof sfx === "function") sfx(win ? "win" : "lose");
@@ -563,7 +570,7 @@ var NET = (function () {
       else if (a === "join-code") joinRoom(t.dataset.code);
       else if (a === "refresh") renderLobby();
       else if (a === "rank") openRank();
-      else if (a === "rg") { S.rankGrade = +t.dataset.g; renderRank(); }
+      else if (a === "rb") { S.rankBoard = t.dataset.b; renderRank(); }   // R48：切榜
       else if (a === "rp") { S.rankPeriod = t.dataset.p; renderRank(); }
       else if (a === "opt") answerBattle(+t.dataset.i);
       else if (a === "leave") leaveBattle();
