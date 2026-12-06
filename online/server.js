@@ -309,6 +309,8 @@ function serveStatic(req, res, pathname) {
 const ROOMS = {};
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const Q_TIMEOUT = 15000;
+/* R49：房间容量常量化——现阶段 2 人，3-4 人扩展只改这里与玩法逻辑，不再散落硬编码 */
+const ROOM_CAP = 2;
 const AVATARS = ["🐱", "🐶", "🐼", "🦊", "🐯", "🦄", "🐸", "🐧", "🚀", "⭐"];
 
 function newCode() {
@@ -342,6 +344,8 @@ function snapshot(r, uid) {
     type: "snapshot", state: r.state, code: r.code, grade: r.grade,
     you: briefPlayer(uid), opponent: opUid ? briefPlayer(opUid) : null,
     players: r.players.map(briefPlayer),
+    /* R49：准备状态随快照下发（uid → bool），等待页实时刷新 */
+    ready: r.players.reduce((m, p) => { m[p] = !!(r.ready && r.ready[p]); return m; }, {}),
     qi: r.qi, total: r.questions.length,
     scores: r.scores, correct: r.correct,
     question: r.state === "playing" && r.questions[r.qi] ? publicQuestion(r.questions[r.qi], r.qi, r.questions.length) : null
@@ -424,8 +428,13 @@ function leaveRoom(uid, code, silent) {
   const r = ROOMS[code];
   if (!r || r.players.indexOf(uid) < 0) return;
   r.players = r.players.filter(x => x !== uid);
+  if (r.ready) delete r.ready[uid];   // R49：退出清准备状态
   if (r.sse[uid]) { try { r.sse[uid].end(); } catch (e) {} delete r.sse[uid]; }
   if (!silent) broadcast(r, { type: "opleft", who: briefPlayer(uid) });
+  /* R49：等待态有人退出/断线 → 向剩余玩家广播快照刷新等待页（不再有人干等） */
+  if (r.state === "waiting" && r.players.length) {
+    r.players.forEach(p => { if (r.sse[p]) writeSSE(r.sse[p], snapshot(r, p)); });
+  }
   if (r.state === "playing" && r.players.length) {
     /* 对手中途离开：剩余玩家直接获胜 */
     const left = r.players[0];
@@ -860,7 +869,8 @@ async function api(req, res, pathname, query) {
     ROOMS[code] = {
       code, grade, host: uid, players: [uid], state: "waiting",
       questions: [], qi: 0, answers: {}, scores: {}, correct: {},
-      sse: {}, createdAt: Date.now(), timer: null
+      /* R49：准备制开局——players/ready 都是集合实现，ROOM_CAP 提上限即兼容 3-4 人 */
+      ready: {}, sse: {}, createdAt: Date.now(), timer: null
     };
     getUser(uid).grade = grade; saveDB();
     return json(res, 200, { code, room: roomBrief(ROOMS[code]) });
@@ -872,7 +882,7 @@ async function api(req, res, pathname, query) {
     const r = ROOMS[code];
     if (!r) return json(res, 404, { error: "no_room", message: "房间不存在或已结束" });
     if (r.state !== "waiting") return json(res, 409, { error: "started", message: "这局已经开始了" });
-    if (r.players.length >= 2) return json(res, 409, { error: "full", message: "房间已满" });
+    if (r.players.length >= ROOM_CAP) return json(res, 409, { error: "full", message: "房间已满" });
     if (r.players.indexOf(uid) >= 0) return json(res, 200, { code, room: roomBrief(r) });
     const myGrade = getUser(uid).grade;
     if (myGrade !== r.grade) return json(res, 409, {
@@ -881,9 +891,27 @@ async function api(req, res, pathname, query) {
     });
     const old = roomOf(uid); if (old) leaveRoom(uid, old.code, true);
     r.players.push(uid);
-    json(res, 200, { code, room: roomBrief(r) });
-    startBattle(r);
-    return;
+    /* R49：进房不再自动开局——双方各自点「准备好」才开赛 */
+    if (!r.ready) r.ready = {};   // 兼容部署间隙的旧房间对象
+    r.ready[uid] = false;
+    /* 评审修复：snapshot 的 you/opponent 按收件人算，broadcast 群发同一份 payload 会让
+       房主收到 opponent=自己——改为逐收件人各发各的快照 */
+    r.players.forEach(p => { if (r.sse[p]) writeSSE(r.sse[p], snapshot(r, p)); });
+    return json(res, 200, { code, room: roomBrief(r) });
+  }
+  /* R49：准备/取消准备。幂等：body.ready 缺省视为置 true */
+  if (pathname === "/api/room/ready" && req.method === "POST") {
+    const uid = clean(body.uid, 64), code = clean(body.code, 8).toUpperCase();
+    if (!uidOK(uid) || !DB.users[uid]) return json(res, 400, { error: "bad_uid" });
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
+    const r = ROOMS[code];
+    if (!r || r.players.indexOf(uid) < 0) return json(res, 404, { error: "not_in_room" });
+    if (r.state !== "waiting") return json(res, 409, { error: "started", message: "这局已经开始了" });
+    r.ready[uid] = body.ready === undefined ? true : !!body.ready;
+    r.players.forEach(p => { if (r.sse[p]) writeSSE(r.sse[p], snapshot(r, p)); });
+    /* 全员到齐且全部准备 → 开局（ROOM_CAP 内 every 判定，天然兼容 3-4 人） */
+    if (r.players.length >= 2 && r.players.every(p => r.ready[p])) startBattle(r);
+    return json(res, 200, { ok: true, ready: r.ready[uid] });
   }
   if (pathname === "/api/room/leave" && req.method === "POST") {
     const uid = clean(body.uid, 64), code = clean(body.code, 8).toUpperCase();
@@ -913,6 +941,8 @@ async function api(req, res, pathname, query) {
     req.on("close", () => {
       clearInterval(ping);
       if (r.sse[uid] === res) delete r.sse[uid];
+      /* R49：等待态断线直接退房（避免对手干等一个永远不准备的位子）并广播快照 */
+      if (r.state === "waiting" && r.players.indexOf(uid) >= 0) { leaveRoom(uid, r.code, false); return; }
       /* 对战中断线：给 20 秒重连窗口，之后判对手胜 */
       if (r.state === "playing") {
         setTimeout(() => {
@@ -950,6 +980,33 @@ async function api(req, res, pathname, query) {
     const both = r.players.every(u => r.answers[qi] && r.answers[qi][u]);
     if (both) setTimeout(() => advance(r, false), 650);
     return;
+  }
+
+  /* ---- R50：对战「按住发言」——录音 base64 经 SSE 房间广播中继到其他玩家终端播放。
+     半双工（按住→松手→对方整段播放），零依赖复用 SSE 下行 + POST 上行；
+     限长（≤48KB base64 ≈ 6s opus）、限频（1.5s/段）、限次（60 段/局）防滥用；
+     只在 playing 态开放，广播时排除发送者自己（不回放）。 ---- */
+  if (pathname === "/api/battle/voice" && req.method === "POST") {
+    const uid = clean(body.uid, 64), code = clean(body.code, 8).toUpperCase();
+    if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
+    const r = ROOMS[code];
+    if (!r || r.state !== "playing" || r.players.indexOf(uid) < 0) return json(res, 409, { error: "not_playing" });
+    const audio = typeof body.audio === "string" ? body.audio : "";
+    if (!audio || audio.length > 48000) return json(res, 413, { error: "too_big", message: "语音太长，按住别超过 6 秒" });
+    const now = Date.now();
+    if (!r.lastVoiceAt) r.lastVoiceAt = {};
+    if (now - (r.lastVoiceAt[uid] || 0) < 1500) return json(res, 429, { error: "too_fast", message: "说得太快啦，歇一下再按" });
+    r.lastVoiceAt[uid] = now;
+    if (!r.voiceCount) r.voiceCount = {};
+    r.voiceCount[uid] = (r.voiceCount[uid] || 0) + 1;
+    if (r.voiceCount[uid] > 60) return json(res, 429, { error: "voice_limit", message: "本局发言次数已达上限" });
+    const u = DB.users[uid];
+    broadcast(r, {
+      type: "voice", uid,
+      label: u ? displayName(u) : "玩家", avatar: u ? u.avatar : "🙂",
+      audio, mime: body.mime === "audio/mp4" ? "audio/mp4" : "audio/webm"
+    }, uid);
+    return json(res, 200, { ok: true });
   }
 
   return json(res, 404, { error: "not_found" });

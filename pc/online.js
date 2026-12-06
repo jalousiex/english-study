@@ -16,6 +16,7 @@ var NET = (function () {
     ready: false, uid: "", user: null, local: null,
     room: null, es: null, qStart: 0, locked: false, curQi: -1,
     rankBoard: "grade", rankPeriod: "total",   // R48：双榜（年级榜/总分榜），默认年级榜
+    voiceMuted: false,   // R50：本地静音对方语音
     lastResult: null
   };
 
@@ -408,9 +409,10 @@ var NET = (function () {
     if (!S.room) return;
     switch (m.type) {
       case "snapshot":
+        S.roomSnapshot = m;   // R49：缓存快照供等待页渲染对手头像/昵称
         if (m.opponent) setOpponent(m.opponent);
         if (m.state === "playing" && m.question) renderBattleQuestion(m.question, m.qi, m.total);
-        else if (m.state === "waiting") renderWait(S.room.code);
+        else if (m.state === "waiting") renderWait(S.room.code, m.ready || {});
         if (m.scores) updateScores(m.scores, m.correct);
         break;
       case "start":
@@ -429,6 +431,9 @@ var NET = (function () {
         break;
       case "opleft":
         toast("对手离开了房间");
+        break;
+      case "voice":
+        playVoice(m);   // R50：按住发言中继
         break;
     }
   }
@@ -452,16 +457,35 @@ var NET = (function () {
     el("bb-me").style.width = (mine / mx * 100) + "%";
     el("bb-op").style.width = (theirs / mx * 100) + "%";
   }
-  function renderWait(code) {
+  function renderWait(code, ready) {
     setMe(S.user || { nick: S.local.nick, avatar: S.local.avatar });
     setOpponent({ nick: "等待对手", avatar: "⏳" });
     updateScores({}, {});
     el("bt-room").textContent = "房间 " + code;
-    el("bt-qcount").textContent = "等待对手加入…";
+    /* R49：准备制——双方各自点「准备好」才开局，不再「对手一进来就自动开赛」 */
+    el("bt-qcount").textContent = "等待双方准备…";
+    var meReady = !!(ready && ready[S.uid]);
+    var rows = "";
+    if (ready) {
+      Object.keys(ready).forEach(function (uid) {
+        if (uid === S.uid) return;
+        var u = (S.room && S.roomSnapshot && S.roomSnapshot.players || []).filter(function (p) { return p.uid === uid; })[0];
+        rows += '<div class="bt-ready-row"><span>' + (u ? u.avatar + " " + esc(u.label || "对手") : "对手") + "</span>" +
+          '<b class="' + (ready[uid] ? "ok" : "") + '">' + (ready[uid] ? "✅ 已准备" : "⌛ 准备中…") + "</b></div>";
+      });
+    }
     el("battle-body").innerHTML =
       '<div class="bt-wait"><div class="bt-code">房间号<b>' + esc(code) + "</b></div>" +
-      "<p>把房间号发给<b>同年级</b>的小伙伴，或在另一台设备用自己的身份加入。<br>对手一进来就自动开赛。</p>" +
-      '<button class="btn-ghost focusable" data-net="leave">取消等待 · 返回大厅</button></div>';
+      "<p>把房间号发给<b>同年级</b>的小伙伴。双方都点「准备好」才开局，</p>" +
+      '<div class="bt-ready">' +
+        '<div class="bt-ready-row"><span>' + (S.user ? S.user.avatar + " " + esc(S.user.label || "我") : "我") + "</span>" +
+          '<b class="' + (meReady ? "ok" : "") + '">' + (meReady ? "✅ 已准备" : "⌛ 准备中…") + "</b></div>" +
+        rows +
+      "</div>" +
+      (meReady
+        ? '<button class="btn-ghost focusable" data-net="unready">↩️ 取消准备</button>'
+        : '<button class="btn-primary focusable" data-net="ready">✅ 准备好！</button>') +
+      '<button class="btn-ghost focusable" data-net="leave" style="margin-top:10px">取消等待 · 返回大厅</button></div>';
     refreshFocusSafe();
   }
   function renderBattleQuestion(q, qi, total) {
@@ -480,8 +504,83 @@ var NET = (function () {
            用 div+role=button：button 不能嵌套 button。 */
         return '<div class="bt-opt focusable" role="button" tabindex="0" data-net="opt" data-i="' + i + '"><span class="k">' + (i + 1) + "</span><span>" + esc(o) + spk(o) + "</span></div>";
       }).join("") + "</div>" +
-      '<div class="bt-feedback" id="bt-fb">⏱ 答得越快，奖励分越高</div></div>';
+      '<div class="bt-feedback" id="bt-fb">⏱ 答得越快，奖励分越高</div>' +
+      /* R50：按住发言（playing 态开放）；不支持的端优雅降级为禁用提示 */
+      '<div class="bt-talkrow">' +
+        (PTT.supported
+          ? '<button class="bt-ptt" id="bt-ptt" type="button">🎙️ 按住发言</button>'
+          : '<span class="bt-ptt off">🎙️ 此设备不支持按住发言</span>') +
+        '<button class="bt-vmute" data-net="vmute" type="button">' + (S.voiceMuted ? "🔇 对方已静音" : "🔊 对方语音开") + "</button>" +
+      "</div></div>";
+    bindPtt();
     refreshFocusSafe();
+  }
+  /* ---------------- R50：按住发言（MediaRecorder → POST → SSE 中继 → 对方 Audio 播放） ----------------
+     半双工：按住录音（≤6s 自动截断）、松手整段发送，对方端收到即播，自己不回放。
+     与发音主链路（VOICE/DynamicsCompressor）完全独立，用 Audio.volume 0.85 不压题目音效。 */
+  var PTT = { supported: !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+              rec: null, stream: null, chunks: [], maxTimer: null };
+  function pttPickMime() {
+    var cands = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+    for (var i = 0; i < cands.length; i++) {
+      try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(cands[i])) return cands[i]; } catch (e) {}
+    }
+    return "";
+  }
+  function bindPtt() {
+    var btn = el("bt-ptt");
+    if (!btn || btn.dataset.pttBound === "1") return;
+    btn.dataset.pttBound = "1";
+    btn.addEventListener("pointerdown", function (e) { e.preventDefault(); pttStart(btn); });
+    btn.addEventListener("pointerup", function (e) { e.preventDefault(); pttStop(); });
+    btn.addEventListener("pointerleave", function () { pttStop(); });
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  }
+  function pttStart(btn) {
+    if (!PTT.supported || PTT.rec) return;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      PTT.stream = stream;
+      var mime = pttPickMime();
+      var rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 });
+      PTT.chunks = [];
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) PTT.chunks.push(e.data); };
+      rec.onstop = function () {
+        var used = rec.mimeType || "audio/webm";
+        var blob = new Blob(PTT.chunks, { type: used });
+        if (PTT.stream) { PTT.stream.getTracks().forEach(function (t) { t.stop(); }); PTT.stream = null; }
+        PTT.rec = null;
+        btn.classList.remove("recording"); btn.textContent = "🎙️ 按住发言";
+        if (blob.size < 800) return;   // 过短视为误触，忽略
+        var fr = new FileReader();
+        fr.onload = function () {
+          var audio = String(fr.result).split(",")[1] || "";
+          if (audio.length > 48000) { toast("语音太长，按住别超过 6 秒"); return; }
+          req("/api/battle/voice", "POST", { uid: S.uid, code: S.room.code, audio: audio, mime: used.indexOf("mp4") >= 0 ? "audio/mp4" : "audio/webm" })
+            .then(function (r) { if (r.status !== 200) toast((r.data && r.data.message) || "语音发送失败"); });
+        };
+        fr.readAsDataURL(blob);
+      };
+      PTT.rec = rec;
+      rec.start();
+      btn.classList.add("recording"); btn.textContent = "🔴 松手发送…";
+      PTT.maxTimer = setTimeout(function () { if (PTT.rec === rec && rec.state === "recording") rec.stop(); }, 6000);   // 6s 自动截断
+    }).catch(function () { toast("无法访问麦克风，请检查权限"); });
+  }
+  function pttStop() {
+    if (PTT.maxTimer) { clearTimeout(PTT.maxTimer); PTT.maxTimer = null; }
+    if (PTT.rec && PTT.rec.state === "recording") PTT.rec.stop();
+  }
+  function playVoice(m) {
+    if (S.voiceMuted || !m || !m.audio) return;
+    try {
+      var b64 = m.audio.indexOf(",") >= 0 ? m.audio.split(",")[1] : m.audio;
+      var bin = atob(b64), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      var a = new Audio(URL.createObjectURL(new Blob([arr], { type: m.mime || "audio/webm" })));
+      a.volume = 0.85;
+      a.onended = function () { URL.revokeObjectURL(a.src); };
+      a.play().catch(function () {});
+    } catch (e) {}
   }
   function answerBattle(i) {
     if (S.locked || !S.room || S.curQi < 0) return;
@@ -572,6 +671,13 @@ var NET = (function () {
       else if (a === "rank") openRank();
       else if (a === "rb") { S.rankBoard = t.dataset.b; renderRank(); }   // R48：切榜
       else if (a === "rp") { S.rankPeriod = t.dataset.p; renderRank(); }
+      else if (a === "ready") { req("/api/room/ready", "POST", { uid: S.uid, code: S.room.code, ready: true }); }   // R49：准备
+      else if (a === "unready") { req("/api/room/ready", "POST", { uid: S.uid, code: S.room.code, ready: false }); }   // R49：取消准备
+      else if (a === "vmute") {
+        /* R50：本地一键静音对方语音（只影响本机播放） */
+        S.voiceMuted = !S.voiceMuted;
+        t.textContent = S.voiceMuted ? "🔇 对方已静音" : "🔊 对方语音开";
+      }
       else if (a === "opt") answerBattle(+t.dataset.i);
       else if (a === "leave") leaveBattle();
       else if (a === "again") { createRoom(); }
