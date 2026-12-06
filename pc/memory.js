@@ -204,5 +204,7 @@ var MEM = (function () {
     stageLabel: stageLabel, tagInfo: tagInfo, formatDue: formatDue, migrate: migrate
   };
   if (typeof window !== "undefined") window.MEM = api;   // 控制台可直接访问
+  /* 供 Node 侧测试使用；浏览器无 module，判断保护不影响单文件内联 */
+  if (typeof module === "object" && module.exports) module.exports = api;
   return api;
 })();
