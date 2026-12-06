@@ -382,7 +382,9 @@ function leaveRoom(uid, code, silent) {
   if (r.sse[uid]) { try { r.sse[uid].end(); } catch (e) {} delete r.sse[uid]; }
   if (!silent) broadcast(r, { type: "opleft", who: briefPlayer(uid) });
   /* R49：等待态有人退出/断线 → 向剩余玩家广播快照刷新等待页（不再有人干等） */
-  if (r.state === "waiting" && r.players.length) broadcast(r, snapshot(r, r.players[0]));
+  if (r.state === "waiting" && r.players.length) {
+    r.players.forEach(p => { if (r.sse[p]) writeSSE(r.sse[p], snapshot(r, p)); });
+  }
   if (r.state === "playing" && r.players.length) {
     /* 对手中途离开：剩余玩家直接获胜 */
     const left = r.players[0];
@@ -817,7 +819,9 @@ async function api(req, res, pathname, query) {
     /* R49：进房不再自动开局——双方各自点「准备好」才开赛 */
     if (!r.ready) r.ready = {};   // 兼容部署间隙的旧房间对象
     r.ready[uid] = false;
-    broadcast(r, snapshot(r, uid));   // 各端等待页实时刷新（含房主）
+    /* 评审修复：snapshot 的 you/opponent 按收件人算，broadcast 群发同一份 payload 会让
+       房主收到 opponent=自己——改为逐收件人各发各的快照 */
+    r.players.forEach(p => { if (r.sse[p]) writeSSE(r.sse[p], snapshot(r, p)); });
     return json(res, 200, { code, room: roomBrief(r) });
   }
   /* R49：准备/取消准备。幂等：body.ready 缺省视为置 true */
@@ -829,7 +833,7 @@ async function api(req, res, pathname, query) {
     if (!r || r.players.indexOf(uid) < 0) return json(res, 404, { error: "not_in_room" });
     if (r.state !== "waiting") return json(res, 409, { error: "started", message: "这局已经开始了" });
     r.ready[uid] = body.ready === undefined ? true : !!body.ready;
-    broadcast(r, snapshot(r, uid));
+    r.players.forEach(p => { if (r.sse[p]) writeSSE(r.sse[p], snapshot(r, p)); });
     /* 全员到齐且全部准备 → 开局（ROOM_CAP 内 every 判定，天然兼容 3-4 人） */
     if (r.players.length >= 2 && r.players.every(p => r.ready[p])) startBattle(r);
     return json(res, 200, { ok: true, ready: r.ready[uid] });
