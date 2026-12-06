@@ -903,7 +903,7 @@ function showScreen(name,preferred){
   /* R46：首页中央已有 hero 大标题，顶栏品牌区淡出避免「英语冒险岛」双份；
      保留布局占位（visibility）防跳动，其他界面品牌区照常显示 */
   $("#app").classList.toggle("on-home",name==="home");
-  if(name!=="game"){stopVoiceInput();cancelDelayedSpeak()}
+  if(name!=="game"){stopVoiceInput();cancelDelayedSpeak();const af=$("#achieve-fx");if(af)af.innerHTML=""}  // R43：离开答题界面清空成就队列
   renderHud();renderSettings();
   refreshFocus(preferred);
 }
@@ -1223,7 +1223,8 @@ function answerText(i){
     sfx("right");
     recordAnswer(key,true);
     if(t.type==="sentence")speakSentence(right);
-    showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>💡 "+esc(t.tip),"+"+gain);
+    if(state.combo>=3)pushAchieve("🔥 连击 ×"+state.combo);   // R43：成就队列
+    showFeedback("good","✓ 太棒了！","+"+gain,"💡 "+esc(t.tip));
   }else{
     state.combo=0;state.lives--;state.session.wrong++;sfx("wrong");
     state.details.push({ok:false,mode:state.mode});   // 逐题明细：答错 0 分
@@ -1281,7 +1282,8 @@ function onCorrect(bonus){
   const m=recordAnswer(w[0],true);              // 记忆等级 +1，安排下次复习
   $$(".opt").forEach((el,i)=>{if(state.options&&state.options[i].ok)el.classList.add("correct")});
   if(state.mode==="spell")$$("#slots .slot").forEach(el=>el.classList.add("ok"));
-  showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>"+
+  if(state.combo>=3)pushAchieve("🔥 连击 ×"+state.combo);   // R43：成就队列
+  showFeedback("good","✓ 太棒了！",
     esc(w[0])+" "+esc(w[3])+" · "+esc(w[1])+" · 🧠 "+esc(m.due),"+"+gain);
   renderHud();
   setTimeout(nextQuestion,state.mode==="listen"?1700:1550);
@@ -1303,25 +1305,24 @@ function onWrong(fromSpell,badIdx){
   setTimeout(nextQuestion,2250);
 }
 function showFeedback(cls,title,sub,scoreText){
-  /* R37：答题反馈固定「左上空白区」紧凑磨砂卡，加分「右上空白区」——底部空间还给题干/选项。
-     H2 磨砂底色样式保持不变；不再用底部横条 / 左右双份字幕。 */
+  /* R43：左侧合并卡——「答对/答错」与「加减分」同卡展示（fb-score 大号分数）；
+     右侧改由 #achieve-fx 常驻成就队列承载连击等成就，不再 1 秒清空。
+     H2 半透明磨砂底色保持不变。 */
   const f=$("#feedback");
   f.className="feedback show "+cls;
   $("#fb-icon").textContent=cls==="bad"?"💥":"✨";
-  $("#fb-text").innerHTML=title+'<span class="sub">'+sub+"</span>";
-  /* R31：答对时金色光圈 + 星屑 */
+  $("#fb-text").innerHTML=title+
+    (scoreText?'<b class="fb-score">'+scoreText+"</b>":"")+
+    '<span class="sub">'+sub+"</span>";
+  /* R43：庆祝特效移到左侧反馈卡同位（发起人补充：特效不明显、缺半透背景）——
+     金色光圈改磨砂衬底圆角框套住反馈卡 + 星屑从卡中心飞出；仍 ≤1s、不压题目文字（R31 约束） */
   const layer=$("#score-fx");
   if(layer){
     layer.innerHTML="";
-    const txt=scoreText||(cls==="bad"?"-1 ❤":"+1");
-    const p=document.createElement("span");
-    p.className="score-pop "+cls;
-    p.textContent=txt;
-    layer.appendChild(p);
     if(cls==="good"){
       const ring=document.createElement("span");
       ring.className="achieve-ring";layer.appendChild(ring);
-      [[-260,-90],[-190,-150],[-90,-180],[0,-195],[90,-180],[190,-150],[260,-90],[-260,80],[260,80]]
+      [[-290,-95],[-210,-160],[-100,-190],[10,-200],[120,-190],[220,-150],[300,-80],[-300,90],[300,90]]
         .forEach((d,i)=>{
           const s=document.createElement("span");
           s.className="achieve-star";s.textContent=i%3?"✦":"⭐";
@@ -1330,10 +1331,20 @@ function showFeedback(cls,title,sub,scoreText){
           s.style.animationDelay=(i*.025)+"s";
           layer.appendChild(s);
         });
+      clearTimeout(state._fxTimer);
+      state._fxTimer=setTimeout(()=>{layer.innerHTML=""},1000);
     }
-    clearTimeout(state._fxTimer);
-    state._fxTimer=setTimeout(()=>{layer.innerHTML=""},1000);
   }
+}
+/* R43：右侧常驻成就队列——新条目顶部进队、旧条目被顶下并淡化，上限 4 条；
+   答错不清历史、仅不新增。事件清单：连击 ≥3 每次连击进队一条「🔥 连击 ×N」 */
+function pushAchieve(text){
+  const box=$("#achieve-fx");if(!box)return;
+  const it=document.createElement("div");
+  it.className="achieve-item";
+  it.textContent=text;
+  box.prepend(it);
+  while(box.children.length>4)box.removeChild(box.lastChild);
 }
 /* 口语跟读「跳过本题」：中性跳过，不扣分 / 不记错 / 不动记忆档案 */
 function skipQuestion(){
