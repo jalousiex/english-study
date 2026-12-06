@@ -125,7 +125,12 @@ build_and_publish() { # $1=目标 sha  $2=写入 deploy-info 的 tag 标签（�
   cp "$work_dir/online/package-lock.json" "$ROOT/online/package-lock.json"
   cp "$work_dir/online/core/battle.js" "$ROOT/online/core/battle.js"
   cp "$work_dir/online/core/rules.js" "$ROOT/online/core/rules.js"
-  cp "$work_dir/online/public/"* "$ROOT/online/public/"
+  # public/ 下可能含 voice/ 子目录（616 个预生成语音，PR #25 引入）。
+  # cp 不带 -r 遇到目录会报 "omitting directory" 并在 set -e 下中断部署。
+  # 先整体替换 public/，再从构建产物复制，确保语音与 manifest 一起同步、不留旧文件。
+  rm -rf "$ROOT/online/public"
+  mkdir -p "$ROOT/online/public"
+  cp -r "$work_dir/online/public/." "$ROOT/online/public/"
 
   if [[ ! -f "$PUBLISH_SCRIPT" ]]; then
     echo "发布脚本不存在：$PUBLISH_SCRIPT" >&2
