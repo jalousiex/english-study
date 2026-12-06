@@ -817,8 +817,10 @@ async function api(req, res, pathname, query) {
       Object.keys(m).forEach(k => { t += shardScore(m[k]); });
       return t;
     };
+    /* 评审修复：排行榜读用户必须走 getUser() 触发老数据一次性迁移，
+       否则部署后从未再登录的老用户在两榜上都显示 0 分 */
     let all = Object.keys(DB.users).map(k => {
-      const u = DB.users[k];
+      const u = getUser(k);
       return { uid: u.uid, username: u.username || "", nick: u.nick, label: displayName(u),
                avatar: u.avatar, grade: u.grade, score: scoreOf(u),
                wins: u.wins, battles: u.battles, plays: u.plays };
@@ -829,7 +831,7 @@ async function api(req, res, pathname, query) {
     let me = null;
     if (uid && DB.users[uid]) {
       const idx = all.findIndex(x => x.uid === uid);
-      const u = DB.users[uid];
+      const u = getUser(uid);
       me = { rank: idx >= 0 ? idx + 1 : 0, uid, username: u.username || "", nick: u.nick,
              label: displayName(u), avatar: u.avatar, grade: u.grade, score: scoreOf(u),
              wins: u.wins, battles: u.battles, plays: u.plays };
