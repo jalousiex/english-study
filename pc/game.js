@@ -256,11 +256,10 @@ function sfx(n){
    这里的固定值只在 manifest 缺少 gain 时兜底。 */
 const VOICE_GAIN = { api: 1.0, local: 1.0, youdao: 1.0, tts: 1.0 };
 /* 统一目标电平：所有语音最终都拉到这个增益 */
-const VOICE_MASTER = 1.44;  /* R39：在 R34 1.2 基础上再提升 20%；末端软限幅保证不削波 */
+const VOICE_MASTER = 1.80;  /* R39 v1.0.6 返工：1.44 再加约 20% 响度；限幅同步强化，保证峰值 <1 */
 
-/* R39：末端软限幅曲线。总线提高 20% 后，直接输出会有少量峰值越过 0dB；
-   这里只在 >0.65 的峰值段做 tanh 压缩，模拟 616 条后 RMS +19.3%、峰值 0.978 不削波。 */
-const VOICE_LIMIT_KNEE = 0.65, VOICE_LIMIT_CEIL = 0.96;
+/* R39：末端软限幅曲线。本轮 1.44→1.80 后把起始压缩段前移，模拟 616 条仍无削波。 */
+const VOICE_LIMIT_KNEE = 0.55, VOICE_LIMIT_CEIL = 0.90;
 function makeVoiceLimiterCurve(){
   const n = 8192, curve = new Float32Array(n);
   const span = VOICE_LIMIT_CEIL - VOICE_LIMIT_KNEE;
@@ -590,8 +589,15 @@ function startWebASR(){
     return true;
   }catch(e){return false}
 }
+/* R40：手机上「点按住」按钮的最小即时反馈。
+   pointerdown/touchstart 直接进入聆听态，避免等 click 兜底导致看起来没反应；
+   startVoiceInput 里有 600ms 防抖，pointerdown 后 click 不会重复启动识别。 */
+let voiceStartGuard=0;
 function startVoiceInput(){
   if(state.locked)return;
+  const now=Date.now();
+  if(now-voiceStartGuard<600)return;
+  voiceStartGuard=now;
   state.asrActive=true;
   setVoiceState("listening","正在启动语音识别…","若没反应，可切换到「遥控器上屏」模式");
   // 通道 1：系统语音识别服务（Android 原生）
@@ -728,27 +734,46 @@ function toggleRotate(){
     }catch(e){}
   }
   fit();
-  /* R36：旋转后整个画布转 90°，长文案会变成遮挡式大黑框；只给极短提示 */
-  toast(manualRotate?"已横屏":"已还原");
+  /* R36：旋转后整个画布转 90°，提示必须极短且与页面文字同向。
+     文案会按当前方向说明结果，半透明磨砂样式见 style.css 的 #toast。 */
+  toast(manualRotate?"已横屏铺满":"已恢复竖屏");
 }
-/* R32 全屏按钮：发起人拍板——视觉旋转铺满替代系统全屏。
-   不调用 Fullscreen API：WorkBuddy 内置浏览器进系统全屏会叠加底部返回提示遮挡内容，
-   且 screen.orientation.lock 在 iOS/国产 WebView 普遍不可用（Chrome 生效、WorkBuddy 不生效）。
-   直接复用 toggleRotate() 的 CSS transform 方案，任何浏览器一致生效、无系统 UI 遮挡（H3/H4）。 */
+/* R32 v1.0.6 返工：双路径全屏交互。
+   1) Fullscreen API 可用（一加手机 Chrome 等）：点全屏 → `requestFullscreen()` + `orientation.lock('landscape')`，
+      退出时恢复竖屏。
+   2) Fullscreen API 不可用/被拒（WorkBuddy 内置浏览器等）：降级为现有 `toggleRotate()` + `fit()`
+      的视觉旋转铺满，避免再引入底部返回条遮挡。
+   判定方式用能力检测 + Promise 拒绝兜底，不依赖 UA 白名单；lock 失败不阻断真全屏路径。 */
 function isFullscreen(){
-  /* 兼容旧查询：R32 起按钮状态以 manualRotate 为准，此函数仅保留给可能的外部调用 */
-  return manualRotate;
+  return !!(document.fullscreenElement||document.webkitFullscreenElement||
+            document.mozFullScreenElement||document.msFullscreenElement);
+}
+function requestTrueFullscreen(){
+  const el=document.documentElement;
+  if(!el||typeof el.requestFullscreen!=="function")return Promise.resolve(false);
+  try{
+    const p=el.requestFullscreen();
+    if(!p)return Promise.resolve(true);
+    return p.then(()=>true).catch(()=>false);
+  }catch(e){return Promise.resolve(false)}
+}
+function exitTrueFullscreen(){
+  const fs=document.fullscreenElement||document.webkitFullscreenElement||
+           document.mozFullScreenElement||document.msFullscreenElement;
+  if(!fs)return Promise.resolve(false);
+  const exit=document.exitFullscreen||document.webkitExitFullscreen||
+              document.mozCancelFullScreen||document.msExitFullscreen;
+  if(!exit)return Promise.resolve(false);
+  try{const p=exit.call(document);return p?Promise.resolve(true):Promise.resolve(true)}catch(e){return Promise.resolve(false)}
 }
 function syncFullscreenBtn(){
   const btn=$("#btn-fullscreen");if(!btn)return;
-  const on=manualRotate;
+  const on=manualRotate||isFullscreen();
   btn.classList.toggle("on",on);
   const ic=btn.querySelector(".ic");
-  if(ic)ic.textContent=on?"⤡":"⤢";
-  btn.title=on?"退出横屏铺满":"横屏铺满";
+  if(ic)ic.dataset.on=on?"1":"0";
+  btn.title=on?"退出全屏 / 横屏铺满":"全屏 + 横屏铺满";
 }
-/* R32：按发起人拍板保留这两个函数，但不再作为主路径调用（现走 CSS 视觉旋转）。
-   留作未来真机横屏 API 成熟时的备查；当前无调用点，iOS/国产 WebView 下静默降级。 */
 function lockLandscape(){
   const so=window.screen&&window.screen.orientation;
   if(so&&typeof so.lock==="function"){
@@ -761,8 +786,25 @@ function unlockOrientation(){
 }
 function toggleFullscreen(){
   ensureAudio();
-  /* R32：直接切视觉旋转铺满，不进系统全屏 → 无底部返回提示、不依赖 orientation API */
-  toggleRotate();   // 内部 fit() 会同步按钮状态
+  if(isFullscreen()){
+    unlockOrientation();
+    exitTrueFullscreen();
+    if(manualRotate){manualRotate=false;fit()}
+    return;
+  }
+  requestTrueFullscreen().then(ok=>{
+    if(ok){
+      lockLandscape();
+      fit();
+      /* lock 失败不阻断真全屏；若 400ms 后仍在竖屏，再补一次视觉旋转铺满 */
+      setTimeout(()=>{
+        if(isFullscreen()&&!manualRotate&&innerHeight>innerWidth)toggleRotate();
+      },400);
+      return;
+    }
+    /* WorkBuddy 等不支持/拒绝 Fullscreen API：走现有视觉旋转，不叠系统返回条 */
+    toggleRotate();
+  });
 }
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{syncFullscreenBtn();setTimeout(requestFit,60)}));
 
@@ -1114,6 +1156,17 @@ function renderTalk(){
   showSim(0);
   $("#sim-label").textContent="发音相似度 —";
   refreshFocus("#mic-circle");
+  /* R40：手机上不做「必须 click 成功才反应」的兜底，直接按指针按下即进入聆听态；
+     mouse 仍走 click，避免电脑上按下+点击双路径重复触发。 */
+  const mic=$("#mic-circle");
+  if(mic && mic.dataset.pointerBound!=="1"){
+    mic.dataset.pointerBound="1";
+    mic.addEventListener("pointerdown",e=>{
+      if(e.pointerType==="mouse")return;
+      e.preventDefault();e.stopPropagation();startVoiceInput();
+    },{passive:false});
+    mic.addEventListener("touchstart",e=>{e.preventDefault();e.stopPropagation();startVoiceInput()},{passive:false});
+  }
 }
 /* ---------------- 语法小达人 / 情景选句（分年级四选一） ---------------- */
 function renderTextTag(t,tag){
