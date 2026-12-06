@@ -21,10 +21,20 @@ HISTORY="$ROOT/.github/deploy-history.log"
 
 cd "$ROOT"
 # 网络重试：国内代理/直连偶发 429/502，fetch 失败会让整个部署 early-exit（set -e）
+# 踩坑留痕（2026-12-06 v1.0.5）：本地与远程同名 tag 指向不同对象时，`git fetch --tags`
+# 会报 "would clobber existing tag" 并返回非 0，被这里当成网络故障白重试 8 次后放弃部署。
+# 实际是本地 tag 陈旧，不是网络问题——先清掉本地同名 tag 再拉即可，不该重试。
 i=0
-until git fetch origin main --tags; do
+until git fetch origin main --tags 2>/tmp/eq-fetch.err; do
   i=$((i+1))
-  if [[ $i -ge 8 ]]; then echo "git fetch 连续失败 $i 次，放弃部署。" >&2; exit 1; fi
+  if grep -q 'would clobber existing tag' /tmp/eq-fetch.err 2>/dev/null; then
+    STALE="$(sed -n 's/.*!\s*\[rejected\]\s*\(\S*\)\s*->.*/\1/p' /tmp/eq-fetch.err | head -1)"
+    if [[ -n "$STALE" ]] && git tag -d "$STALE" >/dev/null 2>&1; then
+      echo "本地 tag $STALE 与远程冲突（远程为准），已删除本地副本后重试。" >&2
+      continue
+    fi
+  fi
+  if [[ $i -ge 8 ]]; then echo "git fetch 连续失败 $i 次，放弃部署。" >&2; cat /tmp/eq-fetch.err >&2; exit 1; fi
   sleep 10
 done
 REMOTE="$(git rev-parse origin/main)"
