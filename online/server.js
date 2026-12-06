@@ -199,7 +199,9 @@ function refreshShardPeriods(s) {
 /* R47：老数据一次性迁移——历史积分无法按年级拆分，默认整体迁入用户当前年级分片（口径已在 PR 写明）。
    迁移后顶层 totalScore 等字段冻结，仅作遗留兼容，不再读写计分。 */
 function migrateScores(u) {
-  if (u.legacyScoreMigrated || !u.scoresByGrade) return;
+  /* 评审修复：去掉 `!u.scoresByGrade` 提前返回——真实老用户记录里没有该字段，
+     原守卫会让老数据永远跳过迁移；分片由 gradeShard 自动创建 */
+  if (u.legacyScoreMigrated) return;
   const had = (u.totalScore || 0) > 0 || (u.plays || 0) > 0 || (u.battles || 0) > 0 || (u.best || 0) > 0;
   if (had) {
     const s = gradeShard(u, u.grade);
