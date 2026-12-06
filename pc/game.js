@@ -681,6 +681,8 @@ function fit(){
   const btn=$("#btn-rotate");
   if(btn){btn.classList.toggle("on",manualRotate);btn.classList.toggle("suggest",!rotated&&H>W*1.08&&Math.min(W,H)<=560)}
   if(btn)btn.textContent=manualRotate?"🔃":"🔄";
+  /* R32：全屏按钮与旋转按钮共用 manualRotate 状态，任一路径触发后都同步，避免图标脱节 */
+  syncFullscreenBtn();
 }
 /* resize / orientation / visualViewport / fullscreen 多通道统一 rAF 节流，避免同一帧重复布局 */
 let fitRAF=0;
@@ -702,20 +704,24 @@ function toggleRotate(){
   fit();
   toast(manualRotate?"🔄 画面已旋转 90°：横着拿手机即可铺满，再点一次还原":"🔄 已恢复跟随屏幕方向");
 }
-/* 角落全屏按钮：浏览器 Fullscreen API；iOS Safari 等不支持时给出明确提示 */
+/* R32 全屏按钮：发起人拍板——视觉旋转铺满替代系统全屏。
+   不调用 Fullscreen API：WorkBuddy 内置浏览器进系统全屏会叠加底部返回提示遮挡内容，
+   且 screen.orientation.lock 在 iOS/国产 WebView 普遍不可用（Chrome 生效、WorkBuddy 不生效）。
+   直接复用 toggleRotate() 的 CSS transform 方案，任何浏览器一致生效、无系统 UI 遮挡（H3/H4）。 */
 function isFullscreen(){
-  return !!(document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement);
+  /* 兼容旧查询：R32 起按钮状态以 manualRotate 为准，此函数仅保留给可能的外部调用 */
+  return manualRotate;
 }
 function syncFullscreenBtn(){
   const btn=$("#btn-fullscreen");if(!btn)return;
-  const on=isFullscreen();
+  const on=manualRotate;
   btn.classList.toggle("on",on);
-  const ic=btn.querySelector(".ic"),lab=btn.querySelector(".lab");
-  if(ic&&lab){ic.textContent=on?"⤡":"⤢";lab.textContent=on?"退出":"全屏"}
-  else btn.textContent=on?"⤡ 退出":"⤢ 全屏";
-  btn.title=on?"退出横屏 + 全屏":"横屏 + 全屏";
+  const ic=btn.querySelector(".ic");
+  if(ic)ic.textContent=on?"⤡":"⤢";
+  btn.title=on?"退出横屏铺满":"横屏铺满";
 }
-/* R30：进入全屏时顺带锁横屏；桌面浏览器/不支持的运行时静默降级，不报错 */
+/* R32：按发起人拍板保留这两个函数，但不再作为主路径调用（现走 CSS 视觉旋转）。
+   留作未来真机横屏 API 成熟时的备查；当前无调用点，iOS/国产 WebView 下静默降级。 */
 function lockLandscape(){
   const so=window.screen&&window.screen.orientation;
   if(so&&typeof so.lock==="function"){
@@ -728,25 +734,8 @@ function unlockOrientation(){
 }
 function toggleFullscreen(){
   ensureAudio();
-  if(isFullscreen()){
-    const exit=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
-    unlockOrientation();
-    if(exit){const p=exit.call(document);if(p&&p.catch)p.catch(()=>{})}
-    else toast("当前浏览器不支持退出全屏");
-    return;
-  }
-  const root=document.documentElement;
-  const req=root.requestFullscreen||root.webkitRequestFullscreen||root.msRequestFullscreen;
-  if(req){
-    const p=req.call(root);
-    if(p&&p.then)p.then(lockLandscape).catch(()=>toast("浏览器拒绝了全屏，请在弹出提示中允许，或用「添加到主屏幕」打开"));
-    else lockLandscape();
-    toast("⤢ 已进入横屏 + 全屏；不支持锁方向时仍保持全屏");
-  }else{
-    scrollTo(0,1);try{root.scrollTop=1}catch(e){}
-    lockLandscape();
-    toast("这个浏览器不支持网页全屏：可「添加到主屏幕」或直接用 🔄 旋转铺满");
-  }
+  /* R32：直接切视觉旋转铺满，不进系统全屏 → 无底部返回提示、不依赖 orientation API */
+  toggleRotate();   // 内部 fit() 会同步按钮状态
 }
 ["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{syncFullscreenBtn();setTimeout(requestFit,60)}));
 
