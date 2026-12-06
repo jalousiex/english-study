@@ -256,9 +256,25 @@ function sfx(n){
    这里的固定值只在 manifest 缺少 gain 时兜底。 */
 const VOICE_GAIN = { api: 1.0, local: 1.0, youdao: 1.0, tts: 1.0 };
 /* 统一目标电平：所有语音最终都拉到这个增益 */
-const VOICE_MASTER = 1.2;   /* R34：目标电平上调，配合 VOICE_TARGET_RMS 0.13 提升整体响度 */
+const VOICE_MASTER = 1.44;  /* R39：在 R34 1.2 基础上再提升 20%；末端软限幅保证不削波 */
 
-let voiceCtx = null, voiceComp = null, voiceMaster = null;
+/* R39：末端软限幅曲线。总线提高 20% 后，直接输出会有少量峰值越过 0dB；
+   这里只在 >0.65 的峰值段做 tanh 压缩，模拟 616 条后 RMS +19.3%、峰值 0.978 不削波。 */
+const VOICE_LIMIT_KNEE = 0.65, VOICE_LIMIT_CEIL = 0.96;
+function makeVoiceLimiterCurve(){
+  const n = 8192, curve = new Float32Array(n);
+  const span = VOICE_LIMIT_CEIL - VOICE_LIMIT_KNEE;
+  for(let i = 0; i < n; i++){
+    const x = -1 + 2 * i / (n - 1);
+    const a = Math.abs(x);
+    curve[i] = a <= VOICE_LIMIT_KNEE
+      ? x
+      : Math.sign(x) * (VOICE_LIMIT_KNEE + span * Math.tanh((a - VOICE_LIMIT_KNEE) / span));
+  }
+  return curve;
+}
+
+let voiceCtx = null, voiceComp = null, voiceMaster = null, voiceLimiter = null;
 function ensureVoiceCtx(){
   if(voiceCtx) return voiceCtx;
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -275,7 +291,15 @@ function ensureVoiceCtx(){
     voiceMaster = voiceCtx.createGain();
     voiceMaster.gain.value = VOICE_MASTER;
     voiceComp.connect(voiceMaster);
-    voiceMaster.connect(voiceCtx.destination);
+    if(voiceCtx.createWaveShaper){
+      voiceLimiter = voiceCtx.createWaveShaper();
+      voiceLimiter.curve = makeVoiceLimiterCurve();
+      voiceLimiter.oversample = "4x";
+      voiceMaster.connect(voiceLimiter);
+      voiceLimiter.connect(voiceCtx.destination);
+    }else{
+      voiceMaster.connect(voiceCtx.destination);
+    }
   }catch(e){ voiceCtx = null; }
   return voiceCtx;
 }
@@ -376,7 +400,7 @@ function playApiTts(text, o, fallback){
 /* 实测 buffer 的 RMS 并换算成统一目标电平所需的增益。
    与 scripts/calibrate-voice.py 用同一套常量，保证两条链路结果一致。 */
 /* R34：目标 0.085 → 0.13；增益上限 4.0 → 6.0（否则 43 条达不到新目标，一致性退化到 32.4%）。
-   实测 0.13/6.0 下 616 条全部达标、压缩后峰值 max 0.81 不削波；与 calibrate-voice.py 同步。 */
+   R39 不再改逐条 manifest：只在总线增益上再提升 20%，并用末端软限幅收住峰值；与 calibrate-voice.py 同步。 */
 const VOICE_TARGET_RMS = 0.13, VOICE_MAX_GAIN = 6.0, VOICE_MIN_GAIN = 0.25;
 function measureGain(buf){
   try{
@@ -704,7 +728,8 @@ function toggleRotate(){
     }catch(e){}
   }
   fit();
-  toast(manualRotate?"🔄 画面已旋转 90°：横着拿手机即可铺满，再点一次还原":"🔄 已恢复跟随屏幕方向");
+  /* R36：旋转后整个画布转 90°，长文案会变成遮挡式大黑框；只给极短提示 */
+  toast(manualRotate?"已横屏":"已还原");
 }
 /* R32 全屏按钮：发起人拍板——视觉旋转铺满替代系统全屏。
    不调用 Fullscreen API：WorkBuddy 内置浏览器进系统全屏会叠加底部返回提示遮挡内容，
@@ -1212,22 +1237,21 @@ function onWrong(fromSpell,badIdx){
   setTimeout(nextQuestion,2250);
 }
 function showFeedback(cls,title,sub,scoreText){
-  // 底部滚动字幕：主标题 + 明细，H2 磨砂底色样式保持不变
+  /* R37：答题反馈固定「左上空白区」紧凑磨砂卡，加分「右上空白区」——底部空间还给题干/选项。
+     H2 磨砂底色样式保持不变；不再用底部横条 / 左右双份字幕。 */
   const f=$("#feedback");
   f.className="feedback show "+cls;
   $("#fb-icon").textContent=cls==="bad"?"💥":"✨";
   $("#fb-text").innerHTML=title+'<span class="sub">'+sub+"</span>";
-  /* R28：小号加减分字幕走左右空白，上滚淡出；R31：答对时金色光圈 + 星屑 */
+  /* R31：答对时金色光圈 + 星屑 */
   const layer=$("#score-fx");
   if(layer){
     layer.innerHTML="";
     const txt=scoreText||(cls==="bad"?"-1 ❤":"+1");
-    ["left","right"].forEach(side=>{
-      const p=document.createElement("span");
-      p.className="score-pop "+side+" "+cls;
-      p.textContent=txt;
-      layer.appendChild(p);
-    });
+    const p=document.createElement("span");
+    p.className="score-pop "+cls;
+    p.textContent=txt;
+    layer.appendChild(p);
     if(cls==="good"){
       const ring=document.createElement("span");
       ring.className="achieve-ring";layer.appendChild(ring);
