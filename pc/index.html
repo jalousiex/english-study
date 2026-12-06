@@ -27,7 +27,7 @@
       <div id="hud"></div>
       <div class="top-actions">
         <!-- 角落控件：全屏 + 横竖屏开关（不用遮挡式覆盖层，D-pad / 触屏都能点） -->
-        <button class="icon-btn focusable fullscreen-btn" data-act="fullscreen" id="btn-fullscreen" title="横屏铺满 / 退出"><span class="ic">⤢</span></button>
+        <button class="icon-btn focusable fullscreen-btn" data-act="fullscreen" id="btn-fullscreen" title="全屏 + 横屏铺满 / 退出"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
         <!-- 分享：弹出系统分享面板，可选「在浏览器中打开」或复制；解决 App 内浏览器无法复制地址的问题 -->
         <button class="icon-btn focusable" data-act="share" id="btn-share" title="分享 / 用系统浏览器打开">🔗</button>
         <button class="icon-btn focusable rotate-btn" data-act="rotate" id="btn-rotate" title="旋转画面 / 横屏开关">🔄</button>
@@ -305,9 +305,10 @@
       <span class="pc-only"><span class="k">菜单</span> 帮助</span>
       <span class="touch-only">👆 点一点就能玩 · 学习页可左右滑动翻词 · 📚 先学后玩</span>
     </footer>
+    <!-- R36：toast 放在 #app 内，跟随画面旋转/缩放；文字方向自动与页面其余文字一致 -->
+    <div id="toast" aria-live="polite" aria-atomic="true"></div>
   </div>
 </div>
-<div id="toast" aria-live="polite" aria-atomic="true"></div>
 <div id="content-warning" hidden></div>
 
 <script src="content.js"></script>
