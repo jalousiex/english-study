@@ -710,13 +710,27 @@ function syncFullscreenBtn(){
   const btn=$("#btn-fullscreen");if(!btn)return;
   const on=isFullscreen();
   btn.classList.toggle("on",on);
-  btn.textContent=on?"⤡":"⤢";
-  btn.title=on?"退出全屏":"全屏显示";
+  const ic=btn.querySelector(".ic"),lab=btn.querySelector(".lab");
+  if(ic&&lab){ic.textContent=on?"⤡":"⤢";lab.textContent=on?"退出":"全屏"}
+  else btn.textContent=on?"⤡ 退出":"⤢ 全屏";
+  btn.title=on?"退出横屏 + 全屏":"横屏 + 全屏";
+}
+/* R30：进入全屏时顺带锁横屏；桌面浏览器/不支持的运行时静默降级，不报错 */
+function lockLandscape(){
+  const so=window.screen&&window.screen.orientation;
+  if(so&&typeof so.lock==="function"){
+    try{const p=so.lock("landscape");if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  }
+}
+function unlockOrientation(){
+  const so=window.screen&&window.screen.orientation;
+  if(so&&typeof so.unlock==="function"){try{so.unlock()}catch(e){}}
 }
 function toggleFullscreen(){
   ensureAudio();
   if(isFullscreen()){
     const exit=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
+    unlockOrientation();
     if(exit){const p=exit.call(document);if(p&&p.catch)p.catch(()=>{})}
     else toast("当前浏览器不支持退出全屏");
     return;
@@ -725,10 +739,12 @@ function toggleFullscreen(){
   const req=root.requestFullscreen||root.webkitRequestFullscreen||root.msRequestFullscreen;
   if(req){
     const p=req.call(root);
-    if(p&&p.catch)p.catch(()=>toast("浏览器拒绝了全屏，请在弹出提示中允许，或用「添加到主屏幕」打开"));
-    toast("⤢ 已进入全屏；手机横屏可点 🔄 旋转铺满");
+    if(p&&p.then)p.then(lockLandscape).catch(()=>toast("浏览器拒绝了全屏，请在弹出提示中允许，或用「添加到主屏幕」打开"));
+    else lockLandscape();
+    toast("⤢ 已进入横屏 + 全屏；不支持锁方向时仍保持全屏");
   }else{
     scrollTo(0,1);try{root.scrollTop=1}catch(e){}
+    lockLandscape();
     toast("这个浏览器不支持网页全屏：可「添加到主屏幕」或直接用 🔄 旋转铺满");
   }
 }
