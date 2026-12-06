@@ -299,10 +299,9 @@ body.touch .pc-only{display:none}
 .focus-line b{color:#ffcb5c;font-size:22px}
 .focus-line button{height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,203,92,.45);background:rgba(255,203,92,.10);color:#ffd274;font-size:16px;font-weight:800;cursor:pointer;position:relative}
 
-/* R30：全屏按钮图标 + 文字，加大点击区；仍在角落，不引入遮挡式覆盖层（H3） */
-.fullscreen-btn{width:108px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1}
-.fullscreen-btn .ic{font-size:26px}
-.fullscreen-btn .lab{font-size:16px;font-weight:800;letter-spacing:1px}
+/* R32：去掉「全屏」文字（发起人明确不要），箭头占满按钮视觉主体；仍在角落，不引入遮挡式覆盖层（H3） */
+.fullscreen-btn{width:64px;height:64px;display:flex;align-items:center;justify-content:center;line-height:1}
+.fullscreen-btn .ic{font-size:46px;line-height:1}
 /* 角落旋转开关：不再有全屏遮挡层，竖屏时点一下就把画面转 90° 铺满 */
 #btn-fullscreen.on{border-color:#4ff0d0;background:rgba(79,240,208,.22)}
 .rotate-btn{transition:transform .2s,background .2s,border-color .2s}
