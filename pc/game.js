@@ -840,6 +840,13 @@ if(window.visualViewport)visualViewport.addEventListener("resize",requestFit);
 let focusIdx=0;
 let focusCache=null;
 function invalidateFocus(){focusCache=null}
+/* R41：无焦点态。focusIdx=-1 表示当前界面不呈现任何「被选中」高亮；
+   首次按方向键才落焦（handleKey），OK/空格无焦点时不触发确认，避免误答。 */
+function clearFocus(){
+  $$(".focusable.focused").forEach(el=>el.classList.remove("focused"));
+  focusIdx=-1;
+  try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}
+}
 function focusables(){
   if(focusCache)return focusCache;
   focusCache=$$("#topbar .focusable, .screen.active .focusable").filter(el=>
@@ -893,6 +900,9 @@ function showScreen(name,preferred){
   $$(".screen").forEach(s=>s.classList.remove("active"));
   $("#scr-"+name).classList.add("active");
   state.screen=name;
+  /* R46：首页中央已有 hero 大标题，顶栏品牌区淡出避免「英语冒险岛」双份；
+     保留布局占位（visibility）防跳动，其他界面品牌区照常显示 */
+  $("#app").classList.toggle("on-home",name==="home");
   if(name!=="game"){stopVoiceInput();cancelDelayedSpeak()}
   renderHud();renderSettings();
   refreshFocus(preferred);
@@ -1119,7 +1129,8 @@ function renderQuestion(){
     const spkOpt=state.mode==="pick";
     aa.innerHTML=state.options.map((o,i)=>
       '<div class="opt focusable" role="button" tabindex="0" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+'</span><span>'+(spkOpt?enSpk(o.text):esc(o.text))+'</span></div>').join("");
-    refreshFocus(".answer-grid .opt");
+    /* R41：切新题不再默认选中第一个选项——不预置焦点高亮，遥控器/键盘首次按方向键才落焦 */
+    clearFocus();
   }else if(state.mode==="spell"){
     renderSpell();
   }else{
@@ -1128,7 +1139,8 @@ function renderQuestion(){
   if(state.mode==="listen")state._speakTimer=setTimeout(()=>{state._speakTimer=null;speak(w[0])},380);
 }
 function renderSpell(){
-  const w=state.q,letters=w[0].toUpperCase().split("");
+  /* R42：字母改小写显示，符合日常书写习惯；判定目标同步小写（inputLetter） */
+  const w=state.q,letters=w[0].toLowerCase().split("");
   state.letterPool=buildLetterPool(w[0],state.spellDiff);   // 难度决定字母池（core/quiz.js）
   const aa=$("#answer-area");aa.className="spell-area";
   aa.style.cssText="display:flex;flex-direction:column;align-items:center";
@@ -1194,7 +1206,8 @@ function renderTextQuestion(t,tag){
     '<div class="opt focusable" role="button" tabindex="0" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+
     '</span><span>'+enSpk(o.text)+'</span></div>').join("");
   renderTextTag(t,tag);
-  refreshFocus(".answer-grid .opt");
+  /* R41：文本题同样不预选第一个选项 */
+  clearFocus();
 }
 function answerText(i){
   const t=state.q,ok=!!t.options[i].ok,key=textKey(t);
@@ -1222,7 +1235,7 @@ function answerText(i){
   setTimeout(nextQuestion,1950);
 }
 function updateSlots(){
-  const letters=state.q[0].toUpperCase().split("");
+  const letters=state.q[0].toLowerCase().split("");   /* R42：小写口径（槽位由 spelling 填充） */
   $$("#slots .slot").forEach((el,i)=>{el.textContent=state.spelling[i]||"";el.classList.toggle("filled",!!state.spelling[i])});
 }
 function inputLetter(i){
@@ -1231,7 +1244,7 @@ function inputLetter(i){
   state.usedIdx.push(i);state.spelling.push(state.letterPool[i]);sfx("type");
   const btn=$('#keyboard .lkey[data-i="'+i+'"]');if(btn){btn.classList.add("used");btn.disabled=true}
   updateSlots();
-  const target=state.q[0].toUpperCase();
+  const target=state.q[0].toLowerCase();   /* R42：与字母池/槽位统一小写比对 */
   if(state.spelling.length===target.length){
     state.locked=true;
     setTimeout(()=>{if(state.spelling.join("")===target)onCorrect(1);else onWrong(true,-1)},260);
@@ -1478,6 +1491,17 @@ $("#app").addEventListener("click",e=>{
 })();
 
 /* ---------------- 键盘 / 遥控器输入 ---------------- */
+/* R44：各界面空格/OK 语义表——
+   pick/listen/grammar/sentence：新题无焦点=朗读本题；方向键落焦选项后=确认焦点项；ABCD/1234=直接选
+   spell：焦点在字母键盘=按当前键位；A-Z=输入字母
+   talk：焦点在麦克风=开始跟读
+   首页/学堂/排行等：确认当前焦点项 */
+function speakQuestion(){
+  const q=state.q;if(!q)return;
+  if(WORD_MODES.includes(state.mode)){speak(q[0]);return}
+  if(state.mode==="grammar"){speak(q.q);return}
+  if(state.mode==="sentence"){const ok=q.options&&q.options.find(o=>o.ok);if(ok)speak(ok.text)}
+}
 let backTime=0;
 function handleKey(k){
   ensureAudio();
@@ -1487,8 +1511,23 @@ function handleKey(k){
   if(state.screen==="learn"&&typeof LEARN!=="undefined"&&LEARN.inCard()&&(k==="LEFT"||k==="RIGHT")){
     LEARN.step(k==="RIGHT"?1:-1);return;
   }
-  if(k==="UP"||k==="DOWN"||k==="LEFT"||k==="RIGHT"){moveFocus(k);return}
-  if(k==="OK"){const items=focusables(),el=items[focusIdx];if(el)activate(el);return}
+  if(k==="UP"||k==="DOWN"||k==="LEFT"||k==="RIGHT"){
+    /* R41：新题无预选焦点时，首次按方向键先落到选项区（再按继续常规几何导航）；
+       spell/talk 仍有预设焦点，不受影响 */
+    if(focusIdx<0&&state.screen==="game"){
+      const first=$(".answer-grid .opt")||$("#keyboard .lkey")||$("#mic-circle");
+      if(first){focusEl(first,true);return}
+    }
+    moveFocus(k);return
+  }
+  if(k==="OK"){
+    const items=focusables(),el=items[focusIdx];
+    if(el){activate(el);return}
+    /* R44：无焦点时（新题刚渲染、未按方向键）空格/OK = 朗读当前题；
+       答题态语义：方向键落焦选项 → 空格=确认焦点项；其他界面无焦点保持无操作 */
+    if(state.screen==="game"&&state.q)speakQuestion();
+    return
+  }
   if(k==="MENU"){if(state.screen==="battle")return;showScreen("help",'[data-act="home"]');return}
   if(k==="BACK"){
     if(state.screen==="learn"&&typeof LEARN!=="undefined"&&LEARN.inCard()){LEARN.open();return}
@@ -1513,8 +1552,18 @@ function handleKey(k){
     const b=$('.answer-grid .opt[data-i="'+(k-1)+'"]');if(b){focusEl(b,true);activate(b)}
     return;
   }
+  /* R44：电脑键盘 A/B/C/D 直接选选项（与 1234 同路径）；spell 模式的字母输入分支在后面，
+     两种模式互斥，不会冲突 */
+  if(/^[A-D]$/.test(k)&&state.screen==="game"&&
+     (state.mode==="pick"||state.mode==="listen"||state.mode==="grammar"||state.mode==="sentence")){
+    const b=$('.answer-grid .opt[data-i="'+(k.charCodeAt(0)-65)+'"]');
+    if(b){focusEl(b,true);activate(b)}
+    return;
+  }
   if(/^[A-Z]$/.test(k)&&state.screen==="game"&&state.mode==="spell"&&!state.locked){
-    const i=state.letterPool.findIndex((c,idx)=>c===k&&!state.usedIdx.includes(idx));
+    /* R42：字母池改小写后，键盘按键（统一大写 k）按字母值大小写不敏感匹配，
+       Caps Lock 开着也能命中 */
+    const i=state.letterPool.findIndex((c,idx)=>c.toUpperCase()===k&&!state.usedIdx.includes(idx));
     if(i>=0){focusEl($('#keyboard .lkey[data-i="'+i+'"]'),true);inputLetter(i)}
     return;
   }
