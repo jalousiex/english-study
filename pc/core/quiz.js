@@ -74,11 +74,13 @@ function buildWordOptions(words,word,field){
   return shuffle(opts).map(text=>({text,ok:text===word[field]}));
 }
 
-/* 拼词字母池：easy 只用目标单词的字母（重复字母足额），normal 混入其它字母增加干扰 */
+/* 拼词字母池：easy 只用目标单词的字母（重复字母自然保留，数量正好），normal 混入其它字母增加干扰。
+   R42：统一小写——槽位显示、判定目标（pc/game.js inputLetter）与键盘匹配均小写口径，
+   键盘按键侧做大小写不敏感匹配，Caps Lock 不影响。 */
 function buildLetterPool(word, difficulty) {
-  var letters = String(word || "").toUpperCase().split("");
+  var letters = String(word || "").toLowerCase().split("");
   if (difficulty === "easy") return shuffle(letters);           // 重复字母自然保留，数量正好
-  var extra = shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function (c) {
+  var extra = shuffle("abcdefghijklmnopqrstuvwxyz".split("").filter(function (c) {
     return letters.indexOf(c) < 0;
   })).slice(0, Math.max(3, 14 - letters.length));
   return shuffle(letters.concat(extra));
