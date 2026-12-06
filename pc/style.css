@@ -549,6 +549,22 @@ body.online .chip.net-only{display:flex}
 .bt-code{font-size:26px;color:#a9bde0;letter-spacing:2px}
 .bt-code b{display:block;font-size:84px;letter-spacing:16px;color:#ffd274;margin:8px 0 16px}
 .bt-wait p,.bt-result p{font-size:23px;color:#a9bde0;line-height:1.7;margin-bottom:16px}
+/* R49：等待页双方准备状态列表 */
+.bt-ready{display:flex;flex-direction:column;gap:12px;margin:6px auto 20px;max-width:560px}
+.bt-ready-row{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:25px;font-weight:700;color:#dbe7ff}
+.bt-ready-row b{color:#8ba1d0;font-size:23px}
+.bt-ready-row b.ok{color:#6df0d6;text-shadow:0 0 14px rgba(79,240,208,.4)}
+/* R50：按住发言（playing 态）+ 本地静音开关 */
+.bt-talkrow{display:flex;gap:14px;justify-content:center;margin-top:16px}
+.bt-ptt{
+  height:66px;padding:0 34px;border-radius:40px;border:2px solid rgba(79,240,208,.4);
+  background:rgba(79,240,208,.10);color:#9dffe9;font-size:24px;font-weight:900;letter-spacing:2px;
+  cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none
+}
+.bt-ptt.recording{border-color:#ff6b5c;background:rgba(255,107,92,.16);color:#ff9f8f;animation:pttPulse .9s ease-in-out infinite alternate}
+@keyframes pttPulse{from{box-shadow:0 0 16px rgba(255,107,92,.25)}to{box-shadow:0 0 42px rgba(255,107,92,.6)}}
+.bt-ptt.off{opacity:.45;border-style:dashed;pointer-events:none;padding:20px 34px;display:inline-flex;align-items:center}
+.bt-vmute{height:66px;padding:0 26px;border-radius:40px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#cfe0ff;font-size:21px;font-weight:800;cursor:pointer}
 .bt-wait .btn-ghost,.bt-result .btn-ghost{height:62px;font-size:22px;margin:0 8px}
 .bt-q{width:100%;max-width:1500px;text-align:center}
 .bt-qtype{font-size:20px;letter-spacing:3px;color:#6df0d6;font-weight:800;margin-bottom:14px}
