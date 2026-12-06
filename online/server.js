@@ -901,7 +901,13 @@ const server = http.createServer((req, res) => {
   serveStatic(req, res, u.pathname);
 });
 
-server.listen(PORT, "0.0.0.0", () => {
-  console.log("英语冒险岛 · 在线版  ->  http://0.0.0.0:" + PORT);
-  console.log("用户数:", Object.keys(DB.users).length, " 年级数:", CONTENT.GRADES.length);
-});
+/* 仅作为可执行入口时监听；被 require 加载（测试 / 工具）时保持纯函数可用 */
+if (require.main === module) {
+  server.listen(PORT, "0.0.0.0", () => {
+    console.log("英语冒险岛 · 在线版  ->  http://0.0.0.0:" + PORT);
+    console.log("用户数:", Object.keys(DB.users).length, " 年级数:", CONTENT.GRADES.length);
+  });
+}
+
+/* 供 Node 侧纯函数测试使用（weekKey 跨年等） */
+module.exports = { weekKey, monthKey, dayKey, clamp, clean, passOK, uidOK, usernameOK, normUsername };
