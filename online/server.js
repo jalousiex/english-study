@@ -407,8 +407,9 @@ setInterval(() => {
    ------------------------------------------------------------
    设计：在线 API 优先 + 服务端落盘缓存。
      1) 命中缓存（data/tts/<key>.mp3）→ 直接返回，零额度消耗、零延迟
-     2) 未命中 → 调在线 API 合成，成功后立即写盘缓存，之后永久复用
-     3) API 失败 → 返回 502，前端降级到本地预生成音频 / 系统 TTS
+     2) 未命中 → 调在线 API 合成，成功后立即写盘缓存，之后永久复用；
+        真人录音（有道）失败时自动重试默认 TTS 音源，按实际音源缓存
+     3) 所有音源都失败 → 返回 502，前端降级到本地预生成音频 / 系统 TTS
 
    为什么要服务端缓存：新单词、新例句随时可能出现，前端拿不到的文本
    走这个接口生成一次后就存下来，不会反复消耗免费额度。
@@ -489,6 +490,26 @@ async function ttsSynthesize(text, source, voice) {
   return buf;
 }
 
+/* 有道真人录音失败（未收录的新词、语法干扰项等）时不要直接 502：
+   自动重试默认 TTS 音源，兜底音频按兜底音源单独缓存，避免污染真人录音缓存。 */
+async function synthesizeWithFallback(text, source, voice) {
+  try {
+    const buf = await ttsSynthesize(text, source, voice);
+    return { buf, source, voice };
+  } catch (e) {
+    if (source !== "youdao") throw e;
+    const fbSource = TTS_DEFAULT_SOURCE === "youdao" ? "libre" : TTS_DEFAULT_SOURCE;
+    const fbVoice = TTS_DEFAULT_VOICE;
+    const fbFile = path.join(TTS_DIR, ttsKey(text, fbSource, fbVoice) + ".mp3");
+    if (fs.existsSync(fbFile)) {
+      return { buf: fs.readFileSync(fbFile), source: fbSource, voice: fbVoice, cacheHit: true };
+    }
+    console.warn("[tts] 有道失败，改用兜底音源:", fbSource, text.slice(0, 40), e.message);
+    const buf = await ttsSynthesize(text, fbSource, fbVoice);
+    return { buf, source: fbSource, voice: fbVoice };
+  }
+}
+
 async function handleTts(req, res, query) {
   const text = String(query.get("text") || "").trim();
   if (!text || text.length > 300) {
@@ -513,19 +534,27 @@ async function handleTts(req, res, query) {
     return res.end(buf);
   }
 
-  /* 2) 未命中 → 在线合成，成功后立即落盘 */
+  /* 2) 未命中 → 在线合成（有道失败自动降级），成功后按实际音源落盘 */
   try {
-    const buf = await ttsSynthesize(text, source, voice);
-    try { fs.mkdirSync(TTS_DIR, { recursive: true }); fs.writeFileSync(file, buf); }
-    catch (e) { console.error("[tts] 缓存写入失败（不影响本次返回）:", e.message); }
+    const result = await synthesizeWithFallback(text, source, voice);
+    const usedSource = result.source, usedVoice = result.voice;
+    let cacheStatus = "miss";
+    if (result.cacheHit) {
+      cacheStatus = "hit";   // 兜底音源已有缓存，无需再请求在线 API
+    } else {
+      const usedFile = path.join(TTS_DIR, ttsKey(text, usedSource, usedVoice) + ".mp3");
+      try { fs.mkdirSync(TTS_DIR, { recursive: true }); fs.writeFileSync(usedFile, result.buf); }
+      catch (e) { console.error("[tts] 缓存写入失败（不影响本次返回）:", e.message); }
+    }
+    const buf = result.buf;
     res.writeHead(200, {
       "Content-Type": "audio/mpeg", "Content-Length": buf.length,
       "Cache-Control": "public, max-age=31536000, immutable",
-      "X-TTS-Cache": "miss", "X-TTS-Source": source
+      "X-TTS-Cache": cacheStatus, "X-TTS-Source": usedSource
     });
     return res.end(buf);
   } catch (e) {
-    /* 3) 失败 → 前端降级到本地预生成音频 / 系统 TTS */
+    /* 3) 所有音源都失败 → 前端降级到本地预生成音频 / 系统 TTS */
     console.error("[tts] 合成失败:", source, text.slice(0, 40), e.message);
     return json(res, 502, { error: "tts_failed", message: String(e.message || e) });
   }

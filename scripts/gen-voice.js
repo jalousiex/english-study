@@ -14,6 +14,8 @@
      每次运行只生成「manifest 里没有」或「键不匹配」的条目，
      并删除已不再被引用的孤儿音频文件。
      改一个句子 → 只有那一条重新生成，其余全部命中缓存。
+     真人录音缺失而走 TTS 兜底的条目，manifest 记兜底源的文件名，
+     同时记下规划键（plannedKey），下次跑仍视为命中，避免反复重生成。
 
    音源（--source）：
      youdao   有道 dictvoice 真人录音（免费免 key），仅覆盖单词与短句，
@@ -244,7 +246,15 @@ async function main() {
     const key = cacheKey(text, source, voice, RATE);
     const file = key.slice(0, 12) + ".mp3";
     const cur = manifest.items[text];
-    if (!FORCE && cur && cur.file === file && fs.existsSync(path.join(OUT_DIR, cur.file))) {
+    const cachedPath = cur && cur.file ? path.join(OUT_DIR, cur.file) : null;
+    const fileExists = cachedPath ? fs.existsSync(cachedPath) : false;
+    /* 规划键命中：新条目写入时记 plannedKey，兜底条目也能按原规划键命中。 */
+    const keyHit = cur && cur.plannedKey === key && fileExists;
+    /* 历史兜底条目兼容：manifest 里只有兜底源的文件名，没有 plannedKey。
+       只要音源/音色仍是当前配置且音频在，就视为有意兜底，不重复生成。 */
+    const fallbackHit = cur && cur.note && /TTS\s*兜底/.test(cur.note)
+      && cur.source === SOURCE && cur.voice === VOICE && fileExists;
+    if (!FORCE && fileExists && (keyHit || fallbackHit || (cur && cur.file === file))) {
       continue;   // 命中缓存，跳过
     }
     plan.push({ text, source, voice, key, file, isWord });
@@ -282,7 +292,7 @@ async function main() {
 
       fs.writeFileSync(path.join(OUT_DIR, p.file), buf);
       manifest.items[p.text] = {
-        file: p.file, source: p.source, voice: p.voice,
+        file: p.file, source: p.source, voice: p.voice, plannedKey: p.key,
         bytes: buf.length, at: new Date().toISOString(),
       };
       ok++;
@@ -302,7 +312,7 @@ async function main() {
             : await synthLibre(p.text, altVoice);
           fs.writeFileSync(path.join(OUT_DIR, altFile), buf);
           manifest.items[p.text] = {
-            file: altFile, source: altSource, voice: altVoice,
+            file: altFile, source: altSource, voice: altVoice, plannedKey: p.key,
             bytes: buf.length, at: new Date().toISOString(),
             note: "真人录音缺失，改为 TTS 兜底",
           };

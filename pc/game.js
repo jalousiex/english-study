@@ -325,12 +325,12 @@ function fetchDecode(url, signal){
    保证与预生成语音音量一致（否则新句子会比老句子响或轻）。 */
 function playApiTts(text, o, fallback){
   stopOnline();
-  let settled = false;
+  let settled = false, timedOut = false;
   const fail = () => { if(settled) return; settled = true; fallback(); };
   try{
     const ctl = new AbortController();
     voiceAbort = ctl;
-    const timer = setTimeout(() => { try{ctl.abort()}catch(e){} }, 9000);
+    const timer = setTimeout(() => { timedOut = true; try{ctl.abort()}catch(e){} }, 9000);
     const q = "?text=" + encodeURIComponent(text) + (o && o.slow ? "&slow=1" : "");
     fetchDecode("api/tts" + q, ctl.signal)
       .then(buf => {
@@ -340,8 +340,13 @@ function playApiTts(text, o, fallback){
         state.onlineOK = true; state.onlineFailed = false;
         playBuffer(buf, "api", null, measureGain(buf));
       })
-      .catch(() => { clearTimeout(timer); fail(); });
-  }catch(e){ fail(); }
+      .catch((e) => {
+        clearTimeout(timer);
+        /* 被新发音打断的 abort 不算后端故障；超时或真实请求失败才让探测过期 */
+        if(!e || e.name !== "AbortError" || timedOut) markTtsApiDown();
+        fail();
+      });
+  }catch(e){ markTtsApiDown(); fail(); }
 }
 
 /* 实测 buffer 的 RMS 并换算成统一目标电平所需的增益。
@@ -387,21 +392,44 @@ function playLocalVoice(text, fallback){
    不能用 state.onlineOK 判断——那是「在线音频播放成功」标志，由发音成功后才置位，
    拿它做前置条件会形成循环依赖，导致首次发音永远跳过 API。
    这里独立探测：同一 origin 下 /api/health 存在即视为有后端。 */
-let ttsApiState = null;   // null=未探测 true=可用 false=不可用
-function hasTtsApi(){
-  if(ttsApiState !== null) return ttsApiState;
-  /* file:// 打开的单文件版一定没有后端，直接判定不可用，省一次必然失败的请求 */
-  if(location.protocol === "file:" || location.protocol === "content:"){
-    ttsApiState = false; return false;
-  }
-  try{
-    const xhr = new XMLHttpRequest();
-    xhr.open("GET", "api/health", false);
-    xhr.send(null);
-    ttsApiState = (xhr.status === 200);
-  }catch(e){ ttsApiState = false; }
-  return ttsApiState;
+const TTS_API_RETRY_MS = 30000;
+let ttsApiState = null;       // null=未探测 true=可用 false=不可用
+let ttsApiCheckedAt = 0;
+let ttsApiProbing = false;
+const ttsApiWaiters = [];
+
+function ttsApiLocalOnly(){
+  /* file:// / content:// 打开的单文件版一定没有后端，省一次必然失败的请求 */
+  return location.protocol === "file:" || location.protocol === "content:";
 }
+function ttsApiSet(ok){
+  ttsApiState = ok;
+  ttsApiCheckedAt = Date.now();
+  ttsApiProbing = false;
+  ttsApiWaiters.splice(0).forEach(cb => cb(ok));
+}
+/* 异步探测：不阻塞主线程；失败后隔 TTS_API_RETRY_MS 允许重试，
+   服务短暂不可用不会被永久判为「无 API」。 */
+function probeTtsApi(cb){
+  if(ttsApiLocalOnly()){ cb(false); return; }
+  if(ttsApiState === true){ cb(true); return; }
+  if(ttsApiState === false && Date.now() - ttsApiCheckedAt < TTS_API_RETRY_MS){ cb(false); return; }
+  if(ttsApiProbing){ ttsApiWaiters.push(cb); return; }
+  ttsApiWaiters.push(cb);   // 首次调用者也排队，探测结束后统一回调
+  ttsApiProbing = true;
+  let done = false;
+  const finish = (ok) => { if(done)return; done=true; ttsApiSet(ok); };
+  try{
+    const ctl = new AbortController();
+    const timer = setTimeout(() => { try{ctl.abort()}catch(e){} }, 4000);
+    fetch("api/health", { signal: ctl.signal, cache: "no-store" })
+      .then(r => finish(!!(r && r.ok)))
+      .catch(() => finish(false))
+      .finally(() => clearTimeout(timer));
+  }catch(e){ finish(false); }
+}
+/* API 链路失败（服务重启等）时让探测结果过期，下次发音可重新探测。 */
+function markTtsApiDown(){ if(ttsApiState === true) ttsApiSet(false); }
 
 function speak(text,o){
   o=o||{};
@@ -411,11 +439,15 @@ function speak(text,o){
   /* 在线版：优先 /api/tts（服务端合成 + 落盘缓存，能适配新单词/新例句），
      失败自动降级到本地预生成音频，再降级到真人录音 / 系统 TTS。
      离线单文件版没有后端，直接走本地预生成音频。 */
-  if(state.voiceSrc!=="offline" && hasTtsApi()){
-    playApiTts(t,o,()=>playLocalVoice(t,()=>fallbackSpeak(t,o)));
-    return;
-  }
-  playLocalVoice(t,()=>fallbackSpeak(t,o));
+  const afterProbe = (apiOk) => {
+    if(state.voiceSrc!=="offline" && apiOk){
+      playApiTts(t,o,()=>playLocalVoice(t,()=>fallbackSpeak(t,o)));
+      return;
+    }
+    playLocalVoice(t,()=>fallbackSpeak(t,o));
+  };
+  if(state.voiceSrc === "offline" || ttsApiLocalOnly()){ afterProbe(false); return; }
+  probeTtsApi(afterProbe);
 }
 
 /* 第 3、4 级：有道真人录音（仅单词）→ 系统 TTS */
