@@ -186,25 +186,49 @@ function enSpk(s){ return en(s)+spk(s); }
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
 
-/* ---------------- 音效（Web Audio，离线生成） ---------------- */
-let actx=null;
-function ensureAudio(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(actx&&actx.state==="suspended")actx.resume()}
-function tone(freq,dur,type="sine",vol=.07,delay=0){
-  if(!actx)return;
+/* ---------------- 音效（Web Audio，离线生成） ----------------
+   R29：原来 0.022–0.07 的增益相对人声几乎听不见；现在音效总线统一走
+   DynamicsCompressor 限幅（与语音 voiceComp 同参数），提高到与人声相当，
+   并加入谐波层 / 琶音 / 连击升调，避免提升后削波。 */
+let actx=null,sfxComp=null,sfxBus=null;
+function ensureAudio(){
+  if(!actx){
+    try{
+      actx=new (window.AudioContext||window.webkitAudioContext)();
+      sfxComp=actx.createDynamicsCompressor();
+      sfxComp.threshold.value=-18;sfxComp.knee.value=12;sfxComp.ratio.value=4;
+      sfxComp.attack.value=.004;sfxComp.release.value=.18;
+      sfxBus=actx.createGain();sfxBus.gain.value=.9;
+      sfxBus.connect(sfxComp);sfxComp.connect(actx.destination);
+    }catch(e){actx=null;sfxBus=null}
+  }
+  if(actx&&actx.state==="suspended")actx.resume();
+}
+function tone(freq,dur,type="sine",vol=.22,delay=0,glide=0){
+  if(!actx||!sfxBus)return;
   const t0=actx.currentTime+delay,o=actx.createOscillator(),g=actx.createGain();
   o.type=type;o.frequency.setValueAtTime(freq,t0);
-  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
-  o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+dur+.02);
+  if(glide)o.frequency.exponentialRampToValueAtTime(glide,t0+dur);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.018);
+  g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  o.connect(g);g.connect(sfxBus);o.start(t0);o.stop(t0+dur+.02);
 }
 function sfx(n){
-  if(!state.sound)return;ensureAudio();
-  if(n==="move")tone(480,.045,"sine",.028);
-  else if(n==="ok"){tone(620,.07,"sine",.05);tone(880,.10,"sine",.045,.06)}
-  else if(n==="right"){[523,659,784,1047].forEach((f,i)=>tone(f,.16,"triangle",.065,i*.085))}
-  else if(n==="wrong"){tone(210,.18,"sawtooth",.045);tone(150,.24,"sawtooth",.04,.13)}
-  else if(n==="type")tone(720,.05,"square",.022);
-  else if(n==="win"){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,"triangle",.07,i*.12))}
-  else if(n==="lose"){[392,330,262].forEach((f,i)=>tone(f,.3,"sine",.06,i*.18))}
+  if(!state.sound)return;ensureAudio();if(!actx||!sfxBus)return;
+  const semis=Math.min(7,Math.max(0,(state.combo||0)-2));   // ≥3 连击逐题升调
+  const up=f=>f*Math.pow(2,semis/12);
+  if(n==="move"){tone(680,.06,"sine",.16);tone(1020,.05,"sine",.10,.03)}
+  else if(n==="ok"){tone(740,.09,"triangle",.24);tone(1110,.10,"sine",.12,.05)}
+  else if(n==="right"){
+    [523,659,784,1047].forEach((f,i)=>{
+      tone(up(f),.20,"triangle",.18,i*.075);
+      tone(up(f)*2,.14,"sine",.06,i*.075+.01);   // 谐波层：更亮、更有成就感
+    });
+  }
+  else if(n==="wrong"){tone(300,.20,"sine",.20);tone(220,.26,"triangle",.14,.10,180)}
+  else if(n==="type")tone(880,.045,"sine",.14)
+  else if(n==="win"){[523,659,784,1047,1319].forEach((f,i)=>{tone(f,.28,"triangle",.14,i*.11);tone(f*1.5,.18,"sine",.04,i*.11)})}
+  else if(n==="lose"){[392,330,262].forEach((f,i)=>tone(f,.32,"sine",.20,i*.16))}
 }
 
 /* ==========================================================
@@ -802,8 +826,11 @@ function showScreen(name,preferred){
 function renderHud(){
   const hud=$("#hud"),lv=Math.max(0,Math.min(3,state.lives));
   if(state.screen==="game"){
+    /* R31：≥3 连击出现火焰徽章，按连击数升阶；答错 combo 归零后自动消失 */
+    const tier=state.combo>=8?3:state.combo>=5?2:state.combo>=3?1:0;
+    const flame=tier?'<span class="flame">'+("🔥".repeat(tier))+'</span>':'';
     hud.innerHTML='<div class="chip"><span class="lab">得分</span><span class="val">'+state.score+'</span></div>'+
-      '<div class="chip combo"><span class="lab">连击</span><span class="val">×'+state.combo+'</span></div>'+
+      '<div class="chip combo'+(tier?' tier'+tier:'')+'"><span class="lab">连击</span><span class="val">×'+state.combo+flame+'</span></div>'+
       '<div class="chip"><span class="hearts">'+("❤️".repeat(lv)+"🖤".repeat(3-lv))+'</span></div>';
   }else{
     hud.innerHTML='<div class="chip gold"><span class="lab">🏆 最高分</span><span class="val">'+state.best+'</span></div>'+
@@ -1098,13 +1125,13 @@ function answerText(i){
     sfx("right");
     recordAnswer(key,true);
     if(t.type==="sentence")speakSentence(right);
-    showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>💡 "+esc(t.tip));
+    showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>💡 "+esc(t.tip),"+"+gain);
   }else{
     state.combo=0;state.lives--;state.session.wrong++;sfx("wrong");
     state.details.push({ok:false,mode:state.mode});   // 逐题明细：答错 0 分
     recordAnswer(key,false);
     requeueText(t,key);
-    showFeedback("bad","✕ 答错了","正确答案："+en(right)+"<br>💡 "+esc(t.tip));
+    showFeedback("bad","✕ 答错了","正确答案："+en(right)+"<br>💡 "+esc(t.tip),"-1 ❤");
   }
   renderHud();
   setTimeout(nextQuestion,1950);
@@ -1157,7 +1184,7 @@ function onCorrect(bonus){
   $$(".opt").forEach((el,i)=>{if(state.options&&state.options[i].ok)el.classList.add("correct")});
   if(state.mode==="spell")$$("#slots .slot").forEach(el=>el.classList.add("ok"));
   showFeedback("good","✓ 太棒了！","+"+gain+" 分 · 连击 ×"+state.combo+"<br>"+
-    esc(w[0])+" "+esc(w[3])+" · "+esc(w[1])+" · 🧠 "+esc(m.due));
+    esc(w[0])+" "+esc(w[3])+" · "+esc(w[1])+" · 🧠 "+esc(m.due),"+"+gain);
   renderHud();
   setTimeout(nextQuestion,state.mode==="listen"?1700:1550);
 }
@@ -1173,22 +1200,43 @@ function onWrong(fromSpell,badIdx){
   }else if(state.mode==="spell")$$("#slots .slot").forEach(el=>el.classList.add("bad"));
   const right=state.mode==="listen"?w[1]:w[0];
   showFeedback("bad","✕ 答错了","正确答案："+esc(right)+" "+esc(w[1])+"<br>"+esc(w[4])+
-    " · 🧠 "+(again?"稍后本局重出 · ":"")+esc(m.due));
+    " · 🧠 "+(again?"稍后本局重出 · ":"")+esc(m.due),"-1 ❤");
   renderHud();
   setTimeout(nextQuestion,2250);
 }
-function showFeedback(cls,title,sub){
-  // 底部滚动字幕：主标题 + 明细，不遮挡题干/选项
+function showFeedback(cls,title,sub,scoreText){
+  // 底部滚动字幕：主标题 + 明细，H2 磨砂底色样式保持不变
   const f=$("#feedback");
   f.className="feedback show "+cls;
   $("#fb-icon").textContent=cls==="bad"?"💥":"✨";
   $("#fb-text").innerHTML=title+'<span class="sub">'+sub+"</span>";
-  // 中间轻量特效：闪一下即淡出，不再是覆盖式大卡片
-  const fx=$("#feedback-fx");
-  fx.textContent=cls==="bad"?"💥":"🎉";
-  fx.className="feedback-fx show "+cls;
-  clearTimeout(state._fxTimer);
-  state._fxTimer=setTimeout(()=>{if(fx)fx.className="feedback-fx"},720);
+  /* R28：小号加减分字幕走左右空白，上滚淡出；R31：答对时金色光圈 + 星屑 */
+  const layer=$("#score-fx");
+  if(layer){
+    layer.innerHTML="";
+    const txt=scoreText||(cls==="bad"?"-1 ❤":"+1");
+    ["left","right"].forEach(side=>{
+      const p=document.createElement("span");
+      p.className="score-pop "+side+" "+cls;
+      p.textContent=txt;
+      layer.appendChild(p);
+    });
+    if(cls==="good"){
+      const ring=document.createElement("span");
+      ring.className="achieve-ring";layer.appendChild(ring);
+      [[-260,-90],[-190,-150],[-90,-180],[0,-195],[90,-180],[190,-150],[260,-90],[-260,80],[260,80]]
+        .forEach((d,i)=>{
+          const s=document.createElement("span");
+          s.className="achieve-star";s.textContent=i%3?"✦":"⭐";
+          s.style.setProperty("--dx",d[0]+"px");
+          s.style.setProperty("--dy",d[1]+"px");
+          s.style.animationDelay=(i*.025)+"s";
+          layer.appendChild(s);
+        });
+    }
+    clearTimeout(state._fxTimer);
+    state._fxTimer=setTimeout(()=>{layer.innerHTML=""},1000);
+  }
 }
 /* 口语跟读「跳过本题」：中性跳过，不扣分 / 不记错 / 不动记忆档案 */
 function skipQuestion(){

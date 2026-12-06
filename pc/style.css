@@ -149,21 +149,37 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 .feedback.good{color:#9dffe9;background:linear-gradient(100deg,rgba(14,62,60,.56),rgba(8,28,44,.5));border-color:rgba(79,240,208,.4);border-top-color:rgba(140,255,232,.55);box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px rgba(79,240,208,.16),inset 0 1px 0 rgba(255,255,255,.14)}
 .feedback.bad{color:#ffc0cc;background:linear-gradient(100deg,rgba(68,20,40,.58),rgba(30,10,30,.5));border-color:rgba(255,107,125,.42);border-top-color:rgba(255,160,180,.55);box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px rgba(255,107,125,.16),inset 0 1px 0 rgba(255,255,255,.14)}
 .feedback .sub{display:inline;font-size:26px;line-height:1.4;letter-spacing:1px;color:#dbe7ff;margin-left:18px;font-weight:700;text-shadow:0 3px 12px rgba(0,0,0,.5)}
-/* 中间轻量特效：闪现后淡出，不遮挡题干 */
-.feedback-fx{
-  position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.5);
-  font-size:130px;line-height:1;pointer-events:none;opacity:0;z-index:7;
-  filter:drop-shadow(0 8px 30px rgba(0,0,0,.5));text-shadow:0 0 40px rgba(255,255,255,.3)
+/* R28：加减分小字幕走左右空白区，上滚 + 淡出（不遮题干/选项/磨砂反馈条） */
+.score-fx{position:absolute;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+.score-pop{position:absolute;top:56%;font-size:34px;font-weight:900;letter-spacing:1px;
+  white-space:nowrap;text-shadow:0 4px 16px rgba(0,0,0,.75);animation:scoreRoll .9s ease-out forwards}
+.score-pop.left{left:2.5%}
+.score-pop.right{right:2.5%}
+.score-pop.good{color:#9dffe9}
+.score-pop.bad{color:#ffc0cc}
+@keyframes scoreRoll{
+  0%{opacity:0;transform:translateY(24px) scale(.9)}
+  18%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:0;transform:translateY(-70px) scale(1)}
 }
-.feedback-fx.show{animation:fxPop .72s ease-out forwards}
-.feedback-fx.good{filter:drop-shadow(0 0 40px rgba(79,240,208,.6))}
-.feedback-fx.bad{filter:drop-shadow(0 0 40px rgba(255,107,125,.6))}
-@keyframes fxPop{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-8deg)}
-  25%{opacity:.9;transform:translate(-50%,-50%) scale(1.12) rotate(3deg)}
-  60%{opacity:.75;transform:translate(-50%,-50%) scale(1) rotate(0)}
-  100%{opacity:0;transform:translate(-50%,-58%) scale(.9)}
+/* R31：答对金色光圈 + 星屑，从答题区边缘向外扩散，≤1s，低透明度不压文字 */
+.achieve-ring{position:absolute;left:50%;top:46%;width:460px;height:180px;margin-left:-230px;margin-top:-90px;
+  border:4px solid rgba(255,203,92,.7);border-radius:50%;
+  box-shadow:0 0 40px rgba(255,203,92,.3),inset 0 0 40px rgba(255,203,92,.16);
+  animation:ringPulse .78s ease-out forwards}
+@keyframes ringPulse{0%{opacity:0;transform:scale(.82)}25%{opacity:.8}100%{opacity:0;transform:scale(1.12)}}
+.achieve-star{position:absolute;left:50%;top:46%;font-size:26px;color:#ffd873;
+  text-shadow:0 0 18px rgba(255,203,92,.75);animation:starFly .8s ease-out forwards}
+@keyframes starFly{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  20%{opacity:.95}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.8)}
 }
+/* R31：连击徽章升阶（≥3 出现，越高越热），答错归零由 renderHud 负责 */
+.chip.combo.tier1 .val{color:#ffd274;text-shadow:0 0 12px rgba(255,210,116,.55)}
+.chip.combo.tier2 .val{color:#ff9f5c;text-shadow:0 0 16px rgba(255,159,92,.7)}
+.chip.combo.tier3 .val{color:#ff6b5c;text-shadow:0 0 20px rgba(255,107,92,.85)}
+.chip.combo .flame{font-size:.8em;margin-left:4px}
 /* 口语跟读页字幕更宽更靠下 */
 #scr-game.compact-talk .feedback{bottom:5%;width:1400px;padding:16px 40px;font-size:40px;border-radius:24px}
 #scr-game.compact-talk .feedback .sub{font-size:22px;margin-left:14px}
