@@ -1587,8 +1587,12 @@ addEventListener("keydown",e=>{
   if(e.target&&e.target.closest&&e.target.closest("[data-no-key-capture]"))return;
   const code=e.keyCode||e.which;
   const CODEMAP={19:"UP",20:"DOWN",21:"LEFT",22:"RIGHT",23:"OK",66:"OK",13:"OK",160:"OK",4:"BACK",67:"BACK",8:"BACK",82:"MENU"};
-  let k=KEYMAP[e.key]||CODEMAP[code];
-  if(!k&&/^[a-zA-Z]$/.test(e.key))k=e.key.toUpperCase();
+  /* 评审修复（R44）：实体键盘字母必须优先于遥控器 keyCode 映射——
+     否则 B(66)=OK、C(67)=BACK、R(82)=MENU，键盘 ABCD/R44 语义被打断；
+     遥控器 e.key 多为 Enter/Unidentified，不受影响，仍走 CODEMAP */
+  let k;
+  if(/^[a-zA-Z]$/.test(e.key))k=e.key.toUpperCase();
+  else k=KEYMAP[e.key]||CODEMAP[code];
   if(!k&&/^[1-4]$/.test(e.key))k=e.key;
   if(k){
     if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," ","Enter","Backspace"].includes(e.key)||CODEMAP[code])e.preventDefault();
