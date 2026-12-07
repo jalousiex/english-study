@@ -224,11 +224,39 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 .stat{padding:22px;border-radius:22px;background:rgba(0,0,0,.20);text-align:center}
 .stat b{display:block;font-size:48px;font-weight:900;color:#6df0d6}
 .stat span{font-size:20px;color:#93a8d2;letter-spacing:2px}
+/* R51：仅结算页统计条降权——从 4 张 48px 大卡改为一行轻量细条，分数不再是第一视觉焦点；记忆库页 #mem-stats 保持原样 */
+#res-stats{display:flex;align-items:center;gap:0;margin:20px 0 0;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10)}
+#res-stats .stat{flex:1;padding:10px 20px;text-align:left;border-right:1px solid rgba(255,255,255,.08);background:none;border-radius:0}
+#res-stats .stat:last-child{border-right:0}
+#res-stats .stat b{display:inline;font-size:30px;font-weight:900;color:#c9f7ec}
+#res-stats .stat span{font-size:17px;color:#93a8d2;letter-spacing:1px;margin-left:8px}
+/* R51：成绩区 / 回顾区留白分区 */
+.review-wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:44px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.10)}
+.review-wrap .section-label{margin-bottom:14px;font-size:22px;letter-spacing:3px}
+.review-hint{font-size:15px;color:#7f93bd;font-weight:600;letter-spacing:0}
+.review-side .section-label{color:#7fcfc0}
+.review-side .section-label::before{background:linear-gradient(#6df0d6,#3b6cff)}
+/* R51：双列卡片词表——emoji 大、英文主、中文次、due 小字；hover/focus 清晰 */
+.word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:268px;overflow-y:auto;overflow-x:hidden;padding:2px}
+#res-wrong .wchip{min-height:78px;padding:10px 16px;border-radius:18px;border:1px solid rgba(255,139,154,.32);background:linear-gradient(135deg,rgba(255,107,125,.13),rgba(255,107,125,.05));display:grid;grid-template-columns:52px 1fr;align-items:center;gap:12px;text-align:left;line-height:1.25}
+#res-wrong .wchip:hover,#res-wrong .wchip.focused{background:linear-gradient(135deg,rgba(255,107,125,.24),rgba(255,107,125,.10));border-color:rgba(255,180,190,.7);outline:2px solid rgba(255,180,190,.5);outline-offset:1px}
+#res-wrong .wchip .emoji{grid-row:1/3;font-size:42px;text-align:center}
+#res-wrong .wchip em{font-style:normal;font-size:25px;font-weight:900;color:#ffc2cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#res-wrong .wchip i{font-style:normal;font-size:16px;color:#b9c9ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 右侧「本局答对」弱化：小一号、低对比度、单列窄卡，不抢重点区 */
+.review-side .word-grid{grid-template-columns:1fr;gap:8px;max-height:268px}
+#res-right .wchip{min-height:52px;padding:6px 12px;border-radius:13px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;text-align:left;line-height:1.2;opacity:.82}
+#res-right .wchip:hover,#res-right .wchip.focused{opacity:1;background:rgba(79,240,208,.10);border-color:rgba(79,240,208,.45);outline:2px solid rgba(79,240,208,.35);outline-offset:1px}
+#res-right .wchip .emoji{grid-row:1/3;font-size:27px;text-align:center}
+#res-right .wchip em{font-style:normal;font-size:19px;font-weight:800;color:#b6d7d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#res-right .wchip i{font-style:normal;font-size:14px;color:#8397bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.word-empty{font-size:20px;color:#8397bd;padding:10px 4px;grid-column:1/-1}
+/* 旧的 flex 词表与 chip 基础样式保留给记忆库页 #mem-due 使用 */
 .wrong-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;max-height:210px;overflow-y:auto;overflow-x:hidden}
 .wchip{height:60px;padding:0 22px;border-radius:16px;border:1px solid rgba(255,139,154,.35);background:rgba(255,107,125,.10);font-size:23px;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer;position:relative}
 .wchip em{font-style:normal;color:#ff9aa8}
 .wchip i{font-style:normal;color:#9fb4dc;font-size:19px}
-.result-btns{display:flex;gap:20px;margin-top:30px}
+.result-btns{display:flex;gap:20px;margin-top:26px}
 .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
 .help-card{padding:18px 26px;border-radius:20px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.08)}
 .help-card h3{font-size:24px;margin-bottom:10px;color:#6df0d6}

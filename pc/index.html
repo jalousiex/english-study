@@ -140,9 +140,16 @@
         </div>
         <div class="stat-row" id="res-stats"></div>
         <div class="mem-session" id="res-mem"></div>
-        <div class="wrong-box">
-          <div class="section-label" style="margin-bottom:0">接下来的复习计划（按 OK 可听真人发音）</div>
-          <div class="wrong-list" id="res-wrong"></div>
+        <!-- R51：成绩区 / 回顾区两块，中间留白 + 细分隔线；回顾分「重点（左主）」与「本局答对（右侧弱化）」 -->
+        <div class="review-wrap">
+          <section class="review-main">
+            <div class="section-label">⚠️ 重点回顾 <span class="review-hint">本局错词 / 待复习 · 点一下听发音</span></div>
+            <div class="word-grid" id="res-wrong"></div>
+          </section>
+          <aside class="review-side">
+            <div class="section-label">✓ 本局答对 <span class="review-hint">快速扫读</span></div>
+            <div class="word-grid soft" id="res-right"></div>
+          </aside>
         </div>
         <div class="result-btns">
           <button class="btn-primary focusable" data-act="again" style="min-width:320px;font-size:30px">再来一局 ▶</button>
