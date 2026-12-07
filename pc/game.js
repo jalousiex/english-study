@@ -1219,7 +1219,7 @@ function answerText(i){
   if(ok){
     state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
     const gain=textScoreGain(state.combo);state.score+=gain;
-    state.details.push({ok:true,combo:state.combo,mode:state.mode});   // 文本题 bonus=1，与 textScoreGain 同口径
+    state.details.push({ok:true,combo:state.combo,mode:state.mode,key:key});   // R51：带 key 供结算页分区（服务端复算只认 ok/combo/bonus，多字段无碍）
     sfx("right");
     recordAnswer(key,true);
     if(t.type==="sentence")speakSentence(right);
@@ -1227,7 +1227,7 @@ function answerText(i){
     showFeedback("good","✓ 太棒了！","+"+gain,"💡 "+esc(t.tip));
   }else{
     state.combo=0;state.lives--;state.session.wrong++;sfx("wrong");
-    state.details.push({ok:false,mode:state.mode});   // 逐题明细：答错 0 分
+    state.details.push({ok:false,mode:state.mode,key:key});   // R51：文本题 key（txt 前缀，结算页过滤不可发音项）
     recordAnswer(key,false);
     requeueText(t,key);
     showFeedback("bad","✕ 答错了","正确答案："+en(right)+"<br>💡 "+esc(t.tip),"-1 ❤");
@@ -1277,7 +1277,7 @@ function onCorrect(bonus){
   state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
   const gain=scoreGain(state.combo,bonus||1);state.score+=gain;   // 计分公式在 core/quiz.js
   /* 逐题明细：combo 是本题作答后的连击值，与 gain 的计算口径一致（R24 上报复算） */
-  state.details.push({ok:true,combo:state.combo,bonus:bonus||1,mode:state.mode});
+  state.details.push({ok:true,combo:state.combo,bonus:bonus||1,mode:state.mode,key:w[0]});   // R51：key 供结算页「本局答对」区
   state.locked=true;stopVoiceInput();sfx("right");speak(w[0]);
   const m=recordAnswer(w[0],true);              // 记忆等级 +1，安排下次复习
   $$(".opt").forEach((el,i)=>{if(state.options&&state.options[i].ok)el.classList.add("correct")});
@@ -1291,7 +1291,7 @@ function onCorrect(bonus){
 function onWrong(fromSpell,badIdx){
   const w=state.q;
   state.combo=0;state.lives--;state.locked=true;stopVoiceInput();sfx("wrong");speak(w[0]);
-  state.details.push({ok:false,mode:state.mode});   // 逐题明细：答错 0 分，服务端复算不计入
+  state.details.push({ok:false,mode:state.mode,key:w[0]});   // R51：key 供结算页「重点回顾」区
   const m=recordAnswer(w[0],false);             // 等级归零，5 分钟后强制重练
   state.session.wrong++;
   const again=requeueWord(w);                  // 本局内隔 2 题自动重新出题
@@ -1371,15 +1371,28 @@ function finish(){
   $("#res-mem").innerHTML="🧠 本局：✨ 新学 <b>"+s.fresh+"</b> · ⏰ 到期复习 <b>"+s.due+
     "</b> · 🔁 易错重练 <b>"+s.weak+"</b> · ↩️ 错题重出 <b>"+s.again+"</b> &nbsp;|&nbsp; "+
     "记忆库待复习 <b>"+sm.pending+"</b> 词 · 平均记忆强度 <b>"+sm.avgStrength+"%</b>";
-  /* 错词 chip 语义是「点一下听单词发音」，文本题的 txt key 无法发音，过滤掉避免显示裸哈希 */
-  const wl=$("#res-wrong"),all=allWords(),
-        keys=MEM.dueKeys(state.memory,MEM.now(),12).filter(k=>k.indexOf(TXT_KEY_PREFIX)!==0);
-  if(keys.length){
-    wl.innerHTML=keys.map(k=>{
-      const x=all.find(v=>v[0]===k)||[k,"","📕"];
-      return '<button class="wchip focusable" tabindex="0" role="button" data-act="say" data-word="'+esc(k)+'"><span class="emoji">'+x[2]+'</span><em>'+en(k)+'</em><i>'+esc(x[1])+' · '+esc(MEM.formatDue(state.memory[k].due))+'</i></button>';
-    }).join("");
-  }else wl.innerHTML='<div style="font-size:25px;color:#6df0d6;padding:12px 0">🎉 本局全对，暂无待复习单词！</div>';
+  /* R51：词表分区——重点区（本局答错词优先 + 到期词补足），参考区（本局答对词，弱化）。
+     文本题的 txt key 无法发音，两区都过滤掉避免显示裸哈希；chip 统一「点一下听真人发音」。 */
+  const all=allWords(), MAX_WORDS=12, MEMO=state.memory, nowT=MEM.now();
+  const isWordKey=k=>k&&k.indexOf(TXT_KEY_PREFIX)!==0;
+  const uniq=(arr,limit)=>{const seen={},out=[];arr.forEach(k=>{if(isWordKey(k)&&!seen[k]){seen[k]=1;out.push(k)}});return out.slice(0,limit)};
+  /* 本局错词（按 details 顺序）优先，再用 dueKeys 补足到 12；答对词去重后仅作右侧参考 */
+  const wrongDetail=uniq(state.details.filter(d=>!d.ok).map(d=>d.key),MAX_WORDS);
+  const dueFill=MEM.dueKeys(MEMO,nowT,MAX_WORDS*2);
+  const focusKeys=uniq(wrongDetail.concat(dueFill),MAX_WORDS);
+  const focusSet={};focusKeys.forEach(k=>focusSet[k]=1);
+  const rightKeys=uniq(state.details.filter(d=>d.ok&&!focusSet[d.key]).map(d=>d.key),MAX_WORDS);
+  const chip=(k,soft)=>{
+    const x=all.find(v=>v[0]===k)||[k,"","📕"];
+    const sub=soft?esc(x[1]):esc(x[1])+(MEMO[k]?" · "+esc(MEM.formatDue(MEMO[k].due)):"");
+    return '<button class="wchip focusable" tabindex="0" role="button" data-act="say" data-word="'+esc(k)+'">'+
+      '<span class="emoji">'+x[2]+'</span><em>'+en(k)+'</em><i>'+sub+'</i></button>';
+  };
+  const wl=$("#res-wrong"),rl=$("#res-right");
+  wl.innerHTML=focusKeys.length?focusKeys.map(k=>chip(k)).join(""):
+    '<div class="word-empty">🎉 本局全对，暂无待复习单词！</div>';
+  rl.innerHTML=rightKeys.length?rightKeys.map(k=>chip(k,true)).join(""):
+    '<div class="word-empty">本局暂无可回顾的答对词</div>';
   /* 联网版：把本局成绩上报服务端累计积分与排行榜（离线时 NET.ready 为 false，自动跳过） */
   if(window.NET&&NET.ready){
     NET.submitScore({score:state.score,correct:state.correct,total:state.total,
