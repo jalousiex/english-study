@@ -28,8 +28,9 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 /* ---------- 顶栏 ---------- */
 #topbar{position:absolute;left:0;right:0;top:0;height:126px;display:flex;align-items:center;justify-content:space-between;padding:0 72px;z-index:5}
 .brand{display:flex;align-items:center;gap:22px;transition:opacity .25s,visibility .25s}
-/* R46：首页中央 hero 已有大标题，顶栏品牌区淡出避免重名；visibility 保占位防布局跳动 */
-#app.on-home .brand{opacity:0;visibility:hidden}
+/* R55：放大标题移到登录页，首页也统一用左上角品牌区；登录页已有 login-hero 大 logo，
+   隐藏左上角避免双份；visibility 保占位防布局跳动 */
+#app.on-login .brand{opacity:0;visibility:hidden}
 .brand .logo{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;font-size:42px;background:linear-gradient(140deg,#3ad8c0,#3b6cff);box-shadow:0 12px 32px rgba(58,216,192,.3)}
 .brand b{display:block;font-size:38px;letter-spacing:3px;line-height:1.1}
 .brand small{display:block;font-size:18px;letter-spacing:5px;color:#7f94c4;margin-top:6px;font-weight:700}
@@ -50,12 +51,12 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 .section-label::before{content:"";width:8px;height:26px;border-radius:4px;background:linear-gradient(#4ff0d0,#3b6cff)}
 
 /* ---------- 首页 ---------- */
-/* R38：加宽左列让说明少折行、加大两列间距，整体更透气 */
-#scr-home{display:grid;grid-template-columns:760px 1fr;gap:88px;align-items:center}
+/* R55：放大标题移到登录页；年级移到左列，右列只留玩法卡片+按钮，下方自然留白。
+   两列等宽、拉大间距，整屏不挤满。 */
+#scr-home{display:grid;grid-template-columns:820px 1fr;gap:96px;align-items:center}
 .hero-tag{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:40px;background:rgba(79,240,208,.10);border:1px solid rgba(79,240,208,.32);color:#6df0d6;font-size:22px;font-weight:800;letter-spacing:2px}
-.hero h1{font-size:92px;line-height:1.12;letter-spacing:6px;margin:26px 0 12px;background:linear-gradient(100deg,#fff 10%,#8fe9ff 50%,#b9a6ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
-.hero .en{font-size:25px;letter-spacing:12px;color:#6f86bb;font-weight:800;margin-bottom:28px}
-.hero p{font-size:26px;line-height:2;color:#a8badf;max-width:700px}
+.hero .grade-label{margin-top:30px}
+.hero p{font-size:24px;line-height:1.9;color:#a8badf;max-width:760px;margin-top:22px}
 .daily{margin-top:44px;padding:26px 30px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);display:flex;align-items:center;gap:22px}
 .daily .ico{font-size:52px}
 .daily .t{font-size:18px;color:#8ba1d0;letter-spacing:3px;font-weight:700}
@@ -84,6 +85,7 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 /* R54：可见年级从 6 个收敛为 4 个（3/4/5 + 🧩 拓展词库），
    3 列网格会出现 3+1 的右侧空白，改 2 列 × 2 行，pill 更宽、副标题不再被裁。 */
 .level-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:30px}
+.hero .level-row{margin-bottom:0}
 .level-pill{height:66px;min-width:0;padding:0 16px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);display:flex;flex-direction:column;justify-content:center;cursor:pointer}
 .level-pill b{font-size:21px;font-weight:900;white-space:nowrap}
 .level-pill span{font-size:13px;color:#8ba1d0;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -505,7 +507,13 @@ body.online .chip.net-only{display:flex}
 .net-input{width:100%;height:62px;padding:0 20px;border-radius:16px;border:2px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.07);color:#eaf6ff;font-size:25px;font-weight:800;outline:none;font-family:inherit}
 .net-input:focus{border-color:#4ff0d0}
-#scr-login .net-panel{max-width:900px}
+#scr-login .net-panel{max-width:900px;padding-top:16px;padding-bottom:16px}
+#scr-login .net-head{margin-bottom:8px}
+/* R55：放大标题从首页移到登录页，登录页居中展示品牌；压缩间距保证表单在屏内完整 */
+.login-hero{text-align:center;margin:4px 0 12px}
+.login-hero .brand-mark{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:21px;font-size:40px;background:linear-gradient(140deg,#3ad8c0,#3b6cff);box-shadow:0 12px 28px rgba(58,216,192,.28)}
+.login-hero h1{font-size:62px;line-height:1.15;letter-spacing:8px;margin-top:10px;background:linear-gradient(100deg,#fff 10%,#8fe9ff 50%,#b9a6ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900}
+.login-hero .en{font-size:20px;letter-spacing:14px;color:#6f86bb;font-weight:800;margin-top:4px}
 #scr-login .form-card input[readonly]{opacity:.75;font-size:21px;color:#9fb4dc}
 .login-err{min-height:30px;margin-top:12px;color:#ff8f8f;font-size:19px;font-weight:700}
 .avatar-row{display:flex;flex-wrap:wrap;gap:10px}

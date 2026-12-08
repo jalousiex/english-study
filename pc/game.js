@@ -932,9 +932,9 @@ function showScreen(name,preferred){
   $$(".screen").forEach(s=>s.classList.remove("active"));
   $("#scr-"+name).classList.add("active");
   state.screen=name;
-  /* R46：首页中央已有 hero 大标题，顶栏品牌区淡出避免「英语冒险岛」双份；
-     保留布局占位（visibility）防跳动，其他界面品牌区照常显示 */
-  $("#app").classList.toggle("on-home",name==="home");
+  /* R55：放大标题移到登录页，首页也统一用左上角品牌区；
+     仅登录页有 login-hero 大 logo，淡出顶栏品牌区避免双份；visibility 保占位防跳动 */
+  $("#app").classList.toggle("on-login",name==="login");
   if(name!=="game"){stopVoiceInput();cancelDelayedSpeak();const af=$("#achieve-fx");if(af)af.innerHTML=""}  // R43：离开答题界面清空成就队列
   renderHud();renderSettings();
   refreshFocus(preferred);
