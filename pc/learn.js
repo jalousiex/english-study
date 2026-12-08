@@ -227,8 +227,9 @@ var LEARN = (function () {
     river:"这条河很长。", museum:"我们去参观博物馆。", hospital:"医院就在附近。", library:"我在图书馆读书。"
   };
 
-  /* 私有状态：tab 0=单词场景 1=语法小课堂 2=常用句型；sc 为按当前年级过滤后的场景 */
-  var S = { tab:0, scene:null, sc:null, idx:0 };
+  /* 私有状态：tab 0=单词场景 1=语法小课堂 2=常用句型 3=课本词表；
+     sc 为按当前年级过滤后的场景；tbBook / tbKind 为课本词表当前册与词条类别 */
+  var S = { tab:0, scene:null, sc:null, idx:0, tbBook:null, tbKind:"core" };
   var _idx = null;
 
   function load(){ try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch(e){ return {}; } }
@@ -304,10 +305,90 @@ var LEARN = (function () {
     return g.words.filter(function(w){ return seen[w[0]]; }).length;
   }
 
-  /* ---------------- 学堂首页：单词场景 / 语法小课堂 / 常用句型 ---------------- */
+  /* ---------------- 课本词表（第 4 个板块） ----------------
+     数据来自 content/textbooks/，由 build-content.py 编译内联进 CONTENT。
+     严格按当前年级取册（H6 年级隔离）；一/二/六年级暂无素材时明确说明，
+     不猜词、不把其它年级的词混进来。 */
+  function tbBody(g){
+    if(typeof CONTENT === "undefined" || !CONTENT.textbookBooks)
+      return '<div class="tb-empty">课本词表未加载（content.js 需要重新构建）</div>';
+    var books = CONTENT.textbookBooks(g.id);
+    if(!books.length)
+      return '<div class="tb-empty">📚 '+esc(g.name)+'暂无课本词表素材。<br>'+
+        '当前已收录同一个孩子历年的 5 册：三年级上下册、四年级上下册、五年级上册'+
+        '（武汉 · 外研版刘兆义 · 三起点 2024 新版）。</div>';
+    var valid = books.some(function(b){ return b.id === S.tbBook; });
+    if(!valid) S.tbBook = books[0].id;
+    var cur = S.tbBook;
+    var bk = books.filter(function(b){ return b.id === cur; })[0];
+    var editionName = "";
+    CONTENT.TEXTBOOK.regions.forEach(function(r){
+      r.editions.forEach(function(e){ if(e.id === bk.edition) editionName = e.name; });
+    });
+    var list = CONTENT.textbookEntries(cur).filter(function(e){
+      return !S.tbKind || e.kind === S.tbKind;
+    });
+    /* 「也在闯关题库」按当前年级判断（H6 年级隔离），不是全库任意年级 */
+    var gradeLegacy = {};
+    CONTENT.wordsFor(g.id, { requireEmoji:true }).forEach(function(w){
+      gradeLegacy[String(w[0]).toLowerCase()] = 1;
+    });
+
+    var bookTabs = books.map(function(b){
+      return '<button class="tb-book focusable'+(b.id===cur?' selected':'')+
+        '" data-act="learn-tb-book" data-book="'+b.id+'">📚 '+esc(b.termName)+
+        '<small>'+esc(b.semester)+' · '+b.stats.total+' 条</small></button>';
+    }).join("");
+    var kinds = [["core","核心词汇",bk.stats.core],["properNoun","专有名词",bk.stats.properNoun]]
+      .map(function(k){
+        return '<button class="tb-kind focusable'+(S.tbKind===k[0]?' selected':'')+
+          '" data-act="learn-tb-kind" data-kind="'+k[0]+'">'+k[1]+' '+k[2]+'</button>';
+      }).join("");
+
+    /* 按课本原书的字母分组展开，保留完整释义与词性；整行可点 / OK 朗读 */
+    var groups = {}, order = [];
+    list.forEach(function(e){
+      if(!groups[e.letter]){ groups[e.letter] = []; order.push(e.letter); }
+      groups[e.letter].push(e);
+    });
+    var rows = order.map(function(L){
+      return '<div class="tb-group"><div class="tb-letter">'+esc(L)+'</div>'+
+        groups[L].map(function(e){
+          var inGame = !!gradeLegacy[String(e.w).toLowerCase()];
+          return '<div class="tb-row focusable" tabindex="0" role="button" '+
+            'data-act="learn-tb-say" data-word="'+esc(e.w)+'">'+
+            '<b lang="en">'+esc(e.w)+'</b>'+spk(e.w)+
+            '<span class="tb-ipa">'+esc(e.ipa)+'</span>'+
+            '<span class="tb-pos">'+esc(e.pos || "—")+'</span>'+
+            '<span class="tb-zh">'+esc(e.zh)+'</span>'+
+            (inGame?'<span class="tb-legacy">★ 也在闯关题库</span>':'')+
+          '</div>';
+        }).join("")+'</div>';
+    }).join("");
+
+    return '<div class="tb-panel">'+
+      '<div class="tb-head"><div class="tb-title">📚 课本词表 · '+esc(g.name)+'</div>'+
+        '<div class="tb-meta">地区：'+esc(CONTENT.TEXTBOOK.defaultRegion)+'（可选，当前默认） · 版本：'+esc(editionName)+'<br>'+
+        '来源：'+esc(bk.sourceFile)+' · 资料库 file_id '+esc(bk.sourceFileId)+'</div></div>'+
+      '<div class="tb-books">'+bookTabs+'</div>'+
+      '<div class="tb-kinds">'+kinds+'<span class="tb-hint">点词条或小喇叭听发音；★ 表示该词也在自建闯关题库里</span></div>'+
+      '<div class="tb-list">'+rows+'</div>'+
+    '</div>';
+  }
+  function tbOpen(id){
+    S.tbBook = id; S.tab = 3; S.scene = null; S.sc = null;
+    drawHome(); show("home"); refreshFocus(".tb-books .tb-book.selected");
+  }
+  function tbFilter(kind){
+    S.tbKind = kind; drawHome(); show("home"); refreshFocus(".tb-kinds .tb-kind.selected");
+  }
+  function tbSay(word){ if(word) speak(word); }
+
+  /* ---------------- 学堂首页：单词场景 / 语法小课堂 / 常用句型 / 课本词表 ---------------- */
   function drawHome(){
     var g = CONTENT.byId(state.grade), db = load(), st = stats(db);
-    var tabs = [["📚 单词场景","看图 + 例句"],["📐 语法小课堂","知识点 + 讲解"],["💬 常用句型","中英对照 + 朗读"]]
+    var tabs = [["📚 单词场景","看图 + 例句"],["📐 语法小课堂","知识点 + 讲解"],
+                ["💬 常用句型","中英对照 + 朗读"],["📚 课本词表","教材原词 · 按册查阅"]]
       .map(function(t,i){
         return '<button class="lh-tab focusable'+(i===S.tab?' selected':'')+'" data-act="learn-tab" data-tab="'+i+'">'+
           t[0]+'<small>'+t[1]+'</small></button>';
@@ -341,6 +422,9 @@ var LEARN = (function () {
         '<div class="nc-no">学完练一练</div><h3>📐 语法小达人</h3>'+
         '<p>'+g.grammar.length+' 道本年级语法选择题，答对得分、答错看讲解。</p>'+
         '<div class="sc-go">开始练习 ▶</div></button></div>';
+    }else if(S.tab === 3){
+      /* 课本词表：按当前年级取册，保留教材原始的四列信息与来源标记 */
+      body = tbBody(g);
     }else{
       body = '<div class="lh-grid lh-sentences">'+g.sentences.map(function(s,i){
         /* 同样用 div + role=button，避免 button 嵌套 button */
@@ -532,6 +616,7 @@ var LEARN = (function () {
     open:open, tab:tab, openScene:openScene, goto:goto, step:step,
     say:say, sentence:sentence, markCurrent:markCurrent, adventure:adventure,
     note:note, saySentence:saySentence, practice:practice, learnedInGrade:learnedInGrade,
+    tbBody:tbBody, tbOpen:tbOpen, tbFilter:tbFilter, tbSay:tbSay,
     drawHome:drawHome, drawCard:drawCard,
     get state(){ return S; }
   };

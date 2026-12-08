@@ -1,0 +1,1619 @@
+{
+  "id": "g4-t1",
+  "region": "武汉",
+  "edition": "wuhan-joinin-2024",
+  "grade": 4,
+  "term": 1,
+  "termName": "四年级上册",
+  "semester": "2025秋",
+  "sourceType": "textbook",
+  "sourceFile": "武汉_外研版刘兆义_四年级上册_单词表_2025秋.md",
+  "sourceFileId": "DmhEIXaTWWtC",
+  "stats": {
+    "core": 188,
+    "properNoun": 12,
+    "total": 200
+  },
+  "entries": [
+    {
+      "w": "address",
+      "ipa": "/əˈdres/",
+      "pos": "n.",
+      "zh": "地址",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "a lot",
+      "ipa": "/ə ˈlɒt/",
+      "pos": "phr.",
+      "zh": "大量，许多",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "animal",
+      "ipa": "/ˈænɪml/",
+      "pos": "n.",
+      "zh": "动物",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "animal shelter",
+      "ipa": "/ˈænɪml ˈʃeltə(r)/",
+      "pos": "n.",
+      "zh": "动物收容所",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "another",
+      "ipa": "/əˈnʌðə(r)/",
+      "pos": "adj. & pron.",
+      "zh": "另一，又一",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "around",
+      "ipa": "/əˈraʊnd/",
+      "pos": "prep. & adv.",
+      "zh": "到处，四处",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "ask",
+      "ipa": "/ɑːsk/",
+      "pos": "v.",
+      "zh": "问，提问",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "astronaut",
+      "ipa": "/ˈæstrənɔːt/",
+      "pos": "n.",
+      "zh": "宇航员，太空人",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "bad",
+      "ipa": "/bæd/",
+      "pos": "adj.",
+      "zh": "（道德品质）坏的，不好的",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bag",
+      "ipa": "/bæɡ/",
+      "pos": "n.",
+      "zh": "袋；包；囊",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bakery",
+      "ipa": "/ˈbeɪkəri/",
+      "pos": "n.",
+      "zh": "面包店",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "band",
+      "ipa": "/bænd/",
+      "pos": "n.",
+      "zh": "圈，箍，带",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "because",
+      "ipa": "/bɪˈkɒz; bɪˈkjʊz/",
+      "pos": "conj.",
+      "zh": "因为",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bee",
+      "ipa": "/biː/",
+      "pos": "n.",
+      "zh": "蜜蜂",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "box",
+      "ipa": "/bɒks/",
+      "pos": "n.",
+      "zh": "盒；匣；箱",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "boy",
+      "ipa": "/bɔɪ/",
+      "pos": "n.",
+      "zh": "男孩，少年",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "brave",
+      "ipa": "/breɪv/",
+      "pos": "adj.",
+      "zh": "勇敢的，无畏的",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bus",
+      "ipa": "/bʌs/",
+      "pos": "n.",
+      "zh": "公交车，公共汽车",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bus stop",
+      "ipa": "/bʌs stɒp/",
+      "pos": "n.",
+      "zh": "公交车站，公共汽车站",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "buy",
+      "ipa": "/baɪ/",
+      "pos": "v.",
+      "zh": "买，购买",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "carrot",
+      "ipa": "/ˈkærət/",
+      "pos": "n.",
+      "zh": "胡萝卜",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "catch",
+      "ipa": "/kætʃ/",
+      "pos": "v.",
+      "zh": "接住；接（球等）",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "centre",
+      "ipa": "/ˈsentə(r)/",
+      "pos": "n.",
+      "zh": "中心",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "chocolate",
+      "ipa": "/ˈtʃɒklət/",
+      "pos": "n.",
+      "zh": "巧克力糖；巧克力",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cinema",
+      "ipa": "/ˈsɪnəmə/",
+      "pos": "n.",
+      "zh": "电影院",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "circle",
+      "ipa": "/ˈsɜːkl/",
+      "pos": "n.",
+      "zh": "圆（形）",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "city",
+      "ipa": "/ˈsɪti/",
+      "pos": "n.",
+      "zh": "城市，都市",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cleaner",
+      "ipa": "/ˈkliːnə(r)/",
+      "pos": "n.",
+      "zh": "清洁工人",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "climb",
+      "ipa": "/klaɪm/",
+      "pos": "v.",
+      "zh": "攀登，爬",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cow",
+      "ipa": "/kaʊ/",
+      "pos": "n.",
+      "zh": "牛；奶牛",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cute",
+      "ipa": "/kjuːt/",
+      "pos": "adj.",
+      "zh": "漂亮的，逗人喜爱的",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "doctor",
+      "ipa": "/ˈdɒktə(r)/",
+      "pos": "n.",
+      "zh": "医生，大夫",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "dream job",
+      "ipa": "/ˈdriːm dʒɒb/",
+      "pos": "n.",
+      "zh": "梦想中的工作",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "drive",
+      "ipa": "/draɪv/",
+      "pos": "v.",
+      "zh": "驾车送（人）",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "driver",
+      "ipa": "/ˈdraɪvə(r)/",
+      "pos": "n.",
+      "zh": "司机，驾驶员",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "early",
+      "ipa": "/ˈɜːli/",
+      "pos": "adv.",
+      "zh": "在早期，在初期",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "eighteen",
+      "ipa": "/ˌeɪˈtiːn/",
+      "pos": "num.",
+      "zh": "十八",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "eighty",
+      "ipa": "/ˈeɪti/",
+      "pos": "num.",
+      "zh": "八十",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "elephant",
+      "ipa": "/ˈelɪfənt/",
+      "pos": "n.",
+      "zh": "象",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "eleven",
+      "ipa": "/ɪˈlevn/",
+      "pos": "num.",
+      "zh": "十一",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "everyone",
+      "ipa": "/ˈevriwʌn/",
+      "pos": "pron.",
+      "zh": "每个人，人人",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "excuse me",
+      "ipa": "/ɪkˈskjuːz miː/",
+      "pos": "phr.",
+      "zh": "劳驾",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "far",
+      "ipa": "/fɑː(r)/",
+      "pos": "adv. & adj.",
+      "zh": "远",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "farm",
+      "ipa": "/fɑːm/",
+      "pos": "n.",
+      "zh": "农场；养殖场",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "farmer",
+      "ipa": "/ˈfɑːmə(r)/",
+      "pos": "n.",
+      "zh": "农民",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fast",
+      "ipa": "/fɑːst/",
+      "pos": "adv.",
+      "zh": "快地，快速地",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fifty",
+      "ipa": "/ˈfɪfti/",
+      "pos": "num.",
+      "zh": "五十",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fire",
+      "ipa": "/ˈfaɪə(r)/",
+      "pos": "n.",
+      "zh": "火；失火，火灾",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "firefighter",
+      "ipa": "/ˈfaɪəfaɪtə(r)/",
+      "pos": "n.",
+      "zh": "消防队员",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "first",
+      "ipa": "/fɜːst/",
+      "pos": "adv.",
+      "zh": "先，首先",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "flea market",
+      "ipa": "/ˈfliː ˌmɑːkɪt/",
+      "pos": "n.",
+      "zh": "跳蚤市场",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "flower",
+      "ipa": "/ˈflaʊə(r)/",
+      "pos": "n.",
+      "zh": "花，花朵",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "forty-four",
+      "ipa": "/ˌfɔːti ˈfɔː(r)/",
+      "pos": "num.",
+      "zh": "四十四",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "forty-three",
+      "ipa": "/ˌfɔːti θriː/",
+      "pos": "num.",
+      "zh": "四十三",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "friend",
+      "ipa": "/frend/",
+      "pos": "n.",
+      "zh": "朋友，友人",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "from",
+      "ipa": "/frɒm; frəm/",
+      "pos": "prep.",
+      "zh": "来自",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "garden",
+      "ipa": "/ˈɡɑːdn/",
+      "pos": "n.",
+      "zh": "花园，园子",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "gardener",
+      "ipa": "/ˈɡɑːdnə(r)/",
+      "pos": "n.",
+      "zh": "园丁，花匠",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "gift",
+      "ipa": "/ɡɪft/",
+      "pos": "n.",
+      "zh": "礼物",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "giraffe",
+      "ipa": "/dʒəˈrɑːf/",
+      "pos": "n.",
+      "zh": "长颈鹿",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "girl",
+      "ipa": "/ɡɜːl/",
+      "pos": "n.",
+      "zh": "女孩，小姑娘",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "give",
+      "ipa": "/ɡɪv/",
+      "pos": "v.",
+      "zh": "赠送，给予",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "grass",
+      "ipa": "/ɡrɑːs/",
+      "pos": "n.",
+      "zh": "草，青草",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "grow",
+      "ipa": "/ɡrəʊ/",
+      "pos": "v.",
+      "zh": "种植",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "guy",
+      "ipa": "/ɡaɪ/",
+      "pos": "n.",
+      "zh": "家伙",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "hamster",
+      "ipa": "/ˈhæmstə(r)/",
+      "pos": "n.",
+      "zh": "仓鼠",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hard",
+      "ipa": "/hɑːd/",
+      "pos": "adv.",
+      "zh": "费劲地；费力地",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "healthy",
+      "ipa": "/ˈhelθi/",
+      "pos": "adj.",
+      "zh": "健康的，健壮的",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "heavy",
+      "ipa": "/ˈhevi/",
+      "pos": "adj.",
+      "zh": "重的",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "holiday",
+      "ipa": "/ˈhɒlədeɪ/",
+      "pos": "n.",
+      "zh": "假期，休假日",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "horse",
+      "ipa": "/hɔːs/",
+      "pos": "n.",
+      "zh": "马",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hospital",
+      "ipa": "/ˈhɒspɪtl/",
+      "pos": "n.",
+      "zh": "医院",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "house",
+      "ipa": "/haʊs/",
+      "pos": "n.",
+      "zh": "房屋，房子",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hundred",
+      "ipa": "/ˈhʌndrəd/",
+      "pos": "num.",
+      "zh": "一百",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hunter",
+      "ipa": "/ˈhʌntə(r)/",
+      "pos": "n.",
+      "zh": "猎人",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hurt",
+      "ipa": "/hɜːt/",
+      "pos": "v.",
+      "zh": "（身体部位）感到疼痛",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "into",
+      "ipa": "/ˈɪntuː; ˈɪntə/",
+      "pos": "prep.",
+      "zh": "进入，到……里面",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "its",
+      "ipa": "/ɪts/",
+      "pos": "pron.",
+      "zh": "它的",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "keeper",
+      "ipa": "/ˈkiːpə(r)/",
+      "pos": "n.",
+      "zh": "饲养员",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "kind",
+      "ipa": "/kaɪnd/",
+      "pos": "adj. & n.",
+      "zh": "种，类",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "knock",
+      "ipa": "/nɒk/",
+      "pos": "v.",
+      "zh": "敲门（窗）",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "learn",
+      "ipa": "/lɜːn/",
+      "pos": "v.",
+      "zh": "学习；学到；学会",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "left",
+      "ipa": "/left/",
+      "pos": "adv.",
+      "zh": "向左，朝左",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "life",
+      "ipa": "/laɪf/",
+      "pos": "n.",
+      "zh": "生命",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "line",
+      "ipa": "/laɪn/",
+      "pos": "n.",
+      "zh": "线，线条",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "lion",
+      "ipa": "/ˈlaɪən/",
+      "pos": "n.",
+      "zh": "狮子",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "live",
+      "ipa": "/lɪv/",
+      "pos": "v.",
+      "zh": "住，居住",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "map",
+      "ipa": "/mæp/",
+      "pos": "n.",
+      "zh": "地图",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "money",
+      "ipa": "/ˈmʌni/",
+      "pos": "n.",
+      "zh": "钱",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "moon",
+      "ipa": "/muːn/",
+      "pos": "n.",
+      "zh": "月亮，月球",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "near",
+      "ipa": "/nɪə(r)/",
+      "pos": "prep. & adv.",
+      "zh": "接近（地），靠近（地）",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "neck",
+      "ipa": "/nek/",
+      "pos": "n.",
+      "zh": "颈，脖子",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "never",
+      "ipa": "/ˈnevə(r)/",
+      "pos": "adv.",
+      "zh": "决不，永不",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "nineteen",
+      "ipa": "/ˌnaɪnˈtiːn/",
+      "pos": "num.",
+      "zh": "十九",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "noon",
+      "ipa": "/nuːn/",
+      "pos": "n.",
+      "zh": "正午，中午",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "nurse",
+      "ipa": "/nɜːs/",
+      "pos": "n.",
+      "zh": "护士",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "often",
+      "ipa": "/ˈɒfn/",
+      "pos": "adv.",
+      "zh": "经常，时常",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "our",
+      "ipa": "/ˈaʊə(r)/",
+      "pos": "pron.",
+      "zh": "我们的",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "pair",
+      "ipa": "/peə(r)/",
+      "pos": "n.",
+      "zh": "一双，一对",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "panda",
+      "ipa": "/ˈpændə/",
+      "pos": "n.",
+      "zh": "大熊猫",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "parrot",
+      "ipa": "/ˈpærət/",
+      "pos": "n.",
+      "zh": "鹦鹉",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "party",
+      "ipa": "/ˈpɑːti/",
+      "pos": "n.",
+      "zh": "聚会，宴会",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "paw",
+      "ipa": "/pɔː/",
+      "pos": "n.",
+      "zh": "（动物的）爪子",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "perfect",
+      "ipa": "/ˈpɜːfɪkt/",
+      "pos": "adj.",
+      "zh": "完美的",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "pet",
+      "ipa": "/pet/",
+      "pos": "n.",
+      "zh": "宠物",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "pig",
+      "ipa": "/pɪɡ/",
+      "pos": "n.",
+      "zh": "猪",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "ping-pong",
+      "ipa": "/ˈpɪŋ pɒŋ/",
+      "pos": "n.",
+      "zh": "乒乓球运动",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "place",
+      "ipa": "/pleɪs/",
+      "pos": "n.",
+      "zh": "地方，地点，场所",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "police",
+      "ipa": "/pəˈliːs/",
+      "pos": "n.",
+      "zh": "警察",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "policeman",
+      "ipa": "/pəˈliːsmən/",
+      "pos": "n.",
+      "zh": "男警察",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "police station",
+      "ipa": "/pəˈliːs ˌsteɪʃn/",
+      "pos": "n.",
+      "zh": "警察（分）局，派出所",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "prepare",
+      "ipa": "/prɪˈpeə(r)/",
+      "pos": "v.",
+      "zh": "准备（食物、物品）",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "question",
+      "ipa": "/ˈkwestʃən/",
+      "pos": "n.",
+      "zh": "问题；疑问",
+      "kind": "core",
+      "letter": "Q"
+    },
+    {
+      "w": "really",
+      "ipa": "/ˈrɪəli/",
+      "pos": "adv.",
+      "zh": "真的",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "rectangle",
+      "ipa": "/ˈrektæŋɡl/",
+      "pos": "n.",
+      "zh": "长方形，矩形",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "report",
+      "ipa": "/rɪˈpɔːt/",
+      "pos": "n. & v.",
+      "zh": "报告，汇报",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "restaurant",
+      "ipa": "/ˈrestrɒnt/",
+      "pos": "n.",
+      "zh": "饭店，餐馆",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "ride",
+      "ipa": "/raɪd/",
+      "pos": "v.",
+      "zh": "骑，骑自行车",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "save",
+      "ipa": "/seɪv/",
+      "pos": "v.",
+      "zh": "储蓄，存（钱）",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "science",
+      "ipa": "/ˈsaɪəns/",
+      "pos": "n.",
+      "zh": "科学",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "scientist",
+      "ipa": "/ˈsaɪəntɪst/",
+      "pos": "n.",
+      "zh": "科学家",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "seventy",
+      "ipa": "/ˈsevnti/",
+      "pos": "num.",
+      "zh": "七十",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "shape",
+      "ipa": "/ʃeɪp/",
+      "pos": "n.",
+      "zh": "形状，外形",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "share",
+      "ipa": "/ʃeə(r)/",
+      "pos": "v.",
+      "zh": "共享",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sheep",
+      "ipa": "/ʃiːp/",
+      "pos": "n.",
+      "zh": "羊，绵羊",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "shop",
+      "ipa": "/ʃɒp/",
+      "pos": "n.",
+      "zh": "商店",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "should",
+      "ipa": "/ʃʊd; ʃəd/",
+      "pos": "v.",
+      "zh": "应当，应该",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sick",
+      "ipa": "/sɪk/",
+      "pos": "adj.",
+      "zh": "生病的，患病的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sixteen",
+      "ipa": "/ˌsɪksˈtiːn/",
+      "pos": "num.",
+      "zh": "十六",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sixty-six",
+      "ipa": "/ˌsɪksti ˈsɪks/",
+      "pos": "num.",
+      "zh": "六十六",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "skateboard",
+      "ipa": "/ˈskeɪtbɔːd/",
+      "pos": "n.",
+      "zh": "滑板",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "skateboarding",
+      "ipa": "/ˈskeɪtbɔːdɪŋ/",
+      "pos": "n.",
+      "zh": "滑板运动",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sky",
+      "ipa": "/skaɪ/",
+      "pos": "n.",
+      "zh": "天，天空",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "slow",
+      "ipa": "/sləʊ/",
+      "pos": "adj.",
+      "zh": "慢的，缓慢的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "snow",
+      "ipa": "/snəʊ/",
+      "pos": "n.",
+      "zh": "雪",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "space",
+      "ipa": "/speɪs/",
+      "pos": "n.",
+      "zh": "太空",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "spend",
+      "ipa": "/spend/",
+      "pos": "v.",
+      "zh": "花销，花费",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "square",
+      "ipa": "/skweə(r)/",
+      "pos": "n.",
+      "zh": "正方形，四方形",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "star",
+      "ipa": "/stɑː(r)/",
+      "pos": "n.",
+      "zh": "明星，名角",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "station",
+      "ipa": "/ˈsteɪʃn/",
+      "pos": "n.",
+      "zh": "车站；所；局",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "stop",
+      "ipa": "/stɒp/",
+      "pos": "n.",
+      "zh": "车站",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "story",
+      "ipa": "/ˈstɔːri/",
+      "pos": "n.",
+      "zh": "故事",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "straight",
+      "ipa": "/streɪt/",
+      "pos": "adv.",
+      "zh": "笔直地，成直线地",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "street",
+      "ipa": "/striːt/",
+      "pos": "n.",
+      "zh": "大街，街道",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "strong",
+      "ipa": "/strɒŋ/",
+      "pos": "adj.",
+      "zh": "强健的，健壮的，力气大的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "supermarket",
+      "ipa": "/ˈsuːpəmɑːkɪt/",
+      "pos": "n.",
+      "zh": "超级市场，超市",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sure",
+      "ipa": "/ʃʊə(r); ʃɔː(r)/",
+      "pos": "adj.",
+      "zh": "肯定的，确信的，有把握的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "surprise",
+      "ipa": "/səˈpraɪz/",
+      "pos": "n.",
+      "zh": "意想不到的事；不同寻常的事",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "tail",
+      "ipa": "/teɪl/",
+      "pos": "n.",
+      "zh": "尾巴",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "talk",
+      "ipa": "/tɔːk/",
+      "pos": "v.",
+      "zh": "说话",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "tall",
+      "ipa": "/tɔːl/",
+      "pos": "adj.",
+      "zh": "高的，高大的",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "taxi",
+      "ipa": "/ˈtæksi/",
+      "pos": "n.",
+      "zh": "出租车",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "teach",
+      "ipa": "/tiːtʃ/",
+      "pos": "v.",
+      "zh": "教授，讲授",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "teacher",
+      "ipa": "/ˈtiːtʃə(r)/",
+      "pos": "n.",
+      "zh": "教师",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "team",
+      "ipa": "/tiːm/",
+      "pos": "n.",
+      "zh": "工作队，工作组",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "thanks",
+      "ipa": "/θæŋks/",
+      "pos": "int.",
+      "zh": "谢谢你，多谢",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "then",
+      "ipa": "/ðen/",
+      "pos": "adv.",
+      "zh": "接下来，然后",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "there",
+      "ipa": "/ðeə(r)/",
+      "pos": "adv.",
+      "zh": "在那里",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "think",
+      "ipa": "/θɪŋk/",
+      "pos": "v.",
+      "zh": "想，思考",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "thirteen",
+      "ipa": "/ˌθɜːˈtiːn/",
+      "pos": "num.",
+      "zh": "十三",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "thirty",
+      "ipa": "/ˈθɜːti/",
+      "pos": "num.",
+      "zh": "三十",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "thirty-three",
+      "ipa": "/ˌθɜːti ˈθriː/",
+      "pos": "num.",
+      "zh": "三十三",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "tie",
+      "ipa": "/taɪ/",
+      "pos": "v.",
+      "zh": "把……系起来",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "town",
+      "ipa": "/taʊn/",
+      "pos": "n.",
+      "zh": "镇，城镇，市镇",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "toy",
+      "ipa": "/tɔɪ/",
+      "pos": "n.",
+      "zh": "玩具",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "train",
+      "ipa": "/treɪn/",
+      "pos": "n.",
+      "zh": "火车，列车",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "train station",
+      "ipa": "/treɪn ˌsteɪʃn/",
+      "pos": "n.",
+      "zh": "火车站",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "triangle",
+      "ipa": "/ˈtraɪæŋɡl/",
+      "pos": "n.",
+      "zh": "三角形；三角形物体",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "trust",
+      "ipa": "/trʌst/",
+      "pos": "v.",
+      "zh": "信任，信赖，相信",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "tummy",
+      "ipa": "/ˈtʌmi/",
+      "pos": "n.",
+      "zh": "肚子",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "turn",
+      "ipa": "/tɜːn/",
+      "pos": "v. & n.",
+      "zh": "转弯；（使）改变方向",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "twelve",
+      "ipa": "/twelv/",
+      "pos": "num.",
+      "zh": "十二",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "twenty",
+      "ipa": "/ˈtwenti/",
+      "pos": "num.",
+      "zh": "二十",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "us",
+      "ipa": "/ʌs; əz/",
+      "pos": "pron.",
+      "zh": "我们",
+      "kind": "core",
+      "letter": "U"
+    },
+    {
+      "w": "use",
+      "ipa": "/juːz/",
+      "pos": "v.",
+      "zh": "使用",
+      "kind": "core",
+      "letter": "U"
+    },
+    {
+      "w": "very",
+      "ipa": "/ˈveri/",
+      "pos": "adv.",
+      "zh": "很，非常",
+      "kind": "core",
+      "letter": "V"
+    },
+    {
+      "w": "way",
+      "ipa": "/weɪ/",
+      "pos": "n.",
+      "zh": "路，道路",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wheel",
+      "ipa": "/wiːl/",
+      "pos": "n.",
+      "zh": "车轮",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wheelchair",
+      "ipa": "/ˈwiːltʃeə(r)/",
+      "pos": "n.",
+      "zh": "轮椅",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wind",
+      "ipa": "/wɪnd/",
+      "pos": "n.",
+      "zh": "风",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wolf",
+      "ipa": "/wʊlf/",
+      "pos": "n.",
+      "zh": "狼",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "work",
+      "ipa": "/wɜːk/",
+      "pos": "v. & n.",
+      "zh": "工作，干活",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "worker",
+      "ipa": "/ˈwɜːkə(r)/",
+      "pos": "n.",
+      "zh": "工作人员",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "writer",
+      "ipa": "/ˈraɪtə(r)/",
+      "pos": "n.",
+      "zh": "作家；作者",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "yuan",
+      "ipa": "/juˈɑːn/",
+      "pos": "n.",
+      "zh": "元",
+      "kind": "core",
+      "letter": "Y"
+    },
+    {
+      "w": "yummy",
+      "ipa": "/ˈjʌmi/",
+      "pos": "adj.",
+      "zh": "美味的",
+      "kind": "core",
+      "letter": "Y"
+    },
+    {
+      "w": "zoo",
+      "ipa": "/zuː/",
+      "pos": "n.",
+      "zh": "动物园",
+      "kind": "core",
+      "letter": "Z"
+    },
+    {
+      "w": "zookeeper",
+      "ipa": "/ˈzuːkiːpə(r)/",
+      "pos": "n.",
+      "zh": "动物园饲养员",
+      "kind": "core",
+      "letter": "Z"
+    },
+    {
+      "w": "Jimmy",
+      "ipa": "/ˈdʒɪmi/",
+      "pos": "",
+      "zh": "吉米",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Jack",
+      "ipa": "/dʒæk/",
+      "pos": "",
+      "zh": "杰克",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Jane",
+      "ipa": "/dʒeɪn/",
+      "pos": "",
+      "zh": "简",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Daisy",
+      "ipa": "/ˈdeɪzi/",
+      "pos": "",
+      "zh": "黛西",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Mia",
+      "ipa": "/ˈmiːə/",
+      "pos": "",
+      "zh": "米娅",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Tanni Grey-Thompson",
+      "ipa": "/ˈtæni ɡreɪ ˈtɒmpsən/",
+      "pos": "",
+      "zh": "坦尼·格雷-汤普森",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Ellie Cole",
+      "ipa": "/ˈeli kəʊl/",
+      "pos": "",
+      "zh": "埃莉·科尔",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Jane Smith",
+      "ipa": "/dʒeɪn smɪθ/",
+      "pos": "",
+      "zh": "简·史密斯",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Sue",
+      "ipa": "/suː/",
+      "pos": "",
+      "zh": "休",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Stormy",
+      "ipa": "/ˈstɔːmi/",
+      "pos": "",
+      "zh": "斯托米",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "China",
+      "ipa": "/ˈtʃaɪnə/",
+      "pos": "",
+      "zh": "中国",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "kung fu",
+      "ipa": "/ˌkʌŋ ˈfuː/",
+      "pos": "",
+      "zh": "中国功夫",
+      "kind": "properNoun",
+      "letter": "Others"
+    }
+  ]
+}

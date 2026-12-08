@@ -69,9 +69,17 @@ function makeTextDeckFrom(grade,mode,totalQ){
 
 /* 看图识词 / 听音辨义干扰项：同年级其它词的同字段值做选项 */
 function buildWordOptions(words,word,field){
-  const opts=shuffle(words.filter(w=>w[0]!==word[0])).slice(0,3).map(w=>w[field]);
-  opts.push(word[field]);
-  return shuffle(opts).map(text=>({text,ok:text===word[field]}));
+  /* 课本词表并入后同一中文释义可能对应多个英文词（如「开始」有 begin/start）。
+     干扰项必须按「显示文本」去重，否则听音辨义会出现两个都算对的选项。 */
+  const right=word[field],seen=Object.create(null),opts=[];
+  seen[right]=1;
+  shuffle(words.filter(w=>w[0]!==word[0])).forEach(w=>{
+    const t=w[field];
+    if(opts.length>=3||Object.prototype.hasOwnProperty.call(seen,t))return;
+    seen[t]=1;opts.push(t);
+  });
+  opts.push(right);
+  return shuffle(opts).map(text=>({text,ok:text===right}));
 }
 
 /* 拼词字母池：easy 只用目标单词的字母（重复字母自然保留，数量正好），normal 混入其它字母增加干扰。

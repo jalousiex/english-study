@@ -21,6 +21,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import textbook_corpus  # 教材语料层：加载 / 校验 / 编译（无第三方依赖）
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT_DIR = os.path.join(ROOT, "content")
 OUT = os.path.join(ROOT, "pc", "content.js")
@@ -210,6 +213,9 @@ TEMPLATE = '''/* ============================================================
    前端（PC 调试版 / 电视单文件版 / 联网版）与后端 server.js 共用
    同一份数据，保证「学习、闯关、对战」都严格限定在所选年级。
    数据契约与字段说明见 content/schema.json 与 content/README.md。
+   教材语料（课本单词表）由 content/textbooks/ 编译内联，契约见
+   content/textbooks/schema.json；GRADES 仍是「自建题库」（sourceType=legacy），
+   课本词通过 wordsFor / sourceOf / textbookEntries 按年级合并与区分来源。
    ============================================================ */
 (function (root, factory) {
   var data = factory();
@@ -219,14 +225,56 @@ TEMPLATE = '''/* ============================================================
   "use strict";
 
   var GRADES = %(grades)s;
+  var TEXTBOOK = %(textbook)s;
+
+  /* 索引在运行时由词条表构建，避免同一份元数据在生成物里重复内联 */
+  var LEGACY = {}, BOOK_BY_ID = {}, EDITION_BY_ID = {}, TB_INDEX = {};
+  GRADES.forEach(function (g) {
+    g.words.forEach(function (w) { LEGACY[String(w[0]).toLowerCase()] = 1; });
+  });
+  TEXTBOOK.books.forEach(function (b) { BOOK_BY_ID[b.id] = b; });
+  TEXTBOOK.regions.forEach(function (r) {
+    r.editions.forEach(function (e) { EDITION_BY_ID[e.id] = e; });
+  });
+  /* 同词跨册复现：首次出现的册为主来源，其余记入 alsoInBooks */
+  TEXTBOOK.entries.forEach(function (e) {
+    var k = String(e.w).toLowerCase();
+    if (!TB_INDEX[k]) {
+      TB_INDEX[k] = { w: e.w, book: e.book, kind: e.kind, ipa: e.ipa,
+                      pos: e.pos, zh: e.zh, zhShort: e.zhShort, alsoInBooks: [] };
+    } else if (TB_INDEX[k].book !== e.book && TB_INDEX[k].alsoInBooks.indexOf(e.book) < 0) {
+      TB_INDEX[k].alsoInBooks.push(e.book);
+    }
+  });
 
   function byId(id) {
     for (var i = 0; i < GRADES.length; i++) if (GRADES[i].id === +id) return GRADES[i];
     return GRADES[0];
   }
+
+  /* 年级词池 = 原题库词（真实 emoji + 例句） + 课本可出题词（📚 占位、无例句）。
+     requireEmoji=true 时整段跳过课本词，保证「看图识词」题干仍是真实图片；
+     不靠 emoji 相等判断，避免误伤原题库里同图标的词。
+     region / edition 可选，缺省用 defaultRegion；未来增版本只需传参，不改代码。 */
+  function wordsFor(id, opts) {
+    var g = byId(id), o = opts || {};
+    if (o.requireEmoji) return g.words.slice();
+    var region = o.region || TEXTBOOK.defaultRegion;
+    var wanted = {};
+    TEXTBOOK.books.forEach(function (b) {
+      if ((!region || b.region === region) && (!o.edition || b.edition === o.edition)) wanted[b.id] = 1;
+    });
+    var pool = TEXTBOOK.playableByGrade[String(g.id)] || [], extra = [];
+    for (var i = 0; i < pool.length; i++) {
+      var w = pool[i], k = String(w[0]).toLowerCase(), meta = TB_INDEX[k];
+      if (meta && !wanted[meta.book]) continue;
+      extra.push(w);
+    }
+    return g.words.concat(extra);
+  }
   function allWords() {
     var out = [];
-    GRADES.forEach(function (g) { g.words.forEach(function (w) { out.push(w); }); });
+    GRADES.forEach(function (g) { wordsFor(g.id).forEach(function (w) { out.push(w); }); });
     return out;
   }
   function wordMap() {
@@ -235,14 +283,47 @@ TEMPLATE = '''/* ============================================================
     return m;
   }
 
+  /* 来源区分：textbook（课本词表）/ textbook+legacy（两边都有）/ legacy（仅自建）/ null */
+  function sourceOf(en) {
+    var k = String(en || "").toLowerCase();
+    var has = Object.prototype.hasOwnProperty.call(TB_INDEX, k);
+    var tb = has ? TB_INDEX[k] : null, lg = !!LEGACY[k];
+    if (!tb) return lg ? { sourceType: "legacy", legacy: true } : null;
+    var b = BOOK_BY_ID[tb.book] || {}, ed = EDITION_BY_ID[b.edition] || {};
+    return {
+      sourceType: lg ? "textbook+legacy" : "textbook", legacy: lg,
+      region: b.region, edition: b.edition, editionName: ed.name || "",
+      book: tb.book, grade: b.grade, term: b.term, termName: b.termName,
+      semester: b.semester, kind: tb.kind, ipa: tb.ipa, pos: tb.pos,
+      zh: tb.zh, zhShort: tb.zhShort, sourceFile: b.sourceFile,
+      sourceFileId: b.sourceFileId, alsoInBooks: tb.alsoInBooks
+    };
+  }
+  /* 学堂「课本词表」用：按年级取册、按册取词条（含完整释义与词性） */
+  function textbookBooks(grade) {
+    return TEXTBOOK.books.filter(function (b) { return !grade || b.grade === +grade; });
+  }
+  function textbookEntries(bookId, kind) {
+    if (!bookId) return TEXTBOOK.entries.slice();
+    return TEXTBOOK.entries.filter(function (e) {
+      return e.book === bookId && (!kind || e.kind === kind);
+    });
+  }
+
   return {
     version: 1,
-    contentVersion: "%(cver)s",   /* 内容哈希（题库 JSON 的 sha1 前 10 位），服务端据此提示客户端刷新 */
+    contentVersion: "%(cver)s",   /* 题库 + 教材语料的内容哈希，服务端据此提示客户端刷新 */
+    corpusVersion: TEXTBOOK.corpusVersion,
     GRADES: GRADES,
+    TEXTBOOK: TEXTBOOK,
     NAMES: GRADES.map(function (g) { return g.name; }),
     byId: byId,
+    wordsFor: wordsFor,
     allWords: allWords,
     wordMap: wordMap,
+    sourceOf: sourceOf,
+    textbookBooks: textbookBooks,
+    textbookEntries: textbookEntries,
     /* 年级 -> 旧版难度索引，用于 WORDS[level] 干扰项与拼词补位 */
     levelOf: function (id) { return byId(id).level; }
   };
@@ -274,23 +355,32 @@ def main():
         warn("跨年级", "emoji 被不同英文词共用 %d 组（年级隔离下是否算 bug 需产品决策，不阻断）: %s"
              % (len(dup), " | ".join(dup)))
 
-    canonical = json.dumps(grades, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    # 教材语料层：独立校验后编译内联；contentVersion 同时覆盖题库与教材语料，
+    # 任一处内容变化都会让服务端提示客户端刷新。
+    catalog, tb_books = textbook_corpus.load_and_validate()
+    tb = textbook_corpus.compile_for_content(grades, catalog, tb_books)
+
+    canonical = json.dumps({"grades": grades, "textbook": tb},
+                           ensure_ascii=False, sort_keys=True).encode("utf-8")
     cver = hashlib.sha1(canonical).hexdigest()[:10]
     payload = ",\n".join(
         "    /* ================= %s ================= */\n    %s" % (
             g["name"], json.dumps(g, ensure_ascii=False, indent=2, sort_keys=False).replace("\n", "\n    "))
         for g in grades)
-    out = TEMPLATE % {"grades": "[\n" + payload + "\n  ]", "cver": cver}
+    tb_js = json.dumps(tb, ensure_ascii=False, sort_keys=False, separators=(",", ":"))
+    out = TEMPLATE % {"grades": "[\n" + payload + "\n  ]", "textbook": tb_js, "cver": cver}
     out = out.replace("\n    [\n", "    [\n")  # 收紧首行缩进
     if only_check:
         print("校验通过：6 个年级，%d 词 / %d 语法题 / %d 情景句，contentVersion=%s（未写文件）" % (
             sum(len(g["words"]) for g in grades),
             sum(len(g["grammar"]) for g in grades),
             sum(len(g["sentences"]) for g in grades), cver))
+        print(textbook_corpus.stats_line(tb))
         return
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
     print("校验通过并生成 %s（%d 字符，contentVersion=%s）" % (os.path.relpath(OUT, ROOT), len(out), cver))
+    print(textbook_corpus.stats_line(tb))
 
 
 if __name__ == "__main__":

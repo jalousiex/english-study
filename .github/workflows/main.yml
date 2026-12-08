@@ -25,8 +25,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 题库契约校验（content/grade-*.json）
-        run: python3 scripts/build-content.py --check
+      - name: 题库契约校验（content/grade-*.json + 教材语料层）
+        run: |
+          python3 scripts/build-content.py --check
+          python3 scripts/build-textbook-corpus.py --check
 
       - name: 从源码重建全部产物（不入库）
         run: python3 pc/build-online.py
@@ -43,7 +45,7 @@ jobs:
           # 生成产物也在构建之后纳入检查（坏了 CI 不能绿）
           node --check pc/content.js
           node --check online/content.js
-          node --check tests/pure-functions.test.js
+          for f in tests/*.test.js; do node --check "$f"; done
 
       - name: 纯函数单测（node:test，零依赖 / R12）
         run: |

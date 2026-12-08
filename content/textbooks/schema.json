@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "english-quest/content/textbooks.schema.json",
+  "title": "英语冒险岛 · 教材语料层数据契约",
+  "description": "content/textbooks/catalog.json 与分册 JSON 的唯一契约。与 content/schema.json 相互独立：原有 grade-N.json 的字段不受影响。新增地区/版本只需追加条目，不改本契约。",
+  "catalog": {
+    "type": "object",
+    "required": ["schemaVersion", "defaultRegion", "note", "regions", "legacy"],
+    "additionalProperties": false,
+    "properties": {
+      "schemaVersion": { "type": "integer", "minimum": 1 },
+      "defaultRegion": { "type": "string", "minLength": 1 },
+      "note": { "type": "string", "minLength": 1 },
+      "regions": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["id", "name", "optional", "editions"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+            "name": { "type": "string", "minLength": 1 },
+            "optional": { "type": "boolean", "description": "地区标签是否可选；当前 true，缺省即 defaultRegion" },
+            "editions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "publisher", "editor", "startGrade", "books"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+                  "name": { "type": "string", "minLength": 1 },
+                  "publisher": { "type": "string", "minLength": 1 },
+                  "editor": { "type": "string", "minLength": 1 },
+                  "startGrade": { "type": "integer", "minimum": 1, "maximum": 6 },
+                  "books": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["id", "grade", "term", "termName", "semester", "file", "sourceType", "sourceFile", "sourceFileId"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": { "type": "string", "pattern": "^g[1-6]-t[12]$" },
+                        "grade": { "type": "integer", "minimum": 1, "maximum": 6 },
+                        "term": { "type": "integer", "minimum": 1, "maximum": 2, "description": "1=上册 2=下册" },
+                        "termName": { "type": "string", "minLength": 1 },
+                        "semester": { "type": "string", "minLength": 1 },
+                        "file": { "type": "string", "minLength": 1 },
+                        "sourceType": { "type": "string", "pattern": "^textbook$" },
+                        "sourceFile": { "type": "string", "minLength": 1 },
+                        "sourceFileId": { "type": "string", "minLength": 1, "description": "资料库原始素材 file_id，用于溯源" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "legacy": {
+        "type": "object",
+        "required": ["sourceType", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "sourceType": { "type": "string", "pattern": "^legacy$" },
+          "name": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "book": {
+    "type": "object",
+    "required": ["id", "region", "edition", "grade", "term", "termName", "semester", "sourceType", "sourceFile", "sourceFileId", "stats", "entries"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "pattern": "^g[1-6]-t[12]$" },
+      "region": { "type": "string", "minLength": 1 },
+      "edition": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+      "grade": { "type": "integer", "minimum": 1, "maximum": 6 },
+      "term": { "type": "integer", "minimum": 1, "maximum": 2 },
+      "termName": { "type": "string", "minLength": 1 },
+      "semester": { "type": "string", "minLength": 1 },
+      "sourceType": { "type": "string", "pattern": "^textbook$" },
+      "sourceFile": { "type": "string", "minLength": 1 },
+      "sourceFileId": { "type": "string", "minLength": 1 },
+      "stats": {
+        "type": "object",
+        "required": ["core", "properNoun", "total"],
+        "additionalProperties": false,
+        "properties": {
+          "core": { "type": "integer", "minimum": 1 },
+          "properNoun": { "type": "integer", "minimum": 0 },
+          "total": { "type": "integer", "minimum": 1 }
+        }
+      },
+      "entries": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["w", "ipa", "pos", "zh", "kind", "letter"],
+          "additionalProperties": false,
+          "properties": {
+            "w": { "type": "string", "minLength": 1, "description": "英文词条，保留课本原样（含短语/括号变体）" },
+            "ipa": { "type": "string", "minLength": 1 },
+            "pos": { "type": "string", "description": "词性；专有名词表无此列，留空串" },
+            "zh": { "type": "string", "minLength": 1, "description": "课本完整释义（可含多义项与括号说明）" },
+            "kind": { "type": "string", "pattern": "^(core|properNoun)$" },
+            "letter": { "type": "string", "minLength": 1, "description": "课本原书的字母分组 / 专有名词子分组" }
+          }
+        }
+      }
+    }
+  }
+}

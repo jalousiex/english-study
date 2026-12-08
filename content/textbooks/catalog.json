@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "defaultRegion": "武汉",
+  "note": "地区标签是可选维度：当前只有一个地区，默认武汉。未来如出现其他地区/版本，只需在 regions 下追加 edition 与 books，并把分册 JSON 放进对应目录，无需改任何代码。同一个孩子历年所用教材：三上/三下/四上/四下/五上共 5 册，五下与六年级暂无素材。",
+  "regions": [
+    {
+      "id": "wuhan",
+      "name": "武汉",
+      "optional": true,
+      "editions": [
+        {
+          "id": "wuhan-joinin-2024",
+          "name": "外研版·剑桥 Join In（刘兆义主编·三年级起点·2024 新版）",
+          "publisher": "外语教学与研究出版社",
+          "editor": "刘兆义",
+          "startGrade": 3,
+          "books": [
+            {
+              "id": "g3-t1",
+              "grade": 3,
+              "term": 1,
+              "termName": "三年级上册",
+              "semester": "2024秋",
+              "file": "wuhan-joinin-2024/g3-t1.json",
+              "sourceType": "textbook",
+              "sourceFile": "武汉_外研版刘兆义_三年级上册_单词表_2024秋.md",
+              "sourceFileId": "DHBkORdDiFJK"
+            },
+            {
+              "id": "g3-t2",
+              "grade": 3,
+              "term": 2,
+              "termName": "三年级下册",
+              "semester": "2025春",
+              "file": "wuhan-joinin-2024/g3-t2.json",
+              "sourceType": "textbook",
+              "sourceFile": "武汉_外研版刘兆义_三年级下册_单词表_2025春.md",
+              "sourceFileId": "DLaopHUSMtCk"
+            },
+            {
+              "id": "g4-t1",
+              "grade": 4,
+              "term": 1,
+              "termName": "四年级上册",
+              "semester": "2025秋",
+              "file": "wuhan-joinin-2024/g4-t1.json",
+              "sourceType": "textbook",
+              "sourceFile": "武汉_外研版刘兆义_四年级上册_单词表_2025秋.md",
+              "sourceFileId": "DmhEIXaTWWtC"
+            },
+            {
+              "id": "g4-t2",
+              "grade": 4,
+              "term": 2,
+              "termName": "四年级下册",
+              "semester": "2026春",
+              "file": "wuhan-joinin-2024/g4-t2.json",
+              "sourceType": "textbook",
+              "sourceFile": "武汉_外研版刘兆义_四年级下册_单词表_2026春.md",
+              "sourceFileId": "DlgIbRoholaH"
+            },
+            {
+              "id": "g5-t1",
+              "grade": 5,
+              "term": 1,
+              "termName": "五年级上册",
+              "semester": "2026秋",
+              "file": "wuhan-joinin-2024/g5-t1.json",
+              "sourceType": "textbook",
+              "sourceFile": "武汉_外研版刘兆义_五年级上册_单词表_2026秋.md",
+              "sourceFileId": "DCgeZFondexW"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legacy": {
+    "sourceType": "legacy",
+    "name": "原有题库词句（项目自建，非课本单词表）"
+  }
+}
