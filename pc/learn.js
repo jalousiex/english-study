@@ -5,6 +5,8 @@
      大图 emoji / 单词 / 音标 / 中文 / 常用例句(英+中) / 场景小对话
    学习进度独立持久化，不污染答题用的艾宾浩斯记忆档案。
    学完一键「去冒险」：把本场景词设为本局优先词池，形成先学后练闭环。
+   R53：课本词表不再只是「可查可朗读」，新增按学期（册）的学习卡、进度与
+   初始化：全部核心词汇按通用英语高频排序（高频先学），进度按册独立持久化。
    PC 调试版与电视单文件版共用；build-tv.py 会内联在 game.js 之前。
    ============================================================ */
 var LEARN = (function () {
@@ -19,6 +21,8 @@ var LEARN = (function () {
   }
 
   var LS = "eq_learn_v1";
+  /* R53：课本词按册的学习进度，与场景卡进度分开存（互不污染） */
+  var LS_TERM = "eq_learn_term_v1";
 
   /* 39 个场景，每个场景的词均来自同一难度（保证冒险时干扰项合法） */
   var SCENES = [
@@ -228,8 +232,10 @@ var LEARN = (function () {
   };
 
   /* 私有状态：tab 0=单词场景 1=语法小课堂 2=常用句型 3=课本词表；
-     sc 为按当前年级过滤后的场景；tbBook / tbKind 为课本词表当前册与词条类别 */
-  var S = { tab:0, scene:null, sc:null, idx:0, tbBook:null, tbKind:"core" };
+     sc 为按当前年级过滤后的场景；tbBook / tbKind 为课本词表当前册与词条类别；
+     termMode=true 时 #learn-card 展示的是「按学期学」的课本词学习卡 */
+  var S = { tab:0, scene:null, sc:null, idx:0, tbBook:null, tbKind:"core",
+            termMode:false, termIdx:0, termOnlyHigh:false };
   var _idx = null;
 
   function load(){ try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch(e){ return {}; } }
@@ -245,8 +251,18 @@ var LEARN = (function () {
     }
     return _idx;
   }
-  function findWord(k){ return index()[k] || [k,"","📕","",""]; }
-  function scene(id){ return SCENES.filter(function(s){ return s.id === id; })[0] || null; }
+  /* 兜底图标统一用 📚：📕 在部分字体缺字形，会渲染成大方框 */
+  function findWord(k){ return index()[k] || [k,"","📚","",""]; }
+  function scene(id){
+    var s = SCENES.filter(function(x){ return x.id === id; })[0];
+    if(s) return s;
+    /* R53：优先词池可能来自课本册（不是场景），renderHome 需要显示册名 */
+    if(id && typeof CONTENT !== "undefined" && CONTENT.textbookBooks){
+      var b = CONTENT.textbookBooks().filter(function(x){ return x.id === id; })[0];
+      if(b) return { id:b.id, name:"📚 "+b.termName, words:[] };
+    }
+    return null;
+  }
   function byLevel(lv){ return SCENES.filter(function(s){ return s.lv === lv; }); }
   function sentenceZh(k){ return ZH[k] || ""; }
   function progress(db, sc){
@@ -282,8 +298,18 @@ var LEARN = (function () {
     return stats(db);
   }
   function level(){ return CONTENT.byId(state.grade).level; }
-  function inCard(){ return !!S.sc && S.tab === 0; }
+  function inCard(){ return (!!S.sc && S.tab === 0) || S.termMode; }
   function current(){
+    /* R53：学期学习卡与场景卡共用同一套键盘 / 朗读 / 翻词 / 标记逻辑，
+       只需把当前词条伪装成同形的五元组，game.js 的 handleKey 完全不用改。 */
+    if(S.termMode){
+      var l = termList();
+      if(!l.length) return null;
+      var e = l[Math.min(S.termIdx, l.length - 1)];
+      return { sc:{ id:S.tbBook, words:l.map(function(x){ return x.w; }) },
+               w:[e.w, e.zhShort || e.zh, "📚", e.ipa, ""],
+               key:e.w, term:true, entry:e };
+    }
     var sc = S.sc;
     return sc ? { sc:sc, w:findWord(sc.words[S.idx]), key:sc.words[S.idx] } : null;
   }
@@ -305,10 +331,184 @@ var LEARN = (function () {
     return g.words.filter(function(w){ return seen[w[0]]; }).length;
   }
 
+  /* ============================================================
+     R53 · 按学期学：课本词学习卡
+     ------------------------------------------------------------
+     「24 词」只是 content/schema.json 对自建题库 grade-N.json 的每年级上限，
+     不是学堂容量上限。课本词走独立教材语料层：全部 944 条核心词汇按通用
+     英语高频排名排序（高频先学），按册学习、按册记进度，不设数量限制。
+     学习卡复用 #learn-card 与 .lc-* 样式，键盘 / 朗读 / 翻词 / 标记走
+     current() / step() / markCurrent() 的 termMode 分支，game.js 零改动。
+     ============================================================ */
+  function termReady(){
+    return typeof CONTENT !== "undefined" && typeof CONTENT.learnWords === "function";
+  }
+  function termDb(){ try { return JSON.parse(localStorage.getItem(LS_TERM)) || {}; } catch(e){ return {}; } }
+  function termSaveDb(d){ try { localStorage.setItem(LS_TERM, JSON.stringify(d)); } catch(e){} }
+  function termBook(id){
+    if(!termReady()) return null;
+    return CONTENT.textbookBooks().filter(function(b){ return b.id === (id || S.tbBook); })[0] || null;
+  }
+  /* termAll：该册全部核心词汇（进度分母）；termList：当前显示/学习序列 */
+  function termAll(){ return (termReady() && S.tbBook) ? CONTENT.learnWords(S.tbBook) : []; }
+  function termList(){
+    return (termReady() && S.tbBook)
+      ? CONTENT.learnWords(S.tbBook, { highFreqOnly:S.termOnlyHigh }) : [];
+  }
+  function termProgress(bookId){
+    var r = termDb()[bookId || S.tbBook];
+    return r ? (r.words || []).length : 0;
+  }
+  function termHighCount(bookId){
+    return CONTENT.learnWords(bookId).filter(function(e){ return e.highFreq; }).length;
+  }
+  /* 按学期初始化：建立该册学习档案（幂等，不覆盖已有进度） */
+  function termInit(bookId, silent){
+    var id = bookId || S.tbBook;
+    if(!id) return null;
+    var d = termDb();
+    if(!d[id]){ d[id] = { words:[], started:new Date().toISOString() }; termSaveDb(d); }
+    S.tbBook = id;
+    if(!silent){
+      var b = termBook(id);
+      toast("✅ 已初始化 " + (b ? b.termName + " · " + b.semester : id) +
+            " · " + termAll().length + " 个课本词待学");
+      drawHome(); show("home");
+      refreshFocus('.tb-term [data-act="learn-term-start"]');
+    }
+    return d[id];
+  }
+  function termToggleHigh(){
+    S.termOnlyHigh = !S.termOnlyHigh; S.termIdx = 0;
+    drawHome(); show("home");
+    refreshFocus('[data-act="learn-term-high"]');
+    toast(S.termOnlyHigh ? "★ 只看高频词（学习卡按高频优先）" : "已恢复显示本册全部核心词汇");
+  }
+  function termStart(i){
+    if(!termReady()) return;
+    var books = CONTENT.textbookBooks(state.grade);
+    if(!books.length){ toast("本年级暂无课本词表素材"); return; }
+    if(!S.tbBook || !books.some(function(b){ return b.id === S.tbBook; })) S.tbBook = books[0].id;
+    termInit(S.tbBook, true);
+    var n = termList().length;
+    if(!n){ toast("这一册没有可学的课本词"); return; }
+    S.termMode = true;
+    S.termIdx = (typeof i === "number" && i >= 0 && i < n) ? i : 0;
+    S.scene = null; S.sc = null; S.tab = 3;
+    drawTermCard(); show("card");
+    if(state.screen !== "learn") showScreen("learn", "#learn-next-word");
+    else refreshFocus("#learn-next-word");
+    autoSay();
+  }
+  function termBack(){
+    S.termMode = false;
+    drawHome(); show("home");
+    refreshFocus('.tb-term [data-act="learn-term-start"]');
+  }
+  function termGoto(i){
+    var l = termList(); if(!l.length) return;
+    S.termIdx = Math.max(0, Math.min(l.length - 1, i));
+    drawTermCard(); refreshFocus("#learn-next-word"); autoSay();
+  }
+  function termStep(d){
+    var l = termList(); if(!l.length) return;
+    var next = S.termIdx + d;
+    if(next < 0){ toast("已经是第一个词啦"); return; }
+    if(next >= l.length){
+      toast("🎉 这一册学完啦！点「去冒险」检验一下");
+      if($("#lc-adv")) focusEl($("#lc-adv"), true);
+      return;
+    }
+    termGoto(next); sfx("move");
+  }
+  function termMarkCurrent(){
+    var c = current(); if(!c || !c.term) return;
+    var d = termDb(), rec = d[S.tbBook] || { words:[] };
+    var fresh = rec.words.indexOf(c.key) < 0;
+    if(fresh){ rec.words.push(c.key); d[S.tbBook] = rec; termSaveDb(d); }
+    sfx("right");
+    var total = termAll().length, n = rec.words.length;
+    toast(fresh ? "⭐ 已记住 " + c.key + " · 本学期已学 " + n + " / " + total + " 词"
+                : "这个词已经记住啦 · 本学期 " + n + " / " + total + " 词");
+    if(n >= total){ drawTermCard(); refreshFocus("#lc-adv"); toast("🎉 这一册课本词全部学完，去冒险吧！"); }
+    else termStep(1);
+  }
+  function termAdventure(){
+    var g = CONTENT.byId(state.grade), pool = CONTENT.wordsFor(g.id), have = {};
+    pool.forEach(function(w){ have[String(w[0]).toLowerCase()] = 1; });
+    var keys = termAll().filter(function(e){ return have[String(e.w).toLowerCase()]; })
+                        .map(function(e){ return e.w; });
+    if(typeof setFocusWords === "function") setFocusWords(keys, S.tbBook);
+    state.level = g.level; state.mode = "pick";
+    renderHome(); startGame(false);
+    toast("🎯 本局优先考 " + keys.length + " 个「" + g.name + "」课本词");
+  }
+  function drawTermCard(){
+    var c = current(); if(!c || !c.term) return;
+    var e = c.entry, l = termList(), total = termAll().length, done = termProgress(S.tbBook);
+    var b = termBook(S.tbBook), src = CONTENT.sourceOf(e.w) || {};
+    var learned = (termDb()[S.tbBook] || { words:[] }).words || [];
+    var allDone = done >= total;
+    /* 只渲染当前词附近的窗口：一册 136 词若全铺成 chip 会把 flex 卡片撑爆，
+       和主内容重叠（原场景卡只有 4–6 词没暴露）。两端给省略提示，容器横向滚动。 */
+    var WIN = 10, to = Math.min(l.length, S.termIdx + WIN + 1);
+    var from = Math.max(0, to - (WIN * 2 + 1));
+    to = Math.min(l.length, from + WIN * 2 + 1);
+    var strip = (from > 0 ? '<span class="tb-strip-more">… 前 '+from+' 词</span>' : '') +
+      l.slice(from, to).map(function(x, j){
+        var i = from + j;
+        return '<button class="lc-chip focusable' + (i === S.termIdx ? ' cur' : '') +
+          (learned.indexOf(x.w) >= 0 ? ' learned' : '') + (x.highFreq ? ' tb-chip-hf' : '') +
+          '" data-act="learn-term-word" data-i="' + i + '">' +
+          '<em>' + esc(x.w) + '</em>' + (learned.indexOf(x.w) >= 0 ? '<i>✓</i>' : '') + '</button>';
+      }).join("") +
+      (to < l.length ? '<span class="tb-strip-more">后 '+(l.length-to)+' 词 …</span>' : '');
+    $("#learn-card").innerHTML =
+      '<div class="lc-head">'+
+        '<button class="btn-ghost focusable" data-act="learn-term-back" style="height:60px;font-size:20px;padding:0 22px">◀ 课本词表</button>'+
+        '<div class="lc-title"><span class="emoji">📚</span> '+esc(b ? b.termName : "课本词")+
+          '<small>'+esc(b ? b.semester : "")+' · 第 '+(S.termIdx+1)+' / '+l.length+' 词 · 已学 '+done+' / '+total+'</small></div>'+
+        '<button class="btn-ghost focusable'+(allDone?' hot':'')+'" data-act="learn-adventure" id="lc-adv" style="height:60px;font-size:20px;padding:0 22px">🎮 去冒险 ▶</button>'+
+      '</div>'+
+      '<div class="lc-progress"><div style="width:'+Math.round(done/Math.max(1,total)*100)+'%"></div></div>'+
+      (allDone?'<div class="lc-done">🎉 这一册课本词都学完啦！点右上角「去冒险」，刚学的词会优先出现在本局里。</div>':'')+
+      '<div class="lc-main">'+
+        '<div class="lc-pic tb-card-pic" style="--tint:#ffd274">'+
+          '<div class="lc-deco emoji">📚</div><div class="lc-big emoji">📚</div>'+
+          '<div class="lc-pic-cap">TEXTBOOK · '+esc(b ? b.semester : "")+'</div>'+
+        '</div>'+
+        '<div class="lc-info">'+
+          '<div class="lc-word">'+esc(e.w)+spk(e.w)+' <span>'+esc(e.ipa)+'</span></div>'+
+          '<div class="lc-zh">'+esc(e.zh)+'</div>'+
+          '<div class="tb-card-tags">'+
+            (e.pos?'<span>'+esc(e.pos)+'</span>':'')+
+            (e.highFreq?'<span class="hot">★ 高频词 #'+e.freqRank+'</span>':'<span>课本核心词汇</span>')+
+            (e.playable?'<span>★ 也在闯关题库</span>':'<span>仅供学习查阅</span>')+
+          '</div>'+
+          '<div class="lc-sentence">'+
+            '<div class="lc-lab">📖 课本词表 · 暂无例句</div>'+
+            '<div class="tb-card-note">课本单词表只有「单词 / 音标 / 词性 / 释义」，没有例句；例句不编造，点单词旁的小喇叭听发音。</div>'+
+          '</div>'+
+          '<div class="lc-dialog tb-card-src"><b>📚 来源 · '+esc(b ? b.termName : "")+'</b>'+
+            '<span>'+esc(b ? b.semester : "")+' · '+esc(src.region||"武汉")+' · '+esc(src.editionName||"外研版 Join In")+'</span>'+
+            '<span>原书字母分组 '+esc(e.letter)+' · 资料库 file_id '+esc(b ? b.sourceFileId : "")+'</span>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="lc-tools">'+
+        '<button class="tool-btn focusable" data-act="learn-say">🔊 听发音</button>'+
+        '<button class="tool-btn focusable" data-act="learn-slow">🐢 慢速</button>'+
+        '<button class="tool-btn focusable" data-act="learn-prev">◀ 上一个</button>'+
+        '<button class="tool-btn focusable" data-act="learn-next" id="learn-next-word">下一个 ▶</button>'+
+        '<button class="btn-ghost focusable mark-btn" data-act="learn-mark">⭐ 我记住了</button>'+
+      '</div>'+
+      '<div class="lc-strip term-strip">'+strip+'</div>';
+  }
+
   /* ---------------- 课本词表（第 4 个板块） ----------------
      数据来自 content/textbooks/，由 build-content.py 编译内联进 CONTENT。
      严格按当前年级取册（H6 年级隔离）；一/二/六年级暂无素材时明确说明，
-     不猜词、不把其它年级的词混进来。 */
+     不猜词、不把其它年级的词混进来。R53 起同时是「按学期学」的入口。 */
   function tbBody(g){
     if(typeof CONTENT === "undefined" || !CONTENT.textbookBooks)
       return '<div class="tb-empty">课本词表未加载（content.js 需要重新构建）</div>';
@@ -325,8 +525,14 @@ var LEARN = (function () {
     CONTENT.TEXTBOOK.regions.forEach(function(r){
       r.editions.forEach(function(e){ if(e.id === bk.edition) editionName = e.name; });
     });
+    /* termIdxMap 用当前学习序列（受「只看高频」影响）；词表行只列出在该序列里的
+       核心词，避免出现「▶ 进学习卡」点了没反应的行。 */
+    var termIdxMap = {};
+    termList().forEach(function(x, i){ termIdxMap[x.w] = i; });
     var list = CONTENT.textbookEntries(cur).filter(function(e){
-      return !S.tbKind || e.kind === S.tbKind;
+      if(S.tbKind && e.kind !== S.tbKind) return false;
+      if(S.termOnlyHigh && e.kind === "core" && typeof termIdxMap[e.w] !== "number") return false;
+      return true;
     });
     /* 「也在闯关题库」按当前年级判断（H6 年级隔离），不是全库任意年级 */
     var gradeLegacy = {};
@@ -345,7 +551,26 @@ var LEARN = (function () {
           '" data-act="learn-tb-kind" data-kind="'+k[0]+'">'+k[1]+' '+k[2]+'</button>';
       }).join("");
 
-    /* 按课本原书的字母分组展开，保留完整释义与词性；整行可点 / OK 朗读 */
+    /* R53：按学期学的操作条。termInit 幂等（不覆盖已有进度），
+       「只看高频」只改学习序列与行索引，进度分母始终是该册全部核心词汇。 */
+    var tbAll = termReady() ? CONTENT.learnWords(cur) : [];
+    var tbHigh = tbAll.filter(function(x){ return x.highFreq; }).length;
+    var tbDone = termProgress(cur);
+    var initialized = !!termDb()[cur];
+    var termBar = '<div class="tb-term">'+
+      '<div class="tb-term-info">📚 <b>'+esc(bk.termName)+' · '+esc(bk.semester)+'</b>'+
+        ' · 课本词 <b>'+tbAll.length+'</b> 条（高频 '+tbHigh+'）· 已学 <b>'+tbDone+'</b> 条'+
+        '<br><small>按通用英语高频排序学习；24 词上限只约束自建题库，课本词表不设数量限制</small></div>'+
+      '<button class="tb-term-btn focusable" data-act="learn-term-init">'+(initialized?'✓ 已初始化':'🔄 初始化本学期')+'</button>'+
+      '<button class="tb-term-btn focusable'+(S.termOnlyHigh?' selected':'')+'" data-act="learn-term-high">★ 只看高频：'+(S.termOnlyHigh?'开':'关')+'</button>'+
+      '<button class="tb-term-btn primary focusable" data-act="learn-term-start">▶ 开始学这一册</button>'+
+    '</div>';
+    var termLearned = (termDb()[cur] || { words:[] }).words || [];
+    var learnedSet = {};
+    termLearned.forEach(function(w){ learnedSet[w] = 1; });
+
+    /* 按课本原书的字母分组展开，保留完整释义与词性；核心词整行进学习卡，
+       小喇叭仍只朗读（game.js 的点击委托会优先拦下 .spk）。 */
     var groups = {}, order = [];
     list.forEach(function(e){
       if(!groups[e.letter]){ groups[e.letter] = []; order.push(e.letter); }
@@ -355,13 +580,18 @@ var LEARN = (function () {
       return '<div class="tb-group"><div class="tb-letter">'+esc(L)+'</div>'+
         groups[L].map(function(e){
           var inGame = !!gradeLegacy[String(e.w).toLowerCase()];
+          var ti = termIdxMap[e.w];
+          var canLearn = e.kind === "core" && typeof ti === "number";
           return '<div class="tb-row focusable" tabindex="0" role="button" '+
-            'data-act="learn-tb-say" data-word="'+esc(e.w)+'">'+
+            'data-act="'+(canLearn?'learn-tb-open':'learn-tb-say')+'"'+
+            (canLearn?' data-i="'+ti+'"':'')+' data-word="'+esc(e.w)+'">'+
             '<b lang="en">'+esc(e.w)+'</b>'+spk(e.w)+
             '<span class="tb-ipa">'+esc(e.ipa)+'</span>'+
             '<span class="tb-pos">'+esc(e.pos || "—")+'</span>'+
             '<span class="tb-zh">'+esc(e.zh)+'</span>'+
             (inGame?'<span class="tb-legacy">★ 也在闯关题库</span>':'')+
+            (learnedSet[e.w]?'<span class="tb-learned">✓ 已学</span>':'')+
+            (canLearn?'<span class="tb-goto">▶ 进学习卡</span>':'')+
           '</div>';
         }).join("")+'</div>';
     }).join("");
@@ -371,24 +601,37 @@ var LEARN = (function () {
         '<div class="tb-meta">地区：'+esc(CONTENT.TEXTBOOK.defaultRegion)+'（可选，当前默认） · 版本：'+esc(editionName)+'<br>'+
         '来源：'+esc(bk.sourceFile)+' · 资料库 file_id '+esc(bk.sourceFileId)+'</div></div>'+
       '<div class="tb-books">'+bookTabs+'</div>'+
-      '<div class="tb-kinds">'+kinds+'<span class="tb-hint">点词条或小喇叭听发音；★ 表示该词也在自建闯关题库里</span></div>'+
+      termBar+
+      '<div class="tb-kinds">'+kinds+'<span class="tb-hint">点词条进学习卡 / 点小喇叭听发音；★ 表示该词也在闯关题库</span></div>'+
       '<div class="tb-list">'+rows+'</div>'+
     '</div>';
   }
   function tbOpen(id){
     S.tbBook = id; S.tab = 3; S.scene = null; S.sc = null;
+    S.termMode = false; S.termIdx = 0;
     drawHome(); show("home"); refreshFocus(".tb-books .tb-book.selected");
   }
   function tbFilter(kind){
-    S.tbKind = kind; drawHome(); show("home"); refreshFocus(".tb-kinds .tb-kind.selected");
+    S.tbKind = kind; S.termMode = false;
+    drawHome(); show("home"); refreshFocus(".tb-kinds .tb-kind.selected");
   }
   function tbSay(word){ if(word) speak(word); }
 
   /* ---------------- 学堂首页：单词场景 / 语法小课堂 / 常用句型 / 课本词表 ---------------- */
   function drawHome(){
     var g = CONTENT.byId(state.grade), db = load(), st = stats(db);
+    /* R53：首页把「自建题库 24 词口径」与「课本词按册口径」分开写清楚，
+       避免 24 看起来像学堂容量上限。 */
+    var tb0 = (typeof CONTENT !== "undefined" && CONTENT.textbookBooks) ? CONTENT.textbookBooks(g.id) : [];
+    var tbStat = "";
+    if(tb0.length && termReady()){
+      var bid = tb0[0].id, tl = CONTENT.learnWords(bid);
+      tbStat = '<div class="lh-stat-term">📚 '+esc(tb0[0].termName)+' 课本词 <b>'+termProgress(bid)+
+        '</b> / '+tl.length+' 词（高频 '+tl.filter(function(x){ return x.highFreq; }).length+
+        ' · 不受 24 上限约束）</div>';
+    }
     var tabs = [["📚 单词场景","看图 + 例句"],["📐 语法小课堂","知识点 + 讲解"],
-                ["💬 常用句型","中英对照 + 朗读"],["📚 课本词表","教材原词 · 按册查阅"]]
+                ["💬 常用句型","中英对照 + 朗读"],["📚 课本词 · 按学期","高频排序 · 学习卡 + 进度"]]
       .map(function(t,i){
         return '<button class="lh-tab focusable'+(i===S.tab?' selected':'')+'" data-act="learn-tab" data-tab="'+i+'">'+
           t[0]+'<small>'+t[1]+'</small></button>';
@@ -443,7 +686,10 @@ var LEARN = (function () {
       '<div class="lh-head">'+
         '<div><div class="result-title" style="font-size:50px">📚 单词学堂 · '+esc(g.name)+'</div>'+
         '<div class="result-sub">'+esc(g.topic)+' · 学习与闯关内容严格限定在本年级</div></div>'+
-        '<div class="lh-stat">本年级已学 <b>'+learnedInGrade(db,g)+'</b> / '+g.words.length+' 词 · 全库 <b>'+st.learned+'</b> / '+st.total+'</div>'+
+        '<div class="lh-stat">'+
+          '<div>自建题库 <b>'+learnedInGrade(db,g)+'</b> / '+g.words.length+' 词 · 全库 <b>'+st.learned+'</b> / '+st.total+'</div>'+
+          tbStat+
+        '</div>'+
         '<button class="btn-ghost focusable" data-act="home" id="learn-back" style="height:66px;font-size:21px;padding:0 24px">◀ 返回首页</button>'+
       '</div>'+
       '<div class="lh-tabs" id="lh-tabs">'+tabs+'</div>'+body+
@@ -516,28 +762,32 @@ var LEARN = (function () {
   }
   function open(t){
     if(typeof t === "number") S.tab = t;
+    else if(S.termMode) S.tab = 3;      /* BACK：从学期学习卡回课本词表，而不是回场景 tab */
+    S.termMode = false;
     S.scene = null; S.sc = null;
     drawHome(); show("home");
     if(state.screen !== "learn") showScreen("learn", "#learn-back");
     else refreshFocus("#learn-back");
   }
-  function tab(i){ S.tab = i; S.scene = null; S.sc = null; drawHome(); show("home"); refreshFocus("#lh-tabs .lh-tab"); }
+  function tab(i){ S.tab = i; S.termMode = false; S.scene = null; S.sc = null; drawHome(); show("home"); refreshFocus("#lh-tabs .lh-tab"); }
   function openScene(id){
     var list = byGrade(state.grade), sc = null;
     for(var j = 0; j < list.length; j++) if(list[j].id === id) sc = list[j];
     if(!sc) return;
-    S.sc = sc; S.scene = id; S.idx = 0; S.tab = 0;
+    S.sc = sc; S.scene = id; S.idx = 0; S.tab = 0; S.termMode = false;
     drawCard(); show("card");
     if(state.screen !== "learn") showScreen("learn", "#learn-next-word");
     else refreshFocus("#learn-next-word");
     autoSay();
   }
   function goto(i){
+    if(S.termMode) return termGoto(i);
     var sc = S.sc; if(!sc) return;
     S.idx = Math.max(0, Math.min(sc.words.length-1, i));
     drawCard(); refreshFocus("#learn-next-word"); autoSay();
   }
   function step(d){
+    if(S.termMode) return termStep(d);
     var sc = S.sc; if(!sc) return;
     var next = S.idx + d;
     if(next < 0){ toast("已经是第一个词啦"); return; }
@@ -559,6 +809,7 @@ var LEARN = (function () {
   }
   function sentence(){ var c = current(); if(c) speakSentence(c.w[4]); }
   function markCurrent(){
+    if(S.termMode) return termMarkCurrent();
     var c = current(); if(!c) return;
     var fresh = mark(load(), c.sc, c.key);
     sfx("right");
@@ -568,6 +819,7 @@ var LEARN = (function () {
     else { step(1); }
   }
   function adventure(){
+    if(S.termMode) return termAdventure();
     var g = CONTENT.byId(state.grade), list = byGrade(state.grade);
     var sc = S.sc || list[0];
     var keys = sc ? sc.words.slice() : g.words.map(function(w){ return w[0]; }).slice(0,6);
@@ -617,7 +869,10 @@ var LEARN = (function () {
     say:say, sentence:sentence, markCurrent:markCurrent, adventure:adventure,
     note:note, saySentence:saySentence, practice:practice, learnedInGrade:learnedInGrade,
     tbBody:tbBody, tbOpen:tbOpen, tbFilter:tbFilter, tbSay:tbSay,
-    drawHome:drawHome, drawCard:drawCard,
+    termReady:termReady, termInit:termInit, termStart:termStart, termBack:termBack,
+    termToggleHigh:termToggleHigh, termProgress:termProgress,
+    termAll:termAll, termList:termList,
+    drawHome:drawHome, drawCard:drawCard, drawTermCard:drawTermCard,
     get state(){ return S; }
   };
   if(typeof window !== "undefined") window.LEARN = api;

@@ -8,8 +8,9 @@
   必须逐条实测，把每条音频拉到同一目标 RMS，才能真正做到音量一致。
 
 用法：
-  python3 scripts/calibrate-voice.py            # 标定并写回 manifest
-  python3 scripts/calibrate-voice.py --check    # 只报告，不写回
+  python3 scripts/calibrate-voice.py             # 标定全部并写回 manifest
+  python3 scripts/calibrate-voice.py --only-new  # 只标定新增条目（音量与老条目对齐，diff 最小）
+  python3 scripts/calibrate-voice.py --check     # 只报告，不写回
 """
 import json
 import os
@@ -26,12 +27,17 @@ MIN_GAIN = 0.25
 # R39：整体再大 20% 由前端总线增益（1.2 → 1.44）+ 末端软限幅完成；逐条 manifest 不变。
 
 CHECK_ONLY = "--check" in sys.argv
+ONLY_NEW = "--only-new" in sys.argv
 
 
 def main():
     mf = json.load(open(MANIFEST, encoding="utf-8"))
     items = mf["items"]
-    print("待标定 %d 条" % len(items))
+    # R53：按册补语音时只标定新增条目，避免把 616 条老音频的 rms/gain 全量重写
+    targets = {t: v for t, v in items.items()
+               if not ONLY_NEW or "rms" not in v or "gain" not in v}
+    print("待标定 %d 条（manifest 共 %d 条%s）" % (
+        len(targets), len(items), " · 仅新增" if ONLY_NEW else ""))
 
     # 用 file:// 加载，避免依赖后端
     url = "file://" + os.path.join(ROOT, "index.html")
@@ -43,7 +49,7 @@ def main():
         pg.wait_for_timeout(800)
 
         # 一次性把结果算完，避免逐条往返
-        files = {t: v["file"] for t, v in items.items()}
+        files = {t: v["file"] for t, v in targets.items()}
         result = pg.evaluate(
             """async (args) => {
               const {files, target, maxG, minG} = args;

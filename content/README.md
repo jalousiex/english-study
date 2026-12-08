@@ -46,6 +46,11 @@ content/
 正确做法见 `textbooks/README.md`：改 `content/textbooks/` 下的分册 JSON，
 由 `scripts/build-content.py` 编译进 `pc/content.js`。
 
+> **口径澄清（R53）**：这里的「每年级 24 词」只是**自建题库 `grade-N.json`**
+> 的上限，服务于 R8 / R9 / 干扰项合法性，**不是学堂容量上限**。课本词走独立
+> 教材语料层，学堂「📚 课本词 · 按学期」按册纳入全部核心词汇（944 条），
+> 不受该上限约束，也无需改这份契约。
+
 ## 校验分两层（`scripts/build-content.py --check`）
 
 **第 1 层 · schema 结构校验**：直接按 `schema.json` 校验字段类型、必填字段、

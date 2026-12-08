@@ -29,6 +29,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TB_DIR = os.path.join(ROOT, "content", "textbooks")
 CATALOG_PATH = os.path.join(TB_DIR, "catalog.json")
 SCHEMA_PATH = os.path.join(TB_DIR, "schema.json")
+# 通用英语高频词表（公开词频数据，来源见 content/textbooks/README.md）。
+# 只用于给课本词打「高频」排名、决定学堂学习顺序与标记，不生成任何内容。
+HIGHFREQ_PATH = os.path.join(TB_DIR, "highfreq-en.txt")
+HIGHFREQ_TOP = 3000          # rank <= 3000 视为高频，词卡上标「高频 ★」
+_HIGHFREQ_CACHE = None
 
 # 课本占位词卡：无真实图片 emoji / 无例句。
 # 用 📚（书本）——项目里已验证该字形在 Win11 / Chromium / 电视 WebView 可正常显示；
@@ -46,6 +51,37 @@ FUNCTION_POS = {
 # 首字母大写词条；拼词题按小写口径（R42）也不会出现怪字符槽位。
 PLAYABLE_RE = re.compile(r"^[a-z]{3,14}$")
 GRADE_IDS = (1, 2, 3, 4, 5, 6)
+# 可朗读词形：允许空格短语 / 连字符 / 撇号，但不含括号变体、斜杠、数字。
+# 用于离线语音生成；不满足的词条仍完整保留在课本词表与学堂学习卡里，
+# 朗读时走既有三级降级（在线 /api/tts → 系统 TTS）。
+SPEAKABLE_RE = re.compile(r"^[A-Za-z][A-Za-z '\-]{0,39}$")
+
+
+def load_highfreq():
+    """读通用英语高频词表，返回 {word: rank(1-based)}。"""
+    global _HIGHFREQ_CACHE
+    if _HIGHFREQ_CACHE is not None:
+        return _HIGHFREQ_CACHE
+    if not os.path.isfile(HIGHFREQ_PATH):
+        fail(HIGHFREQ_PATH, "高频词表缺失（学堂词序依据，见 content/textbooks/README.md）")
+    ranks = {}
+    with open(HIGHFREQ_PATH, encoding="utf-8") as f:
+        for line in f:
+            w = line.strip().lower()
+            if w and re.fullmatch(r"[a-z]+", w) and w not in ranks:
+                ranks[w] = len(ranks) + 1
+    if len(ranks) < 1000:
+        fail(HIGHFREQ_PATH, "高频词表条数异常（%d）" % len(ranks))
+    _HIGHFREQ_CACHE = ranks
+    return ranks
+
+
+def freq_rank(w, ranks):
+    """只对纯小写单词查排名；短语 / 括号变体 / 大写开头不虚报高频。"""
+    s = w.strip()
+    if not re.fullmatch(r"[a-z]{2,20}", s):
+        return 0
+    return ranks.get(s, 0)
 
 
 def fail(where, msg):
@@ -306,6 +342,8 @@ def compile_for_content(grades, catalog, books):
 
     regions, book_rows, entries, index = [], [], [], {}
     playable_by_grade = {str(i): [] for i in GRADE_IDS}
+    ranks = load_highfreq()
+    learn_by_book = {}
     for item in books:
         r, ed, b, data = item["region"], item["edition"], item["meta"], item["data"]
         book_rows.append({
@@ -317,13 +355,23 @@ def compile_for_content(grades, catalog, books):
         })
         for e in data["entries"]:
             key = e["w"].lower()
+            rank = freq_rank(e["w"], ranks)
+            # 学堂词表纳入全部核心词汇（944 条），保证「至少大部分进学堂」；
+            # 高频只决定学习顺序与「高频 ★」标记，不做硬性筛除。
+            learnable = e["kind"] == "core"
             row = {
                 "w": e["w"], "ipa": e["ipa"], "pos": e["pos"],
                 "zh": e["zh"], "zhShort": _short_zh(e["zh"]),
                 "kind": e["kind"], "letter": e["letter"], "book": b["id"],
                 "playable": is_playable(e),
+                "learnable": learnable,
+                "speakable": bool(SPEAKABLE_RE.fullmatch(e["w"].strip())),
+                "freqRank": rank,
+                "highFreq": bool(rank and rank <= HIGHFREQ_TOP),
             }
             entries.append(row)
+            if learnable:
+                learn_by_book[b["id"]] = learn_by_book.get(b["id"], 0) + 1
             # 索引保留首次出现的册；同词跨册复现记入 alsoInBooks
             if key not in index:
                 index[key] = {
@@ -379,6 +427,15 @@ def compile_for_content(grades, catalog, books):
 
     # 生成物只保留「一份」词条数据：index / legacyHits 在 content.js 里由
     # entries 运行时构建，避免 1022 条长元数据重复内联（电视端是单文件 HTML）。
+    # 每册学堂词表必须覆盖该册全部核心词汇（不因高频筛选丢词）
+    for b in book_rows:
+        want = b["stats"]["core"]
+        if learn_by_book.get(b["id"], 0) != want:
+            fail(b["id"], "学堂词表 %d 条 != 核心词汇 %d 条" % (learn_by_book.get(b["id"], 0), want))
+    high_freq_n = sum(1 for e in entries if e["highFreq"])
+    if not high_freq_n:
+        fail("highfreq-en.txt", "没有任何课本词命中高频表，词表与课本语料不匹配")
+
     payload = {
         "version": 1,
         "defaultRegion": catalog["defaultRegion"],
@@ -395,7 +452,12 @@ def compile_for_content(grades, catalog, books):
             "playable": sum(1 for e in entries if e["playable"]),
             "poolAdded": sum(len(v) for v in playable_by_grade.values()),
             "legacyOverlap": len(legacy_hits),
+            "learnable": sum(1 for e in entries if e["learnable"]),
+            "speakable": sum(1 for e in entries if e["speakable"]),
+            "highFreq": high_freq_n,
+            "highFreqTop": HIGHFREQ_TOP,
         },
+        "learnByBook": learn_by_book,
     }
     payload["corpusVersion"] = hashlib.sha1(
         json.dumps({"books": book_rows, "entries": entries},
@@ -405,6 +467,7 @@ def compile_for_content(grades, catalog, books):
 
 def stats_line(tb):
     s = tb["stats"]
-    return ("教材语料：%d 册 / %d 条（核心 %d + 专有名词 %d）· 可出题 %d · 实际并入词池 %d · 与原题库重叠 %d · corpusVersion=%s"
+    return ("教材语料：%d 册 / %d 条（核心 %d + 专有名词 %d）· 可出题 %d · 实际并入词池 %d · 与原题库重叠 %d · 学堂词 %d（高频 %d / 可朗读 %d）· corpusVersion=%s"
             % (s["books"], s["entries"], s["core"], s["properNoun"], s["playable"],
-               s["poolAdded"], s["legacyOverlap"], tb["corpusVersion"]))
+               s["poolAdded"], s["legacyOverlap"], s["learnable"], s["highFreq"],
+               s["speakable"], tb["corpusVersion"]))

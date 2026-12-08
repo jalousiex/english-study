@@ -677,12 +677,13 @@ body.online .chip.net-only{display:flex}
    教材语料层（课本词表）：来源角标 / 无例句占位 / 学堂第 4 板块
    ============================================================ */
 .q-panel{position:relative}
-.q-src{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;
-  font-size:19px;font-weight:800;letter-spacing:1px;color:#ffd274;pointer-events:none;
-  padding:4px 18px;border-radius:999px;border:1px solid rgba(255,203,92,.38);
-  background:rgba(255,203,92,.12)}
-.q-noexample{display:flex;align-items:center;height:58px;padding:0 20px;border-radius:16px;
-  border:1px dashed rgba(255,255,255,.14);font-size:18px;color:#8397bd}
+/* R52：来源提示不再做「题面正中的黄色大胶囊」，也不再单独绝对定位占题面；
+   改为并入左上角 #qcount 题号行的内联小字，零独立占位、不压题干图标。
+   「暂无例句」从 58px 虚线块改为工具行末尾的内联小字，不再撑出一行。 */
+.q-src-inline{font-size:16px;font-weight:700;letter-spacing:.3px;
+  color:rgba(255,210,116,.82);margin-left:10px;white-space:nowrap}
+.q-noexample{display:inline-flex;align-items:center;align-self:center;height:auto;padding:0 6px;
+  border:0;background:none;white-space:nowrap;font-size:16px;color:#6f83a8}
 .lh-tabs{flex-wrap:wrap}
 .tb-panel{flex:1;display:flex;flex-direction:column;min-height:0;gap:10px}
 .tb-empty{flex:1;display:grid;place-items:center;text-align:center;font-size:26px;
@@ -715,3 +716,38 @@ body.online .chip.net-only{display:flex}
 .tb-zh{font-size:21px;color:#cfe0ff;flex:1}
 .tb-legacy{font-size:15px;font-weight:800;color:#ffcb5c;white-space:nowrap}
 .tb-row .spk{width:34px;height:34px;min-width:34px;min-height:34px;flex-basis:34px;font-size:17px}
+
+/* ============================================================
+   R53 · 学堂「课本词 · 按学期学」
+   学习卡复用 #learn-card 容器与 .lc-* 样式；这里只补学期专属部件。
+   ============================================================ */
+.lh-stat{text-align:right;line-height:1.55}
+.lh-stat-term{font-size:17px;color:#8ba1d0;margin-top:2px}
+.lh-stat-term b{font-size:20px}
+.tb-term{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;border-radius:14px;border:1px solid rgba(79,240,208,.18);
+  background:rgba(79,240,208,.06)}
+.tb-term-info{font-size:18px;color:#cfe0ff;flex:1;min-width:300px;line-height:1.5}
+.tb-term-info b{color:#ffd274}
+.tb-term-btn{height:50px;padding:0 18px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+  color:#dce8ff;font-size:18px;font-weight:800;cursor:pointer}
+.tb-term-btn.primary{border-color:#4ff0d0;background:rgba(79,240,208,.16);color:#b9fff0}
+.tb-term-btn.selected{border-color:#ffcb5c;background:rgba(255,203,92,.16);color:#ffd274}
+.tb-term-btn:focus-visible,.tb-term-btn.focused{outline:3px solid rgba(109,240,214,.75);outline-offset:2px}
+.tb-learned{font-size:14px;font-weight:800;color:#6df0d6;white-space:nowrap}
+.tb-row .tb-goto{margin-left:auto;font-size:15px;color:#7fe3cf;white-space:nowrap}
+.tb-card-pic .lc-big{font-size:118px}
+.tb-card-tags{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:18px;color:#9fb4ff}
+.tb-card-tags span{padding:4px 12px;border-radius:999px;background:rgba(159,180,255,.12);
+  border:1px solid rgba(159,180,255,.22)}
+.tb-card-tags .hot{color:#ffd274;background:rgba(255,203,92,.12);border-color:rgba(255,203,92,.3)}
+.tb-card-note{font-size:18px;line-height:1.7;color:#a9bde0}
+.tb-card-src{font-size:17px;line-height:1.8;color:#8ba1d0}
+.lc-chip.tb-chip-hf em{color:#ffd274}
+/* 一册上百词：词条条只渲染当前词附近窗口 + 横向滚动，避免撑爆 flex 卡片 */
+.lc-strip.term-strip{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+  max-height:76px;min-height:66px;padding-bottom:4px;scrollbar-width:thin}
+.lc-strip.term-strip .lc-chip{flex:0 0 auto}
+.tb-strip-more{flex:0 0 auto;display:flex;align-items:center;
+  font-size:15px;color:#6f83a8;white-space:nowrap;padding:0 8px}

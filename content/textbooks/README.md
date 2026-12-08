@@ -10,6 +10,7 @@
 content/textbooks/
 ├── catalog.json            版本目录：regions → editions → books（地区标签可选，默认武汉）
 ├── schema.json             本层唯一数据契约（catalog + book 两套）
+├── highfreq-en.txt         通用英语高频词表（只用于学堂词序，不生成内容）
 ├── README.md               本文件
 └── wuhan-joinin-2024/      一个版本一个目录
     ├── g3-t1.json          三年级上册 2024 秋
@@ -84,10 +85,61 @@ python3 pc/build-online.py                         # 重建在线版 / 电视单
 - 中文主释义（去括号说明、取第一个分号前义项）必须存在且 ≤ 12 字。
 
 被过滤的词**不会丢失**，仍完整保留在 `TEXTBOOK.entries` 里，
-学堂「📚 课本词表」板块可查、可朗读。
+学堂「📚 课本词 · 按学期」板块可查、可朗读、可进学习卡。
 
 `看图识词（pick）` 只用原题库词（课本词用 📚 占位图标，不能当图片题干）；
 听音辨义 / 字母拼词 / 口语跟读使用合并后的大词池。
+
+## 高频词表与「按学期学」（R53）
+
+### 「24 词」不是学堂上限
+
+`content/schema.json` 的 `words.maxItems:24` 只约束**自建题库 `grade-N.json`**，
+服务于 R8 场景覆盖 / R9 emoji 唯一 / 干扰项合法性，**不是学堂容量上限**。
+课本词走本层独立语料，不受该上限约束；改本层也不会动那份契约。
+
+### 高频依据
+
+`highfreq-en.txt` 是通用英语高频词表（Google 10000 English 的 no-swears 版，
+公开词频数据，9894 行，按词频降序）。只用于给课本词打 `freqRank`：
+
+- 纯小写单词查表得排名，`rank ≤ 3000` 标记 `highFreq`；
+- 短语 / 括号变体 / 大写开头不虚报高频（`freqRank = 0`）；
+- **不生成任何内容**，只决定学堂学习顺序与词卡「★ 高频词」标记。
+
+更换词表直接覆盖该 txt 再跑构建；`scripts/textbook_corpus.py` 会校验
+「至少有一个课本词命中」，避免词表与课本语料不匹配。
+
+### 学堂词表
+
+`CONTENT.learnWords(bookId, {highFreqOnly})` 返回该册**全部核心词汇**
+（5 册共 944 条，不设数量上限），按 `freqRank` 升序（高频先学），无排名的
+按课本原字母序随后。专有名词（78）只作查阅，不进学习卡。
+
+学堂第 4 板块「📚 课本词 · 按学期」提供册切换、初始化本学期、只看高频、
+学习卡（单词 / 音标 / 词性 / 完整释义 / 朗读 / 翻词 / ⭐我记住了 / 进度），
+进度按册存在 `localStorage.eq_learn_term_v1`，与场景卡进度互不污染。
+
+### 按学期初始化（离线语音）
+
+```bash
+python3 scripts/init-term.py --book g5-t1            # 报告该册状态
+python3 scripts/init-term.py --book g5-t1 --gen      # 补生成缺失语音 + 标定
+python3 scripts/init-term.py --book g5-t1 --check    # CI：缺语音则退出码 1
+```
+
+- 前端「🔄 初始化本学期」管本机学习进度；CLI `--book` 管离线语音包，
+  两者共用 `catalog.json` 的册 id，互不依赖。
+- `scripts/gen-voice.js` 的取词现在同时覆盖自建题库与课本词条，支持
+  `--book <id>` / `--textbook-only` / `--check`；manifest 条目记 `book` 溯源，
+  清理孤儿音频始终按全量文本，按册生成不会误删其它册已生成的音频。
+- 只生成「学堂词且词形可朗读」的条目；词形特殊的词条仍完整保留在词表，
+  朗读走三级降级（在线 `/api/tts` → 本地预生成 → 系统 TTS），不猜词。
+- 本轮已完整初始化**五年级上册 2026 秋（136 / 136）**，`--only-new` 逐条
+  响度标定后 RMS 统一到 0.13。其余 4 册按
+  `--book g3-t1 / g3-t2 / g4-t1 / g4-t2` 一键补齐即可。
+- 同一词跨册螺旋复现时音频全局共享，manifest 的 `book` 记首次出现的册，
+  所以「按册统计」不等于「该册独有词数」。
 
 ## 注意
 
@@ -95,4 +147,5 @@ python3 pc/build-online.py                         # 重建在线版 / 电视单
 - 本层 `schema.json` 与 `content/schema.json` 是**两份独立契约**，
   改本层不会影响年级题库的结构校验（R8 场景覆盖 / R9 emoji 唯一 / R25 语法轮转）；
 - `grade-1/2/6` 与五下暂无课本素材，词池保持自建题库，不猜词；
-- 新增课本词没有预生成真人语音，在线版走 `/api/tts`，离线版走系统 TTS。
+- 五年级上册课本词已有 136 条离线预生成语音；其余册未初始化前，
+  朗读走在线 `/api/tts` → 本地预生成 → 系统 TTS 三级降级，功能不缺失。

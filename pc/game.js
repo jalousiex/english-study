@@ -1148,15 +1148,15 @@ function renderQuestion(){
   }else{
     renderTalk();
   }
-  /* 课本词来源角标：让孩子/家长一眼看出这题来自课本单词表还是原题库。
-     绝对定位，不挤占题干布局（R37/R38 的左右留白口径不变）。 */
+  /* R52：来源提示并入左上角 #qcount 题号行，完全离开题面正中、零独立占位。
+     换题时 textContent 已清空，这里追加是幂等的；只提示「课本 + 地区」，
+     完整册 / 学期 / 版本放进 title 与学堂课本词学习卡。 */
   if(typeof CONTENT!=="undefined"&&typeof CONTENT.sourceOf==="function"){
-    const src=CONTENT.sourceOf(w[0]);
-    if(src&&src.sourceType!=="legacy")
-      /* 同一个词可能跨年级复现，索引记的是首次出现的册；与本年级不一致时不显示册名，
-         避免在三年级题面上冒出「四年级上册」。完整册信息在学堂课本词表里看。 */
-      qp.insertAdjacentHTML("afterbegin",'<div class="q-src">📚 课本 · '+esc(src.region)+
-        (+src.grade===+state.grade?" "+esc(src.termName):"")+"</div>");
+    const src=CONTENT.sourceOf(w[0]), qc=$("#qcount");
+    if(src&&src.sourceType!=="legacy"&&qc)
+      qc.insertAdjacentHTML("beforeend",' <span class="q-src-inline" title="来自课本单词表 · '+
+        esc(src.region)+' · '+esc(src.termName)+' · '+esc(src.semester)+'">📚 课本 · '+
+        esc(src.region)+'</span>');
   }
   if(state.mode==="listen")state._speakTimer=setTimeout(()=>{state._speakTimer=null;speak(w[0])},380);
 }
@@ -1462,6 +1462,13 @@ function activate(el){
     case "learn-tb-book": LEARN.tbOpen(el.dataset.book);break;
     case "learn-tb-kind": LEARN.tbFilter(el.dataset.kind);break;
     case "learn-tb-say": LEARN.tbSay(el.dataset.word);break;
+    /* R53：课本词按学期学 —— 初始化 / 开始学 / 只看高频 / 点词进卡 / 返回词表 */
+    case "learn-term-init": LEARN.termInit();break;
+    case "learn-term-start": LEARN.termStart();break;
+    case "learn-term-high": LEARN.termToggleHigh();break;
+    case "learn-term-back": LEARN.termBack();break;
+    case "learn-tb-open": LEARN.termStart(+el.dataset.i);break;
+    case "learn-term-word": LEARN.goto(+el.dataset.i);break;
     case "learn-note": LEARN.note(+el.dataset.i);break;
     case "learn-sentence-say": LEARN.saySentence(+el.dataset.i);break;
     case "learn-practice": LEARN.practice(el.dataset.mode);break;

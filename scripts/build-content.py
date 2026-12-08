@@ -215,7 +215,8 @@ TEMPLATE = '''/* ============================================================
    数据契约与字段说明见 content/schema.json 与 content/README.md。
    教材语料（课本单词表）由 content/textbooks/ 编译内联，契约见
    content/textbooks/schema.json；GRADES 仍是「自建题库」（sourceType=legacy），
-   课本词通过 wordsFor / sourceOf / textbookEntries 按年级合并与区分来源。
+   课本词通过 wordsFor / sourceOf / textbookEntries 按年级合并与区分来源，
+   learnWords 按册给出按高频排序的学堂词表（全部核心词汇，不设数量上限）。
    ============================================================ */
 (function (root, factory) {
   var data = factory();
@@ -309,6 +310,25 @@ TEMPLATE = '''/* ============================================================
       return e.book === bookId && (!kind || e.kind === kind);
     });
   }
+  /* 学堂「按学期学」词表：纳入该册全部核心词汇，按通用英语高频排名升序
+     （高频先学），无排名的按课本原字母序排在后面；highFreqOnly 可只看高频。
+     排序用原始序号兜底，避免老 WebView 的 sort 不稳定打乱课本顺序。 */
+  function learnWords(bookId, opts) {
+    var o = opts || {}, out = [];
+    TEXTBOOK.entries.forEach(function (e) {
+      if ((bookId && e.book !== bookId) || !e.learnable) return;
+      if (o.highFreqOnly && !e.highFreq) return;
+      out.push({ w: e.w, ipa: e.ipa, pos: e.pos, zh: e.zh,
+                 zhShort: e.zhShort, kind: e.kind, letter: e.letter,
+                 book: e.book, playable: e.playable, speakable: e.speakable,
+                 freqRank: e.freqRank, highFreq: e.highFreq, _i: out.length });
+    });
+    out.sort(function (a, b) {
+      var ra = a.freqRank || 1e9, rb = b.freqRank || 1e9;
+      return (ra - rb) || (a._i - b._i);
+    });
+    return out;
+  }
 
   return {
     version: 1,
@@ -324,6 +344,7 @@ TEMPLATE = '''/* ============================================================
     sourceOf: sourceOf,
     textbookBooks: textbookBooks,
     textbookEntries: textbookEntries,
+    learnWords: learnWords,
     /* 年级 -> 旧版难度索引，用于 WORDS[level] 干扰项与拼词补位 */
     levelOf: function (id) { return byId(id).level; }
   };

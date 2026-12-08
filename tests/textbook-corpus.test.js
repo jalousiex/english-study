@@ -15,6 +15,8 @@
      6. 课本词卡形态与可出题过滤（无空格/括号/连字符/大写开头）
      7. buildWordOptions 中文释义去重，保证唯一正确项
      8. 生成确定性（contentVersion / corpusVersion 稳定）
+     9. R53：高频词表 + 按册学堂词表（全部核心词汇、高频排序、无数量上限）
+    10. R53：五年级上册离线语音按学期初始化齐全 + 逐条响度标定
    ============================================================ */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -135,6 +137,51 @@ test("buildWordOptions：显示文本去重，且只有一个正确项", () => {
     assert.equal(opts.filter(o => o.ok).length, 1, "只能有一个正确项");
     assert.equal(opts.find(o => o.ok).text, "开始");
   }
+});
+
+/* ---------- 8. R53：高频词表与按册学堂词表（不设数量上限） ---------- */
+test("学堂词表纳入全部核心词汇，按高频排序，highFreqOnly 生效", () => {
+  assert.equal(TB.stats.learnable, TB.stats.core, "学堂词表应覆盖全部核心词汇");
+  assert.ok(TB.stats.highFreq > 0 && TB.stats.highFreq < TB.stats.core);
+  assert.ok(TB.stats.highFreqTop > 0);
+  ["g3-t1", "g3-t2", "g4-t1", "g4-t2", "g5-t1"].forEach(id => {
+    const l = C.learnWords(id);
+    const book = TB.books.filter(b => b.id === id)[0];
+    assert.equal(l.length, book.stats.core, `${id} 学堂词数应等于该册核心词汇数`);
+    assert.equal(l.length, TB.learnByBook[id]);
+    /* 高频优先：有排名段整体在前且按 rank 升序，无排名段保持课本原序 */
+    let last = 0, seenNoRank = false;
+    l.forEach(e => {
+      if (e.freqRank) {
+        assert.equal(seenNoRank, false, `${id}: 有排名的词不能排在无排名词之后`);
+        assert.ok(e.freqRank >= last, `${id}: 高频段应按 rank 升序`);
+        last = e.freqRank;
+        assert.equal(e.highFreq, e.freqRank <= TB.stats.highFreqTop);
+      } else seenNoRank = true;
+    });
+    const hf = C.learnWords(id, { highFreqOnly: true });
+    assert.ok(hf.length > 0 && hf.length < l.length, `${id}: 高频筛选应是非空真子集`);
+    hf.forEach(e => assert.equal(e.highFreq, true));
+  });
+  assert.equal(C.learnWords("g5-t1").length, 136, "五年级上册全部 136 个核心词进学堂");
+  assert.equal(C.learnWords("not-exist").length, 0);
+});
+
+/* ---------- 9. R53：五上离线语音按学期初始化齐全 ---------- */
+test("五年级上册课本词离线语音齐全且有逐条响度标定", () => {
+  const fs = require("fs"), path = require("path");
+  const voiceDir = path.join(__dirname, "..", "voice");
+  const mf = JSON.parse(fs.readFileSync(path.join(voiceDir, "manifest.json"), "utf8"));
+  const list = C.learnWords("g5-t1").filter(e => e.speakable);
+  assert.equal(list.length, 136);
+  const miss = list.filter(e => !mf.items[e.w] || !mf.items[e.w].file
+    || typeof mf.items[e.w].gain !== "number");
+  assert.deepEqual(miss.map(e => e.w), [], "五上每个课本词都应有离线语音与标定增益");
+  list.forEach(e => {
+    assert.ok(fs.existsSync(path.join(voiceDir, mf.items[e.w].file)),
+      `${e.w} 的音频文件应存在`);
+    assert.ok(mf.items[e.w].gain > 0, `${e.w} 应有正向标定增益`);
+  });
 });
 
 /* ---------- 7. 生成确定性 ---------- */
