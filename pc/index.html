@@ -44,9 +44,14 @@
     <section class="screen active" id="scr-home">
       <div class="hero">
         <span class="hero-tag">▶ 横屏大画面 · 遥控器 / 触屏都能玩 · 支持语音跟读</span>
-        <h1>英语冒险岛</h1>
-        <div class="en" lang="en">ENGLISH QUEST</div>
         <p>📚 按<b>小学年级</b>选好范围，先在「单词学堂」看图、读例句、学语法和常用句，再去冒险闯关。六种玩法、真人发音、语音跟读、艾宾浩斯复习，还能和同伴<b>实时对战</b>比积分。</p>
+        <div class="section-label grade-label">选择年级 <span class="label-note" id="grade-note">课本年级只出教材词 · 看图识词在 🧩 拓展词库</span></div>
+        <div class="level-row" id="level-row">
+          <div class="level-pill focusable" tabindex="0" role="button" data-act="grade" data-grade="3"><b>🌿 三年级</b><span>课本词 · 三上 / 三下</span></div>
+          <div class="level-pill focusable" tabindex="0" role="button" data-act="grade" data-grade="4"><b>🌤️ 四年级</b><span>课本词 · 四上 / 四下</span></div>
+          <div class="level-pill focusable selected" tabindex="0" role="button" data-act="grade" data-grade="5"><b>🌟 五年级</b><span>课本词 · 五上</span></div>
+          <div class="level-pill focusable" tabindex="0" role="button" data-act="grade" data-grade="7" data-online="0"><b>🧩 拓展词库</b><span>课本外补充词 · 仅单机</span></div>
+        </div>
         <div class="daily">
           <span class="ico emoji" id="daily-ico">🍎</span>
           <div><div class="t">今日一词 · WORD OF THE DAY</div>
@@ -87,14 +92,6 @@
             <span class="num">06</span><span class="mico emoji">💬</span>
             <h3>句子排排看</h3><p>把打乱的词排成完整句子</p><span class="badge">句子</span>
           </div>
-        </div>
-
-        <div class="section-label">选择年级 <span class="label-note" id="grade-note">课本年级只出教材词 · 看图识词在 🧩 拓展词库</span></div>
-        <div class="level-row" id="level-row">
-          <div class="level-pill focusable" tabindex="0" role="button" data-act="grade" data-grade="3"><b>🌿 三年级</b><span>课本词 · 三上 / 三下</span></div>
-          <div class="level-pill focusable" tabindex="0" role="button" data-act="grade" data-grade="4"><b>🌤️ 四年级</b><span>课本词 · 四上 / 四下</span></div>
-          <div class="level-pill focusable selected" tabindex="0" role="button" data-act="grade" data-grade="5"><b>🌟 五年级</b><span>课本词 · 五上</span></div>
-          <div class="level-pill focusable" tabindex="0" role="button" data-act="grade" data-grade="7" data-online="0"><b>🧩 拓展词库</b><span>课本外补充词 · 仅单机</span></div>
         </div>
 
         <div class="home-bottom">
@@ -191,6 +188,11 @@
     <!-- ============ 无密码账号登录（唯一用户名） ============ -->
     <section class="screen" id="scr-login">
       <div class="panel net-panel">
+        <div class="login-hero">
+          <span class="brand-mark emoji">🎮</span>
+          <h1>英语冒险岛</h1>
+          <div class="en" lang="en">ENGLISH QUEST</div>
+        </div>
         <div class="net-head">
           <div><div class="result-title" style="font-size:48px">🔑 登录账号</div>
             <div class="result-sub">输入唯一用户名即可，不需要密码</div></div>
