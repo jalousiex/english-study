@@ -79,6 +79,10 @@ jobs:
           test "$code" = "403"
           curl -fsS -X POST http://127.0.0.1:3101/api/user/login \
             -H 'Content-Type: application/json' -d '{"username":"ci_smoke","pass":"1234"}' | grep -q 'ci_smoke（ci_smoke）'
+          # R54：🧩 拓展词库（grade=7）仅单机练习，服务端显式拒绝，不产生第 7 个年级分片
+          code=$(curl -s -o /tmp/extra.json -w '%{http_code}' -X POST http://127.0.0.1:3101/api/user/login \
+            -H 'Content-Type: application/json' -d '{"username":"ci_extra","pass":"1234","grade":7}')
+          test "$code" = "400" && grep -q 'grade_offline_only' /tmp/extra.json
           # 四周期排行榜接口可用
           for p in day week month total; do
             curl -fsS "http://127.0.0.1:3101/api/leaderboard?period=$p" | grep -q '"period"'

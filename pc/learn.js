@@ -507,16 +507,21 @@ var LEARN = (function () {
 
   /* ---------------- 课本词表（第 4 个板块） ----------------
      数据来自 content/textbooks/，由 build-content.py 编译内联进 CONTENT。
-     严格按当前年级取册（H6 年级隔离）；一/二/六年级暂无素材时明确说明，
-     不猜词、不把其它年级的词混进来。R53 起同时是「按学期学」的入口。 */
+     严格按当前年级取册（H6 年级隔离）；R54 后一/二/六年级退出可见列表，
+     拓展词库本身不含教材册，两种情况都给明确说明，不猜词、不混其它年级。 */
   function tbBody(g){
     if(typeof CONTENT === "undefined" || !CONTENT.textbookBooks)
       return '<div class="tb-empty">课本词表未加载（content.js 需要重新构建）</div>';
     var books = CONTENT.textbookBooks(g.id);
-    if(!books.length)
+    if(!books.length){
+      /* R54：拓展词库本身就不含教材词表，不该沿用「暂无素材」口径误导 */
+      if(typeof CONTENT !== "undefined" && CONTENT.isExtra && CONTENT.isExtra(g.id))
+        return '<div class="tb-empty">🧩 拓展词库 = 课本外的补充单词，不含教材词表。<br>'+
+          '想按学期学课本词，请回到三 / 四 / 五年级，再进「📚 课本词 · 按学期」。</div>';
       return '<div class="tb-empty">📚 '+esc(g.name)+'暂无课本词表素材。<br>'+
         '当前已收录同一个孩子历年的 5 册：三年级上下册、四年级上下册、五年级上册'+
         '（武汉 · 外研版刘兆义 · 三起点 2024 新版）。</div>';
+    }
     var valid = books.some(function(b){ return b.id === S.tbBook; });
     if(!valid) S.tbBook = books[0].id;
     var cur = S.tbBook;
@@ -620,6 +625,8 @@ var LEARN = (function () {
   /* ---------------- 学堂首页：单词场景 / 语法小课堂 / 常用句型 / 课本词表 ---------------- */
   function drawHome(){
     var g = CONTENT.byId(state.grade), db = load(), st = stats(db);
+    /* R54：🧩 拓展词库是并列虚拟年级，只有单词场景，无语法 / 句子 / 课本册 */
+    var extraOn = (typeof CONTENT !== "undefined" && CONTENT.isExtra && CONTENT.isExtra(state.grade));
     /* R53：首页把「自建题库 24 词口径」与「课本词按册口径」分开写清楚，
        避免 24 看起来像学堂容量上限。 */
     var tb0 = (typeof CONTENT !== "undefined" && CONTENT.textbookBooks) ? CONTENT.textbookBooks(g.id) : [];
@@ -682,12 +689,18 @@ var LEARN = (function () {
         '<p>看中文情景，从四个英文句子里选出正确的一句。</p>'+
         '<div class="sc-go">开始练习 ▶</div></button></div>';
     }
+    /* R54：拓展词库没有语法 / 情景句，别渲染出「0 道」的空练习卡 */
+    if(extraOn && (S.tab === 1 || S.tab === 2))
+      body = '<div class="tb-empty">🧩 拓展词库只收课本外的补充单词，不含'+
+        (S.tab === 1 ? '语法知识点' : '情景句') +
+        '。<br>请回到三 / 四 / 五年级的学堂查看对应板块。</div>';
     $("#learn-home").innerHTML =
       '<div class="lh-head">'+
         '<div><div class="result-title" style="font-size:50px">📚 单词学堂 · '+esc(g.name)+'</div>'+
-        '<div class="result-sub">'+esc(g.topic)+' · 学习与闯关内容严格限定在本年级</div></div>'+
+        '<div class="result-sub">'+esc(g.topic)+' · '+
+          (extraOn?'仅单机练习，不参与排行榜与对战':'学习与闯关内容严格限定在本年级')+'</div></div>'+
         '<div class="lh-stat">'+
-          '<div>自建题库 <b>'+learnedInGrade(db,g)+'</b> / '+g.words.length+' 词 · 全库 <b>'+st.learned+'</b> / '+st.total+'</div>'+
+          '<div>'+(extraOn?'🧩 拓展词库':'自建题库')+' <b>'+learnedInGrade(db,g)+'</b> / '+g.words.length+' 词 · 全库 <b>'+st.learned+'</b> / '+st.total+'</div>'+
           tbStat+
         '</div>'+
         '<button class="btn-ghost focusable" data-act="home" id="learn-back" style="height:66px;font-size:21px;padding:0 24px">◀ 返回首页</button>'+

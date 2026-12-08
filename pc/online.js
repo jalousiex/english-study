@@ -195,7 +195,11 @@ var NET = (function () {
     var av = AVATARS.map(function (a) {
       return '<button class="avatar focusable' + (a === u.avatar ? " sel" : "") + '" data-net="avatar" data-av="' + a + '">' + a + "</button>";
     }).join("");
-    var gp = CONTENT.GRADES.map(function (g) {
+    /* R54：在线端只提供有教材素材的年级（当前 3/4/5）；1/2/6 已隐藏，
+       🧩 拓展词库按发起人拍板仅单机练习，不进在线年级面板 / 双榜 / 对战。 */
+    var onlineIds = CONTENT.ONLINE_GRADES || CONTENT.GRADES.map(function(g){ return g.id; });
+    var gp = onlineIds.map(function (id) {
+      var g = CONTENT.byId(id);
       return '<button class="gp focusable' + (+g.id === +u.grade ? " sel" : "") + '" data-net="grade" data-g="' + g.id + '">' + g.icon + " " + g.name + "</button>";
     }).join("");
     el("profile-body").innerHTML =

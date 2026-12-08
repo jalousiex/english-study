@@ -76,8 +76,14 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 .label-note{font-size:15px;letter-spacing:0;color:#7f94c4;font-weight:600}
 .mode-card.selected{border-color:#4ff0d0;background:linear-gradient(165deg,rgba(79,240,208,.20),rgba(59,108,255,.10))}
 .mode-card.selected .badge::after{content:"  ✓ 已选";color:#fff}
+/* R54：课本年级无真实 emoji，看图识词置灰但保留卡片（3 列网格不留白），
+   底部角标改为「🧩 去拓展词库」；点击由 game.js 给出明确提示。 */
+.mode-card.mode-off{opacity:.52;filter:grayscale(.55)}
+.mode-card.mode-off .badge{color:#ffd274}
 /* R38：年级间距 10→16、行距 18→30 */
-.level-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+/* R54：可见年级从 6 个收敛为 4 个（3/4/5 + 🧩 拓展词库），
+   3 列网格会出现 3+1 的右侧空白，改 2 列 × 2 行，pill 更宽、副标题不再被裁。 */
+.level-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:30px}
 .level-pill{height:66px;min-width:0;padding:0 16px;border-radius:16px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);display:flex;flex-direction:column;justify-content:center;cursor:pointer}
 .level-pill b{font-size:21px;font-weight:900;white-space:nowrap}
 .level-pill span{font-size:13px;color:#8ba1d0;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
