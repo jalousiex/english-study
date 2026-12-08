@@ -1190,10 +1190,14 @@ function renderQuestion(){
   }
   /* R52：来源提示并入左上角 #qcount 题号行，完全离开题面正中、零独立占位。
      换题时 textContent 已清空，这里追加是幂等的；只提示「课本 + 地区」，
-     完整册 / 学期 / 版本放进 title 与学堂课本词学习卡。 */
+     完整册 / 学期 / 版本放进 title 与学堂课本词学习卡。
+     R54：角标只标「这道题用的是课本词形态」的词（📚 占位、无例句），
+     不能只按英文词查全局来源——拓展词库里的自建词 apple 也收录在教材里，
+     照旧判断会把自建题误标成「课本」。用「有无例句」区分词条形态，
+     与 R52 一样不靠 emoji 相等判断，避免误伤原题库里同图标的词。 */
   if(typeof CONTENT!=="undefined"&&typeof CONTENT.sourceOf==="function"){
     const src=CONTENT.sourceOf(w[0]), qc=$("#qcount");
-    if(src&&src.sourceType!=="legacy"&&qc)
+    if(src&&src.sourceType!=="legacy"&&!w[4]&&qc)
       qc.insertAdjacentHTML("beforeend",' <span class="q-src-inline" title="来自课本单词表 · '+
         esc(src.region)+' · '+esc(src.termName)+' · '+esc(src.semester)+'">📚 课本 · '+
         esc(src.region)+'</span>');
