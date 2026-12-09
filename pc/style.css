@@ -10,6 +10,32 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#04061a;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;color:#eaf2ff;cursor:default}
 .emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Android Emoji",sans-serif}
+/* ============================================================
+   R61 全站视觉总纲：语义色 + 统一标识形态 + 统一页面头
+   同一含义全站只用一种色：已完成青绿 / 待复习金黄 / 薄弱粉红 / 中性灰蓝
+   ============================================================ */
+:root{
+  --tag-done:#6df0d6; --tag-due:#ffd274; --tag-weak:#ff9aa8; --tag-info:#8ba1d0;
+  --tag-done-bg:rgba(109,240,214,.12); --tag-due-bg:rgba(255,210,116,.12);
+  --tag-weak-bg:rgba(255,154,168,.12); --tag-info-bg:rgba(139,161,208,.12);
+  --tag-done-bd:rgba(109,240,214,.30); --tag-due-bd:rgba(255,210,116,.30);
+  --tag-weak-bd:rgba(255,154,168,.30); --tag-info-bd:rgba(139,161,208,.28);
+}
+/* 统一状态胶囊：圆角 999、统一 padding/字号，收进行尾不散落正文 */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;
+  font-size:15px;font-weight:800;letter-spacing:.5px;white-space:nowrap;line-height:1.4;
+  border:1px solid transparent;vertical-align:middle}
+.tag--done{color:var(--tag-done);background:var(--tag-done-bg);border-color:var(--tag-done-bd)}
+.tag--due{color:var(--tag-due);background:var(--tag-due-bg);border-color:var(--tag-due-bd)}
+.tag--weak{color:var(--tag-weak);background:var(--tag-weak-bg);border-color:var(--tag-weak-bd)}
+.tag--info{color:var(--tag-info);background:var(--tag-info-bg);border-color:var(--tag-info-bd)}
+/* 统一页面头：标题 48 / 副标题 20，替换全站 62/52/50/48 四种内联覆盖 */
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:16px}
+.page-head .ph-title,.result-title.ph-title{font-size:48px;font-weight:900;line-height:1.2;letter-spacing:2px}
+.page-head .ph-sub,.result-sub.ph-sub{font-size:20px;color:#8ba1d0;margin-top:6px;line-height:1.5}
+.page-head .ph-actions{display:flex;gap:12px;flex-shrink:0}
+/* R61：page-head 兼容 .net-head 别名——统一内边距，避免与 profile 三栏打架 */
+.net-head.page-head{margin-bottom:14px}
 #stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 120% at 15% 0%,#15244f 0%,#0a1030 45%,#04061a 100%)}
 #stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.35));pointer-events:none}
 .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.5}
@@ -316,11 +342,11 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 /* ---------- 艾宾浩斯记忆：题号标签 / 首页 / 结算 ---------- */
 .qcount-wrap{flex:0 0 372px;display:flex;flex-direction:column;gap:2px;white-space:nowrap}
 .qcount{font-size:25px;font-weight:800;color:#b9c9ea}
-.q-memtag{font-size:16px;font-weight:700;color:#8ff0dd;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis}
-.q-memtag.weak{color:#ff9aa8}
-.q-memtag.due{color:#ffd274}
-.q-memtag.again{color:#cbb8ff}
-.q-memtag.fresh{color:#8ff0dd}
+/* R61：记忆标签颜色统一到全站语义色——已完成青绿 / 待复习(到期·本局重出)金黄 / 薄弱粉红 */
+.q-memtag{font-size:16px;font-weight:700;color:var(--tag-done);letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis}
+.q-memtag.weak{color:var(--tag-weak)}
+.q-memtag.due,.q-memtag.again{color:var(--tag-due)}
+.q-memtag.fresh{color:var(--tag-done)}
 .mem-line{margin-top:10px;font-size:19px;color:#8ba1d0;letter-spacing:.5px;white-space:nowrap}
 .mem-line b{color:#6df0d6;font-size:23px}
 .mem-line span{font-size:15px;color:#6f86bb;margin-left:8px;padding:2px 10px;border-radius:12px;background:rgba(79,240,208,.09);border:1px solid rgba(79,240,208,.2)}
@@ -398,24 +424,30 @@ body.online .chip.net-only{display:flex}
   background:rgba(255,255,255,.05);color:#dce8ff;font-size:23px;font-weight:900;text-align:left;cursor:pointer;position:relative}
 .lh-tab small{display:block;font-size:15px;color:#8ba1d0;font-weight:600;margin-top:2px}
 .lh-tab.selected{border-color:#ffcb5c;background:rgba(255,203,92,.16)}
-.lh-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:16px;min-height:0}
+/* R59：3 列固定；行数随场景数自适应，多行时平均分配高度，保证每张卡的进度条与正文都可见
+   （五年级有 7 个场景 > 6 格，原写死 2 行会让第 3 行挤压、进度条被压成 0） */
+.lh-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:16px;min-height:0}
 .scene-card{position:relative;overflow:hidden;padding:18px 24px;border-radius:24px;text-align:left;cursor:pointer;
   border:2px solid rgba(255,255,255,.10);background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
   color:#eaf2ff;display:flex;flex-direction:column;min-height:0}
 .scene-card::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(340px 180px at 100% 0%,rgba(255,255,255,.10),transparent 70%);
   background:radial-gradient(340px 180px at 100% 0%,color-mix(in srgb,var(--tint) 26%,transparent),transparent 70%)}
-.scene-card.done{border-color:rgba(79,240,208,.55)}
+/* R59：完成态不再整卡换描边（避免观感跳变），仅进度条满格的柔光轻提示 */
+.scene-card.done{box-shadow:inset 0 0 0 1px rgba(79,240,214,.30),inset 0 0 36px rgba(79,240,214,.10)}
 .sc-deco{position:absolute;right:14px;top:12px;font-size:30px;opacity:.22;letter-spacing:-6px;transform:rotate(-8deg)}
 .sc-ico{font-size:52px;line-height:1;margin-bottom:4px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
 .sc-name{font-size:28px;font-weight:900;letter-spacing:1px}
 .sc-en{font-size:15px;letter-spacing:3px;color:var(--tint);font-weight:800;margin-top:1px}
-.sc-tip{font-size:17px;line-height:1.5;color:#a9bde0;margin-top:8px;min-height:50px}
-.sc-meta{font-size:17px;color:#8ba1d0;margin-top:auto}
+.sc-tip{font-size:17px;line-height:1.5;color:#a9bde0;margin-top:8px;min-height:0;overflow:hidden}
+/* 正文优先显示，溢出时省略号（正常 6 卡 / 7 卡平分高度下均完整可见） */
+.scene-card .sc-tip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.sc-meta{font-size:17px;color:#8ba1d0;margin-top:auto;flex-shrink:0}
 .sc-meta b{color:#ffd274;font-size:21px}
-.sc-bar{height:8px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;margin:6px 0 8px}
+/* R59：进度条是完成态的唯一表达，必须始终可见——不被 flex 压缩；tip 让位 */
+.sc-bar{height:8px;flex:0 0 8px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;margin:6px 0 8px}
 .sc-bar div{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--tint),#4ff0d0)}
-.sc-go{font-size:18px;font-weight:800;color:#6df0d6;letter-spacing:1px}
+.sc-go{font-size:18px;font-weight:800;color:#6df0d6;letter-spacing:1px;flex-shrink:0}
 .lh-foot{display:flex;align-items:center;gap:24px;margin-top:14px}
 .lh-foot span{font-size:18px;color:#8ba1d0;line-height:1.5}
 .lh-foot b{color:#ffd274}
@@ -501,7 +533,14 @@ body.online .chip.net-only{display:flex}
 .net-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:16px}
 .net-head .result-sub{font-size:20px;margin-top:6px}
 .net-head-btns{display:flex;gap:12px}
-.profile-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+/* R57：资料页三栏平铺到一屏（身份 / 账号安全 / 战绩），只压缩间距不改字号/字段 */
+.profile-cols{display:grid;grid-template-columns:1.05fr .95fr .9fr;gap:20px;align-items:start}
+.profile-cols .pf-col{min-width:0}
+.profile-cols .pf-security .pass-box{margin-top:0}
+.profile-cols .form-card label{margin:10px 0 6px}
+.profile-cols .avatar{width:54px;height:54px;font-size:30px}
+.profile-cols .form-card .btn-primary{margin-top:12px;height:56px;font-size:22px}
+.profile-cols .sc-num{font-size:66px;margin:4px 0 12px}
 .form-card,.stat-card,.lobby-card,.lobby-side{padding:22px 28px;border-radius:24px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.09)}
 .fc-title{font-size:27px;font-weight:900;margin-bottom:14px;color:#6df0d6}
 .form-card label{display:block;font-size:18px;color:#8ba1d0;margin:14px 0 8px;letter-spacing:1px}
@@ -646,7 +685,8 @@ body.online .chip.net-only{display:flex}
 .bt-res-title{font-size:64px;font-weight:900;color:#ffd274;margin-bottom:10px}
 .bt-res-score{font-size:36px;color:#eaf6ff;margin-bottom:8px}
 .bt-res-sub{font-size:24px;color:#6df0d6;margin-bottom:22px}
-#deploy-stamp{display:none;position:absolute;left:76px;top:104px;font-size:14px;color:#7f94c4;letter-spacing:1px;font-weight:700;z-index:6;pointer-events:none}
+/* R56：部署戳移到右下角页脚上方，z-index 低于 footer(4)/toast(20)，不遮挡任何内容 */
+#deploy-stamp{display:none;position:absolute;right:24px;bottom:92px;font-size:14px;color:#6f84b4;letter-spacing:1px;font-weight:700;z-index:3;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* 题库缺失时的持久横幅：新克隆未跑 start-pc.bat 时显式提示，避免静默退回演示库 */
 #content-warning{position:fixed;left:0;right:0;top:0;z-index:100;padding:16px 32px;
@@ -717,6 +757,17 @@ body.online .chip.net-only{display:flex}
   background:rgba(255,255,255,.06);color:#cfe0ff;font-size:19px;font-weight:800;cursor:pointer}
 .tb-kind.selected{border-color:#4ff0d0;background:rgba(79,240,208,.14);color:#b9fff0}
 .tb-hint{margin-left:auto;font-size:17px;color:#8397bd}
+/* R58：课本词表左右布局——左侧固定字母导航 + 右侧词表滚动区 */
+.tb-columns{flex:1;display:flex;gap:16px;min-height:0}
+.tb-nav{width:96px;flex:0 0 96px;overflow:auto;padding:8px 6px;border-radius:16px;
+  background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px}
+.tb-nav-letter{height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);color:#cfe0ff;font-size:20px;font-weight:900;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0}
+.tb-nav-letter small{font-size:12px;color:#7f94c4;font-weight:700}
+.tb-nav-letter.selected{border-color:#ffcb5c;background:rgba(255,203,92,.18);color:#ffd274}
+.tb-nav-letter.selected small{color:#ffcb5c}
+.tb-nav-letter:focus-visible,.tb-nav-letter.focused{outline:3px solid rgba(109,240,214,.75);outline-offset:2px}
 .tb-list{flex:1;min-height:0;overflow:auto;padding:0 10px 24px}
 .tb-letter{position:sticky;top:0;z-index:1;font-size:22px;font-weight:900;color:#ffcb5c;
   padding:8px 12px;margin-top:8px;background:rgba(10,17,42,.94);

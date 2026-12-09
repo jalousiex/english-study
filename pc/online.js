@@ -54,10 +54,14 @@ var NET = (function () {
 
     req("/api/health", "GET").then(function (r) {
       if (r.status !== 200 || !r.data.ok) throw new Error("offline");
-      /* 角落部署戳：让 AB 域名切换时一眼看出当前跑的是哪天部署的版本 */
+      /* 右下角部署戳：让 AB 域名切换时一眼看出当前跑的是哪天部署的版本与版本号 */
       var stamp = document.getElementById("deploy-stamp");
       if (stamp && r.data.deployedAt) {
-        stamp.textContent = "部署 " + r.data.deployedAt;
+        var d = String(r.data.deployedAt);
+        var short = d.length >= 16 ? d.slice(5) : d;   // 2026-12-06 02:08 -> 12-06 02:08
+        var tag = r.data.versionTag ? " · " + r.data.versionTag : "";
+        stamp.textContent = "部署 " + short + tag;
+        stamp.title = "当前域名部署的版本：" + d + (r.data.versionTag ? " " + r.data.versionTag : "");
         stamp.style.display = "block";
       }
       S.ready = true;
@@ -202,10 +206,12 @@ var NET = (function () {
       var g = CONTENT.byId(id);
       return '<button class="gp focusable' + (+g.id === +u.grade ? " sel" : "") + '" data-net="grade" data-g="' + g.id + '">' + g.icon + " " + g.name + "</button>";
     }).join("");
+    /* R57：身份 / 账号安全 / 战绩 三栏平铺到一屏，字段、按钮、焦点顺序全部保留，只重排间距 */
     el("profile-body").innerHTML =
       '<div class="profile-cols">' +
-        '<div class="form-card" data-no-key-capture>' +
-          '<div class="fc-title">👤 设置我的名片</div>' +
+        /* 栏 1：身份区 */
+        '<div class="form-card pf-col pf-identity" data-no-key-capture>' +
+          '<div class="fc-title">👤 我的名片</div>' +
           '<label>用户名（唯一登录名，不能修改）</label>' +
           '<input class="net-input" value="' + esc(u.username || "") + '" readonly>' +
           '<label>昵称（最多 12 个字，随时可改）</label>' +
@@ -214,6 +220,9 @@ var NET = (function () {
           '<label>年级（学习、闯关、对战都限定在这个年级）</label>' +
           '<div class="grade-pick" id="pf-grades">' + gp + "</div>" +
           '<button class="btn-primary focusable" data-net="save">💾 保存并同步</button>' +
+        '</div>' +
+        /* 栏 2：账号安全区 */
+        '<div class="form-card pf-col pf-security" data-no-key-capture>' +
           '<div class="pass-box">' +
             '<div class="pb-title">🔒 账号密码' + (u.hasPass ? "（已设置）" : "（尚未设置，建议设置）") + "</div>" +
             (u.hasPass ? '<input id="pf-oldpass" class="net-input" type="password" inputmode="numeric" maxlength="6" placeholder="当前密码">' : "") +
@@ -225,8 +234,9 @@ var NET = (function () {
           '<button class="btn-ghost focusable" data-net="logout" style="height:62px;width:100%;margin-top:12px;font-size:21px">🔑 切换账号 / 退出登录</button>' +
           '<div class="fc-hint">账号由用户名+密码唯一确定，昵称与年级可以随时改；积分、胜场与排名按账号保存在服务器。' +
             '改密后本机免密会失效，需要用新密码重新登录一次。</div>' +
-        "</div>" +
-        '<div class="stat-card">' +
+        '</div>' +
+        /* 栏 3：战绩区 */
+        '<div class="stat-card pf-col pf-stats">' +
           '<div class="sc-big">🌟 当前年级积分</div>' +
           '<div class="sc-num" id="pf-score">' + (u.totalScore || 0) + "</div>" +
           '<div class="sc-grid">' +
@@ -236,7 +246,7 @@ var NET = (function () {
             "<div><b>" + (u.accuracy || 0) + "%</b><span>答题正确率</span></div>" +
           "</div>" +
           '<div class="sc-id">当前身份：' + esc(label(u)) + "</div>" +
-        "</div>" +
+        '</div>' +
       "</div>";
     bindInputs();
   }

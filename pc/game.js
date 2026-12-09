@@ -705,12 +705,17 @@ window.enSpk=enSpk;
 
 /* ---------------- 画布缩放 / 横竖屏 ----------------
    高度固定 1080 逻辑像素，宽度按屏幕比例动态伸展（弹性画布）：
-   · 横屏 / 电视 / PC：等比按高度铺满，逻辑宽度 = 屏宽 / 缩放比
-   · 竖屏：按宽度等比缩放居中显示，不再有任何全屏遮挡层
+   · 横屏 / 电视 / PC：等比按高度铺满，逻辑宽度 = 屏宽 / 缩放比（H4 不变）
+   · 竖屏（R60）：按高度放大铺满、上下无黑边；宽度超出视口的部分靠平移查看，
+     另可用双指手势在容器上微调缩放。命中测试交给 CSS transform，浏览器自动
+     把点击/焦点映射回逻辑坐标——不做手写「屏幕→逻辑」换算，避免坐标错位。
    · 顶栏角落的 🔄 开关可把画面手动旋转 90° 铺满竖屏，
      无需打开系统「自动旋转」；系统真的横过来后开关自动复位
 */
 let manualRotate=false, rotLockTried=false;
+/* R60：竖屏视图状态。zoom 为手势缩放倍率（>=1），panX/panY 为平移屏幕像素。
+   仅在竖屏未旋转时生效；横屏 / 旋转 / PC 路径一律忽略这两个量，行为完全不动。 */
+let viewZoom=1, viewPanX=0, viewPanY=0;
 function isTouchDevice(){
   return ("ontouchstart" in window)||navigator.maxTouchPoints>0||
          (window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches);
@@ -721,12 +726,29 @@ function fit(){
   const rotated=manualRotate&&H>W*1.08;
   const vw=rotated?H:W,vh=rotated?W:H;            // 旋转后的逻辑视口
   const design=1920/1080;
+  const portrait=!rotated&&vw/vh<design-0.02;     // R60：竖屏（未手动旋转）
   let s,left=0,top=0;
   if(vw/vh>=design-0.02){
+    /* 横屏 / 电视 / PC：原样按高度铺满。离开竖屏时复位手势状态，H4 行为不变 */
+    viewZoom=1;viewPanX=0;viewPanY=0;
     s=vh/1080;
     app.style.width=Math.max(1920,vw/s)+"px";
     app.style.height="1080px";
+  }else if(portrait){
+    /* R60 竖屏：按高度放大铺满，上下黑边消失；宽度溢出靠平移查看。
+       base 按高度铺满，zoom>=1 只会放大，故 cw>=W、ch>=H 恒成立，两轴都不露边。
+       平移被夹在 [视口-画布, 0]，逻辑坐标 (x,y) → 屏幕 (left+s*x, top+s*y)，
+       CSS transform 自带命中测试，点击委托 / 焦点环 / 滑动翻词坐标天然对齐。 */
+    const base=vh/1080;
+    s=base*viewZoom;
+    app.style.width="1920px";app.style.height="1080px";
+    const cw=1920*s,ch=1080*s;
+    viewPanX=Math.min(0,Math.max(W-cw,viewPanX));
+    viewPanY=Math.min(0,Math.max(H-ch,viewPanY));
+    left=viewPanX;top=viewPanY;
   }else{
+    /* 极端纵向的旋转态：沿用旧逻辑（居中留边），不引入手势 */
+    viewZoom=1;viewPanX=0;viewPanY=0;
     s=vw/1920;
     app.style.width="1920px";app.style.height="1080px";
     top=(vh-1080*s)/2;
@@ -742,12 +764,69 @@ function fit(){
     app.style.left=left+"px";app.style.top=top+"px";
   }
   document.body.classList.toggle("touch",isTouchDevice());
+  syncViewport(portrait);
   const btn=$("#btn-rotate");
   if(btn){btn.classList.toggle("on",manualRotate);btn.classList.toggle("suggest",!rotated&&H>W*1.08&&Math.min(W,H)<=560)}
   if(btn)btn.textContent=manualRotate?"🔃":"🔄";
   /* R32：全屏按钮与旋转按钮共用 manualRotate 状态，任一路径触发后都同步，避免图标脱节 */
   syncFullscreenBtn();
 }
+/* R60：仅竖屏放开 viewport 用户缩放（横屏保持 user-scalable=no 以免误触）。
+   每次方向变化时同步 meta；浏览器原生双指缩放作用于页面，会与容器 transform 打架，
+   因此这里只放开限制，实际缩放由下面的容器手势拦截处理（preventDefault）。 */
+let lastVpMode=null;
+function syncViewport(portrait){
+  const mode=portrait?"p":"l";
+  if(mode===lastVpMode)return;
+  lastVpMode=mode;
+  const m=document.querySelector('meta[name=viewport]');
+  if(!m)return;
+  m.setAttribute("content",portrait
+    ? "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes, viewport-fit=cover"
+    : "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
+}
+/* R60 竖屏手势：单指拖动平移 + 双指捏合缩放；命中测试交给 CSS transform，
+   不手写坐标换算。只在竖屏未旋转时生效；横屏 / 电视 / PC / 学习卡翻词区不介入。 */
+function isPortraitView(){
+  const W=Math.max(320,innerWidth),H=Math.max(240,innerHeight);
+  return !manualRotate&&W/H<1920/1080-0.02;
+}
+(function bindPortraitGestures(){
+  const stage=$("#stage");if(!stage)return;
+  let mode=null,last=null,pinch=null;
+  stage.addEventListener("touchstart",e=>{
+    if(!isPortraitView())return;
+    if(e.target.closest&&e.target.closest("#learn-card,.tb-list,.tb-nav,.net-input,input,textarea,.bt-ptt"))return;
+    if(e.touches.length===1){
+      mode="pan";last={x:e.touches[0].clientX,y:e.touches[0].clientY};
+    }else if(e.touches.length===2){
+      const a=e.touches[0],b=e.touches[1];
+      mode="pinch";
+      pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,zoom:viewZoom};
+    }
+  },{passive:true});
+  stage.addEventListener("touchmove",e=>{
+    if(!mode||!isPortraitView())return;
+    if(mode==="pan"&&e.touches.length===1&&last){
+      const x=e.touches[0].clientX,y=e.touches[0].clientY;
+      const dx=x-last.x,dy=y-last.y;
+      if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
+      e.preventDefault();
+      viewPanX+=dx;viewPanY+=dy;
+      last={x,y};
+      requestFit();
+    }else if(mode==="pinch"&&e.touches.length>=2&&pinch){
+      const a=e.touches[0],b=e.touches[1];
+      const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;
+      e.preventDefault();
+      viewZoom=Math.max(1,Math.min(3,pinch.zoom*d/pinch.d));
+      requestFit();
+    }
+  },{passive:false});
+  function end(){mode=null;last=null;pinch=null}
+  stage.addEventListener("touchend",end,{passive:true});
+  stage.addEventListener("touchcancel",end,{passive:true});
+})();
 /* resize / orientation / visualViewport / fullscreen 多通道统一 rAF 节流，避免同一帧重复布局 */
 let fitRAF=0;
 function requestFit(){
@@ -1518,6 +1597,7 @@ function activate(el){
     case "learn-tb-book": LEARN.tbOpen(el.dataset.book);break;
     case "learn-tb-kind": LEARN.tbFilter(el.dataset.kind);break;
     case "learn-tb-say": LEARN.tbSay(el.dataset.word);break;
+    case "learn-tb-letter": LEARN.tbLetter(el.dataset.letter);break;
     /* R53：课本词按学期学 —— 初始化 / 开始学 / 只看高频 / 点词进卡 / 返回词表 */
     case "learn-term-init": LEARN.termInit();break;
     case "learn-term-start": LEARN.termStart();break;

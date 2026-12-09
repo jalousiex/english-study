@@ -638,13 +638,16 @@ async function api(req, res, pathname, query) {
   }
 
   if (pathname === "/api/health") {
-    let deployedAt = "";
-    try { deployedAt = JSON.parse(fs.readFileSync(path.join(ROOT, "deploy-info.json"), "utf8")).deployedAt || ""; }
-    catch (e) { /* 本地运行无部署戳，留空即可 */ }
+    let deployedAt = "", versionTag = "";
+    try {
+      const info = JSON.parse(fs.readFileSync(path.join(ROOT, "deploy-info.json"), "utf8"));
+      deployedAt = info.deployedAt || "";
+      versionTag = info.tag || "";
+    } catch (e) { /* 本地运行无部署戳，留空即可 */ }
     return json(res, 200, { ok: true, name: "英语冒险岛 · 在线版", version: 2,
                             contentVersion: CONTENT.contentVersion || null,
                             users: Object.keys(DB.users).length, rooms: Object.keys(ROOMS).length,
-                            grades: CONTENT.GRADES.length, deployedAt: deployedAt });
+                            grades: CONTENT.GRADES.length, deployedAt: deployedAt, versionTag: versionTag });
   }
 
   /* ---- 用户 ---- */
