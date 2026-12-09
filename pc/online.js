@@ -92,7 +92,7 @@ var NET = (function () {
   function showLogin(msg, prefill) {
     el("login-body").innerHTML =
       '<div class="form-card" data-no-key-capture>' +
-        '<div class="fc-title">🔑 登录英语冒险岛</div>' +
+        '<div class="fc-title">🔑 登录 / 创建账号</div>' +
         '<label>用户名（2–16 位字母、数字、下划线或汉字，不区分大小写）</label>' +
         '<input id="login-username" class="net-input" maxlength="16" autocomplete="username" ' +
           'placeholder="例如：xiaoming2026" value="' + esc(prefill || (el("login-username") || {}).value || "") + '">' +

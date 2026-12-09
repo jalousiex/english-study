@@ -43,7 +43,6 @@
     <!-- ============ 首页 ============ -->
     <section class="screen active" id="scr-home">
       <div class="hero">
-        <span class="hero-tag">▶ 横屏大画面 · 遥控器 / 触屏都能玩 · 支持语音跟读</span>
         <p>📚 按<b>小学年级</b>选好范围，先在「单词学堂」看图、读例句、学语法和常用句，再去冒险闯关。六种玩法、真人发音、语音跟读、艾宾浩斯复习，还能和同伴<b>实时对战</b>比积分。</p>
         <div class="section-label grade-label">选择年级 <span class="label-note" id="grade-note">课本年级只出教材词 · 看图识词在 🧩 拓展词库</span></div>
         <div class="level-row" id="level-row">
@@ -101,6 +100,8 @@
           <button class="btn-ghost focusable" data-act="memory" id="btn-memory">📊 记忆库</button>
         </div>
       </div>
+      <!-- R56：横屏/遥控器提示移到左下角边角小字，不再占首页顶部 -->
+      <div class="home-corner-hint">▶ 横屏大画面 · 遥控器 / 触屏都能玩 · 支持语音跟读</div>
     </section>
 
     <!-- ============ 单词学堂：先学后玩（内容由 learn.js 渲染） ============ -->
@@ -192,10 +193,6 @@
           <span class="brand-mark emoji">🎮</span>
           <h1>英语冒险岛</h1>
           <div class="en" lang="en">ENGLISH QUEST</div>
-        </div>
-        <div class="net-head">
-          <div><div class="result-title" style="font-size:48px">🔑 登录账号</div>
-            <div class="result-sub">输入唯一用户名即可，不需要密码</div></div>
         </div>
         <div id="login-body" data-no-key-capture></div>
       </div>
