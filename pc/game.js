@@ -713,9 +713,16 @@ window.enSpk=enSpk;
      无需打开系统「自动旋转」；系统真的横过来后开关自动复位
 */
 let manualRotate=false, rotLockTried=false;
-/* R60：竖屏视图状态。zoom 为手势缩放倍率（>=1），panX/panY 为平移屏幕像素。
+/* R60/R62：竖屏视图状态。zoom 为手势缩放倍率（∈[minZoom,3]，见 portraitMinZoom），panX/panY 为平移屏幕像素。
    仅在竖屏未旋转时生效；横屏 / 旋转 / PC 路径一律忽略这两个量，行为完全不动。 */
 let viewZoom=1, viewPanX=0, viewPanY=0;
+/* R62：竖屏缩放下限 = 按宽度 fit 的倍率（画面宽恰好=视口宽），此时上下留黑边，
+   即 R60 之前「整屏可见」的原样。竖屏满足 W/H < 1920/1080，故本值恒 <1，
+   捏合可从「按高度铺满」一路缩回「按宽度全览」。 */
+function portraitMinZoom(){
+  const W=Math.max(320,innerWidth),H=Math.max(240,innerHeight);
+  return (W/1920)/(H/1080);
+}
 function isTouchDevice(){
   return ("ontouchstart" in window)||navigator.maxTouchPoints>0||
          (window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches);
@@ -735,16 +742,17 @@ function fit(){
     app.style.width=Math.max(1920,vw/s)+"px";
     app.style.height="1080px";
   }else if(portrait){
-    /* R60 竖屏：按高度放大铺满，上下黑边消失；宽度溢出靠平移查看。
-       base 按高度铺满，zoom>=1 只会放大，故 cw>=W、ch>=H 恒成立，两轴都不露边。
-       平移被夹在 [视口-画布, 0]，逻辑坐标 (x,y) → 屏幕 (left+s*x, top+s*y)，
-       CSS transform 自带命中测试，点击委托 / 焦点环 / 滑动翻词坐标天然对齐。 */
+    /* R60/R62 竖屏：base 按高度铺满；viewZoom∈[minZoom,3]，minZoom 为按宽度 fit，
+       故缩放后 cw>=W 恒成立（宽度不露边），但 ch 可能 <H（缩到全览时上下留黑边）。
+       水平：cw>=W 时平移夹在 [W-cw,0]；垂直：ch>=H 时夹在 [H-ch,0]，否则居中留边。
+       逻辑坐标 (x,y) → 屏幕 (left+s*x, top+s*y)，CSS transform 自带命中测试，
+       点击委托 / 焦点环 / 滑动翻词坐标天然对齐。 */
     const base=vh/1080;
     s=base*viewZoom;
     app.style.width="1920px";app.style.height="1080px";
     const cw=1920*s,ch=1080*s;
     viewPanX=Math.min(0,Math.max(W-cw,viewPanX));
-    viewPanY=Math.min(0,Math.max(H-ch,viewPanY));
+    viewPanY=ch>=H ? Math.min(0,Math.max(H-ch,viewPanY)) : (H-ch)/2;
     left=viewPanX;top=viewPanY;
   }else{
     /* 极端纵向的旋转态：沿用旧逻辑（居中留边），不引入手势 */
@@ -819,7 +827,8 @@ function isPortraitView(){
       const a=e.touches[0],b=e.touches[1];
       const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;
       e.preventDefault();
-      viewZoom=Math.max(1,Math.min(3,pinch.zoom*d/pinch.d));
+      /* R62：下限由写死的 1 改为按宽度 fit 的倍率，允许一路缩回整屏可见的原样 */
+      viewZoom=Math.max(portraitMinZoom(),Math.min(3,pinch.zoom*d/pinch.d));
       requestFit();
     }
   },{passive:false});
