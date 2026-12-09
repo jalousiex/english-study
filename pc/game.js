@@ -96,15 +96,16 @@ function contentOK(){
          typeof CONTENT.byId==="function" && typeof CONTENT.allWords==="function";
 }
 function gradeInfo(){return contentOK()?CONTENT.byId(state.grade):null}
-/* 年级词池 = 原题库词（sourceType=legacy） + 课本词表可出题词（sourceType=textbook）。
-   看图识词（pick）依赖真实 emoji 作题干，课本词用 📚 占位，故该模式只用原题库词；
-   其余词模式（听音辨义 / 字母拼词 / 口语跟读）都从合并后的大词池抽样。
-   content.js 缺失时退回内置 WORDS 演示库，行为不变。 */
+/* R54：词池已按年级分家——课本年级只出教材词，拓展词库只出自建词。
+   requireEmoji 在课本年级会返回空数组，故兜底退回该年级完整词池，
+   保证「每日一词」等调用点不会因空池崩溃。 */
 function gradeWords(){
   const g=gradeInfo();
   if(!g)return WORDS[state.level];
-  if(typeof CONTENT!=="undefined"&&typeof CONTENT.wordsFor==="function")
-    return CONTENT.wordsFor(state.grade,{requireEmoji:state.mode==="pick"});
+  if(typeof CONTENT!=="undefined"&&typeof CONTENT.wordsFor==="function"){
+    const pool=CONTENT.wordsFor(state.grade,{requireEmoji:state.mode==="pick"});
+    return (pool&&pool.length)?pool:CONTENT.wordsFor(state.grade);
+  }
   return g.words;
 }
 function gradeLevel(){const g=gradeInfo();return g?g.level:state.level}
@@ -130,9 +131,29 @@ const _focus=load(LS_FOCUS,null);
 const focusValid=_focus&&Array.isArray(_focus.keys)&&_focus.keys.length>0&&
                  (Date.now()-(_focus.at||0)<86400000);
 
+/* R54 年级结构（发起人 2026-12-09 拍板）：可见年级只有 GRADE_CHOICES，
+   六份 grade-N.json 数据保留但 1/2/6 退出列表；本地旧存档若还留着隐藏年级，
+   归一到最后一个有教材素材的年级（当前五年级），避免「隐藏却仍在用」。 */
+function defaultGrade(){
+  if(!contentOK()||!CONTENT.GRADE_CHOICES)return 5;
+  const t=CONTENT.TEXTBOOK_GRADES||[];
+  return t.length?t[t.length-1]:5;
+}
+function validGrade(n){
+  return contentOK()&&!!CONTENT.GRADE_CHOICES&&CONTENT.GRADE_CHOICES.indexOf(+n)>=0;
+}
+/* 课本年级的词池只有教材词（📚 占位、无真实 emoji），看图识词在这些年级
+   不可用；题型池显式剔除，不抛错也不出空题。拓展词库仍可出 pick。 */
+function modeOK(m,g){
+  if(m!=="pick")return true;
+  if(contentOK()&&CONTENT.EXTRA_ID&&+g===CONTENT.EXTRA_ID)return true;
+  return !(contentOK()&&CONTENT.isTextbookGrade&&CONTENT.isTextbookGrade(g));
+}
+function normalizeMode(){ if(!modeOK(state.mode,state.grade))state.mode="listen"; }
+
 const state = {
   screen:"home", mode:"pick", level:0,
-  grade:(contentOK() && CONTENT.byId(cfg.grade).id===+cfg.grade)?+cfg.grade:1,
+  grade:validGrade(cfg.grade)?+cfg.grade:defaultGrade(),
   sound:cfg.sound!==false, voice:cfg.voice!==false,
   voiceSrc:SRC_ORDER.includes(cfg.voiceSrc)?cfg.voiceSrc:"auto",
   slow:cfg.slow===true,
@@ -153,6 +174,7 @@ const state = {
   spelling:[], letterPool:[], usedIdx:[]
 };
 state.level=gradeLevel();          // 年级决定旧版难度索引（干扰项 / 补位词）
+normalizeMode();                    // R54：课本年级自动避开看图识词
 function saveSettings(){save(LS_SET,{sound:state.sound,voice:state.voice,voiceSrc:state.voiceSrc,slow:state.slow,asrMode:state.asrMode,spellDiff:state.spellDiff,smart:state.smart,grade:state.grade})}
 function saveMemory(){save(LS_MEM,state.memory)}
 function setFocusWords(keys,sceneId){
@@ -948,7 +970,7 @@ function renderSettings(){
 }
 function renderHome(){
   invalidateFocus();
-  const gw=gradeWords(),d=new Date().getDate()%gw.length,w=gw[d];
+  const gw=gradeWords(),w=(gw&&gw.length)?gw[new Date().getDate()%gw.length]:["apple","苹果","🍎","",""];
   $("#daily-ico").textContent=w[2];$("#daily-w").textContent=w[0];$("#daily-z").textContent=w[1];
   $("#daily-say").dataset.word=w[0];
   const sm=memSummary();
@@ -959,8 +981,26 @@ function renderHome(){
   $("#mem-mastered").textContent=sm.mastered;
   $("#btn-review").textContent="🧠 智能复习 ("+sm.pending+")";
   $("#btn-review").classList.toggle("due-hot",sm.pending>0);
-  $$("#mode-cards .mode-card").forEach(x=>x.classList.toggle("selected",x.dataset.mode===state.mode));
-  $$("#level-row .level-pill").forEach(x=>x.classList.toggle("selected",+x.dataset.grade===state.grade));
+  /* R54：课本年级没有真实 emoji → 「看图识词」置灰并指向拓展词库，
+     不隐藏卡片（隐藏会让 3 列玩法区变成 3+2 留白，也让用户以为玩法丢了）。 */
+  $$("#mode-cards .mode-card").forEach(x=>{
+    const off=(x.dataset.mode==="pick"&&!modeOK("pick",state.grade));
+    x.classList.toggle("selected",x.dataset.mode===state.mode);
+    x.classList.toggle("mode-off",off);
+    const badge=x.querySelector(".badge");
+    if(badge){
+      if(off){ if(!x.dataset.badge0)x.dataset.badge0=badge.textContent; badge.textContent="🧩 去拓展词库"; }
+      else if(x.dataset.badge0){ badge.textContent=x.dataset.badge0; delete x.dataset.badge0; }
+    }
+  });
+  $$("#level-row .level-pill").forEach(x=>{
+    x.classList.toggle("selected",+x.dataset.grade===state.grade);
+    x.style.display=(x.dataset.online==="0"&&window.NET&&NET.ready)?"none":"";
+  });
+  const gnote=$("#grade-note");
+  if(gnote)gnote.textContent=(+state.grade===(typeof CONTENT!=="undefined"?CONTENT.EXTRA_ID:7))
+    ? "🧩 拓展词库 · 仅单机练习，不参与排行榜与对战"
+    : "课本年级只出教材词 · 看图识词在 🧩 拓展词库";
   const fl=$("#focus-line");
   if(fl){
     const fs=(state.focusScene&&typeof LEARN!=="undefined")?LEARN.scene(state.focusScene):null;
@@ -1150,10 +1190,14 @@ function renderQuestion(){
   }
   /* R52：来源提示并入左上角 #qcount 题号行，完全离开题面正中、零独立占位。
      换题时 textContent 已清空，这里追加是幂等的；只提示「课本 + 地区」，
-     完整册 / 学期 / 版本放进 title 与学堂课本词学习卡。 */
+     完整册 / 学期 / 版本放进 title 与学堂课本词学习卡。
+     R54：角标只标「这道题用的是课本词形态」的词（📚 占位、无例句），
+     不能只按英文词查全局来源——拓展词库里的自建词 apple 也收录在教材里，
+     照旧判断会把自建题误标成「课本」。用「有无例句」区分词条形态，
+     与 R52 一样不靠 emoji 相等判断，避免误伤原题库里同图标的词。 */
   if(typeof CONTENT!=="undefined"&&typeof CONTENT.sourceOf==="function"){
     const src=CONTENT.sourceOf(w[0]), qc=$("#qcount");
-    if(src&&src.sourceType!=="legacy"&&qc)
+    if(src&&src.sourceType!=="legacy"&&!w[4]&&qc)
       qc.insertAdjacentHTML("beforeend",' <span class="q-src-inline" title="来自课本单词表 · '+
         esc(src.region)+' · '+esc(src.termName)+' · '+esc(src.semester)+'">📚 课本 · '+
         esc(src.region)+'</span>');
@@ -1435,15 +1479,27 @@ function activate(el){
   const act=el.dataset.act;
   if(act!=="option")sfx("ok");
   switch(act){
-    case "mode": state.mode=el.dataset.mode;$$("#mode-cards .mode-card").forEach(c=>c.classList.toggle("selected",c===el));break;
+    case "mode": {
+      const m=el.dataset.mode;
+      if(!modeOK(m,state.grade)){toast("看图识词需要真实图片，已移至 🧩 拓展词库");break;}
+      state.mode=m;$$("#mode-cards .mode-card").forEach(c=>c.classList.toggle("selected",c===el));break;
+    }
     case "level": state.level=+el.dataset.level;renderHome();break;
     case "grade": {
-      state.grade=+el.dataset.grade;state.level=gradeLevel();saveSettings();
+      const ng=+el.dataset.grade;
+      /* R54：拓展词库仅单机练习，在线版不向服务端同步该年级 */
+      if(window.NET&&NET.ready&&typeof CONTENT!=="undefined"&&CONTENT.ONLINE_GRADES&&
+         CONTENT.ONLINE_GRADES.indexOf(ng)<0){
+        toast("🧩 拓展词库仅单机练习，不参与排行榜 / 对战");
+        break;
+      }
+      state.grade=ng;state.level=gradeLevel();normalizeMode();saveSettings();
       state.focusWords=[];state.focusScene=null;
       save(LS_FOCUS,{keys:[],scene:null,at:Date.now()});
       $$("#level-row .level-pill").forEach(c=>c.classList.toggle("selected",c===el));
       renderHome();
-      toast("已切换到 "+gradeName()+" · 学习与对战都只用本年级内容");
+      toast("已切换到 "+gradeName()+(+state.grade===(typeof CONTENT!=="undefined"?CONTENT.EXTRA_ID:7)
+        ?" · 仅单机练习":" · 只出本年级课本词"));
       if(window.NET&&NET.ready)NET.setGrade(state.grade);
       break;
     }

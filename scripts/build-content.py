@@ -215,8 +215,12 @@ TEMPLATE = '''/* ============================================================
    数据契约与字段说明见 content/schema.json 与 content/README.md。
    教材语料（课本单词表）由 content/textbooks/ 编译内联，契约见
    content/textbooks/schema.json；GRADES 仍是「自建题库」（sourceType=legacy），
-   课本词通过 wordsFor / sourceOf / textbookEntries 按年级合并与区分来源，
    learnWords 按册给出按高频排序的学堂词表（全部核心词汇，不设数量上限）。
+
+   R54 年级结构（发起人 2026-12-09 拍板）：可见年级只有「有教材素材的年级 +
+   一个并列的 🧩 拓展词库」。GRADES 六份数据全部保留（服务端分片 / 老数据兼容），
+   但前端只展示 GRADE_CHOICES；有教材的年级只出课本词，141 条自建词整批
+   归入 EXTRA（id=7，虚拟年级，不参与在线积分 / 双榜 / 对战）。
    ============================================================ */
 (function (root, factory) {
   var data = factory();
@@ -227,6 +231,13 @@ TEMPLATE = '''/* ============================================================
 
   var GRADES = %(grades)s;
   var TEXTBOOK = %(textbook)s;
+  /* R54：教材素材覆盖的年级（当前 3/4/5）→ 可见年级；EXTRA 为并列的虚拟年级。
+     六份 grade-N.json 数据一份不删，1/2/6 只是不在 GRADE_CHOICES 里。 */
+  var EXTRA = %(extra)s;
+  var EXTRA_ID = 7;
+  var GRADE_CHOICES = %(grade_choices)s;
+  var ONLINE_GRADES = %(online_grades)s;
+  var TEXTBOOK_GRADES = %(textbook_grades)s;
 
   /* 索引在运行时由词条表构建，避免同一份元数据在生成物里重复内联 */
   var LEGACY = {}, BOOK_BY_ID = {}, EDITION_BY_ID = {}, TB_INDEX = {};
@@ -250,32 +261,39 @@ TEMPLATE = '''/* ============================================================
 
   function byId(id) {
     for (var i = 0; i < GRADES.length; i++) if (GRADES[i].id === +id) return GRADES[i];
+    if (+id === EXTRA_ID) return EXTRA;   /* R54：拓展词库是并列年级，不静默兜底成一年级 */
     return GRADES[0];
   }
+  function isExtra(id) { return +id === EXTRA_ID; }
+  function isTextbookGrade(id) { return TEXTBOOK_GRADES.indexOf(+id) >= 0; }
 
-  /* 年级词池 = 原题库词（真实 emoji + 例句） + 课本可出题词（📚 占位、无例句）。
-     requireEmoji=true 时整段跳过课本词，保证「看图识词」题干仍是真实图片；
-     不靠 emoji 相等判断，避免误伤原题库里同图标的词。
+  /* R54 词池分家（发起人 2026-12-09 拍板）：
+       EXTRA(7)        -> 全部自建词（真 emoji + 例句），跨年级汇总、按英文去重；
+       TEXTBOOK_GRADES -> 只出课本词；requireEmoji 时返回空数组（看图识词在
+                          这些年级由前端题型池剔除，不抛错、不出空题）；
+       1/2/6           -> 保留原行为，仅供服务端老数据兼容，前端不可达。
      region / edition 可选，缺省用 defaultRegion；未来增版本只需传参，不改代码。 */
   function wordsFor(id, opts) {
-    var g = byId(id), o = opts || {};
-    if (o.requireEmoji) return g.words.slice();
+    var n = +id, o = opts || {};
+    if (n === EXTRA_ID) return EXTRA.words.slice();
+    var g = byId(n), onlyTB = isTextbookGrade(n);
+    if (o.requireEmoji) return onlyTB ? [] : g.words.slice();
     var region = o.region || TEXTBOOK.defaultRegion;
     var wanted = {};
     TEXTBOOK.books.forEach(function (b) {
       if ((!region || b.region === region) && (!o.edition || b.edition === o.edition)) wanted[b.id] = 1;
     });
-    var pool = TEXTBOOK.playableByGrade[String(g.id)] || [], extra = [];
+    var pool = TEXTBOOK.playableByGrade[String(n)] || [], extra = [];
     for (var i = 0; i < pool.length; i++) {
       var w = pool[i], k = String(w[0]).toLowerCase(), meta = TB_INDEX[k];
       if (meta && !wanted[meta.book]) continue;
       extra.push(w);
     }
-    return g.words.concat(extra);
+    return onlyTB ? extra : g.words.concat(extra);
   }
   function allWords() {
     var out = [];
-    GRADES.forEach(function (g) { wordsFor(g.id).forEach(function (w) { out.push(w); }); });
+    GRADE_CHOICES.forEach(function (n) { wordsFor(n).forEach(function (w) { out.push(w); }); });
     return out;
   }
   function wordMap() {
@@ -336,6 +354,14 @@ TEMPLATE = '''/* ============================================================
     corpusVersion: TEXTBOOK.corpusVersion,
     GRADES: GRADES,
     TEXTBOOK: TEXTBOOK,
+    /* R54：可见年级 / 拓展词库 / 在线可选年级（服务端分片与双榜仍用 GRADES 六项） */
+    EXTRA: EXTRA,
+    EXTRA_ID: EXTRA_ID,
+    GRADE_CHOICES: GRADE_CHOICES,
+    ONLINE_GRADES: ONLINE_GRADES,
+    TEXTBOOK_GRADES: TEXTBOOK_GRADES,
+    isExtra: isExtra,
+    isTextbookGrade: isTextbookGrade,
     NAMES: GRADES.map(function (g) { return g.name; }),
     byId: byId,
     wordsFor: wordsFor,
@@ -381,7 +407,37 @@ def main():
     catalog, tb_books = textbook_corpus.load_and_validate()
     tb = textbook_corpus.compile_for_content(grades, catalog, tb_books)
 
-    canonical = json.dumps({"grades": grades, "textbook": tb},
+    # ---- R54 年级结构（发起人 2026-12-09 拍板）--------------------------
+    # 有教材素材的年级 = 可见年级；六份 grade-N.json 数据一份不删，1/2/6 仅退出
+    # 可见列表。自建词整批归入并列的虚拟年级 EXTRA（按英文去重，避免同局重复出题）。
+    tb_grades = sorted({int(b["grade"]) for b in tb["books"]})
+    seen_words, legacy_words = set(), []
+    for g in grades:
+        for w in g["words"]:
+            k = w[0].lower()
+            if k in seen_words:
+                continue
+            seen_words.add(k)
+            legacy_words.append(w)
+    scene_ids = []
+    for g in grades:
+        for sid in g["scenes"]:
+            if sid not in scene_ids:
+                scene_ids.append(sid)
+    extra = {
+        "id": 7, "name": "🧩 拓展词库", "en": "EXTRA WORDS", "icon": "🧩",
+        "tint": "#b58bff", "level": grades[4]["level"],
+        "topic": "课本外补充词", "goals": [], "notes": [], "grammar": [],
+        "sentences": [], "scenes": scene_ids, "words": legacy_words,
+        "sourceType": "legacy", "virtual": True, "online": False,
+        "note": "并列虚拟年级：整批自建词跨年级汇总，仅单机练习，不参与积分/双榜/对战",
+    }
+    grade_choices = tb_grades + [7]
+    online_grades = list(tb_grades)
+
+    canonical = json.dumps({"grades": grades, "textbook": tb,
+                            "extra": extra, "grade_choices": grade_choices,
+                            "online_grades": online_grades},
                            ensure_ascii=False, sort_keys=True).encode("utf-8")
     cver = hashlib.sha1(canonical).hexdigest()[:10]
     payload = ",\n".join(
@@ -389,13 +445,21 @@ def main():
             g["name"], json.dumps(g, ensure_ascii=False, indent=2, sort_keys=False).replace("\n", "\n    "))
         for g in grades)
     tb_js = json.dumps(tb, ensure_ascii=False, sort_keys=False, separators=(",", ":"))
-    out = TEMPLATE % {"grades": "[\n" + payload + "\n  ]", "textbook": tb_js, "cver": cver}
+    js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    out = TEMPLATE % {"grades": "[\n" + payload + "\n  ]", "textbook": tb_js,
+                      "cver": cver, "extra": js(extra),
+                      "grade_choices": js(grade_choices),
+                      "online_grades": js(online_grades),
+                      "textbook_grades": js(tb_grades)}
     out = out.replace("\n    [\n", "    [\n")  # 收紧首行缩进
     if only_check:
         print("校验通过：6 个年级，%d 词 / %d 语法题 / %d 情景句，contentVersion=%s（未写文件）" % (
             sum(len(g["words"]) for g in grades),
             sum(len(g["grammar"]) for g in grades),
             sum(len(g["sentences"]) for g in grades), cver))
+        print("R54 年级结构：可见 %s · 拓展词库 %d 词（原始 %d 条，去重 %d 条）· 在线可选 %s" % (
+            grade_choices, len(legacy_words), sum(len(g["words"]) for g in grades),
+            sum(len(g["words"]) for g in grades) - len(legacy_words), online_grades))
         print(textbook_corpus.stats_line(tb))
         return
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:

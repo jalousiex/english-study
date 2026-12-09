@@ -9,14 +9,15 @@
    覆盖：
      1. 语料规模与统计自洽（5 册 / 1022 条）
      2. 地区标签可选、默认武汉；未来多版本可按 region / edition 过滤
-     3. H6 年级隔离：无素材年级不混入别的年级课本词
-     4. 词池合并与去重；看图识词（requireEmoji）只用原题库词
+     3. H6 年级隔离：无素材年级不混入别的年级课本词（R54 后 1/2/6 数据保留但不可达）
+     4. R54 词池分家：课本年级只出教材词、拓展词库只出自建词、看图识词按年级剔除
      5. 来源区分：textbook / textbook+legacy / legacy / null
      6. 课本词卡形态与可出题过滤（无空格/括号/连字符/大写开头）
      7. buildWordOptions 中文释义去重，保证唯一正确项
      8. 生成确定性（contentVersion / corpusVersion 稳定）
      9. R53：高频词表 + 按册学堂词表（全部核心词汇、高频排序、无数量上限）
     10. R53：五年级上册离线语音按学期初始化齐全 + 逐条响度标定
+    11. R54：年级结构重构（可见 3/4/5 + 拓展词库）、词池分家、看图识词剔除
    ============================================================ */
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -49,12 +50,14 @@ test("地区标签可选且默认武汉，region / edition 过滤生效", () => 
   assert.equal(TB.regions[0].editions.length, 1);
   assert.equal(TB.regions[0].editions[0].books.length, 5);
 
-  const g3 = C.byId(3).words.length;
-  assert.equal(C.wordsFor(3).length > g3, true, "默认应合并课本词");
-  assert.equal(C.wordsFor(3, { region: "北京" }).length, g3,
-    "未收录的地区应退化为纯原题库，而不是混入武汉课本词");
-  assert.equal(C.wordsFor(3, { edition: "wuhan-joinin-2024" }).length, C.wordsFor(3).length);
-  assert.equal(C.wordsFor(3, { edition: "not-exist" }).length, g3);
+  /* R54：课本年级词池 = 纯课本词（自建词已整批搬进拓展词库），
+     未收录地区 / 版本不再「退回原题库」，而是该年级无可用课本词。 */
+  const tb3 = C.wordsFor(3).length;
+  assert.ok(tb3 > 100, "三年级应出大量课本词");
+  assert.equal(C.wordsFor(3, { region: "北京" }).length, 0,
+    "未收录的地区 → 该课本年级无可用课本词");
+  assert.equal(C.wordsFor(3, { edition: "wuhan-joinin-2024" }).length, tb3);
+  assert.equal(C.wordsFor(3, { edition: "not-exist" }).length, 0);
 });
 
 /* ---------- 3. H6 年级隔离：无素材年级不猜词 ---------- */
@@ -70,27 +73,56 @@ test("年级隔离：一/二/六年级无课本词表素材时保持原题库", 
   assert.equal(C.textbookEntries("g3-t1", "properNoun").length, 14);
 });
 
-/* ---------- 4. 词池合并、去重、看图识词只用真实 emoji ---------- */
-test("词池合并后英文不重复；requireEmoji 退回纯原题库", () => {
-  for (const n of [1, 2, 3, 4, 5, 6]) {
+/* ---------- 4. R54 词池分家：课本年级 / 拓展词库 / 隐藏年级 ---------- */
+test("R54 词池分家：课本年级只出教材词，拓展词库只出自建词", () => {
+  /* 课本年级：无自建词（五元组第 5 项例句为空是课本词的编译形态），
+     requireEmoji 返回空 → 前端题型池显式剔除「看图识词」。 */
+  [3, 4, 5].forEach(n => {
     const all = C.wordsFor(n).map(w => w[0].toLowerCase());
     assert.equal(new Set(all).size, all.length, `grade-${n} 词池出现重复英文词`);
-    assert.equal(C.wordsFor(n, { requireEmoji: true }).length, C.byId(n).words.length,
-      `grade-${n} 看图识词应只用原题库词`);
-  }
-  /* 全库允许跨年级复现（原题库本身就有 red/book 等同词跨年级螺旋复现，
-     记忆库按 key 全局共享，见 H9），所以这里只校验「每个词都能被 wordMap 查到」，
-     不要求全库英文唯一。 */
-  assert.equal(C.allWords().length, 141 + TB.stats.poolAdded);
+    C.wordsFor(n).forEach(w => assert.equal(w[4], "",
+      `grade-${n} 不应混入带例句的自建词: ${w[0]}`));
+    assert.equal(C.wordsFor(n, { requireEmoji: true }).length, 0,
+      `grade-${n} 无真实 emoji，看图识词应被剔除`);
+  });
+  /* 拓展词库：整批自建词跨年级汇总，按英文去重，全部带例句与真实 emoji */
+  const extra = C.wordsFor(7);
+  assert.equal(extra.length, C.EXTRA.words.length);
+  assert.equal(new Set(extra.map(w => w[0].toLowerCase())).size, extra.length);
+  extra.forEach(w => assert.ok(w[4], `拓展词 ${w[0]} 应带例句`));
+  assert.equal(C.wordsFor(7, { requireEmoji: true }).length, extra.length);
+  /* 1/2/6 数据保留（服务端老数据兼容），但不在可见年级里 */
+  [1, 2, 6].forEach(n => {
+    assert.ok(C.GRADE_CHOICES.indexOf(n) < 0, `grade-${n} 应退出可见年级`);
+    assert.equal(C.wordsFor(n).length, C.byId(n).words.length);
+  });
+  /* allWords 只汇总可见年级，不再把隐藏年级的词重复算进全库 */
+  const expect = C.GRADE_CHOICES.reduce((s, n) => s + C.wordsFor(n).length, 0);
+  assert.equal(C.allWords().length, expect);
   const map = C.wordMap();
-  for (const n of [1, 2, 3, 4, 5, 6]) {
+  C.GRADE_CHOICES.forEach(n => {
     C.wordsFor(n).forEach(w => assert.ok(map[w[0]], `${w[0]} 应能被记忆库查到`));
-  }
+  });
   assert.ok(map["butterfly"], "课本词应能被记忆库 wordMap 查到");
 });
 
+/* ---------- 4b. R54 年级结构与在线边界 ---------- */
+test("R54 可见年级恰为 3/4/5 + 拓展词库，拓展年级不参与在线", () => {
+  assert.equal(C.EXTRA_ID, 7);
+  assert.deepEqual(C.TEXTBOOK_GRADES, [3, 4, 5]);
+  assert.deepEqual(C.GRADE_CHOICES, [3, 4, 5, 7]);
+  assert.deepEqual(C.ONLINE_GRADES, [3, 4, 5]);
+  assert.equal(C.byId(7).id, 7, "byId 应认识并列年级，不静默兜底成一年级");
+  assert.equal(C.byId(999).id, 1, "未知年级仍按旧行为兜底");
+  assert.equal(C.EXTRA.online, false);
+  assert.equal(C.EXTRA.virtual, true);
+  assert.equal(C.EXTRA.words.length, 131, "141 条原始词条去掉跨年级复现后 131 个词");
+  assert.equal(C.NAMES.length, 6, "服务端六项年级名与积分分片口径保持兼容");
+  assert.ok(C.GRADE_CHOICES.every(n => C.byId(n).words.length > 0));
+});
+
 test("课本词卡为合法五元组，且通过可出题过滤", () => {
-  const tbWords = C.wordsFor(3).slice(C.byId(3).words.length);
+  const tbWords = C.wordsFor(3);   /* R54：课本年级词池已全是教材词，不再 slice 自建词段 */
   assert.ok(tbWords.length > 100);
   tbWords.forEach(w => {
     assert.equal(w.length, 5);

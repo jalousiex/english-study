@@ -625,6 +625,14 @@ async function handleTts(req, res, query) {
 async function api(req, res, pathname, query) {
   const body = req.method === "POST" ? await readBody(req) : {};
 
+  /* R54：🧩 拓展词库（grade=7）是并列的虚拟年级，按发起人 2026-12-09 拍板
+     「仅单机练习」，不参与积分分片 / 双榜 / 对战。显式拒绝，避免 CONTENT.byId
+     把它静默兜底成一年级、或产生第 7 个年级分片污染既有数据。 */
+  if (body && +body.grade === (CONTENT.EXTRA_ID || 7)) {
+    return json(res, 400, { error: "grade_offline_only",
+                            message: "🧩 拓展词库仅单机练习，不参与排行榜与对战" });
+  }
+
   if (pathname === "/api/tts" && req.method === "GET") {
     return handleTts(req, res, query);
   }
