@@ -36,8 +36,6 @@
         <button class="icon-btn focusable" data-act="sound" id="btn-sound" title="音效开关">🔊</button>
         <button class="icon-btn focusable" data-act="help" title="帮助与设置">?</button>
       </div>
-      <!-- 角落部署戳：仅在线版从 /api/health 读到 deployedAt 后显示，离线/本地不显示 -->
-      <div id="deploy-stamp" title="当前域名部署的版本日期"></div>
     </header>
 
     <!-- ============ 首页 ============ -->
@@ -160,7 +158,7 @@
       <div class="panel mem-panel">
         <div class="mem-head">
           <div>
-            <div class="result-title" style="font-size:52px">🧠 记忆库 · 艾宾浩斯复习计划</div>
+            <div class="result-title ph-title">🧠 记忆库 · 艾宾浩斯复习计划</div>
             <div class="result-sub">答对升级、答错归零：5分钟 → 30分钟 → 12小时 → 1天 → 2天 → 4天 → 7天 → 15天 → 30天</div>
           </div>
           <button class="btn-ghost focusable" data-act="home" style="height:66px;font-size:21px;padding:0 24px">◀ 返回首页</button>
@@ -201,10 +199,10 @@
     <!-- ============ 我的资料（昵称 / 年级 / 积分） ============ -->
     <section class="screen" id="scr-profile">
       <div class="panel net-panel">
-        <div class="net-head">
-          <div><div class="result-title" style="font-size:48px">👤 我的资料</div>
-            <div class="result-sub">设置昵称和年级，积分与排名会跟着这个身份累计</div></div>
-          <button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 24px">◀ 返回首页</button>
+        <div class="net-head page-head">
+          <div><div class="result-title ph-title">👤 我的资料</div>
+            <div class="result-sub ph-sub">设置昵称和年级，积分与排名会跟着这个身份累计</div></div>
+          <div class="ph-actions"><button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 24px">◀ 返回首页</button></div>
         </div>
         <div id="profile-body" data-no-key-capture></div>
       </div>
@@ -213,9 +211,9 @@
     <!-- ============ 在线对战大厅 ============ -->
     <section class="screen" id="scr-lobby">
       <div class="panel net-panel">
-        <div class="net-head">
-          <div><div class="result-title" style="font-size:48px">⚔️ 在线对战大厅</div>
-            <div class="result-sub">同一年级的同伴同题竞速，答得又快又准就能赢积分</div></div>
+        <div class="net-head page-head">
+          <div><div class="result-title ph-title">⚔️ 在线对战大厅</div>
+            <div class="result-sub ph-sub">同一年级的同伴同题竞速，答得又快又准就能赢积分</div></div>
           <div class="net-head-btns">
             <button class="btn-ghost focusable" data-act="rank" style="height:64px;font-size:21px;padding:0 22px">🏆 排行榜</button>
             <button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 22px">◀ 首页</button>
@@ -231,9 +229,9 @@
     <!-- ============ 排行榜 ============ -->
     <section class="screen" id="scr-rank">
       <div class="panel net-panel">
-        <div class="net-head">
-          <div><div class="result-title" style="font-size:48px">🏆 积分排行榜</div>
-            <div class="result-sub">闯关与对战都能攒积分，可按年级查看</div></div>
+        <div class="net-head page-head">
+          <div><div class="result-title ph-title">🏆 积分排行榜</div>
+            <div class="result-sub ph-sub">闯关与对战都能攒积分，可按年级查看</div></div>
           <button class="btn-ghost focusable" data-act="lobby" style="height:64px;font-size:21px;padding:0 24px">◀ 返回大厅</button>
         </div>
         <div id="rank-filters" class="rank-filters"></div>
@@ -258,7 +256,7 @@
     <section class="screen" id="scr-help">
       <div class="panel">
         <div class="result-title" style="margin-bottom:6px">操作说明 & 语音设置</div>
-        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 1-6 年级，学习/闯关/对战都只用本年级内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级实时对战；⤢ 是角落的全屏按钮（再点一次退出），🔄 是画面旋转开关，竖屏点一下即可横着铺满。手机浏览器若不支持网页全屏，请把本页「添加到主屏幕」后打开。</div>
+        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 1-6 年级，学习/闯关/对战都只用本年级内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级实时对战；⤢ 是角落的全屏按钮（再点一次退出），🔄 是画面旋转开关。手机竖屏会自动放大铺满、左右拖动查看两侧、双指捏合可放大看清字；想横着铺满点 🔄。手机浏览器若不支持网页全屏，请把本页「添加到主屏幕」后打开。</div>
         <div class="help-grid">
           <div class="help-card">
             <h3>🕹️ 遥控器操作</h3>
@@ -269,7 +267,7 @@
               <li><span class="keycap">菜单</span> 打开本页</li>
               <li><span class="keycap">🎤</span> 语音键：口语跟读模式下直接开麦</li>
             </ul>
-            <p style="margin-top:12px">电脑上可用鼠标、键盘数字键与字母键操作；手机请<b>横屏</b>使用，直接点按即可，学习页还能左右滑动翻词。</p>
+            <p style="margin-top:12px">电脑上可用鼠标、键盘数字键与字母键操作；手机竖屏会自动放大铺满，左右拖动查看、双指捏合放大，点 🔄 可横屏铺满；横屏下直接点按即可，学习页还能左右滑动翻词。</p>
           </div>
           <div class="help-card">
             <h3>📖 玩法与发音</h3>
@@ -310,6 +308,8 @@
       <span class="pc-only"><span class="k">菜单</span> 帮助</span>
       <span class="touch-only">👆 点一点就能玩 · 学习页可左右滑动翻词 · 📚 先学后玩</span>
     </footer>
+    <!-- R56：部署戳放 #app 直接子层（不在 topbar 内），右下角绝对定位；仅在线版读到 deployedAt 才显示 -->
+    <div id="deploy-stamp" title="当前域名部署的版本日期"></div>
     <!-- R36：toast 放在 #app 内，跟随画面旋转/缩放；文字方向自动与页面其余文字一致 -->
     <div id="toast" aria-live="polite" aria-atomic="true"></div>
   </div>

@@ -480,10 +480,11 @@ var LEARN = (function () {
         '<div class="lc-info">'+
           '<div class="lc-word">'+esc(e.w)+spk(e.w)+' <span>'+esc(e.ipa)+'</span></div>'+
           '<div class="lc-zh">'+esc(e.zh)+'</div>'+
+          /* R61：标识形态统一为语义胶囊；默认说明（课本核心词汇/仅供学习查阅）降为中性不抢角标 */
           '<div class="tb-card-tags">'+
-            (e.pos?'<span>'+esc(e.pos)+'</span>':'')+
-            (e.highFreq?'<span class="hot">★ 高频词 #'+e.freqRank+'</span>':'<span>课本核心词汇</span>')+
-            (e.playable?'<span>★ 也在闯关题库</span>':'<span>仅供学习查阅</span>')+
+            (e.pos?'<span class="tag tag--info">'+esc(e.pos)+'</span>':'')+
+            (e.highFreq?'<span class="tag tag--due">★ 高频词 #'+e.freqRank+'</span>':'<span class="tag tag--info">课本核心词汇</span>')+
+            (e.playable?'<span class="tag tag--info">★ 也在闯关题库</span>':'<span class="tag tag--info">仅供学习查阅</span>')+
           '</div>'+
           '<div class="lc-sentence">'+
             '<div class="lc-lab">📖 课本词表 · 暂无例句</div>'+
@@ -581,8 +582,13 @@ var LEARN = (function () {
       if(!groups[e.letter]){ groups[e.letter] = []; order.push(e.letter); }
       groups[e.letter].push(e);
     });
+    /* R58：左侧字母导航（当前册实际出现的字母 + 词条数），右侧词表；点字母滚动到对应分组 */
+    var nav = order.map(function(L){
+      return '<button class="tb-nav-letter focusable'+(L===order[0]?' selected':'')+'" data-act="learn-tb-letter" data-letter="'+esc(L)+'" title="跳到 '+esc(L)+'">'+
+        esc(L)+'<small>'+groups[L].length+'</small></button>';
+    }).join("");
     var rows = order.map(function(L){
-      return '<div class="tb-group"><div class="tb-letter">'+esc(L)+'</div>'+
+      return '<div class="tb-group" data-letter="'+esc(L)+'"><div class="tb-letter">'+esc(L)+'</div>'+
         groups[L].map(function(e){
           var inGame = !!gradeLegacy[String(e.w).toLowerCase()];
           var ti = termIdxMap[e.w];
@@ -594,9 +600,9 @@ var LEARN = (function () {
             '<span class="tb-ipa">'+esc(e.ipa)+'</span>'+
             '<span class="tb-pos">'+esc(e.pos || "—")+'</span>'+
             '<span class="tb-zh">'+esc(e.zh)+'</span>'+
-            (inGame?'<span class="tb-legacy">★ 也在闯关题库</span>':'')+
-            (learnedSet[e.w]?'<span class="tb-learned">✓ 已学</span>':'')+
-            (canLearn?'<span class="tb-goto">▶ 进学习卡</span>':'')+
+            (inGame?'<span class="tag tag--info">★ 也在闯关题库</span>':'')+
+            (learnedSet[e.w]?'<span class="tag tag--done">✓ 已学</span>':'')+
+            (canLearn?'<span class="tag tag--done tb-goto">▶ 进学习卡</span>':'')+
           '</div>';
         }).join("")+'</div>';
     }).join("");
@@ -608,7 +614,10 @@ var LEARN = (function () {
       '<div class="tb-books">'+bookTabs+'</div>'+
       termBar+
       '<div class="tb-kinds">'+kinds+'<span class="tb-hint">点词条进学习卡 / 点小喇叭听发音；★ 表示该词也在闯关题库</span></div>'+
-      '<div class="tb-list">'+rows+'</div>'+
+      '<div class="tb-columns">'+
+        '<nav class="tb-nav" aria-label="字母导航">'+nav+'</nav>'+
+        '<div class="tb-list">'+rows+'</div>'+
+      '</div>'+
     '</div>';
   }
   function tbOpen(id){
@@ -621,6 +630,17 @@ var LEARN = (function () {
     drawHome(); show("home"); refreshFocus(".tb-kinds .tb-kind.selected");
   }
   function tbSay(word){ if(word) speak(word); }
+  /* R58：点左侧字母 → 右侧词表滚动到对应分组，并高亮当前字母 */
+  function tbLetter(letter){
+    var list = document.querySelector("#scr-learn .tb-list");
+    var group = list && list.querySelector('.tb-group[data-letter="'+letter+'"]');
+    if(group && list){
+      list.scrollTop = group.offsetTop - list.offsetTop;
+    }
+    document.querySelectorAll("#scr-learn .tb-nav-letter").forEach(function(b){
+      b.classList.toggle("selected", b.getAttribute("data-letter")===letter);
+    });
+  }
 
   /* ---------------- 学堂首页：单词场景 / 语法小课堂 / 常用句型 / 课本词表 ---------------- */
   function drawHome(){
@@ -653,7 +673,8 @@ var LEARN = (function () {
           '<div class="sc-deco emoji">'+deco+'</div><div class="sc-ico emoji">'+sc.icon+'</div>'+
           '<div class="sc-name">'+esc(sc.name)+'</div><div class="sc-en">'+esc(sc.en)+'</div>'+
           '<div class="sc-tip">'+esc(sc.tip)+'</div>'+
-          '<div class="sc-meta">'+sc.words.length+' 个单词 · 已学 <b>'+n+'</b> '+(n===sc.words.length?'✓ 已学完':'')+'</div>'+
+          /* R59：进度结构全卡统一为「数字 + 进度条」，完成态仅靠进度条满格 + 柔光表达，不再额外加字 */
+          '<div class="sc-meta">'+sc.words.length+' 个单词 · 已学 <b>'+n+'</b></div>'+
           '<div class="sc-bar"><div style="width:'+pct+'%"></div></div>'+
           '<div class="sc-go">'+(n===sc.words.length?'再复习一遍 ▶':'进入学习 ▶')+'</div></button>';
       }).join("")+'</div>';
@@ -696,7 +717,7 @@ var LEARN = (function () {
         '。<br>请回到三 / 四 / 五年级的学堂查看对应板块。</div>';
     $("#learn-home").innerHTML =
       '<div class="lh-head">'+
-        '<div><div class="result-title" style="font-size:50px">📚 单词学堂 · '+esc(g.name)+'</div>'+
+        '<div><div class="result-title ph-title">📚 单词学堂 · '+esc(g.name)+'</div>'+
         '<div class="result-sub">'+esc(g.topic)+' · '+
           (extraOn?'仅单机练习，不参与排行榜与对战':'学习与闯关内容严格限定在本年级')+'</div></div>'+
         '<div class="lh-stat">'+
@@ -881,7 +902,7 @@ var LEARN = (function () {
     open:open, tab:tab, openScene:openScene, goto:goto, step:step,
     say:say, sentence:sentence, markCurrent:markCurrent, adventure:adventure,
     note:note, saySentence:saySentence, practice:practice, learnedInGrade:learnedInGrade,
-    tbBody:tbBody, tbOpen:tbOpen, tbFilter:tbFilter, tbSay:tbSay,
+    tbBody:tbBody, tbOpen:tbOpen, tbFilter:tbFilter, tbSay:tbSay, tbLetter:tbLetter,
     termReady:termReady, termInit:termInit, termStart:termStart, termBack:termBack,
     termToggleHigh:termToggleHigh, termProgress:termProgress,
     termAll:termAll, termList:termList,
