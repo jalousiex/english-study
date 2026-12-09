@@ -706,19 +706,20 @@ window.enSpk=enSpk;
 /* ---------------- 画布缩放 / 横竖屏 ----------------
    高度固定 1080 逻辑像素，宽度按屏幕比例动态伸展（弹性画布）：
    · 横屏 / 电视 / PC：等比按高度铺满，逻辑宽度 = 屏宽 / 缩放比（H4 不变）
-   · 竖屏（R60）：按高度放大铺满、上下无黑边；宽度超出视口的部分靠平移查看，
-     另可用双指手势在容器上微调缩放。命中测试交给 CSS transform，浏览器自动
-     把点击/焦点映射回逻辑坐标——不做手写「屏幕→逻辑」换算，避免坐标错位。
+   · 竖屏（R60/R62）：默认按宽度 fit（整屏可见、上下留黑边，即 R60 之前的原样）；
+     双指捏合可临时放大到铺满甚至更大、再捏回整屏，松手切横屏后自动恢复默认整屏。
+     命中测试交给 CSS transform，浏览器自动把点击/焦点映射回逻辑坐标——不做手写
+     「屏幕→逻辑」换算，避免坐标错位。
    · 顶栏角落的 🔄 开关可把画面手动旋转 90° 铺满竖屏，
      无需打开系统「自动旋转」；系统真的横过来后开关自动复位
 */
 let manualRotate=false, rotLockTried=false;
 /* R60/R62：竖屏视图状态。zoom 为手势缩放倍率（∈[minZoom,3]，见 portraitMinZoom），panX/panY 为平移屏幕像素。
-   仅在竖屏未旋转时生效；横屏 / 旋转 / PC 路径一律忽略这两个量，行为完全不动。 */
-let viewZoom=1, viewPanX=0, viewPanY=0;
-/* R62：竖屏缩放下限 = 按宽度 fit 的倍率（画面宽恰好=视口宽），此时上下留黑边，
-   即 R60 之前「整屏可见」的原样。竖屏满足 W/H < 1920/1080，故本值恒 <1，
-   捏合可从「按高度铺满」一路缩回「按宽度全览」。 */
+   portraitZoomTouched 标记用户是否捏合过：未捏合恒用默认整屏，保证竖屏默认是原样；
+   仅在竖屏未旋转时生效；横屏 / 旋转 / PC 路径一律忽略，行为完全不动。 */
+let viewZoom=1, viewPanX=0, viewPanY=0, portraitZoomTouched=false;
+/* R62：竖屏缩放下限 = 按宽度 fit 的倍率（画面宽恰好=视口宽，上下留黑边），
+   即竖屏默认整屏可见的原样。竖屏满足 W/H < 1920/1080，故本值恒 <1。 */
 function portraitMinZoom(){
   const W=Math.max(320,innerWidth),H=Math.max(240,innerHeight);
   return (W/1920)/(H/1080);
@@ -736,17 +737,18 @@ function fit(){
   const portrait=!rotated&&vw/vh<design-0.02;     // R60：竖屏（未手动旋转）
   let s,left=0,top=0;
   if(vw/vh>=design-0.02){
-    /* 横屏 / 电视 / PC：原样按高度铺满。离开竖屏时复位手势状态，H4 行为不变 */
-    viewZoom=1;viewPanX=0;viewPanY=0;
+    /* 横屏 / 电视 / PC：原样按高度铺满。离开竖屏复位手势状态，H4 行为不变 */
+    viewZoom=1;viewPanX=0;viewPanY=0;portraitZoomTouched=false;
     s=vh/1080;
     app.style.width=Math.max(1920,vw/s)+"px";
     app.style.height="1080px";
   }else if(portrait){
-    /* R60/R62 竖屏：base 按高度铺满；viewZoom∈[minZoom,3]，minZoom 为按宽度 fit，
-       故缩放后 cw>=W 恒成立（宽度不露边），但 ch 可能 <H（缩到全览时上下留黑边）。
-       水平：cw>=W 时平移夹在 [W-cw,0]；垂直：ch>=H 时夹在 [H-ch,0]，否则居中留边。
-       逻辑坐标 (x,y) → 屏幕 (left+s*x, top+s*y)，CSS transform 自带命中测试，
-       点击委托 / 焦点环 / 滑动翻词坐标天然对齐。 */
+    /* R60/R62 竖屏：默认按宽度 fit（未捏合时 viewZoom=minZoom）整屏可见；捏合过则用
+       viewZoom∈[minZoom,3]。base 按高度铺满，缩放后 cw>=W 恒成立（宽度不露边），
+       ch 可能 <H（全览态上下留黑边）。水平：cw>=W 平移夹在 [W-cw,0]；
+       垂直：ch>=H 夹在 [H-ch,0]，否则居中留边。逻辑坐标 (x,y) → 屏幕 (left+s*x, top+s*y)，
+       CSS transform 自带命中测试，点击委托 / 焦点环 / 滑动翻词坐标天然对齐。 */
+    if(!portraitZoomTouched)viewZoom=portraitMinZoom();
     const base=vh/1080;
     s=base*viewZoom;
     app.style.width="1920px";app.style.height="1080px";
@@ -756,7 +758,7 @@ function fit(){
     left=viewPanX;top=viewPanY;
   }else{
     /* 极端纵向的旋转态：沿用旧逻辑（居中留边），不引入手势 */
-    viewZoom=1;viewPanX=0;viewPanY=0;
+    viewZoom=1;viewPanX=0;viewPanY=0;portraitZoomTouched=false;
     s=vw/1920;
     app.style.width="1920px";app.style.height="1080px";
     top=(vh-1080*s)/2;
@@ -827,7 +829,9 @@ function isPortraitView(){
       const a=e.touches[0],b=e.touches[1];
       const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;
       e.preventDefault();
-      /* R62：下限由写死的 1 改为按宽度 fit 的倍率，允许一路缩回整屏可见的原样 */
+      /* R62：下限由写死的 1 改为按宽度 fit 的倍率，允许一路缩回整屏可见的原样；
+         一旦捏合即标记，之后按用户的 viewZoom 走，切横屏再回来自动恢复默认整屏 */
+      portraitZoomTouched=true;
       viewZoom=Math.max(portraitMinZoom(),Math.min(3,pinch.zoom*d/pinch.d));
       requestFit();
     }
