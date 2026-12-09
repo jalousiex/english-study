@@ -1087,7 +1087,9 @@ function renderHome(){
   });
   $$("#level-row .level-pill").forEach(x=>{
     x.classList.toggle("selected",+x.dataset.grade===state.grade);
-    x.style.display=(x.dataset.online==="0"&&window.NET&&NET.ready)?"none":"";
+    /* R63：拓展词库入口在线版也显示（它只是「仅单机练习」，不是「入口不可见」） */
+    const isExtra=typeof CONTENT!=="undefined"&&+x.dataset.grade===CONTENT.EXTRA_ID;
+    x.style.display=(x.dataset.online==="0"&&window.NET&&NET.ready&&!isExtra)?"none":"";
   });
   const gnote=$("#grade-note");
   if(gnote)gnote.textContent=(+state.grade===(typeof CONTENT!=="undefined"?CONTENT.EXTRA_ID:7))
@@ -1579,20 +1581,15 @@ function activate(el){
     case "level": state.level=+el.dataset.level;renderHome();break;
     case "grade": {
       const ng=+el.dataset.grade;
-      /* R54：拓展词库仅单机练习，在线版不向服务端同步该年级 */
-      if(window.NET&&NET.ready&&typeof CONTENT!=="undefined"&&CONTENT.ONLINE_GRADES&&
-         CONTENT.ONLINE_GRADES.indexOf(ng)<0){
-        toast("🧩 拓展词库仅单机练习，不参与排行榜 / 对战");
-        break;
-      }
+      const isExtra=typeof CONTENT!=="undefined"&&ng===CONTENT.EXTRA_ID;
+      /* R63：拓展词库在线版可选（单机练习），但不向服务端同步该年级、不进对战/排行 */
       state.grade=ng;state.level=gradeLevel();normalizeMode();saveSettings();
       state.focusWords=[];state.focusScene=null;
       save(LS_FOCUS,{keys:[],scene:null,at:Date.now()});
       $$("#level-row .level-pill").forEach(c=>c.classList.toggle("selected",c===el));
       renderHome();
-      toast("已切换到 "+gradeName()+(+state.grade===(typeof CONTENT!=="undefined"?CONTENT.EXTRA_ID:7)
-        ?" · 仅单机练习":" · 只出本年级课本词"));
-      if(window.NET&&NET.ready)NET.setGrade(state.grade);
+      toast("已切换到 "+gradeName()+(isExtra?" · 仅单机练习":" · 只出本年级课本词"));
+      if(window.NET&&NET.ready&&!isExtra)NET.setGrade(state.grade);
       break;
     }
     case "rotate": toggleRotate();break;
