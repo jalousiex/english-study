@@ -96,7 +96,17 @@ function contentOK(){
          typeof CONTENT.byId==="function" && typeof CONTENT.allWords==="function";
 }
 function gradeInfo(){return contentOK()?CONTENT.byId(state.grade):null}
-function gradeWords(){const g=gradeInfo();return g?g.words:WORDS[state.level]}
+/* 年级词池 = 原题库词（sourceType=legacy） + 课本词表可出题词（sourceType=textbook）。
+   看图识词（pick）依赖真实 emoji 作题干，课本词用 📚 占位，故该模式只用原题库词；
+   其余词模式（听音辨义 / 字母拼词 / 口语跟读）都从合并后的大词池抽样。
+   content.js 缺失时退回内置 WORDS 演示库，行为不变。 */
+function gradeWords(){
+  const g=gradeInfo();
+  if(!g)return WORDS[state.level];
+  if(typeof CONTENT!=="undefined"&&typeof CONTENT.wordsFor==="function")
+    return CONTENT.wordsFor(state.grade,{requireEmoji:state.mode==="pick"});
+  return g.words;
+}
 function gradeLevel(){const g=gradeInfo();return g?g.level:state.level}
 function gradeName(){const g=gradeInfo();return g?g.name:LEVEL_NAMES[state.level]+"级"}
 const SRC_NAMES = {auto:"自动（真人优先）",online:"在线真人发音",system:"系统离线 TTS"};
@@ -1078,7 +1088,9 @@ function toolsHtml(w){
   return '<div class="q-tools">'+
     '<button class="tool-btn focusable" data-act="listen">🔊 听发音</button>'+
     '<button class="tool-btn focusable" data-act="listenslow">🐢 慢速</button>'+
-    '<button class="tool-btn focusable" data-act="sayexample">📖 读例句</button>'+
+    /* 课本词表只有单词/音标/释义，没有例句：不显示会读出静音的「读例句」按钮 */
+    (w[4]?'<button class="tool-btn focusable" data-act="sayexample">📖 读例句</button>':
+          '<span class="q-noexample">课本词表 · 暂无例句</span>')+
   '</div>';
 }
 function renderMemTag(w,tag){
@@ -1135,6 +1147,16 @@ function renderQuestion(){
     renderSpell();
   }else{
     renderTalk();
+  }
+  /* R52：来源提示并入左上角 #qcount 题号行，完全离开题面正中、零独立占位。
+     换题时 textContent 已清空，这里追加是幂等的；只提示「课本 + 地区」，
+     完整册 / 学期 / 版本放进 title 与学堂课本词学习卡。 */
+  if(typeof CONTENT!=="undefined"&&typeof CONTENT.sourceOf==="function"){
+    const src=CONTENT.sourceOf(w[0]), qc=$("#qcount");
+    if(src&&src.sourceType!=="legacy"&&qc)
+      qc.insertAdjacentHTML("beforeend",' <span class="q-src-inline" title="来自课本单词表 · '+
+        esc(src.region)+' · '+esc(src.termName)+' · '+esc(src.semester)+'">📚 课本 · '+
+        esc(src.region)+'</span>');
   }
   if(state.mode==="listen")state._speakTimer=setTimeout(()=>{state._speakTimer=null;speak(w[0])},380);
 }
@@ -1299,8 +1321,9 @@ function onWrong(fromSpell,badIdx){
     $$(".opt").forEach((el,i)=>{if(state.options&&state.options[i].ok)el.classList.add("correct");if(i===badIdx)el.classList.add("wrong")});
   }else if(state.mode==="spell")$$("#slots .slot").forEach(el=>el.classList.add("bad"));
   const right=state.mode==="listen"?w[1]:w[0];
-  showFeedback("bad","✕ 答错了","正确答案："+esc(right)+" "+esc(w[1])+"<br>"+esc(w[4])+
-    " · 🧠 "+(again?"稍后本局重出 · ":"")+esc(m.due),"-1 ❤");
+  /* 课本词没有例句时不显示空行 / 空字符串 */
+  showFeedback("bad","✕ 答错了","正确答案："+esc(right)+" "+esc(w[1])+"<br>"+
+    (w[4]?esc(w[4])+" · ":"")+"🧠 "+(again?"稍后本局重出 · ":"")+esc(m.due),"-1 ❤");
   renderHud();
   setTimeout(nextQuestion,2250);
 }
@@ -1384,7 +1407,10 @@ function finish(){
   const rightKeys=uniq(state.details.filter(d=>d.ok&&!focusSet[d.key]).map(d=>d.key),MAX_WORDS);
   const chip=(k,soft)=>{
     const x=all.find(v=>v[0]===k)||[k,"","📕"];
-    const sub=soft?esc(x[1]):esc(x[1])+(MEMO[k]?" · "+esc(MEM.formatDue(MEMO[k].due)):"");
+    /* 结算词卡也标明来源：课本词表 / 原题库，不改变 R51 的分区与留白 */
+    const src=(typeof CONTENT!=="undefined"&&typeof CONTENT.sourceOf==="function")?CONTENT.sourceOf(k):null;
+    const tbTag=(src&&src.sourceType!=="legacy")?" · 课本":"";
+    const sub=(soft?esc(x[1]):esc(x[1])+(MEMO[k]?" · "+esc(MEM.formatDue(MEMO[k].due)):""))+tbTag;
     return '<button class="wchip focusable" tabindex="0" role="button" data-act="say" data-word="'+esc(k)+'">'+
       '<span class="emoji">'+x[2]+'</span><em>'+en(k)+'</em><i>'+sub+'</i></button>';
   };
@@ -1433,6 +1459,16 @@ function activate(el){
     case "learn": stopOnline();LEARN.open();break;
     case "learn-home": LEARN.open();break;
     case "learn-tab": LEARN.tab(+el.dataset.tab);break;
+    case "learn-tb-book": LEARN.tbOpen(el.dataset.book);break;
+    case "learn-tb-kind": LEARN.tbFilter(el.dataset.kind);break;
+    case "learn-tb-say": LEARN.tbSay(el.dataset.word);break;
+    /* R53：课本词按学期学 —— 初始化 / 开始学 / 只看高频 / 点词进卡 / 返回词表 */
+    case "learn-term-init": LEARN.termInit();break;
+    case "learn-term-start": LEARN.termStart();break;
+    case "learn-term-high": LEARN.termToggleHigh();break;
+    case "learn-term-back": LEARN.termBack();break;
+    case "learn-tb-open": LEARN.termStart(+el.dataset.i);break;
+    case "learn-term-word": LEARN.goto(+el.dataset.i);break;
     case "learn-note": LEARN.note(+el.dataset.i);break;
     case "learn-sentence-say": LEARN.saySentence(+el.dataset.i);break;
     case "learn-practice": LEARN.practice(el.dataset.mode);break;

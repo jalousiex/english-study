@@ -1,0 +1,1251 @@
+{
+  "id": "g5-t1",
+  "region": "武汉",
+  "edition": "wuhan-joinin-2024",
+  "grade": 5,
+  "term": 1,
+  "termName": "五年级上册",
+  "semester": "2026秋",
+  "sourceType": "textbook",
+  "sourceFile": "武汉_外研版刘兆义_五年级上册_单词表_2026秋.md",
+  "sourceFileId": "DCgeZFondexW",
+  "stats": {
+    "core": 136,
+    "properNoun": 18,
+    "total": 154
+  },
+  "entries": [
+    {
+      "w": "ago",
+      "ipa": "/əˈɡəʊ/",
+      "pos": "adv.",
+      "zh": "以前",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "also",
+      "ipa": "/ˈɔːlsəʊ/",
+      "pos": "adv.",
+      "zh": "还",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "always",
+      "ipa": "/ˈɔːlweɪz/",
+      "pos": "adv.",
+      "zh": "总是，一直，每次都",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "answer",
+      "ipa": "/ˈɑːnsə(r)/",
+      "pos": "n. & v.",
+      "zh": "答案；回答",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "assistant",
+      "ipa": "/əˈsɪstənt/",
+      "pos": "n.",
+      "zh": "助手，助理",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "badly",
+      "ipa": "/ˈbædli/",
+      "pos": "adv.",
+      "zh": "严重地，厉害地",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bear",
+      "ipa": "/beə(r)/",
+      "pos": "n.",
+      "zh": "熊",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "blood",
+      "ipa": "/blʌd/",
+      "pos": "n.",
+      "zh": "血，血液",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "boat",
+      "ipa": "/bəʊt/",
+      "pos": "n.",
+      "zh": "小船，小舟",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "break",
+      "ipa": "/breɪk/",
+      "pos": "v.",
+      "zh": "使破裂，使破碎",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bring",
+      "ipa": "/brɪŋ/",
+      "pos": "v.",
+      "zh": "带来",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "brush",
+      "ipa": "/brʌʃ/",
+      "pos": "n.",
+      "zh": "毛笔",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "card",
+      "ipa": "/kɑːd/",
+      "pos": "n.",
+      "zh": "卡片",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "celebrate",
+      "ipa": "/ˈselɪbreɪt/",
+      "pos": "v.",
+      "zh": "庆祝",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "celebration",
+      "ipa": "/ˌselɪˈbreɪʃn/",
+      "pos": "n.",
+      "zh": "庆祝会，庆祝活动",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "choose",
+      "ipa": "/tʃuːz/",
+      "pos": "v.",
+      "zh": "挑选，选择",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "complete",
+      "ipa": "/kəmˈpliːt/",
+      "pos": "v.",
+      "zh": "完成",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "computer",
+      "ipa": "/kəmˈpjuːtə(r)/",
+      "pos": "n.",
+      "zh": "计算机，电脑",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "coral",
+      "ipa": "/ˈkɒrəl/",
+      "pos": "n.",
+      "zh": "珊瑚",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "coral reef",
+      "ipa": "/ˈkɒrəl riːf/",
+      "pos": "n.",
+      "zh": "珊瑚礁",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "could",
+      "ipa": "/kʊd/",
+      "pos": "v.",
+      "zh": "能，会，可以（can 的过去式）",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "deaf",
+      "ipa": "/def/",
+      "pos": "adj.",
+      "zh": "耳聋的，失聪的",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "deep",
+      "ipa": "/diːp/",
+      "pos": "adj.",
+      "zh": "深的",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "detective",
+      "ipa": "/dɪˈtektɪv/",
+      "pos": "n.",
+      "zh": "侦探",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "diary",
+      "ipa": "/ˈdaɪəri/",
+      "pos": "n.",
+      "zh": "日记，日志，日记簿",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "die",
+      "ipa": "/daɪ/",
+      "pos": "v.",
+      "zh": "死去，死亡",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "difficult",
+      "ipa": "/ˈdɪfɪkəlt/",
+      "pos": "adj.",
+      "zh": "困难的，不易解决的",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "dirty",
+      "ipa": "/ˈdɜːti/",
+      "pos": "adj.",
+      "zh": "脏的，肮脏的",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "down",
+      "ipa": "/daʊn/",
+      "pos": "adv. & prep.",
+      "zh": "向下（的），往下（的）",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "dragon",
+      "ipa": "/ˈdræɡən/",
+      "pos": "n.",
+      "zh": "龙",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "drama",
+      "ipa": "/ˈdrɑːmə/",
+      "pos": "n.",
+      "zh": "戏剧",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "drum",
+      "ipa": "/drʌm/",
+      "pos": "n.",
+      "zh": "鼓",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "earth",
+      "ipa": "/ɜːθ/",
+      "pos": "n.",
+      "zh": "地球",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "end",
+      "ipa": "/end/",
+      "pos": "n.",
+      "zh": "尽头；末端",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "energy",
+      "ipa": "/ˈenədʒi/",
+      "pos": "n.",
+      "zh": "能源",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "everybody",
+      "ipa": "/ˈevribɒdi/",
+      "pos": "pron.",
+      "zh": "每个人，人人",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "fancy",
+      "ipa": "/ˈfænsi/",
+      "pos": "adj.",
+      "zh": "花哨的；别致的",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "festival",
+      "ipa": "/ˈfestɪvl/",
+      "pos": "n.",
+      "zh": "（电影、戏剧、音乐等的）节，节庆，汇演",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "firework",
+      "ipa": "/ˈfaɪəwɜːk/",
+      "pos": "n.",
+      "zh": "烟火，烟花",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "first",
+      "ipa": "/fɜːst/",
+      "pos": "adj. & adv.",
+      "zh": "第一（位）的；首先",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fishing",
+      "ipa": "/ˈfɪʃɪŋ/",
+      "pos": "n.",
+      "zh": "钓鱼；捕鱼",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "forget",
+      "ipa": "/fəˈɡet/",
+      "pos": "v.",
+      "zh": "忘记，遗忘",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fresh water",
+      "ipa": "/freʃ ˈwɔːtə(r)/",
+      "pos": "n.",
+      "zh": "淡水",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "giant",
+      "ipa": "/ˈdʒaɪənt/",
+      "pos": "n.",
+      "zh": "巨人",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "god",
+      "ipa": "/ɡɒd/",
+      "pos": "n.",
+      "zh": "神",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "grandchild",
+      "ipa": "/ˈɡræntʃaɪld/",
+      "pos": "n.",
+      "zh": "孙子（女）；外孙子（女）〔复数 grandchildren〕",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "guide",
+      "ipa": "/ɡaɪd/",
+      "pos": "n.",
+      "zh": "导游，向导",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "hear",
+      "ipa": "/hɪə(r)/",
+      "pos": "v.",
+      "zh": "听到，听见",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "heaven",
+      "ipa": "/ˈhevn/",
+      "pos": "n.",
+      "zh": "天堂",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hide",
+      "ipa": "/haɪd/",
+      "pos": "v.",
+      "zh": "把……藏起来，隐藏",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hide-and-seek",
+      "ipa": "/ˌhaɪd ən ˈsiːk/",
+      "pos": "n.",
+      "zh": "捉迷藏",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hole",
+      "ipa": "/həʊl/",
+      "pos": "n.",
+      "zh": "洞",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "igloo",
+      "ipa": "/ˈɪɡluː/",
+      "pos": "n.",
+      "zh": "冰屋",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "instrument",
+      "ipa": "/ˈɪnstrəmənt/",
+      "pos": "n.",
+      "zh": "乐器",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "interesting",
+      "ipa": "/ˈɪntrəstɪŋ/",
+      "pos": "adj.",
+      "zh": "有趣的，吸引人的",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "jet ski",
+      "ipa": "/ˈdʒet skiː/",
+      "pos": "n.",
+      "zh": "喷气式滑艇，小快艇",
+      "kind": "core",
+      "letter": "J"
+    },
+    {
+      "w": "key",
+      "ipa": "/kiː/",
+      "pos": "n.",
+      "zh": "钥匙",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "knock",
+      "ipa": "/nɒk/",
+      "pos": "v.",
+      "zh": "敲门（窗）",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "ladder",
+      "ipa": "/ˈlædə(r)/",
+      "pos": "n.",
+      "zh": "梯子",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "land",
+      "ipa": "/lænd/",
+      "pos": "n.",
+      "zh": "陆地",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "lantern",
+      "ipa": "/ˈlæntən/",
+      "pos": "n.",
+      "zh": "提灯；灯笼",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "less",
+      "ipa": "/les/",
+      "pos": "adj. & pron.",
+      "zh": "不那么多，更（较）少",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "light",
+      "ipa": "/laɪt/",
+      "pos": "n.",
+      "zh": "光，光线",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "lunar",
+      "ipa": "/ˈluːnə(r)/",
+      "pos": "adj.",
+      "zh": "阴历的",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "lunch",
+      "ipa": "/lʌntʃ/",
+      "pos": "n.",
+      "zh": "午餐",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "man",
+      "ipa": "/mæn/",
+      "pos": "n.",
+      "zh": "成年男子，男人",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "match",
+      "ipa": "/mætʃ/",
+      "pos": "n.",
+      "zh": "体育比赛",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "maths",
+      "ipa": "/mæθs/",
+      "pos": "n.",
+      "zh": "数学",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "middle",
+      "ipa": "/ˈmɪdl/",
+      "pos": "n. & adj.",
+      "zh": "中间，中央，中部，当中",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "monster",
+      "ipa": "/ˈmɒnstə(r)/",
+      "pos": "n.",
+      "zh": "怪兽",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "mooncake",
+      "ipa": "/ˈmuːnkeɪk/",
+      "pos": "n.",
+      "zh": "月饼",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "most",
+      "ipa": "/məʊst/",
+      "pos": "adj. & adv.",
+      "zh": "大多数，大部分，几乎全部",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "mountain",
+      "ipa": "/ˈmaʊntən/",
+      "pos": "n.",
+      "zh": "高山，山岳",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "Mrs",
+      "ipa": "/ˈmɪsɪz/",
+      "pos": "n.",
+      "zh": "夫人，太太（对已婚妇女的礼貌称呼）",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "musical",
+      "ipa": "/ˈmjuːzɪkl/",
+      "pos": "adj.",
+      "zh": "音乐的",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "musical instrument",
+      "ipa": "/ˈmjuːzɪkl ˈɪnstrəmənt/",
+      "pos": "n.",
+      "zh": "乐器",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "must",
+      "ipa": "/mʌst/",
+      "pos": "v.",
+      "zh": "必须",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "noisy",
+      "ipa": "/ˈnɔɪzi/",
+      "pos": "adj.",
+      "zh": "喧闹的；吵闹的",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "north",
+      "ipa": "/nɔːθ/",
+      "pos": "n. & adj.",
+      "zh": "北方；北方的，北部的",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "northern",
+      "ipa": "/ˈnɔːðən/",
+      "pos": "adj.",
+      "zh": "北部的；来自北部的",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "ocean",
+      "ipa": "/ˈəʊʃn/",
+      "pos": "n.",
+      "zh": "海洋，大海",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "on top of the world",
+      "ipa": "/ˌɒn tɒp əv ðə ˈwɜːld/",
+      "pos": "phr.",
+      "zh": "极其高兴的",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "other",
+      "ipa": "/ˈʌðə(r)/",
+      "pos": "adj. & pron.",
+      "zh": "其余的，另外的",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "outside",
+      "ipa": "/ˌaʊtˈsaɪd/",
+      "pos": "adv. & prep.",
+      "zh": "在室外",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "painting",
+      "ipa": "/ˈpeɪntɪŋ/",
+      "pos": "n.",
+      "zh": "绘画（作品）",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "party",
+      "ipa": "/ˈpɑːti/",
+      "pos": "n.",
+      "zh": "聚会，宴会",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "PE",
+      "ipa": "/ˌpiː ˈiː/",
+      "pos": "n.",
+      "zh": "体育课",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "penguin",
+      "ipa": "/ˈpeŋɡwɪn/",
+      "pos": "n.",
+      "zh": "企鹅",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "plan",
+      "ipa": "/plæn/",
+      "pos": "n. & v.",
+      "zh": "计划",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "plastic",
+      "ipa": "/ˈplæstɪk/",
+      "pos": "n. & adj.",
+      "zh": "塑料",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "play",
+      "ipa": "/pleɪ/",
+      "pos": "n. & v.",
+      "zh": "剧本；戏剧",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "polar",
+      "ipa": "/ˈpəʊlə(r)/",
+      "pos": "adj.",
+      "zh": "极地的",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "polar bear",
+      "ipa": "/ˈpəʊlə beə(r)/",
+      "pos": "n.",
+      "zh": "北极熊",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "poster",
+      "ipa": "/ˈpəʊstə(r)/",
+      "pos": "n.",
+      "zh": "海报",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "problem",
+      "ipa": "/ˈprɒbləm/",
+      "pos": "n.",
+      "zh": "问题，难题",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "push",
+      "ipa": "/pʊʃ/",
+      "pos": "v.",
+      "zh": "推",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "real",
+      "ipa": "/rɪəl/",
+      "pos": "adj.",
+      "zh": "真的，真正的",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "reef",
+      "ipa": "/riːf/",
+      "pos": "n.",
+      "zh": "礁",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "reuse",
+      "ipa": "/ˌriːˈjuːz/",
+      "pos": "v.",
+      "zh": "再使用，重复使用",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "rubbish",
+      "ipa": "/ˈrʌbɪʃ/",
+      "pos": "n.",
+      "zh": "（已扔掉的）垃圾，废弃物",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "sand",
+      "ipa": "/sænd/",
+      "pos": "n.",
+      "zh": "沙滩；沙子",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sea",
+      "ipa": "/siː/",
+      "pos": "n.",
+      "zh": "海洋",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "seal",
+      "ipa": "/siːl/",
+      "pos": "n.",
+      "zh": "海豹",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sentence",
+      "ipa": "/ˈsentəns/",
+      "pos": "n.",
+      "zh": "句子，句",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "shell",
+      "ipa": "/ʃel/",
+      "pos": "n.",
+      "zh": "贝壳",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "shine",
+      "ipa": "/ʃaɪn/",
+      "pos": "v. & n.",
+      "zh": "闪光，发亮",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "skin",
+      "ipa": "/skɪn/",
+      "pos": "n.",
+      "zh": "（动物的）皮",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "smile",
+      "ipa": "/smaɪl/",
+      "pos": "v. & n.",
+      "zh": "微笑",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "snorkelling",
+      "ipa": "/ˈsnɔːkəlɪŋ/",
+      "pos": "n.",
+      "zh": "使用水下呼吸管潜水，浮潜",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "something",
+      "ipa": "/ˈsʌmθɪŋ/",
+      "pos": "pron.",
+      "zh": "某物；某事；某种东西",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "stone",
+      "ipa": "/stəʊn/",
+      "pos": "n.",
+      "zh": "石头",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "story",
+      "ipa": "/ˈstɔːri/",
+      "pos": "n.",
+      "zh": "（真实或虚构的）故事，小说",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "storyteller",
+      "ipa": "/ˈstɔːritelə(r)/",
+      "pos": "n.",
+      "zh": "（尤指给儿童）讲故事的人",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "student",
+      "ipa": "/ˈstjuːdnt/",
+      "pos": "n.",
+      "zh": "学生，学员",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "subject",
+      "ipa": "/ˈsʌbdʒɪkt/",
+      "pos": "n.",
+      "zh": "学科，科目",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "suddenly",
+      "ipa": "/ˈsʌdənli/",
+      "pos": "adv.",
+      "zh": "突然",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sunshine",
+      "ipa": "/ˈsʌnʃaɪn/",
+      "pos": "n.",
+      "zh": "阳光，日照",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "team",
+      "ipa": "/tiːm/",
+      "pos": "n.",
+      "zh": "（游戏或体育比赛的）队",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "teen",
+      "ipa": "/tiːn/",
+      "pos": "n.",
+      "zh": "（青）少年",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "thief",
+      "ipa": "/θiːf/",
+      "pos": "n.",
+      "zh": "小偷，贼",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "thin",
+      "ipa": "/θɪn/",
+      "pos": "adj.",
+      "zh": "（身体）瘦的",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "toilet",
+      "ipa": "/ˈtɔɪlət/",
+      "pos": "n.",
+      "zh": "厕所，洗手间，卫生间",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "torch",
+      "ipa": "/tɔːtʃ/",
+      "pos": "n.",
+      "zh": "火把；火炬",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "turtle",
+      "ipa": "/ˈtɜːtl/",
+      "pos": "n.",
+      "zh": "海龟",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "TV",
+      "ipa": "/ˌtiː ˈviː/",
+      "pos": "n.",
+      "zh": "电视",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "vat",
+      "ipa": "/væt/",
+      "pos": "n.",
+      "zh": "大缸",
+      "kind": "core",
+      "letter": "V"
+    },
+    {
+      "w": "visit",
+      "ipa": "/ˈvɪzɪt/",
+      "pos": "v. & n.",
+      "zh": "参观，游览",
+      "kind": "core",
+      "letter": "V"
+    },
+    {
+      "w": "wake",
+      "ipa": "/weɪk/",
+      "pos": "v.",
+      "zh": "睡醒，醒来",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wake up",
+      "ipa": "/weɪk ʌp/",
+      "pos": "phr.v.",
+      "zh": "醒，醒来",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "whale",
+      "ipa": "/weɪl/",
+      "pos": "n.",
+      "zh": "鲸",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "which",
+      "ipa": "/wɪtʃ/",
+      "pos": "pron.",
+      "zh": "哪一个",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "whose",
+      "ipa": "/huːz/",
+      "pos": "pron.",
+      "zh": "谁的（用于询问物品归属）",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wife",
+      "ipa": "/waɪf/",
+      "pos": "n.",
+      "zh": "妻子",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wish",
+      "ipa": "/wɪʃ/",
+      "pos": "v. & n.",
+      "zh": "祝愿",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "woman",
+      "ipa": "/ˈwʊmən/",
+      "pos": "n.",
+      "zh": "成年女子，妇女",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "writing",
+      "ipa": "/ˈraɪtɪŋ/",
+      "pos": "n.",
+      "zh": "用以写的",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "Nina",
+      "ipa": "/ˈniːnə/",
+      "pos": "",
+      "zh": "尼娜",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Aput",
+      "ipa": "/ˈæpʌt/",
+      "pos": "",
+      "zh": "阿普特",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Ken Jones",
+      "ipa": "/ken dʒəʊnz/",
+      "pos": "",
+      "zh": "肯·琼斯",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Jack",
+      "ipa": "/dʒæk/",
+      "pos": "",
+      "zh": "杰克",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Nora",
+      "ipa": "/ˈnɔːrə/",
+      "pos": "",
+      "zh": "诺拉",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Sherlock Holmes",
+      "ipa": "/ˈʃɒlɒk həʊmz/",
+      "pos": "",
+      "zh": "夏洛克·福尔摩斯",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Laura",
+      "ipa": "/ˈlɔːrə/",
+      "pos": "",
+      "zh": "劳拉",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "the Arctic",
+      "ipa": "/ˌɑːkˈtɪk/",
+      "pos": "",
+      "zh": "北极；北极地区",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "the Antarctic",
+      "ipa": "/ænˈtɑːktɪk/",
+      "pos": "",
+      "zh": "南极；南极地区",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "the North Pole",
+      "ipa": "/nɔːθ pəʊl/",
+      "pos": "",
+      "zh": "北极点",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "Baker Street",
+      "ipa": "/ˈbeɪkə striːt/",
+      "pos": "",
+      "zh": "贝克街（街道名）",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "the Northern Lights",
+      "ipa": "/ˈnɔːðən laɪts/",
+      "pos": "",
+      "zh": "北极光",
+      "kind": "properNoun",
+      "letter": "Others"
+    },
+    {
+      "w": "Inuit",
+      "ipa": "/ˈɪnjuɪt/",
+      "pos": "",
+      "zh": "因纽特人（的）",
+      "kind": "properNoun",
+      "letter": "Others"
+    },
+    {
+      "w": "Thanksgiving",
+      "ipa": "/ˌθæŋksˈɡɪvɪŋ/",
+      "pos": "",
+      "zh": "感恩节",
+      "kind": "properNoun",
+      "letter": "Others"
+    },
+    {
+      "w": "Mid-Autumn Festival",
+      "ipa": "/ˌmɪd ˈɔːtəm ˈfestɪvl/",
+      "pos": "",
+      "zh": "中秋节",
+      "kind": "properNoun",
+      "letter": "Others"
+    },
+    {
+      "w": "Christmas",
+      "ipa": "/ˈkrɪsməs/",
+      "pos": "",
+      "zh": "圣诞节",
+      "kind": "properNoun",
+      "letter": "Others"
+    },
+    {
+      "w": "Father Christmas",
+      "ipa": "/ˈfɑːðə ˈkrɪsməs/",
+      "pos": "",
+      "zh": "圣诞老人",
+      "kind": "properNoun",
+      "letter": "Others"
+    },
+    {
+      "w": "Merry Christmas",
+      "ipa": "/ˈmeri ˈkrɪsməs/",
+      "pos": "",
+      "zh": "圣诞快乐",
+      "kind": "properNoun",
+      "letter": "Others"
+    }
+  ]
+}

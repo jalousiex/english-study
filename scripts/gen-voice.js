@@ -24,6 +24,12 @@
      doubao   豆包语音合成（需 VOLC_APPID / VOLC_TOKEN 环境变量）。
               官方计费文档：20000 字符试用额度，有效期半年。
 
+   R53：课本词表词条也进入预生成语音，支持按学期（册）初始化：
+     node scripts/gen-voice.js --book g5-t1        # 只生成五年级上册课本词（增量）
+     node scripts/gen-voice.js --textbook-only     # 只生成全部课本词
+     node scripts/gen-voice.js --book g5-t1 --check# 只报告缺多少，不请求不写回
+   清理孤儿音频始终用「全量文本」，按册生成不会误删其它册已生成的音频。
+
    用法：
      node scripts/gen-voice.js                 # 增量生成（默认）
      node scripts/gen-voice.js --dry-run       # 只报告要生成什么，不实际请求
@@ -56,6 +62,9 @@ const SENTENCES_ONLY = hasFlag("--sentences-only");
 const LIMIT = Number(getOpt("--limit", "0")) || 0;
 const SOURCE = getOpt("--source", "libre");
 const VOICE = getOpt("--voice", "en-US-AvaNeural");
+const BOOK = getOpt("--book", "");            // R53：只初始化某一册
+const TEXTBOOK_ONLY = hasFlag("--textbook-only");
+const CHECK_ONLY = hasFlag("--check");
 
 /* 单词判定：与 pc/game.js 中 speak() 的正则保持一致 */
 const WORD_RE = /^[A-Za-z][A-Za-z'-]{0,28}$/;
@@ -95,6 +104,28 @@ function collectTexts() {
   }
 
   return [...texts].map((t) => String(t).trim()).filter(Boolean);
+}
+
+/* R53：课本词表词条 -> 待生成文本 + 所属册。
+   只生成「学堂词（全部核心词汇）且词形可朗读」的条目；专有名词、括号变体、
+   含斜杠 / 数字的词形不生成离线音频（仍完整保留在词表，朗读走三级降级）。
+   同词跨册复现按首次出现的册记录，便于按册统计与溯源。 */
+function textbookTexts() {
+  const CONTENT = require(path.join(ROOT, "pc", "content.js"));
+  const out = [], seen = new Set();
+  const entries = (CONTENT.TEXTBOOK && CONTENT.TEXTBOOK.entries) || [];
+  entries.forEach((e) => {
+    if (!e.learnable || !e.speakable) return;
+    const t = String(e.w).trim();
+    if (!t) return;
+    /* 按 (文本, 册) 去重而不是按文本全局去重：同一词跨册螺旋复现时，
+       --book 初始化某一册仍必须把它算进这一册，否则会被首册"抢走"。 */
+    const k = t + "\u0000" + e.book;
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push({ text: t, book: e.book });
+  });
+  return out;
 }
 
 /* ---------------- 缓存键 ---------------- */
@@ -217,15 +248,34 @@ function gainFor(rms) {
 
 /* ---------------- 主流程 ---------------- */
 async function main() {
-  const texts = collectTexts();
+  const legacyTexts = collectTexts();
+  const tbList = textbookTexts();
+  const textBook = {};
+  tbList.forEach((x) => { if (!textBook[x.text]) textBook[x.text] = x.book; });
+  /* 全量文本 = 自建题库 + 课本词；pruneOrphans 始终用它，
+     所以 --book 只生成一册时不会把其它册已生成的音频当孤儿删掉。 */
+  const texts = [...new Set(legacyTexts.concat(tbList.map((x) => x.text)))];
   const words = texts.filter((t) => WORD_RE.test(t));
   const sentences = texts.filter((t) => !WORD_RE.test(t));
 
   let todo = texts;
   if (WORDS_ONLY) todo = words;
   if (SENTENCES_ONLY) todo = sentences;
+  if (TEXTBOOK_ONLY) todo = tbList.map((x) => x.text);
+  if (BOOK) {
+    const bookSet = new Set(tbList.filter((x) => x.book === BOOK).map((x) => x.text));
+    if (!bookSet.size) {
+      console.error("未知分册 %s（可用：%s）", BOOK,
+        [...new Set(tbList.map((x) => x.book))].join(", "));
+      process.exit(2);
+    }
+    todo = todo.filter((t) => bookSet.has(t));
+  }
+  todo = [...new Set(todo)];      // 跨册复现的词在同一册只生成一次
 
-  console.log("英语文本总计 %d 条（单词 %d / 句子短语 %d）", texts.length, words.length, sentences.length);
+  console.log("英语文本总计 %d 条（自建 %d / 课本词 %d；单词 %d / 句子短语 %d）",
+    texts.length, legacyTexts.length, tbList.length, words.length, sentences.length);
+  if (BOOK) console.log("按学期初始化：%s · 本册待检查 %d 条", BOOK, todo.length);
 
   /* 读现有 manifest */
   let manifest = { version: 1, source: SOURCE, voice: VOICE, items: {} };
@@ -261,6 +311,13 @@ async function main() {
   }
 
   console.log("需生成 %d 条，命中缓存 %d 条", plan.length, todo.length - plan.length);
+  if (CHECK_ONLY) {
+    console.log("--check：只报告，不请求、不写回（缺失 %d 条）", plan.length);
+    const perBook = {};
+    plan.forEach((p) => { const b = textBook[p.text] || "自建"; perBook[b] = (perBook[b] || 0) + 1; });
+    console.log("缺失按册：", JSON.stringify(perBook));
+    return;
+  }
   if (!plan.length) {
     console.log("全部命中缓存，无需生成");
     /* 仍要清理孤儿文件 */
@@ -294,6 +351,7 @@ async function main() {
       manifest.items[p.text] = {
         file: p.file, source: p.source, voice: p.voice, plannedKey: p.key,
         bytes: buf.length, at: new Date().toISOString(),
+        ...(textBook[p.text] ? { book: textBook[p.text] } : {}),
       };
       ok++;
       console.log("  ✓ %s [%s] %s (%d KB)", tag, p.source, p.text.slice(0, 46), Math.round(buf.length / 1024));
@@ -315,6 +373,7 @@ async function main() {
             file: altFile, source: altSource, voice: altVoice, plannedKey: p.key,
             bytes: buf.length, at: new Date().toISOString(),
             note: "真人录音缺失，改为 TTS 兜底",
+            ...(textBook[p.text] ? { book: textBook[p.text] } : {}),
           };
           ok++; salvaged = true;
           console.log("  ✓ %s [%s→%s] %s (%d KB)", tag, p.source, altSource, p.text.slice(0, 40), Math.round(buf.length / 1024));
@@ -342,6 +401,12 @@ async function main() {
     console.log("失败清单（下次运行会重试）：");
     failed.slice(0, 40).forEach((f) => console.log("  [%s] %s — %s", f.source, f.text, f.err));
   }
+  const byBook = {};
+  Object.keys(manifest.items).forEach((t) => {
+    const b = manifest.items[t].book;
+    if (b) byBook[b] = (byBook[b] || 0) + 1;
+  });
+  console.log("课本词离线语音按册：", JSON.stringify(byBook));
   pruneOrphans(manifest, texts);
 }
 

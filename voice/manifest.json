@@ -1597,6 +1597,17 @@
    "rms": 0.07736,
    "gain": 1.6805
   },
+  "Mrs": {
+   "file": "224cc01f8c83.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "224cc01f8c836dd79284ef329d30751b72c2a713",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:07.007Z",
+   "book": "g5-t1",
+   "rms": 0.14761,
+   "gain": 0.8807
+  },
   "Mum is in the kitchen.": {
    "file": "4ca4d4f67836.mp3",
    "source": "libre",
@@ -1885,6 +1896,17 @@
    "rms": 0.03999,
    "gain": 3.2506
   },
+  "PE": {
+   "file": "9f90435a5fbd.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "9f90435a5fbd5a476d3844bcfa34dc4e3ed94ca6",
+   "bytes": 11565,
+   "at": "2026-12-08T15:59:09.976Z",
+   "book": "g5-t1",
+   "rms": 0.18014,
+   "gain": 0.7217
+  },
   "Please give me some water.": {
    "file": "a1f6bb493ac4.mp3",
    "source": "libre",
@@ -2073,6 +2095,17 @@
    "at": "2026-12-05T09:59:57.399Z",
    "rms": 0.03575,
    "gain": 3.6366
+  },
+  "TV": {
+   "file": "df7c50aca2f1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "df7c50aca2f13d074bb89769dd1978a24c349642",
+   "bytes": 24635,
+   "at": "2026-12-08T15:59:11.952Z",
+   "book": "g5-t1",
+   "rms": 0.14564,
+   "gain": 0.8926
   },
   "Thank you very much.": {
    "file": "a202063e3ad3.mp3",
@@ -3650,6 +3683,39 @@
    "rms": 0.14763,
    "gain": 0.8806
   },
+  "ago": {
+   "file": "3e0fb2617704.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "3e0fb2617704cd846b1c24a6327781ff37d36974",
+   "bytes": 10605,
+   "at": "2026-12-08T15:58:59.600Z",
+   "book": "g5-t1",
+   "rms": 0.14339,
+   "gain": 0.9066
+  },
+  "also": {
+   "file": "914209e5a7b4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "914209e5a7b46f8c4618c9100211a2cfb7b4adee",
+   "bytes": 11373,
+   "at": "2026-12-08T15:58:59.638Z",
+   "book": "g5-t1",
+   "rms": 0.14375,
+   "gain": 0.9044
+  },
+  "always": {
+   "file": "4554232f748d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "4554232f748d5ff01380f9526d4b90d431b96bd3",
+   "bytes": 10989,
+   "at": "2026-12-08T15:58:59.676Z",
+   "book": "g5-t1",
+   "rms": 0.16745,
+   "gain": 0.7763
+  },
   "am": {
    "file": "d4df79990b5e.mp3",
    "source": "youdao",
@@ -3713,6 +3779,17 @@
    "rms": 0.17032,
    "gain": 0.7633
   },
+  "answer": {
+   "file": "85e0f03c8cce.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "85e0f03c8cce911c10515468b076d307efb8e84a",
+   "bytes": 11373,
+   "at": "2026-12-08T15:58:59.715Z",
+   "book": "g5-t1",
+   "rms": 0.14058,
+   "gain": 0.9247
+  },
   "any": {
    "file": "9eee41e416e1.mp3",
    "source": "youdao",
@@ -3749,6 +3826,17 @@
    "rms": 0.13527,
    "gain": 0.961
   },
+  "assistant": {
+   "file": "41316247fcc2.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "41316247fcc22690ff7ce3c8bf938a23a1e721b9",
+   "bytes": 10989,
+   "at": "2026-12-08T15:58:59.754Z",
+   "book": "g5-t1",
+   "rms": 0.13996,
+   "gain": 0.9288
+  },
   "at": {
    "file": "315d9527305a.mp3",
    "source": "youdao",
@@ -3766,6 +3854,17 @@
    "at": "2026-12-05T09:56:41.753Z",
    "rms": 0.11841,
    "gain": 1.0978
+  },
+  "badly": {
+   "file": "4f37a8e5bdf5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "4f37a8e5bdf521ac59897e191da7eec7f3df06e1",
+   "bytes": 11181,
+   "at": "2026-12-08T15:58:59.792Z",
+   "book": "g5-t1",
+   "rms": 0.1216,
+   "gain": 1.0691
   },
   "bag": {
    "file": "918bc2b024bf.mp3",
@@ -3821,6 +3920,17 @@
    "at": "2026-12-05T10:01:11.966Z",
    "rms": 0.12532,
    "gain": 1.0374
+  },
+  "bear": {
+   "file": "5b8a034d2739.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "5b8a034d2739afbb625627205782a303edbbddd6",
+   "bytes": 9645,
+   "at": "2026-12-08T15:58:59.829Z",
+   "book": "g5-t1",
+   "rms": 0.14799,
+   "gain": 0.8784
   },
   "because": {
    "file": "2e87879a2e75.mp3",
@@ -3921,6 +4031,17 @@
    "rms": 0.15837,
    "gain": 0.8209
   },
+  "blood": {
+   "file": "5b16aa087bd1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "5b16aa087bd1fd62d8c717c7c45f51938af5ce7d",
+   "bytes": 11181,
+   "at": "2026-12-08T15:58:59.868Z",
+   "book": "g5-t1",
+   "rms": 0.13525,
+   "gain": 0.9612
+  },
   "blue": {
    "file": "a81f00f3c3ec.mp3",
    "source": "youdao",
@@ -3929,6 +4050,17 @@
    "at": "2026-12-05T09:52:21.888Z",
    "rms": 0.14715,
    "gain": 0.8834
+  },
+  "boat": {
+   "file": "63b7697cdc2e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "63b7697cdc2ec51abbe0e12113ad73137976b63a",
+   "bytes": 9453,
+   "at": "2026-12-08T15:58:59.905Z",
+   "book": "g5-t1",
+   "rms": 0.09939,
+   "gain": 1.3079
   },
   "book": {
    "file": "d96c3e81f86f.mp3",
@@ -3976,6 +4108,28 @@
    "rms": 0.10491,
    "gain": 1.2392
   },
+  "break": {
+   "file": "e9251ce3f033.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "e9251ce3f033ff628623dde3f60c6232f4790819",
+   "bytes": 9645,
+   "at": "2026-12-08T15:58:59.943Z",
+   "book": "g5-t1",
+   "rms": 0.12241,
+   "gain": 1.062
+  },
+  "bring": {
+   "file": "3087faf2b88d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "3087faf2b88db7bbf772556cd5a2dcec834ac373",
+   "bytes": 10797,
+   "at": "2026-12-08T15:58:59.982Z",
+   "book": "g5-t1",
+   "rms": 0.12376,
+   "gain": 1.0504
+  },
   "brother": {
    "file": "b3ab0d8e0cc0.mp3",
    "source": "youdao",
@@ -3984,6 +4138,17 @@
    "at": "2026-12-05T09:56:14.204Z",
    "rms": 0.12034,
    "gain": 1.0802
+  },
+  "brush": {
+   "file": "9ac7fff66f82.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "9ac7fff66f82df879520dbaaa63ff9435b99db22",
+   "bytes": 10029,
+   "at": "2026-12-08T15:59:00.021Z",
+   "book": "g5-t1",
+   "rms": 0.0847,
+   "gain": 1.5348
   },
   "bus": {
    "file": "3e4edc9064ff.mp3",
@@ -4030,6 +4195,17 @@
    "rms": 0.11108,
    "gain": 1.1704
   },
+  "card": {
+   "file": "eafdc5adfe23.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "eafdc5adfe23ca7a1906c7545fadc84186cb664d",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:00.059Z",
+   "book": "g5-t1",
+   "rms": 0.14373,
+   "gain": 0.9045
+  },
   "cat": {
    "file": "133cdf3ca73d.mp3",
    "source": "youdao",
@@ -4066,6 +4242,28 @@
    "rms": 0.02198,
    "gain": 5.9153
   },
+  "celebrate": {
+   "file": "9cc443a0aae9.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "9cc443a0aae93bfa7e938b1e90389d596ae7b561",
+   "bytes": 11181,
+   "at": "2026-12-08T15:59:00.098Z",
+   "book": "g5-t1",
+   "rms": 0.11797,
+   "gain": 1.1019
+  },
+  "celebration": {
+   "file": "06aedef4198b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "06aedef4198bac60eb2699c19531a5baa2d09e7c",
+   "bytes": 13677,
+   "at": "2026-12-08T15:59:00.136Z",
+   "book": "g5-t1",
+   "rms": 0.14126,
+   "gain": 0.9203
+  },
   "chair": {
    "file": "782d4dfe59c4.mp3",
    "source": "youdao",
@@ -4074,6 +4272,17 @@
    "at": "2026-12-05T09:56:26.173Z",
    "rms": 0.13678,
    "gain": 0.9505
+  },
+  "choose": {
+   "file": "8323464aff6c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "8323464aff6cee7bd5126c20d8848c1856db60cd",
+   "bytes": 10413,
+   "at": "2026-12-08T15:59:00.175Z",
+   "book": "g5-t1",
+   "rms": 0.15801,
+   "gain": 0.8227
   },
   "city": {
    "file": "f892af311baf.mp3",
@@ -4120,6 +4329,28 @@
    "rms": 0.15252,
    "gain": 0.8523
   },
+  "complete": {
+   "file": "5c0b7f19798b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "5c0b7f19798b7dfa5d09f1b529e12286f388feac",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:00.213Z",
+   "book": "g5-t1",
+   "rms": 0.14611,
+   "gain": 0.8898
+  },
+  "computer": {
+   "file": "f93a8161b6f0.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "f93a8161b6f051da2d3de2ad287780a2c7d24d61",
+   "bytes": 11181,
+   "at": "2026-12-08T15:59:00.251Z",
+   "book": "g5-t1",
+   "rms": 0.1618,
+   "gain": 0.8035
+  },
   "cool": {
    "file": "140b4dd692a1.mp3",
    "source": "youdao",
@@ -4128,6 +4359,39 @@
    "at": "2026-12-05T09:58:31.867Z",
    "rms": 0.16039,
    "gain": 0.8105
+  },
+  "coral": {
+   "file": "3ef7c8f72139.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "3ef7c8f72139277a30d5950914e86a92e920cfbc",
+   "bytes": 10605,
+   "at": "2026-12-08T15:59:00.289Z",
+   "book": "g5-t1",
+   "rms": 0.15067,
+   "gain": 0.8628
+  },
+  "coral reef": {
+   "file": "1010db7d2d8e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "plannedKey": "1010db7d2d8e5901da56bc45ef3fb5287c136465",
+   "bytes": 11232,
+   "at": "2026-12-08T15:59:03.695Z",
+   "book": "g5-t1",
+   "rms": 0.03633,
+   "gain": 3.5784
+  },
+  "could": {
+   "file": "da521caffe44.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "da521caffe44acfb15d01618626ea9d1c3ae76c3",
+   "bytes": 8685,
+   "at": "2026-12-08T15:59:03.732Z",
+   "book": "g5-t1",
+   "rms": 0.11783,
+   "gain": 1.1033
   },
   "dance": {
    "file": "59e4f18ba7f6.mp3",
@@ -4138,6 +4402,28 @@
    "rms": 0.08949,
    "gain": 1.4526
   },
+  "deaf": {
+   "file": "1eaceda7a73d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "1eaceda7a73dc6da13ae19f2c2ea5594d0db091e",
+   "bytes": 9069,
+   "at": "2026-12-08T15:59:03.769Z",
+   "book": "g5-t1",
+   "rms": 0.10757,
+   "gain": 1.2086
+  },
+  "deep": {
+   "file": "f23b8a9096d8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "f23b8a9096d8594cf0b58568d769c1a2a6ef28ea",
+   "bytes": 8301,
+   "at": "2026-12-08T15:59:03.807Z",
+   "book": "g5-t1",
+   "rms": 0.12781,
+   "gain": 1.0171
+  },
   "desk": {
    "file": "1fd809b39375.mp3",
    "source": "youdao",
@@ -4147,6 +4433,28 @@
    "rms": 0.09339,
    "gain": 1.392
   },
+  "detective": {
+   "file": "a50035885ad9.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "a50035885ad9277bdf69d52c2d4f567e6d62b418",
+   "bytes": 11565,
+   "at": "2026-12-08T15:59:03.845Z",
+   "book": "g5-t1",
+   "rms": 0.12934,
+   "gain": 1.0051
+  },
+  "diary": {
+   "file": "87bbe338cae5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "87bbe338cae50b3719d3a30b21ad88250908f130",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:03.884Z",
+   "book": "g5-t1",
+   "rms": 0.16038,
+   "gain": 0.8106
+  },
   "did": {
    "file": "9ab0f52b4bea.mp3",
    "source": "youdao",
@@ -4155,6 +4463,39 @@
    "at": "2026-12-05T10:00:41.397Z",
    "rms": 0.05477,
    "gain": 2.3735
+  },
+  "die": {
+   "file": "90ba22b95338.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "90ba22b9533803fd4caaabf3b54d254dca490ce6",
+   "bytes": 9645,
+   "at": "2026-12-08T15:58:59.485Z",
+   "book": "g4-t2",
+   "rms": 0.14476,
+   "gain": 0.8981
+  },
+  "difficult": {
+   "file": "c9b6369440b0.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "c9b6369440b0545dafb3eeccd975dfeff83cb9d5",
+   "bytes": 11757,
+   "at": "2026-12-08T15:59:03.924Z",
+   "book": "g5-t1",
+   "rms": 0.1299,
+   "gain": 1.0008
+  },
+  "dirty": {
+   "file": "16a6f3dbb61f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "16a6f3dbb61fa5295c01a185e8e79478533c13c5",
+   "bytes": 16196,
+   "at": "2026-12-08T15:59:03.964Z",
+   "book": "g5-t1",
+   "rms": 0.10032,
+   "gain": 1.2959
   },
   "do": {
    "file": "51dad684ce93.mp3",
@@ -4201,6 +4542,39 @@
    "rms": 0.14153,
    "gain": 0.9186
   },
+  "down": {
+   "file": "e23d7bc4fbe4.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "e23d7bc4fbe4014deec05a16658ebe29743aca02",
+   "bytes": 10029,
+   "at": "2026-12-08T15:59:04.002Z",
+   "book": "g5-t1",
+   "rms": 0.15284,
+   "gain": 0.8505
+  },
+  "dragon": {
+   "file": "825ea678e8b7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "825ea678e8b77a9b3479f06c85daa90a332df87f",
+   "bytes": 7533,
+   "at": "2026-12-08T15:58:59.044Z",
+   "book": "g3-t2",
+   "rms": 0.04723,
+   "gain": 2.7526
+  },
+  "drama": {
+   "file": "691288c41bed.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "691288c41bed72c6468dbf95d7f6fd15c2084c25",
+   "bytes": 10221,
+   "at": "2026-12-08T15:59:04.041Z",
+   "book": "g5-t1",
+   "rms": 0.17966,
+   "gain": 0.7236
+  },
   "draw": {
    "file": "e447f9f9d60b.mp3",
    "source": "youdao",
@@ -4219,6 +4593,17 @@
    "rms": 0.15364,
    "gain": 0.8461
   },
+  "drum": {
+   "file": "ca167c0d7eeb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "ca167c0d7eebc3304142e80aaf23cae8a5148121",
+   "bytes": 9837,
+   "at": "2026-12-08T15:59:04.080Z",
+   "book": "g5-t1",
+   "rms": 0.16064,
+   "gain": 0.8092
+  },
   "ear": {
    "file": "10eded0fb2fd.mp3",
    "source": "youdao",
@@ -4228,6 +4613,17 @@
    "rms": 0.17389,
    "gain": 0.7476
   },
+  "earth": {
+   "file": "df9c63b2dd72.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "df9c63b2dd7255799390bd19784aceae249cacdd",
+   "bytes": 9261,
+   "at": "2026-12-08T15:59:04.117Z",
+   "book": "g5-t1",
+   "rms": 0.13086,
+   "gain": 0.9934
+  },
   "egg": {
    "file": "1fccdcdc7132.mp3",
    "source": "youdao",
@@ -4236,6 +4632,39 @@
    "at": "2026-12-05T09:52:07.907Z",
    "rms": 0.1357,
    "gain": 0.958
+  },
+  "end": {
+   "file": "7de92659260f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "7de92659260f2a3baf4a23446f8bc65095c6d933",
+   "bytes": 9069,
+   "at": "2026-12-08T15:59:04.156Z",
+   "book": "g5-t1",
+   "rms": 0.16104,
+   "gain": 0.8073
+  },
+  "energy": {
+   "file": "25b6fc29f323.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "25b6fc29f3235a0cf4619adea950f591922f33a0",
+   "bytes": 11373,
+   "at": "2026-12-08T15:59:04.194Z",
+   "book": "g5-t1",
+   "rms": 0.14742,
+   "gain": 0.8818
+  },
+  "everybody": {
+   "file": "3b0fb38fa51a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "3b0fb38fa51ab7d2c6bdf0379bd0e3c759550293",
+   "bytes": 31724,
+   "at": "2026-12-08T15:59:04.237Z",
+   "book": "g5-t1",
+   "rms": 0.0696,
+   "gain": 1.8678
   },
   "excited": {
    "file": "d378bab6ede4.mp3",
@@ -4273,6 +4702,17 @@
    "rms": 0.1214,
    "gain": 1.0708
   },
+  "fancy": {
+   "file": "df77b75d8ef8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "df77b75d8ef86499d0128028262e096c2c1f4c19",
+   "bytes": 11757,
+   "at": "2026-12-08T15:59:04.275Z",
+   "book": "g5-t1",
+   "rms": 0.13782,
+   "gain": 0.9432
+  },
   "fast": {
    "file": "165878d4e77e.mp3",
    "source": "youdao",
@@ -4309,6 +4749,39 @@
    "rms": 0.13483,
    "gain": 0.9642
   },
+  "festival": {
+   "file": "58daca4efcdc.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "58daca4efcdc481248cfbd9487ee337b64ac2a60",
+   "bytes": 12333,
+   "at": "2026-12-08T15:59:04.314Z",
+   "book": "g5-t1",
+   "rms": 0.13048,
+   "gain": 0.9963
+  },
+  "firework": {
+   "file": "df910ad17175.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "df910ad17175adb2a620dae3ded7ce914cddae44",
+   "bytes": 12525,
+   "at": "2026-12-08T15:59:04.353Z",
+   "book": "g5-t1",
+   "rms": 0.16083,
+   "gain": 0.8083
+  },
+  "first": {
+   "file": "2434d4dfb1ef.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "2434d4dfb1ef450a344805c0b6b1dcee079eb052",
+   "bytes": 10221,
+   "at": "2026-12-08T15:58:59.276Z",
+   "book": "g4-t1",
+   "rms": 0.11776,
+   "gain": 1.1039
+  },
   "fish": {
    "file": "da6511b60b87.mp3",
    "source": "youdao",
@@ -4317,6 +4790,17 @@
    "at": "2026-12-05T09:51:35.236Z",
    "rms": 0.11384,
    "gain": 1.142
+  },
+  "fishing": {
+   "file": "7a555b675356.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "7a555b6753560284c57b6a00f8c45a2b9fb2138c",
+   "bytes": 7725,
+   "at": "2026-12-08T15:59:04.391Z",
+   "book": "g5-t1",
+   "rms": 0.04691,
+   "gain": 2.7711
   },
   "five": {
    "file": "ce46a21c75af.mp3",
@@ -4363,6 +4847,17 @@
    "rms": 0.1301,
    "gain": 0.9992
   },
+  "forget": {
+   "file": "f5de15e7ba25.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "f5de15e7ba2500a55ebc690573e800219ce9ab6e",
+   "bytes": 10605,
+   "at": "2026-12-08T15:58:59.083Z",
+   "book": "g3-t2",
+   "rms": 0.12496,
+   "gain": 1.0403
+  },
   "four": {
    "file": "3ddc67e1ab24.mp3",
    "source": "youdao",
@@ -4371,6 +4866,17 @@
    "at": "2026-12-05T09:54:36.488Z",
    "rms": 0.1317,
    "gain": 0.9871
+  },
+  "fresh water": {
+   "file": "1aca96cb577d.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "plannedKey": "1aca96cb577dd65e514db4a0d19f9bb5ac0bfeca",
+   "bytes": 11232,
+   "at": "2026-12-08T15:59:05.282Z",
+   "book": "g5-t1",
+   "rms": 0.03177,
+   "gain": 4.0922
   },
   "friend": {
    "file": "2b631ffec0f5.mp3",
@@ -4381,6 +4887,17 @@
    "rms": 0.1325,
    "gain": 0.9812
   },
+  "giant": {
+   "file": "33eeaade3b3a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "33eeaade3b3a103b1e15df8fad3e45972672a20d",
+   "bytes": 10413,
+   "at": "2026-12-08T15:59:05.320Z",
+   "book": "g5-t1",
+   "rms": 0.12379,
+   "gain": 1.0502
+  },
   "go": {
    "file": "3b512cf1caf3.mp3",
    "source": "youdao",
@@ -4389,6 +4906,17 @@
    "at": "2026-12-05T09:57:29.837Z",
    "rms": 0.15121,
    "gain": 0.8597
+  },
+  "god": {
+   "file": "776c484a7f40.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "776c484a7f40365ef09eb71c9cf3e1d4df68e4c5",
+   "bytes": 6957,
+   "at": "2026-12-08T15:59:05.358Z",
+   "book": "g5-t1",
+   "rms": 0.03692,
+   "gain": 3.5207
   },
   "goes": {
    "file": "9c09f23a8d6b.mp3",
@@ -4426,6 +4954,17 @@
    "rms": 0.14749,
    "gain": 0.8814
   },
+  "grandchild": {
+   "file": "4f5df0eed316.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "4f5df0eed3166f3a19f4a5081e08d48f708f75a9",
+   "bytes": 12141,
+   "at": "2026-12-08T15:59:05.397Z",
+   "book": "g5-t1",
+   "rms": 0.15022,
+   "gain": 0.8654
+  },
   "grandma": {
    "file": "6a23b13a22c6.mp3",
    "source": "youdao",
@@ -4461,6 +5000,17 @@
    "at": "2026-12-05T09:52:23.432Z",
    "rms": 0.14857,
    "gain": 0.875
+  },
+  "guide": {
+   "file": "58d2c9068a94.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "58d2c9068a94b732a46efcd0c4f99bd731f330ca",
+   "bytes": 9261,
+   "at": "2026-12-08T15:59:05.435Z",
+   "book": "g5-t1",
+   "rms": 0.1409,
+   "gain": 0.9226
   },
   "hand": {
    "file": "72b440c48b34.mp3",
@@ -4498,6 +5048,28 @@
    "rms": 0.08955,
    "gain": 1.4518
   },
+  "hear": {
+   "file": "efac374f137b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "efac374f137b0b533032d7d165f3ffe1cb932c84",
+   "bytes": 10413,
+   "at": "2026-12-08T15:58:58.752Z",
+   "book": "g3-t1",
+   "rms": 0.16775,
+   "gain": 0.775
+  },
+  "heaven": {
+   "file": "b0616ccd0bb2.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "b0616ccd0bb2301e7d507474669a36b28611be1a",
+   "bytes": 10605,
+   "at": "2026-12-08T15:59:05.473Z",
+   "book": "g5-t1",
+   "rms": 0.15456,
+   "gain": 0.8411
+  },
   "helpful": {
    "file": "7bd39b7f370d.mp3",
    "source": "youdao",
@@ -4506,6 +5078,39 @@
    "at": "2026-12-05T09:58:37.621Z",
    "rms": 0.13087,
    "gain": 0.9934
+  },
+  "hide": {
+   "file": "aad72e84eca2.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "aad72e84eca22560da0b34839675fb1f279ceace",
+   "bytes": 9453,
+   "at": "2026-12-08T15:59:05.511Z",
+   "book": "g5-t1",
+   "rms": 0.1546,
+   "gain": 0.8409
+  },
+  "hide-and-seek": {
+   "file": "962093b1e024.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "962093b1e024252e50f3bb5e7bb5818a515fbd50",
+   "bytes": 13485,
+   "at": "2026-12-08T15:59:05.550Z",
+   "book": "g5-t1",
+   "rms": 0.15142,
+   "gain": 0.8585
+  },
+  "hole": {
+   "file": "6a0441a8934a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "6a0441a8934aaa9c2c4328d21b693e874b5498f5",
+   "bytes": 11181,
+   "at": "2026-12-08T15:59:05.588Z",
+   "book": "g5-t1",
+   "rms": 0.14712,
+   "gain": 0.8836
   },
   "home": {
    "file": "ea5db0d143ab.mp3",
@@ -4543,6 +5148,17 @@
    "rms": 0.07989,
    "gain": 1.6273
   },
+  "igloo": {
+   "file": "4d8b6024e8f9.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "4d8b6024e8f9223c926398254afb863930f4cbaf",
+   "bytes": 7341,
+   "at": "2026-12-08T15:59:05.628Z",
+   "book": "g5-t1",
+   "rms": 0.05606,
+   "gain": 2.319
+  },
   "in": {
    "file": "f34b5cfcbf83.mp3",
    "source": "youdao",
@@ -4560,6 +5176,28 @@
    "at": "2026-12-05T09:55:25.625Z",
    "rms": 0.03333,
    "gain": 3.9003
+  },
+  "instrument": {
+   "file": "63936cb3095f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "63936cb3095f160b6fabe3f693b242f846e19d9a",
+   "bytes": 12333,
+   "at": "2026-12-08T15:59:05.666Z",
+   "book": "g5-t1",
+   "rms": 0.15943,
+   "gain": 0.8154
+  },
+  "interesting": {
+   "file": "bd2f9d97ba67.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "bd2f9d97ba675f9d084b1e56ed2e0078f49ef74a",
+   "bytes": 12717,
+   "at": "2026-12-08T15:59:05.705Z",
+   "book": "g5-t1",
+   "rms": 0.14923,
+   "gain": 0.8711
   },
   "is": {
    "file": "51fe013df289.mp3",
@@ -4588,6 +5226,17 @@
    "rms": 0.15389,
    "gain": 0.8448
   },
+  "jet ski": {
+   "file": "14fe2cb357f3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "plannedKey": "14fe2cb357f39d6b39793d8e3fda1547965da7e7",
+   "bytes": 11232,
+   "at": "2026-12-08T15:59:06.466Z",
+   "book": "g5-t1",
+   "rms": 0.03111,
+   "gain": 4.1787
+  },
   "jump": {
    "file": "a0c9d8f145af.mp3",
    "source": "youdao",
@@ -4596,6 +5245,17 @@
    "at": "2026-12-05T09:59:28.131Z",
    "rms": 0.11549,
    "gain": 1.1256
+  },
+  "key": {
+   "file": "9c447f6eb6cf.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "9c447f6eb6cf92baf65f22d6718943b51f42d5d4",
+   "bytes": 8877,
+   "at": "2026-12-08T15:59:06.504Z",
+   "book": "g5-t1",
+   "rms": 0.15671,
+   "gain": 0.8296
   },
   "kitchen": {
    "file": "a15467e9e429.mp3",
@@ -4606,6 +5266,50 @@
    "rms": 0.14303,
    "gain": 0.9089
   },
+  "knock": {
+   "file": "3bfef34c5480.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "3bfef34c5480c95b50cd6d8cfe6c55f6269274e0",
+   "bytes": 10221,
+   "at": "2026-12-08T15:58:59.313Z",
+   "book": "g4-t1",
+   "rms": 0.15404,
+   "gain": 0.8439
+  },
+  "ladder": {
+   "file": "02f8ad630196.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "02f8ad630196e75e0350cbfc9aa5b2a8014037c2",
+   "bytes": 10413,
+   "at": "2026-12-08T15:59:06.542Z",
+   "book": "g5-t1",
+   "rms": 0.15051,
+   "gain": 0.8637
+  },
+  "land": {
+   "file": "63485d2366f5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "63485d2366f536522b4a87d66595723a0ca12ea4",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:06.581Z",
+   "book": "g5-t1",
+   "rms": 0.1634,
+   "gain": 0.7956
+  },
+  "lantern": {
+   "file": "83e81539c6c7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "83e81539c6c7b75f95853fb289c631df22fc68b9",
+   "bytes": 11565,
+   "at": "2026-12-08T15:59:06.620Z",
+   "book": "g5-t1",
+   "rms": 0.1639,
+   "gain": 0.7932
+  },
   "leg": {
    "file": "4680aa320ad5.mp3",
    "source": "youdao",
@@ -4614,6 +5318,17 @@
    "at": "2026-12-05T09:58:30.323Z",
    "rms": 0.14803,
    "gain": 0.8782
+  },
+  "less": {
+   "file": "bc3a73509ea3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "bc3a73509ea398181df0210fe241e3691bc1109f",
+   "bytes": 9453,
+   "at": "2026-12-08T15:59:06.657Z",
+   "book": "g5-t1",
+   "rms": 0.15146,
+   "gain": 0.8583
   },
   "library": {
    "file": "6f8b830b94d5.mp3",
@@ -4624,6 +5339,17 @@
    "rms": 0.16268,
    "gain": 0.7991
   },
+  "light": {
+   "file": "226995d1ca28.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "226995d1ca28252351a7ad6aab428d082f92a459",
+   "bytes": 9069,
+   "at": "2026-12-08T15:59:06.695Z",
+   "book": "g5-t1",
+   "rms": 0.13408,
+   "gain": 0.9695
+  },
   "long": {
    "file": "c9dde69a3b05.mp3",
    "source": "youdao",
@@ -4633,6 +5359,61 @@
    "rms": 0.14934,
    "gain": 0.8705
   },
+  "lunar": {
+   "file": "52bd0fe08b7d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "52bd0fe08b7dc816d037773b054cc503e962a2a3",
+   "bytes": 10221,
+   "at": "2026-12-08T15:59:06.733Z",
+   "book": "g5-t1",
+   "rms": 0.17037,
+   "gain": 0.7631
+  },
+  "lunch": {
+   "file": "62566cdafda5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "62566cdafda53fb50bfca0359b77692494e25df2",
+   "bytes": 10029,
+   "at": "2026-12-08T15:59:06.772Z",
+   "book": "g5-t1",
+   "rms": 0.14265,
+   "gain": 0.9113
+  },
+  "man": {
+   "file": "c591450ffd80.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "c591450ffd800a988ad28810172ec133ee0d4a58",
+   "bytes": 10413,
+   "at": "2026-12-08T15:58:58.798Z",
+   "book": "g3-t1",
+   "rms": 0.17839,
+   "gain": 0.7287
+  },
+  "match": {
+   "file": "5fa1f7b6bcf5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "5fa1f7b6bcf5ad45234e245af9a7d3f5b052f93c",
+   "bytes": 10413,
+   "at": "2026-12-08T15:59:06.810Z",
+   "book": "g5-t1",
+   "rms": 0.15648,
+   "gain": 0.8308
+  },
+  "maths": {
+   "file": "b8cf7348f44d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "b8cf7348f44d6c8ffce8cf3fba286890009d59b8",
+   "bytes": 30056,
+   "at": "2026-12-08T15:59:06.854Z",
+   "book": "g5-t1",
+   "rms": 0.06351,
+   "gain": 2.0469
+  },
   "me": {
    "file": "a0f6085f9618.mp3",
    "source": "youdao",
@@ -4641,6 +5422,17 @@
    "at": "2026-12-05T09:55:53.585Z",
    "rms": 0.18477,
    "gain": 0.7036
+  },
+  "middle": {
+   "file": "5f363ecd20b8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "5f363ecd20b80c1b1a9989e7649677fff462ad50",
+   "bytes": 9837,
+   "at": "2026-12-08T15:59:06.893Z",
+   "book": "g5-t1",
+   "rms": 0.15598,
+   "gain": 0.8334
   },
   "milk": {
    "file": "f1cbddd7531a.mp3",
@@ -4660,6 +5452,17 @@
    "rms": 0.06361,
    "gain": 2.0436
   },
+  "monster": {
+   "file": "8a9269689d90.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "8a9269689d9010cd876abfea35459120f71f7b10",
+   "bytes": 11757,
+   "at": "2026-12-08T15:59:06.931Z",
+   "book": "g5-t1",
+   "rms": 0.15267,
+   "gain": 0.8515
+  },
   "moon": {
    "file": "223babea2696.mp3",
    "source": "youdao",
@@ -4668,6 +5471,17 @@
    "at": "2026-12-05T09:52:17.750Z",
    "rms": 0.18093,
    "gain": 0.7185
+  },
+  "mooncake": {
+   "file": "a59c1872f55f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "a59c1872f55f8702578432fc68019a4cea7e2626",
+   "bytes": 8205,
+   "at": "2026-12-08T15:59:06.969Z",
+   "book": "g5-t1",
+   "rms": 0.06225,
+   "gain": 2.0882
   },
   "more fast": {
    "file": "6c00583592fa.mp3",
@@ -4695,6 +5509,17 @@
    "at": "2026-12-05T09:53:54.400Z",
    "rms": 0.059,
    "gain": 2.2035
+  },
+  "most": {
+   "file": "4e2bf5991b38.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "4e2bf5991b387372e5a0e1b2e6b5e1749dd16496",
+   "bytes": 10797,
+   "at": "2026-12-08T15:58:59.121Z",
+   "book": "g3-t2",
+   "rms": 0.13724,
+   "gain": 0.9472
   },
   "most big": {
    "file": "3944c3f102bd.mp3",
@@ -4750,6 +5575,39 @@
    "rms": 0.16647,
    "gain": 0.7809
   },
+  "musical": {
+   "file": "51df5719c529.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "51df5719c52961946a1b0b134451d26ba334cfd7",
+   "bytes": 11565,
+   "at": "2026-12-08T15:59:07.046Z",
+   "book": "g5-t1",
+   "rms": 0.16081,
+   "gain": 0.8084
+  },
+  "musical instrument": {
+   "file": "1757c5c1428e.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "plannedKey": "1757c5c1428ed5902b86309f1743dd5cb05142ce",
+   "bytes": 11232,
+   "at": "2026-12-08T15:59:08.701Z",
+   "book": "g5-t1",
+   "rms": 0.03716,
+   "gain": 3.4979
+  },
+  "must": {
+   "file": "daad38544395.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "daad38544395659176badf6a2c1424b335f209d8",
+   "bytes": 10413,
+   "at": "2026-12-08T15:58:59.523Z",
+   "book": "g4-t2",
+   "rms": 0.14115,
+   "gain": 0.921
+  },
   "my": {
    "file": "d1a1695cc6e2.mp3",
    "source": "youdao",
@@ -4758,6 +5616,39 @@
    "at": "2026-12-05T09:55:53.898Z",
    "rms": 0.17547,
    "gain": 0.7409
+  },
+  "noisy": {
+   "file": "e72ff8174098.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "e72ff8174098d7ddcddf3f1458fc3477c3fe1387",
+   "bytes": 10605,
+   "at": "2026-12-08T15:59:08.740Z",
+   "book": "g5-t1",
+   "rms": 0.15831,
+   "gain": 0.8212
+  },
+  "north": {
+   "file": "13131c9d09ac.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "13131c9d09ace172b44f24d6aa4437823ed7123f",
+   "bytes": 10221,
+   "at": "2026-12-08T15:59:08.779Z",
+   "book": "g5-t1",
+   "rms": 0.14154,
+   "gain": 0.9185
+  },
+  "northern": {
+   "file": "76d7a14fd98e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "76d7a14fd98e8650ed21382d90bb93f1d68ffe0e",
+   "bytes": 26303,
+   "at": "2026-12-08T15:59:08.821Z",
+   "book": "g5-t1",
+   "rms": 0.10572,
+   "gain": 1.2296
   },
   "nose": {
    "file": "c2c82a2aa71e.mp3",
@@ -4776,6 +5667,17 @@
    "at": "2026-12-05T09:56:43.466Z",
    "rms": 0.1507,
    "gain": 0.8626
+  },
+  "ocean": {
+   "file": "9f3d251f6a0c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "9f3d251f6a0cddd3bd18f5aa3c9dd007336619ba",
+   "bytes": 10221,
+   "at": "2026-12-08T15:59:08.859Z",
+   "book": "g5-t1",
+   "rms": 0.14636,
+   "gain": 0.8882
   },
   "of": {
    "file": "0e538d1eece3.mp3",
@@ -4813,6 +5715,17 @@
    "rms": 0.03225,
    "gain": 4.0309
   },
+  "on top of the world": {
+   "file": "45eee17fb69c.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "plannedKey": "45eee17fb69c034e52f3cb7a2050c8e2c89816c0",
+   "bytes": 11232,
+   "at": "2026-12-08T15:59:09.861Z",
+   "book": "g5-t1",
+   "rms": 0.04046,
+   "gain": 3.2128
+  },
   "one": {
    "file": "ef3a4bd6bf94.mp3",
    "source": "youdao",
@@ -4849,6 +5762,39 @@
    "rms": 0.16013,
    "gain": 0.8119
   },
+  "other": {
+   "file": "36a189269604.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "36a1892696048be4e2daa3b204ce11e126b449ee",
+   "bytes": 9069,
+   "at": "2026-12-08T15:59:09.899Z",
+   "book": "g5-t1",
+   "rms": 0.1381,
+   "gain": 0.9413
+  },
+  "outside": {
+   "file": "5b2bc1cadbd1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "5b2bc1cadbd12d32c7ba067e89f11f220f1956fd",
+   "bytes": 11565,
+   "at": "2026-12-08T15:58:58.843Z",
+   "book": "g3-t1",
+   "rms": 0.12316,
+   "gain": 1.0556
+  },
+  "painting": {
+   "file": "52413e725491.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "52413e725491357ea0661b9d5cb478827437e4cf",
+   "bytes": 7533,
+   "at": "2026-12-08T15:59:09.937Z",
+   "book": "g5-t1",
+   "rms": 0.05895,
+   "gain": 2.2054
+  },
   "panda": {
    "file": "da780c8507d7.mp3",
    "source": "youdao",
@@ -4857,6 +5803,17 @@
    "at": "2026-12-05T09:52:31.646Z",
    "rms": 0.15678,
    "gain": 0.8292
+  },
+  "party": {
+   "file": "0f98100bbcfe.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "0f98100bbcfeec1bdb7682ef262ec110dae03845",
+   "bytes": 103126,
+   "at": "2026-12-08T15:58:59.371Z",
+   "book": "g4-t1",
+   "rms": 0.13473,
+   "gain": 0.9649
   },
   "pen": {
    "file": "0ec06caf8224.mp3",
@@ -4876,6 +5833,28 @@
    "rms": 0.16012,
    "gain": 0.8119
   },
+  "penguin": {
+   "file": "d0b863224edb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "d0b863224edb47e803df5e41c3ae887e3393577e",
+   "bytes": 16861,
+   "at": "2026-12-08T15:59:10.016Z",
+   "book": "g5-t1",
+   "rms": 0.07069,
+   "gain": 1.8391
+  },
+  "plan": {
+   "file": "3bbd550d4547.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "3bbd550d454702cfb7ef1acfbbab4490ccbbdfb9",
+   "bytes": 16295,
+   "at": "2026-12-08T15:59:10.057Z",
+   "book": "g5-t1",
+   "rms": 0.07717,
+   "gain": 1.6846
+  },
   "plane": {
    "file": "ec5742631ef7.mp3",
    "source": "youdao",
@@ -4885,6 +5864,72 @@
    "rms": 0.06737,
    "gain": 1.9296
   },
+  "plastic": {
+   "file": "1086dba8d60a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "1086dba8d60afd06e8d8888d3b6cb477391185e9",
+   "bytes": 10989,
+   "at": "2026-12-08T15:59:10.095Z",
+   "book": "g5-t1",
+   "rms": 0.1246,
+   "gain": 1.0433
+  },
+  "play": {
+   "file": "c96e736aef6f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "c96e736aef6fa2958b58c09ecedb0b18c3c41b84",
+   "bytes": 9837,
+   "at": "2026-12-08T15:58:58.890Z",
+   "book": "g3-t1",
+   "rms": 0.1485,
+   "gain": 0.8754
+  },
+  "polar": {
+   "file": "74247770c3f8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "74247770c3f8d5efe42216ba9a8e9ea630aed7aa",
+   "bytes": 10605,
+   "at": "2026-12-08T15:59:10.133Z",
+   "book": "g5-t1",
+   "rms": 0.15797,
+   "gain": 0.823
+  },
+  "polar bear": {
+   "file": "84f6fd1183e4.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "plannedKey": "84f6fd1183e4e9bd23fadb01bb5799e1bc1b78b0",
+   "bytes": 11232,
+   "at": "2026-12-08T15:59:10.977Z",
+   "book": "g5-t1",
+   "rms": 0.03067,
+   "gain": 4.2386
+  },
+  "poster": {
+   "file": "063e7665ec11.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "063e7665ec11215378b017e600ed3b6dade25592",
+   "bytes": 11565,
+   "at": "2026-12-08T15:59:11.016Z",
+   "book": "g5-t1",
+   "rms": 0.15602,
+   "gain": 0.8332
+  },
+  "problem": {
+   "file": "7359999e6cf7.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "7359999e6cf792722bf4a40d60b300a0a56cf30d",
+   "bytes": 11565,
+   "at": "2026-12-08T15:59:11.054Z",
+   "book": "g5-t1",
+   "rms": 0.15346,
+   "gain": 0.8471
+  },
   "proud": {
    "file": "0d3a46cebccd.mp3",
    "source": "youdao",
@@ -4893,6 +5938,17 @@
    "at": "2026-12-05T09:59:57.518Z",
    "rms": 0.11542,
    "gain": 1.1264
+  },
+  "push": {
+   "file": "3f89d206682f.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "3f89d206682f4590ce79f0fa82731c719f0b5732",
+   "bytes": 8685,
+   "at": "2026-12-08T15:59:11.093Z",
+   "book": "g5-t1",
+   "rms": 0.10095,
+   "gain": 1.2878
   },
   "rabbit": {
    "file": "3824f1cc5667.mp3",
@@ -4975,6 +6031,17 @@
    "rms": 0.16883,
    "gain": 0.77
   },
+  "real": {
+   "file": "ca7930f16ced.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "ca7930f16ceda29471b0a8bb3c8dad53336a0807",
+   "bytes": 10029,
+   "at": "2026-12-08T15:58:59.160Z",
+   "book": "g3-t2",
+   "rms": 0.17267,
+   "gain": 0.7529
+  },
   "red": {
    "file": "7502ab2ef1d8.mp3",
    "source": "youdao",
@@ -4983,6 +6050,28 @@
    "at": "2026-12-05T09:52:19.847Z",
    "rms": 0.13777,
    "gain": 0.9436
+  },
+  "reef": {
+   "file": "cdaa853d7c1e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "cdaa853d7c1e50e679ffe0d8cdfad25d4f44596a",
+   "bytes": 9645,
+   "at": "2026-12-08T15:59:11.131Z",
+   "book": "g5-t1",
+   "rms": 0.14842,
+   "gain": 0.8759
+  },
+  "reuse": {
+   "file": "97787db01f86.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "97787db01f86c8f495e01776c132f2686e71e3b1",
+   "bytes": 11181,
+   "at": "2026-12-08T15:59:11.169Z",
+   "book": "g5-t1",
+   "rms": 0.15489,
+   "gain": 0.8393
   },
   "rice": {
    "file": "681056189544.mp3",
@@ -5011,6 +6100,17 @@
    "rms": 0.14016,
    "gain": 0.9275
   },
+  "rubbish": {
+   "file": "50bdb8762df1.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "50bdb8762df1ffd3c2e5fbba4d6666456d859768",
+   "bytes": 9837,
+   "at": "2026-12-08T15:58:59.199Z",
+   "book": "g3-t2",
+   "rms": 0.12248,
+   "gain": 1.0614
+  },
   "ruler": {
    "file": "bb7564327022.mp3",
    "source": "youdao",
@@ -5038,6 +6138,17 @@
    "rms": 0.13467,
    "gain": 0.9653
   },
+  "sand": {
+   "file": "db8d46e02afb.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "db8d46e02afbc3ff13d442441a57adb37d974b75",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:11.208Z",
+   "book": "g5-t1",
+   "rms": 0.1428,
+   "gain": 0.9103
+  },
   "school": {
    "file": "e03a2c95ff7d.mp3",
    "source": "youdao",
@@ -5046,6 +6157,61 @@
    "at": "2026-12-05T09:56:22.033Z",
    "rms": 0.15098,
    "gain": 0.861
+  },
+  "sea": {
+   "file": "6efc689ae5d2.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "6efc689ae5d244aa0359d3033ecf90b87582b996",
+   "bytes": 109390,
+   "at": "2026-12-08T15:58:59.005Z",
+   "book": "g3-t1",
+   "rms": 0.16289,
+   "gain": 0.7981
+  },
+  "seal": {
+   "file": "06e420bb081a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "06e420bb081a45aa3bc8b096bb8a5e2a23326780",
+   "bytes": 10029,
+   "at": "2026-12-08T15:59:11.248Z",
+   "book": "g5-t1",
+   "rms": 0.15566,
+   "gain": 0.8352
+  },
+  "sentence": {
+   "file": "ada872a5a867.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "ada872a5a8677b0c641b80479494e437355154e5",
+   "bytes": 10989,
+   "at": "2026-12-08T15:59:11.286Z",
+   "book": "g5-t1",
+   "rms": 0.13136,
+   "gain": 0.9896
+  },
+  "shell": {
+   "file": "4ffd1c4bca5b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "4ffd1c4bca5bd11ef25448ad3c633e9f7ee5cec8",
+   "bytes": 10413,
+   "at": "2026-12-08T15:59:11.325Z",
+   "book": "g5-t1",
+   "rms": 0.13961,
+   "gain": 0.9312
+  },
+  "shine": {
+   "file": "8e83455a5b3a.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "8e83455a5b3a6f7739f804ef644609364b030a38",
+   "bytes": 10413,
+   "at": "2026-12-08T15:58:59.237Z",
+   "book": "g3-t2",
+   "rms": 0.16616,
+   "gain": 0.7824
   },
   "ship": {
    "file": "67b518c1dddb.mp3",
@@ -5101,6 +6267,17 @@
    "rms": 0.10276,
    "gain": 1.2651
   },
+  "skin": {
+   "file": "094319d137a3.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "094319d137a3ea1f6904bb47bed8c8ddb7faa913",
+   "bytes": 31724,
+   "at": "2026-12-08T15:59:11.368Z",
+   "book": "g5-t1",
+   "rms": 0.06862,
+   "gain": 1.8946
+  },
   "slow": {
    "file": "eb34d579af8f.mp3",
    "source": "youdao",
@@ -5118,6 +6295,28 @@
    "at": "2026-12-05T10:00:57.299Z",
    "rms": 0.1408,
    "gain": 0.9233
+  },
+  "smile": {
+   "file": "384b1fc524f6.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "384b1fc524f66a7efa7af9c9ac11253b2870b540",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:11.406Z",
+   "book": "g5-t1",
+   "rms": 0.14389,
+   "gain": 0.9034
+  },
+  "snorkelling": {
+   "file": "78d09a072034.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "78d09a07203484902aac9208f2bf1c31bb8a99b3",
+   "bytes": 8493,
+   "at": "2026-12-08T15:59:11.444Z",
+   "book": "g5-t1",
+   "rms": 0.05958,
+   "gain": 2.1818
   },
   "snow": {
    "file": "e1ba059286af.mp3",
@@ -5164,6 +6363,17 @@
    "rms": 0.15064,
    "gain": 0.863
   },
+  "something": {
+   "file": "849ff0c8f440.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "849ff0c8f440fbd95adb3147d9cd0ba2c93067f6",
+   "bytes": 11565,
+   "at": "2026-12-08T15:59:11.483Z",
+   "book": "g5-t1",
+   "rms": 0.15547,
+   "gain": 0.8362
+  },
   "star": {
    "file": "00964ffe9225.mp3",
    "source": "youdao",
@@ -5173,6 +6383,61 @@
    "rms": 0.11714,
    "gain": 1.1098
   },
+  "stone": {
+   "file": "5ef7d2b38382.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "5ef7d2b38382f98521a34adbf6cadf181db7cf63",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:11.522Z",
+   "book": "g5-t1",
+   "rms": 0.13961,
+   "gain": 0.9312
+  },
+  "story": {
+   "file": "20ee366eb297.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "20ee366eb2975e9eb6f80e53151b4c6502c8df55",
+   "bytes": 11373,
+   "at": "2026-12-08T15:58:59.410Z",
+   "book": "g4-t1",
+   "rms": 0.14915,
+   "gain": 0.8716
+  },
+  "storyteller": {
+   "file": "430256e6480d.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "430256e6480d814013216ccd0f5872af3f07f0ff",
+   "bytes": 20640,
+   "at": "2026-12-08T15:59:11.564Z",
+   "book": "g5-t1",
+   "rms": 0.07596,
+   "gain": 1.7114
+  },
+  "student": {
+   "file": "0c4c277ff3b2.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "0c4c277ff3b2950c266b2dbd5f8d544dfacb9618",
+   "bytes": 11181,
+   "at": "2026-12-08T15:59:11.603Z",
+   "book": "g5-t1",
+   "rms": 0.15075,
+   "gain": 0.8623
+  },
+  "subject": {
+   "file": "476e2c6846d6.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "476e2c6846d681205d9272bb6a12845176efe38f",
+   "bytes": 11565,
+   "at": "2026-12-08T15:59:11.642Z",
+   "book": "g5-t1",
+   "rms": 0.10566,
+   "gain": 1.2303
+  },
   "subway": {
    "file": "c762d7906a8a.mp3",
    "source": "youdao",
@@ -5181,6 +6446,17 @@
    "at": "2026-12-05T10:01:28.879Z",
    "rms": 0.13539,
    "gain": 0.9602
+  },
+  "suddenly": {
+   "file": "3faa14500b61.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "3faa14500b61820ea374e21852b6bbb6ccf72ed7",
+   "bytes": 11565,
+   "at": "2026-12-08T15:58:59.562Z",
+   "book": "g4-t2",
+   "rms": 0.14944,
+   "gain": 0.8699
   },
   "sun": {
    "file": "d0e572932652.mp3",
@@ -5217,6 +6493,17 @@
    "at": "2026-12-05T09:56:08.259Z",
    "rms": 0.0479,
    "gain": 2.7141
+  },
+  "sunshine": {
+   "file": "0f3cc3ae43c8.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "0f3cc3ae43c8c61e4536403178d1d917636023a8",
+   "bytes": 11949,
+   "at": "2026-12-08T15:59:11.681Z",
+   "book": "g5-t1",
+   "rms": 0.16029,
+   "gain": 0.811
   },
   "swam": {
    "file": "099bc11c03fa.mp3",
@@ -5272,6 +6559,28 @@
    "rms": 0.1622,
    "gain": 0.8015
   },
+  "team": {
+   "file": "438f2b5fe96c.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "438f2b5fe96ca4b28f266cdf1f3bf225ec4cdc97",
+   "bytes": 12525,
+   "at": "2026-12-08T15:58:59.448Z",
+   "book": "g4-t1",
+   "rms": 0.13875,
+   "gain": 0.9369
+  },
+  "teen": {
+   "file": "2ba8a394e24e.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "2ba8a394e24e1cf44113a0cba14321fcbef97237",
+   "bytes": 10797,
+   "at": "2026-12-08T15:59:11.719Z",
+   "book": "g5-t1",
+   "rms": 0.17094,
+   "gain": 0.7605
+  },
   "the": {
    "file": "5a1388f1fd2b.mp3",
    "source": "youdao",
@@ -5289,6 +6598,28 @@
    "at": "2026-12-05T09:54:01.979Z",
    "rms": 0.03769,
    "gain": 3.4488
+  },
+  "thief": {
+   "file": "4817a8b8cc09.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "4817a8b8cc0922985f3b562047ee24bfe907b6f4",
+   "bytes": 9645,
+   "at": "2026-12-08T15:59:11.757Z",
+   "book": "g5-t1",
+   "rms": 0.12571,
+   "gain": 1.0342
+  },
+  "thin": {
+   "file": "d1760f24299b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "d1760f24299b70cac4d609acb7216fd578ef708f",
+   "bytes": 9837,
+   "at": "2026-12-08T15:59:11.796Z",
+   "book": "g5-t1",
+   "rms": 0.12784,
+   "gain": 1.0169
   },
   "three": {
    "file": "177122a8d847.mp3",
@@ -5335,6 +6666,17 @@
    "rms": 0.12125,
    "gain": 1.0721
   },
+  "toilet": {
+   "file": "c71427d3a334.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "c71427d3a3343df2114088ac183511eaead79c47",
+   "bytes": 10605,
+   "at": "2026-12-08T15:59:11.834Z",
+   "book": "g5-t1",
+   "rms": 0.14707,
+   "gain": 0.884
+  },
   "tomorrow": {
    "file": "fe5e8fd43e73.mp3",
    "source": "youdao",
@@ -5343,6 +6685,17 @@
    "at": "2026-12-05T10:00:03.783Z",
    "rms": 0.1758,
    "gain": 0.7395
+  },
+  "torch": {
+   "file": "0bc11d7bca07.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "0bc11d7bca07230cdfff3fded0d4e3bc640c66a8",
+   "bytes": 10029,
+   "at": "2026-12-08T15:59:11.873Z",
+   "book": "g5-t1",
+   "rms": 0.10441,
+   "gain": 1.2451
   },
   "train": {
    "file": "a29dc0ddf24a.mp3",
@@ -5361,6 +6714,17 @@
    "at": "2026-12-05T09:52:38.533Z",
    "rms": 0.16784,
    "gain": 0.7746
+  },
+  "turtle": {
+   "file": "8f4f56c673b0.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "8f4f56c673b08db306cd7fe2f94254c145f0c348",
+   "bytes": 9645,
+   "at": "2026-12-08T15:59:11.911Z",
+   "book": "g5-t1",
+   "rms": 0.13911,
+   "gain": 0.9345
   },
   "two": {
    "file": "ca6b88b69bad.mp3",
@@ -5388,6 +6752,50 @@
    "at": "2026-12-05T09:55:28.279Z",
    "rms": 0.03619,
    "gain": 3.5923
+  },
+  "vat": {
+   "file": "6d5ece5142c0.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "6d5ece5142c02b24af7ec31632dd8131527f56d1",
+   "bytes": 9837,
+   "at": "2026-12-08T15:59:11.992Z",
+   "book": "g5-t1",
+   "rms": 0.11077,
+   "gain": 1.1736
+  },
+  "visit": {
+   "file": "011177e45875.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "011177e45875f3c8751daf07d1c7a77aecf2e791",
+   "bytes": 10605,
+   "at": "2026-12-08T15:59:12.030Z",
+   "book": "g5-t1",
+   "rms": 0.13558,
+   "gain": 0.9589
+  },
+  "wake": {
+   "file": "7fbaba3f8e86.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "7fbaba3f8e864e136f40d286bb7fb6bd5e324db3",
+   "bytes": 9837,
+   "at": "2026-12-08T15:59:12.069Z",
+   "book": "g5-t1",
+   "rms": 0.13928,
+   "gain": 0.9334
+  },
+  "wake up": {
+   "file": "7c05367b5ca3.mp3",
+   "source": "libre",
+   "voice": "en-US-AvaNeural",
+   "plannedKey": "7c05367b5ca3b3fcad827532080979c85e479582",
+   "bytes": 11232,
+   "at": "2026-12-08T15:59:12.979Z",
+   "book": "g5-t1",
+   "rms": 0.02639,
+   "gain": 4.9262
   },
   "walk": {
    "file": "ab7abbd44112.mp3",
@@ -5452,6 +6860,50 @@
    "rms": 0.04402,
    "gain": 2.9533
   },
+  "whale": {
+   "file": "bef08c35da74.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "bef08c35da74d04bd1ef14d9ff1aea0a71675df1",
+   "bytes": 18285,
+   "at": "2026-12-08T15:59:13.019Z",
+   "book": "g5-t1",
+   "rms": 0.10172,
+   "gain": 1.278
+  },
+  "which": {
+   "file": "5ec3809528a5.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "5ec3809528a529cbdd97cbe2e0750ffeb2699405",
+   "bytes": 9645,
+   "at": "2026-12-08T15:59:13.057Z",
+   "book": "g5-t1",
+   "rms": 0.11315,
+   "gain": 1.1489
+  },
+  "whose": {
+   "file": "ce112465340b.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "ce112465340bf6167aa5e3b24e58a07b45da6340",
+   "bytes": 10221,
+   "at": "2026-12-08T15:59:13.096Z",
+   "book": "g5-t1",
+   "rms": 0.16334,
+   "gain": 0.7959
+  },
+  "wife": {
+   "file": "4885f2dbb7ef.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "4885f2dbb7efbdac74265bac83ef4a7859ef5a03",
+   "bytes": 9837,
+   "at": "2026-12-08T15:59:13.135Z",
+   "book": "g5-t1",
+   "rms": 0.15032,
+   "gain": 0.8648
+  },
   "will": {
    "file": "1e96c88611ed.mp3",
    "source": "youdao",
@@ -5506,6 +6958,17 @@
    "rms": 0.17572,
    "gain": 0.7398
   },
+  "wish": {
+   "file": "85c58c40ea33.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "85c58c40ea3373a6a72e2f522bd0b566013352f9",
+   "bytes": 10029,
+   "at": "2026-12-08T15:59:13.173Z",
+   "book": "g5-t1",
+   "rms": 0.12027,
+   "gain": 1.0809
+  },
   "with": {
    "file": "310122829415.mp3",
    "source": "youdao",
@@ -5514,6 +6977,17 @@
    "at": "2026-12-05T09:57:45.633Z",
    "rms": 0.13506,
    "gain": 0.9626
+  },
+  "woman": {
+   "file": "fbd330e04511.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "fbd330e04511c239ae03cf5dbe81c10a441c2146",
+   "bytes": 10221,
+   "at": "2026-12-08T15:59:13.213Z",
+   "book": "g5-t1",
+   "rms": 0.15098,
+   "gain": 0.861
   },
   "worried": {
    "file": "1395d3494825.mp3",
@@ -5532,6 +7006,17 @@
    "at": "2026-12-05T09:59:34.908Z",
    "rms": 0.15042,
    "gain": 0.8643
+  },
+  "writing": {
+   "file": "886a046514ff.mp3",
+   "source": "youdao",
+   "voice": "youdao-us",
+   "plannedKey": "886a046514ffeebed9e0930671fde2c7f2df0393",
+   "bytes": 11373,
+   "at": "2026-12-08T15:59:13.251Z",
+   "book": "g5-t1",
+   "rms": 0.14812,
+   "gain": 0.8777
   },
   "yellow": {
    "file": "5de6b62603be.mp3",
@@ -5552,10 +7037,10 @@
    "gain": 0.8649
   }
  },
- "updatedAt": "2026-12-05T10:07:14.838Z",
+ "updatedAt": "2026-12-08T15:59:13.252Z",
  "loudness": {
   "targetRms": 0.13,
   "maxGain": 6.0,
-  "calibratedAt": "2026-12-06T12:00:54.600455"
+  "calibratedAt": "2026-12-08T23:59:16.433230"
  }
 }

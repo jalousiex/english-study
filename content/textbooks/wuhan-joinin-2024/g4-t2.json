@@ -1,0 +1,1115 @@
+{
+  "id": "g4-t2",
+  "region": "武汉",
+  "edition": "wuhan-joinin-2024",
+  "grade": 4,
+  "term": 2,
+  "termName": "四年级下册",
+  "semester": "2026春",
+  "sourceType": "textbook",
+  "sourceFile": "武汉_外研版刘兆义_四年级下册_单词表_2026春.md",
+  "sourceFileId": "DlgIbRoholaH",
+  "stats": {
+    "core": 118,
+    "properNoun": 19,
+    "total": 137
+  },
+  "entries": [
+    {
+      "w": "activity",
+      "ipa": "/ækˈtɪvəti/",
+      "pos": "n.",
+      "zh": "活动",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "actor",
+      "ipa": "/ˈæktə(r)/",
+      "pos": "n.",
+      "zh": "演员",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "all year round",
+      "ipa": "/ɔːl jɪə ˈraʊnd/",
+      "pos": "phr.",
+      "zh": "全年",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "am",
+      "ipa": "/eɪ ˈem/",
+      "pos": "n.",
+      "zh": "午前，上午",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "anymore",
+      "ipa": "/ˌeniˈmɔː(r)/",
+      "pos": "adv.",
+      "zh": "（一般只用于表示否定意义的上下文中）而今再也",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "April",
+      "ipa": "/ˈeɪprəl/",
+      "pos": "n.",
+      "zh": "四月",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "art",
+      "ipa": "/ɑːt/",
+      "pos": "n.",
+      "zh": "美术，艺术",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "August",
+      "ipa": "/ˈɔːɡəst/",
+      "pos": "n.",
+      "zh": "八月",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "baby",
+      "ipa": "/ˈbeɪbi/",
+      "pos": "n.",
+      "zh": "雏鸟",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bag",
+      "ipa": "/bæɡ/",
+      "pos": "n.",
+      "zh": "袋；包",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bathroom",
+      "ipa": "/ˈbɑːθruːm/",
+      "pos": "n.",
+      "zh": "浴室，卫生间",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "beach",
+      "ipa": "/biːtʃ/",
+      "pos": "n.",
+      "zh": "海滩，沙滩",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "beat the clock",
+      "ipa": "/biːt ðə ˈklɒk/",
+      "pos": "phr.",
+      "zh": "提前完成",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bed",
+      "ipa": "/bed/",
+      "pos": "n.",
+      "zh": "床",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bedroom",
+      "ipa": "/ˈbedruːm/",
+      "pos": "n.",
+      "zh": "卧室",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "beech",
+      "ipa": "/biːtʃ/",
+      "pos": "n.",
+      "zh": "山毛榉",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bone",
+      "ipa": "/bəʊn/",
+      "pos": "n.",
+      "zh": "骨，骨头",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bookshelf",
+      "ipa": "/ˈbʊkʃelf/",
+      "pos": "n.",
+      "zh": "书架",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "both",
+      "ipa": "/bəʊθ/",
+      "pos": "adj. & pron.",
+      "zh": "两者，双方，两个都",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "breakfast",
+      "ipa": "/ˈbrekfəst/",
+      "pos": "n.",
+      "zh": "早餐，早饭",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "car",
+      "ipa": "/kɑː(r)/",
+      "pos": "n.",
+      "zh": "汽车",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "careful",
+      "ipa": "/ˈkeəfl/",
+      "pos": "adj.",
+      "zh": "谨慎的，小心翼翼的",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cave",
+      "ipa": "/keɪv/",
+      "pos": "n.",
+      "zh": "洞穴，山洞",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "clock",
+      "ipa": "/klɒk/",
+      "pos": "n.",
+      "zh": "（时）钟",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cup",
+      "ipa": "/kʌp/",
+      "pos": "n.",
+      "zh": "杯子",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "dance",
+      "ipa": "/dɑːns/",
+      "pos": "v.",
+      "zh": "跳（舞）",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "December",
+      "ipa": "/dɪˈsembə(r)/",
+      "pos": "n.",
+      "zh": "十二月",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "die",
+      "ipa": "/daɪ/",
+      "pos": "v.",
+      "zh": "死去，死亡",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "different",
+      "ipa": "/ˈdɪfrənt/",
+      "pos": "adj.",
+      "zh": "不同的，不一样的，有差异的",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "dinosaur",
+      "ipa": "/ˈdaɪnəsɔː(r)/",
+      "pos": "n.",
+      "zh": "恐龙",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "evening",
+      "ipa": "/ˈiːvnɪŋ/",
+      "pos": "n.",
+      "zh": "傍晚；晚上",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "fan",
+      "ipa": "/fæn/",
+      "pos": "n.",
+      "zh": "狂热崇拜者，……迷",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "February",
+      "ipa": "/ˈfebruəri/",
+      "pos": "n.",
+      "zh": "二月",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fifteen",
+      "ipa": "/ˌfɪfˈtiːn/",
+      "pos": "num.",
+      "zh": "十五",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "follow",
+      "ipa": "/ˈfɒləʊ/",
+      "pos": "v.",
+      "zh": "遵循",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "forest",
+      "ipa": "/ˈfɒrɪst/",
+      "pos": "n.",
+      "zh": "森林，林区",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "forty-five",
+      "ipa": "/ˌfɔːti faɪv/",
+      "pos": "num.",
+      "zh": "四十五",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "free",
+      "ipa": "/friː/",
+      "pos": "adj.",
+      "zh": "免费的",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "friendly",
+      "ipa": "/ˈfrendli/",
+      "pos": "adj.",
+      "zh": "友好的，友善的",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "gift",
+      "ipa": "/ɡɪft/",
+      "pos": "n.",
+      "zh": "礼物",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "half",
+      "ipa": "/hɑːf/",
+      "pos": "n.",
+      "zh": "半，一半",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "half past eight",
+      "ipa": "/hɑːf pɑːst eɪt/",
+      "pos": "phr.",
+      "zh": "8点半",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "happily",
+      "ipa": "/ˈhæpɪli/",
+      "pos": "adv.",
+      "zh": "快乐地，欢乐地",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hill",
+      "ipa": "/hɪl/",
+      "pos": "n.",
+      "zh": "小山",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "history",
+      "ipa": "/ˈhɪstri/",
+      "pos": "n.",
+      "zh": "历史",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hour",
+      "ipa": "/ˈaʊə(r)/",
+      "pos": "n.",
+      "zh": "小时",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "indeed",
+      "ipa": "/ɪnˈdiːd/",
+      "pos": "adv.",
+      "zh": "真正地",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "January",
+      "ipa": "/ˈdʒænuəri/",
+      "pos": "n.",
+      "zh": "一月",
+      "kind": "core",
+      "letter": "J"
+    },
+    {
+      "w": "July",
+      "ipa": "/dʒuˈlaɪ/",
+      "pos": "n.",
+      "zh": "七月",
+      "kind": "core",
+      "letter": "J"
+    },
+    {
+      "w": "June",
+      "ipa": "/dʒuːn/",
+      "pos": "n.",
+      "zh": "六月",
+      "kind": "core",
+      "letter": "J"
+    },
+    {
+      "w": "kilometre (km)",
+      "ipa": "/kɪˈlɒmɪtə(r)/",
+      "pos": "n.",
+      "zh": "千米",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "kitchen",
+      "ipa": "/ˈkɪtʃɪn/",
+      "pos": "n.",
+      "zh": "厨房",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "lamp",
+      "ipa": "/læmp/",
+      "pos": "n.",
+      "zh": "灯",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "lark",
+      "ipa": "/lɑːk/",
+      "pos": "n.",
+      "zh": "百灵鸟",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "last",
+      "ipa": "/lɑːst/",
+      "pos": "adj.",
+      "zh": "最后的",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "leave",
+      "ipa": "/liːv/",
+      "pos": "v.",
+      "zh": "把……留在某处",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "lesson",
+      "ipa": "/ˈlesn/",
+      "pos": "n.",
+      "zh": "课；课程",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "letter",
+      "ipa": "/ˈletə(r)/",
+      "pos": "n.",
+      "zh": "信",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "library",
+      "ipa": "/ˈlaɪbrəri/",
+      "pos": "n.",
+      "zh": "图书馆",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "life",
+      "ipa": "/laɪf/",
+      "pos": "n.",
+      "zh": "生命",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "living room",
+      "ipa": "/ˈlɪvɪŋ ruːm/",
+      "pos": "n.",
+      "zh": "起居室，客厅",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "loudly",
+      "ipa": "/ˈlaʊdli/",
+      "pos": "adv.",
+      "zh": "大声地",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "lunchtime",
+      "ipa": "/ˈlʌntʃtaɪm/",
+      "pos": "n.",
+      "zh": "午餐时间",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "March",
+      "ipa": "/mɑːtʃ/",
+      "pos": "n.",
+      "zh": "三月",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "May",
+      "ipa": "/meɪ/",
+      "pos": "n.",
+      "zh": "五月",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "maybe",
+      "ipa": "/ˈmeɪbi/",
+      "pos": "adv.",
+      "zh": "也许，大概，可能",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "metre",
+      "ipa": "/ˈmiːtə(r)/",
+      "pos": "n.",
+      "zh": "米",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "move",
+      "ipa": "/muːv/",
+      "pos": "v.",
+      "zh": "迁移",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "museum",
+      "ipa": "/mjuˈziːəm/",
+      "pos": "n.",
+      "zh": "博物馆",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "must",
+      "ipa": "/mʌst/",
+      "pos": "v.",
+      "zh": "必须",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "nature",
+      "ipa": "/ˈneɪtʃə(r)/",
+      "pos": "n.",
+      "zh": "大自然，自然界",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "nature reserve",
+      "ipa": "/ˈneɪtʃə rɪˈzɜːv/",
+      "pos": "n.",
+      "zh": "自然保护区",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "newspaper",
+      "ipa": "/ˈnjuːzpeɪpə(r)/",
+      "pos": "n.",
+      "zh": "报社",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "note",
+      "ipa": "/nəʊt/",
+      "pos": "n.",
+      "zh": "笔记，记录",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "November",
+      "ipa": "/nəʊˈvembə(r)/",
+      "pos": "n.",
+      "zh": "十一月",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "October",
+      "ipa": "/ɒkˈtəʊbə(r)/",
+      "pos": "n.",
+      "zh": "十月",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "off",
+      "ipa": "/ɒf/",
+      "pos": "adv. & prep.",
+      "zh": "不在（某物）上面",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "palace",
+      "ipa": "/ˈpæləs/",
+      "pos": "n.",
+      "zh": "王宫；宫殿",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "past",
+      "ipa": "/pɑːst/",
+      "pos": "prep. & n.",
+      "zh": "晚于；在……之后",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "phone",
+      "ipa": "/fəʊn/",
+      "pos": "n.",
+      "zh": "电话",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "photo",
+      "ipa": "/ˈfəʊtəʊ/",
+      "pos": "n.",
+      "zh": "照片，相片",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "piano",
+      "ipa": "/piˈænəʊ/",
+      "pos": "n.",
+      "zh": "钢琴",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "plant",
+      "ipa": "/plɑːnt/",
+      "pos": "n.",
+      "zh": "植物",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "player",
+      "ipa": "/ˈpleɪə(r)/",
+      "pos": "n.",
+      "zh": "演奏者",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "playground",
+      "ipa": "/ˈpleɪɡraʊnd/",
+      "pos": "n.",
+      "zh": "（学校的）操场，运动场",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "play the piano",
+      "ipa": "/pleɪ ðə piˈænəʊ/",
+      "pos": "phr.",
+      "zh": "弹钢琴",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "pm",
+      "ipa": "/ˌpiː ˈem/",
+      "pos": "n.",
+      "zh": "下午",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "remember",
+      "ipa": "/rɪˈmembə(r)/",
+      "pos": "v.",
+      "zh": "记得",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "reserve",
+      "ipa": "/rɪˈzɜːv/",
+      "pos": "n.",
+      "zh": "（野生生物）保护区",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "rule",
+      "ipa": "/ruːl/",
+      "pos": "n.",
+      "zh": "规则，规定",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "running",
+      "ipa": "/ˈrʌnɪŋ/",
+      "pos": "n.",
+      "zh": "跑，跑步",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "salad",
+      "ipa": "/ˈsæləd/",
+      "pos": "n.",
+      "zh": "蔬菜沙拉",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "September",
+      "ipa": "/sepˈtembə(r)/",
+      "pos": "n.",
+      "zh": "九月",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "servant",
+      "ipa": "/ˈsɜːvənt/",
+      "pos": "n.",
+      "zh": "仆人，佣人",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "shopping",
+      "ipa": "/ˈʃɒpɪŋ/",
+      "pos": "n.",
+      "zh": "购物",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "singer",
+      "ipa": "/ˈsɪŋə(r)/",
+      "pos": "n.",
+      "zh": "歌手，歌唱家",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sit",
+      "ipa": "/sɪt/",
+      "pos": "v.",
+      "zh": "坐",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "snow",
+      "ipa": "/snəʊ/",
+      "pos": "n.",
+      "zh": "雪",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "snowman",
+      "ipa": "/ˈsnəʊmæn/",
+      "pos": "n.",
+      "zh": "雪人",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sofa",
+      "ipa": "/ˈsəʊfə/",
+      "pos": "n.",
+      "zh": "长沙发",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "soon",
+      "ipa": "/suːn/",
+      "pos": "adv.",
+      "zh": "不久，即刻，很快",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "storm",
+      "ipa": "/stɔːm/",
+      "pos": "n.",
+      "zh": "暴风雨",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "suddenly",
+      "ipa": "/ˈsʌdənli/",
+      "pos": "adv.",
+      "zh": "突然",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "super",
+      "ipa": "/ˈsuːpə(r)/",
+      "pos": "adj.",
+      "zh": "极好的，了不起的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "swallow",
+      "ipa": "/ˈswɒləʊ/",
+      "pos": "n.",
+      "zh": "燕子",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "table",
+      "ipa": "/ˈteɪbl/",
+      "pos": "n.",
+      "zh": "桌子",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "task",
+      "ipa": "/tɑːsk/",
+      "pos": "n.",
+      "zh": "任务",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "the south",
+      "ipa": "/ðə saʊθ/",
+      "pos": "n.",
+      "zh": "南方，南部",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "ticket",
+      "ipa": "/ˈtɪkɪt/",
+      "pos": "n.",
+      "zh": "票，入场券",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "tidy",
+      "ipa": "/ˈtaɪdi/",
+      "pos": "v.",
+      "zh": "使整洁，整理，收拾",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "time",
+      "ipa": "/taɪm/",
+      "pos": "n.",
+      "zh": "时光，时日，岁月",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "together",
+      "ipa": "/təˈɡeðə(r)/",
+      "pos": "adv.",
+      "zh": "一起",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "trip",
+      "ipa": "/trɪp/",
+      "pos": "n.",
+      "zh": "旅行，出行",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "two o'clock",
+      "ipa": "/tuː əˈklɒk/",
+      "pos": "phr.",
+      "zh": "2点钟",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "watch",
+      "ipa": "/wɒtʃ/",
+      "pos": "v.",
+      "zh": "观看；观察",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "when",
+      "ipa": "/wen/",
+      "pos": "adv.",
+      "zh": "什么时候",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "will",
+      "ipa": "/wɪl; wəl/",
+      "pos": "v.",
+      "zh": "将，会",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "year",
+      "ipa": "/jɪə(r); jɑː/",
+      "pos": "n.",
+      "zh": "年",
+      "kind": "core",
+      "letter": "Y"
+    },
+    {
+      "w": "Kevin",
+      "ipa": "/ˈkevn/",
+      "pos": "",
+      "zh": "凯文",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Steven",
+      "ipa": "/ˈstiːvn/",
+      "pos": "",
+      "zh": "史蒂文",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Andy",
+      "ipa": "/ˈændi/",
+      "pos": "",
+      "zh": "安迪",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Bones",
+      "ipa": "/bəʊnz/",
+      "pos": "",
+      "zh": "博恩斯",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Alison",
+      "ipa": "/ˈælɪsn/",
+      "pos": "",
+      "zh": "艾莉森",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Fay",
+      "ipa": "/feɪ/",
+      "pos": "",
+      "zh": "费伊",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Cathy",
+      "ipa": "/ˈkæθi/",
+      "pos": "",
+      "zh": "凯茜",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Spotty",
+      "ipa": "/ˈspɒti/",
+      "pos": "",
+      "zh": "点点",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Max",
+      "ipa": "/mæks/",
+      "pos": "",
+      "zh": "马克斯",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Jackie",
+      "ipa": "/ˈdʒæki/",
+      "pos": "",
+      "zh": "杰姬",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Diana",
+      "ipa": "/daɪˈænə/",
+      "pos": "",
+      "zh": "黛安娜",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Daisy",
+      "ipa": "/ˈdeɪzi/",
+      "pos": "",
+      "zh": "黛西",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Paul",
+      "ipa": "/pɔːl/",
+      "pos": "",
+      "zh": "保罗",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "London",
+      "ipa": "/ˈlʌndən/",
+      "pos": "",
+      "zh": "伦敦",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "New York",
+      "ipa": "/nuː ˈjɔːk/",
+      "pos": "",
+      "zh": "纽约",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "Cape Town",
+      "ipa": "/keɪp taʊn/",
+      "pos": "",
+      "zh": "开普敦",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "Sydney",
+      "ipa": "/ˈsɪdni/",
+      "pos": "",
+      "zh": "悉尼",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "Canada",
+      "ipa": "/ˈkænədə/",
+      "pos": "",
+      "zh": "加拿大",
+      "kind": "properNoun",
+      "letter": "Places"
+    },
+    {
+      "w": "the UK",
+      "ipa": "/ði ˌjuː ˈkeɪ/",
+      "pos": "",
+      "zh": "英国",
+      "kind": "properNoun",
+      "letter": "Places"
+    }
+  ]
+}

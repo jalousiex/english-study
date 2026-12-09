@@ -2,13 +2,16 @@
 
 > 数据契约：`schema.json`；`scripts/build-content.py` 会直接按它做结构校验。任何字段增减或结构变化必须先改契约并经 owner 评审（前后端共用）。
 > 生成物：`pc/content.js` 由 `scripts/build-content.py` 编译产生，**禁止手改**。
+> 教材语料层是**另一份独立契约**（`textbooks/schema.json`），见 `textbooks/README.md`；
+> 改教材词表不需要动这里的 `grade-N.json`。
 
 ## 目录结构
 
 ```
 content/
-├── schema.json        数据契约（字段、类型、数量上下限；构建脚本直接消费）
+├── schema.json        年级题库数据契约（字段、类型、数量上下限；构建脚本直接消费）
 ├── grade-1.json … grade-6.json   每年级一份数据（题库编辑者只改这些）
+├── textbooks/         教材语料层：版本目录 + 5 册课本单词表（独立契约）
 └── README.md          本文件
 ```
 
@@ -30,10 +33,23 @@ content/
 1. 只改 `content/grade-N.json`（改哪个年级就开哪个文件）。
 2. 运行校验 + 编译：
    ```bash
-   python3 scripts/build-content.py      # 校验全部年级 → 重新生成 pc/content.js
+   python3 scripts/build-content.py      # 校验全部年级 + 教材语料 → 重新生成 pc/content.js
    ```
+   只改教材词表时可单独跑 `python3 scripts/build-textbook-corpus.py --check`。
 3. 校验不通过按报错修 JSON；通过后再跑 `python3 pc/build-online.py` 重建页面产物。
-4. 提交：`git add content/ pc/content.js` → 功能分支 → PR（不要提交任何生成 HTML）。
+4. 提交：`git add content/` → 功能分支 → PR（`pc/content.js` 已 gitignore，不要提交任何生成 HTML）。
+
+## 教材词表怎么改
+
+**不要**把课本单词直接塞进 `grade-N.json`：那里每年级上限 24 词、词条必须带
+唯一 emoji 与例句，且 R8 要求每个词都被学堂场景覆盖，944 个课本词会直接让构建失败。
+正确做法见 `textbooks/README.md`：改 `content/textbooks/` 下的分册 JSON，
+由 `scripts/build-content.py` 编译进 `pc/content.js`。
+
+> **口径澄清（R53）**：这里的「每年级 24 词」只是**自建题库 `grade-N.json`**
+> 的上限，服务于 R8 / R9 / 干扰项合法性，**不是学堂容量上限**。课本词走独立
+> 教材语料层，学堂「📚 课本词 · 按学期」按册纳入全部核心词汇（944 条），
+> 不受该上限约束，也无需改这份契约。
 
 ## 校验分两层（`scripts/build-content.py --check`）
 
@@ -56,3 +72,14 @@ content/
 
 > 当前题库语法题答案下标已按 `a = i % 4` 轮转（R25 收口），分布均衡，构建不再告警；
 > 新增语法题请保持该排布，否则构建 fail。
+
+**第 3 层 · 教材语料层校验**（`scripts/textbook_corpus.py`，由 `build-content.py` 调用）：
+
+- `catalog.json` 与分册 JSON 按 `textbooks/schema.json` 分别做结构校验；
+- region / edition / book id 唯一，`grade / term` 合法，目录项与分册身份字段一致；
+- `stats` 与 `entries` 实际条数一致，同册无重复词条；
+- 从课本 Markdown 导入时与文末「词条统计」行逐册核对；
+- 生成物确定性（同一输入永远同一字节）；`contentVersion` 现同时覆盖题库与教材语料。
+
+> 教材词表**不参与** R8 / R9 / R25（课本词不进 `grade-N.json`），
+> 因此不会影响上面的年级题库校验。

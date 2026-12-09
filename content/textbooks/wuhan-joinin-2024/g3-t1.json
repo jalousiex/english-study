@@ -1,0 +1,2275 @@
+{
+  "id": "g3-t1",
+  "region": "武汉",
+  "edition": "wuhan-joinin-2024",
+  "grade": 3,
+  "term": 1,
+  "termName": "三年级上册",
+  "semester": "2024秋",
+  "sourceType": "textbook",
+  "sourceFile": "武汉_外研版刘兆义_三年级上册_单词表_2024秋.md",
+  "sourceFileId": "DHBkORdDiFJK",
+  "stats": {
+    "core": 268,
+    "properNoun": 14,
+    "total": 282
+  },
+  "entries": [
+    {
+      "w": "a (an)",
+      "ipa": "/ə; ən/",
+      "pos": "art.",
+      "zh": "一个",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "about",
+      "ipa": "/əˈbaʊt/",
+      "pos": "prep. & adv.",
+      "zh": "大约",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "afternoon",
+      "ipa": "/ˌɑːftəˈnuːn/",
+      "pos": "n.",
+      "zh": "下午",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "all",
+      "ipa": "/ɔːl/",
+      "pos": "adj. & pron.",
+      "zh": "完全",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "all right",
+      "ipa": "/əˌlaɪˈraɪt/",
+      "pos": "phr.",
+      "zh": "没有问题的，没事的",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "and",
+      "ipa": "/ænd/",
+      "pos": "conj.",
+      "zh": "和",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "at",
+      "ipa": "/æt; ət/",
+      "pos": "prep.",
+      "zh": "朝，向",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "aunt",
+      "ipa": "/ɑːnt/",
+      "pos": "n.",
+      "zh": "阿姨；姑妈；伯母；舅妈；姨妈",
+      "kind": "core",
+      "letter": "A"
+    },
+    {
+      "w": "ball",
+      "ipa": "/bɔːl/",
+      "pos": "n.",
+      "zh": "球",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "basket",
+      "ipa": "/ˈbɑːskɪt/",
+      "pos": "n.",
+      "zh": "篮子",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "be about to do sth",
+      "ipa": "/bi əˈbaʊt tə duː sʌmθɪŋ/",
+      "pos": "phr.",
+      "zh": "即将做某事",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "be (am, is, are)",
+      "ipa": "/biː/",
+      "pos": "v.",
+      "zh": "是",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "begin",
+      "ipa": "/bɪˈɡɪn/",
+      "pos": "v.",
+      "zh": "开始",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "behind",
+      "ipa": "/bɪˈhaɪnd/",
+      "pos": "prep. & adv.",
+      "zh": "在……后面",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "beside",
+      "ipa": "/bɪˈsaɪd/",
+      "pos": "prep.",
+      "zh": "在……旁边",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "best",
+      "ipa": "/best/",
+      "pos": "adj. & adv.",
+      "zh": "最好的",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "big",
+      "ipa": "/bɪɡ/",
+      "pos": "adj.",
+      "zh": "年长的",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "bird",
+      "ipa": "/bɜːd/",
+      "pos": "n.",
+      "zh": "鸟",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "birthday",
+      "ipa": "/ˈbɜːθdeɪ/",
+      "pos": "n.",
+      "zh": "生日",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "black",
+      "ipa": "/blæk/",
+      "pos": "adj. & n.",
+      "zh": "黑色（的）",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "blackboard",
+      "ipa": "/ˈblækbɔːd/",
+      "pos": "n.",
+      "zh": "黑板",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "blue",
+      "ipa": "/bluː/",
+      "pos": "adj. & n.",
+      "zh": "蓝色（的）",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "board",
+      "ipa": "/bɔːd/",
+      "pos": "n.",
+      "zh": "板子",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "book",
+      "ipa": "/bʊk/",
+      "pos": "n.",
+      "zh": "书籍",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "boy",
+      "ipa": "/bɔɪ/",
+      "pos": "n.",
+      "zh": "男孩",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "brother",
+      "ipa": "/ˈbrʌðə(r)/",
+      "pos": "n.",
+      "zh": "哥哥；弟弟",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "brown",
+      "ipa": "/braʊn/",
+      "pos": "adj. & n.",
+      "zh": "棕色（的）",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "butterfly",
+      "ipa": "/ˈbʌtəflaɪ/",
+      "pos": "n.",
+      "zh": "蝴蝶",
+      "kind": "core",
+      "letter": "B"
+    },
+    {
+      "w": "call",
+      "ipa": "/kɔːl/",
+      "pos": "v.",
+      "zh": "（给……）打电话",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "can",
+      "ipa": "/kæn; kən/",
+      "pos": "v.",
+      "zh": "能，可以",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "case",
+      "ipa": "/keɪs/",
+      "pos": "n.",
+      "zh": "盒子",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "chair",
+      "ipa": "/tʃeə(r)/",
+      "pos": "n.",
+      "zh": "椅子",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "children",
+      "ipa": "/ˈtʃɪldrən/",
+      "pos": "n.",
+      "zh": "（child 的复数形式）儿童，小孩",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "class",
+      "ipa": "/klɑːs/",
+      "pos": "n.",
+      "zh": "班，班级",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "classroom",
+      "ipa": "/ˈklɑːsruːm; -rʊm/",
+      "pos": "n.",
+      "zh": "教室",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "clean",
+      "ipa": "/kliːn/",
+      "pos": "adj. & v.",
+      "zh": "（使）清洁，清理",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "clever",
+      "ipa": "/ˈklevə(r)/",
+      "pos": "adj.",
+      "zh": "聪明的",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "coat",
+      "ipa": "/kəʊt/",
+      "pos": "n.",
+      "zh": "大衣，外套",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cold",
+      "ipa": "/kəʊld/",
+      "pos": "adj. & n.",
+      "zh": "冷的，寒冷的",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "colour",
+      "ipa": "/ˈkʌlə(r)/",
+      "pos": "v.",
+      "zh": "给……涂上颜色",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "colourful",
+      "ipa": "/ˈkʌləfl/",
+      "pos": "adj.",
+      "zh": "色彩丰富的",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "come",
+      "ipa": "/kʌm/",
+      "pos": "v.",
+      "zh": "来",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "come on!",
+      "ipa": "/kʌm ɒn/",
+      "pos": "phr.",
+      "zh": "来吧！",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cousin",
+      "ipa": "/ˈkʌzn/",
+      "pos": "n.",
+      "zh": "堂（表）兄弟；堂（表）姐妹",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "cut",
+      "ipa": "/kʌt/",
+      "pos": "v.",
+      "zh": "剪",
+      "kind": "core",
+      "letter": "C"
+    },
+    {
+      "w": "dad",
+      "ipa": "/dæd/",
+      "pos": "n.",
+      "zh": "爸爸",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "day",
+      "ipa": "/deɪ/",
+      "pos": "n.",
+      "zh": "一天",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "dear",
+      "ipa": "/dɪə(r)/",
+      "pos": "adj.",
+      "zh": "亲爱的",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "delicious",
+      "ipa": "/dɪˈlɪʃəs/",
+      "pos": "adj.",
+      "zh": "美味的，可口的",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "desk",
+      "ipa": "/desk/",
+      "pos": "n.",
+      "zh": "书桌",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "do",
+      "ipa": "/duː; də/",
+      "pos": "v.",
+      "zh": "做",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "dog",
+      "ipa": "/dɒɡ/",
+      "pos": "n.",
+      "zh": "狗",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "door",
+      "ipa": "/dɔː(r)/",
+      "pos": "n.",
+      "zh": "门",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "draw",
+      "ipa": "/drɔː/",
+      "pos": "v.",
+      "zh": "画，绘画",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "dream",
+      "ipa": "/driːm/",
+      "pos": "n. & adj.",
+      "zh": "梦",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "duck",
+      "ipa": "/dʌk/",
+      "pos": "n.",
+      "zh": "鸭子",
+      "kind": "core",
+      "letter": "D"
+    },
+    {
+      "w": "easy",
+      "ipa": "/ˈiːzi/",
+      "pos": "adj.",
+      "zh": "容易的",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "eat",
+      "ipa": "/iːt/",
+      "pos": "v.",
+      "zh": "吃",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "eight",
+      "ipa": "/eɪt/",
+      "pos": "num.",
+      "zh": "八",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "emperor",
+      "ipa": "/ˈempərə(r)/",
+      "pos": "n.",
+      "zh": "皇帝",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "English",
+      "ipa": "/ˈɪŋɡlɪʃ/",
+      "pos": "n. & adj.",
+      "zh": "英语",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "eraser",
+      "ipa": "/ɪˈreɪzə(r)/",
+      "pos": "n.",
+      "zh": "橡皮",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "everyone",
+      "ipa": "/ˈevriwʌn/",
+      "pos": "pron.",
+      "zh": "每个人",
+      "kind": "core",
+      "letter": "E"
+    },
+    {
+      "w": "fall",
+      "ipa": "/fɔːl/",
+      "pos": "v.",
+      "zh": "跌落",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "family",
+      "ipa": "/ˈfæməli/",
+      "pos": "n.",
+      "zh": "家，家庭",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "father",
+      "ipa": "/ˈfɑːðə(r)/",
+      "pos": "n.",
+      "zh": "父亲",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "favourite",
+      "ipa": "/ˈfeɪvərɪt/",
+      "pos": "adj.",
+      "zh": "最喜欢的",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fine",
+      "ipa": "/faɪn/",
+      "pos": "adj.",
+      "zh": "很好",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "five",
+      "ipa": "/faɪv/",
+      "pos": "num.",
+      "zh": "五",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "floor",
+      "ipa": "/flɔː(r)/",
+      "pos": "n.",
+      "zh": "地面",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fly",
+      "ipa": "/flaɪ/",
+      "pos": "v.",
+      "zh": "飞翔",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "footstep",
+      "ipa": "/ˈfʊtstep/",
+      "pos": "n.",
+      "zh": "脚步声",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "for",
+      "ipa": "/fɔː(r); fə(r)/",
+      "pos": "prep.",
+      "zh": "给",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "four",
+      "ipa": "/fɔː(r)/",
+      "pos": "num.",
+      "zh": "四",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fresh",
+      "ipa": "/freʃ/",
+      "pos": "adj.",
+      "zh": "新鲜的",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "friend",
+      "ipa": "/frend/",
+      "pos": "n.",
+      "zh": "朋友",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "front",
+      "ipa": "/frʌnt/",
+      "pos": "n. & adj.",
+      "zh": "前面",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "fun",
+      "ipa": "/fʌn/",
+      "pos": "adj. & n.",
+      "zh": "有趣的",
+      "kind": "core",
+      "letter": "F"
+    },
+    {
+      "w": "get",
+      "ipa": "/ɡet/",
+      "pos": "v.",
+      "zh": "移动，去",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "get out",
+      "ipa": "/ɡet aʊt/",
+      "pos": "phr.v.",
+      "zh": "出去",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "girl",
+      "ipa": "/ɡɜːl/",
+      "pos": "n.",
+      "zh": "女孩",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "give",
+      "ipa": "/ɡɪv/",
+      "pos": "v.",
+      "zh": "递给",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "go",
+      "ipa": "/ɡəʊ/",
+      "pos": "v.",
+      "zh": "走，去",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "good",
+      "ipa": "/ɡʊd/",
+      "pos": "adj.",
+      "zh": "令人愉快的",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "goodbye (bye)",
+      "ipa": "/ˌɡʊdˈbaɪ/",
+      "pos": "int. & n.",
+      "zh": "再见",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "good job",
+      "ipa": "/ɡʊd dʒɒb/",
+      "pos": "phr.",
+      "zh": "干得好，真不错",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "good morning",
+      "ipa": "/ɡʊd ˈmɔːnɪŋ/",
+      "pos": "phr.",
+      "zh": "早上好",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "grandfather",
+      "ipa": "/ˈɡrænfɑːðə(r)/",
+      "pos": "n.",
+      "zh": "祖父；外祖父",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "grandma",
+      "ipa": "/ˈɡrænmɑː/",
+      "pos": "n.",
+      "zh": "奶奶；外婆",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "grandmother",
+      "ipa": "/ˈɡrænmʌðə(r)/",
+      "pos": "n.",
+      "zh": "祖母；外祖母",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "grandpa",
+      "ipa": "/ˈɡrænpɑː/",
+      "pos": "n.",
+      "zh": "爷爷；外公",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "great",
+      "ipa": "/ɡreɪt/",
+      "pos": "adj.",
+      "zh": "极好的",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "green",
+      "ipa": "/ɡriːn/",
+      "pos": "adj. & n.",
+      "zh": "绿色（的）",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "guess",
+      "ipa": "/ɡes/",
+      "pos": "v. & n.",
+      "zh": "猜；猜测",
+      "kind": "core",
+      "letter": "G"
+    },
+    {
+      "w": "happen",
+      "ipa": "/ˈhæpən/",
+      "pos": "v.",
+      "zh": "发生",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "happy",
+      "ipa": "/ˈhæpi/",
+      "pos": "adj.",
+      "zh": "快乐的，高兴的",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "happy birthday",
+      "ipa": "/ˌhæpi ˈbɜːθdeɪ/",
+      "pos": "phr.",
+      "zh": "生日快乐",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "have",
+      "ipa": "/hæv; həv/",
+      "pos": "v.",
+      "zh": "进行",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "have a look",
+      "ipa": "/hæv ə lʊk/",
+      "pos": "phr.",
+      "zh": "看一下",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "he",
+      "ipa": "/hiː/",
+      "pos": "pron.",
+      "zh": "他",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hear",
+      "ipa": "/hɪə(r)/",
+      "pos": "v.",
+      "zh": "得知",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "heavy",
+      "ipa": "/ˈhevi/",
+      "pos": "adj.",
+      "zh": "沉重的",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hello",
+      "ipa": "/həˈləʊ/",
+      "pos": "int.",
+      "zh": "你好",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "help",
+      "ipa": "/help/",
+      "pos": "v. & n.",
+      "zh": "帮助",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "her",
+      "ipa": "/hɜː(r); hə/",
+      "pos": "pron.",
+      "zh": "她的",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hi",
+      "ipa": "/haɪ/",
+      "pos": "int.",
+      "zh": "你好",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "him",
+      "ipa": "/hɪm/",
+      "pos": "pron.",
+      "zh": "他",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "home",
+      "ipa": "/həʊm/",
+      "pos": "adv. & n.",
+      "zh": "到家，回家",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hooray",
+      "ipa": "/huˈreɪ/",
+      "pos": "int.",
+      "zh": "好哇",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "how",
+      "ipa": "/haʊ/",
+      "pos": "adv.",
+      "zh": "如何，怎样",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "how many",
+      "ipa": "/haʊ ˈmeni/",
+      "pos": "phr.",
+      "zh": "多少",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hungry",
+      "ipa": "/ˈhʌŋɡri/",
+      "pos": "adj.",
+      "zh": "饥饿的",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hurry",
+      "ipa": "/ˈhʌri/",
+      "pos": "v.",
+      "zh": "赶紧，匆忙",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "hurry up!",
+      "ipa": "/ˈhʌri ʌp/",
+      "pos": "phr.",
+      "zh": "快点！",
+      "kind": "core",
+      "letter": "H"
+    },
+    {
+      "w": "I",
+      "ipa": "/aɪ/",
+      "pos": "pron.",
+      "zh": "我",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "in",
+      "ipa": "/ɪn/",
+      "pos": "prep. & adv.",
+      "zh": "在……中",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "in front of",
+      "ipa": "/ɪn ˈfrʌnt əv/",
+      "pos": "prep.",
+      "zh": "在……前面",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "inside",
+      "ipa": "/ˌɪnˈsaɪd/",
+      "pos": "prep. & adv.",
+      "zh": "往里面",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "into",
+      "ipa": "/ˈɪntuː; ˈɪntə/",
+      "pos": "prep.",
+      "zh": "到……里面",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "island",
+      "ipa": "/ˈaɪlənd/",
+      "pos": "n.",
+      "zh": "岛屿",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "it",
+      "ipa": "/ɪt/",
+      "pos": "pron.",
+      "zh": "它",
+      "kind": "core",
+      "letter": "I"
+    },
+    {
+      "w": "job",
+      "ipa": "/dʒɒb/",
+      "pos": "n.",
+      "zh": "工作，任务",
+      "kind": "core",
+      "letter": "J"
+    },
+    {
+      "w": "join",
+      "ipa": "/dʒɔɪn/",
+      "pos": "v.",
+      "zh": "加入",
+      "kind": "core",
+      "letter": "J"
+    },
+    {
+      "w": "juicy",
+      "ipa": "/ˈdʒuːsi/",
+      "pos": "adj.",
+      "zh": "多汁的",
+      "kind": "core",
+      "letter": "J"
+    },
+    {
+      "w": "jump",
+      "ipa": "/dʒʌmp/",
+      "pos": "v.",
+      "zh": "跳，跃",
+      "kind": "core",
+      "letter": "J"
+    },
+    {
+      "w": "keep",
+      "ipa": "/kiːp/",
+      "pos": "v.",
+      "zh": "饲养",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "kid",
+      "ipa": "/kɪd/",
+      "pos": "n.",
+      "zh": "小孩，儿童",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "kind",
+      "ipa": "/kaɪnd/",
+      "pos": "adj. & n.",
+      "zh": "体贴的",
+      "kind": "core",
+      "letter": "K"
+    },
+    {
+      "w": "late",
+      "ipa": "/leɪt/",
+      "pos": "adj. & adv.",
+      "zh": "迟到的",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "let",
+      "ipa": "/let/",
+      "pos": "v.",
+      "zh": "让（用于表示提议或帮忙）",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "like",
+      "ipa": "/laɪk/",
+      "pos": "v. & prep.",
+      "zh": "喜欢",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "listen",
+      "ipa": "/ˈlɪsn/",
+      "pos": "v.",
+      "zh": "听",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "little",
+      "ipa": "/ˈlɪtl/",
+      "pos": "adj.",
+      "zh": "小的",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "long",
+      "ipa": "/lɒŋ/",
+      "pos": "adj.",
+      "zh": "长时间的",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "look",
+      "ipa": "/lʊk/",
+      "pos": "v. & n.",
+      "zh": "看",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "love",
+      "ipa": "/lʌv/",
+      "pos": "v. & n.",
+      "zh": "喜爱",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "lovely",
+      "ipa": "/ˈlʌvli/",
+      "pos": "adj.",
+      "zh": "美丽的；可爱的",
+      "kind": "core",
+      "letter": "L"
+    },
+    {
+      "w": "magic",
+      "ipa": "/ˈmædʒɪk/",
+      "pos": "adj. & n.",
+      "zh": "神奇的",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "man",
+      "ipa": "/mæn/",
+      "pos": "n.",
+      "zh": "人",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "many",
+      "ipa": "/ˈmeni/",
+      "pos": "adj. & pron.",
+      "zh": "许多",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "me",
+      "ipa": "/miː; mə/",
+      "pos": "pron.",
+      "zh": "我",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "meet",
+      "ipa": "/miːt/",
+      "pos": "v.",
+      "zh": "认识，结识",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "mime",
+      "ipa": "/maɪm/",
+      "pos": "v. & n.",
+      "zh": "比画着表达",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "money",
+      "ipa": "/ˈmʌni/",
+      "pos": "n.",
+      "zh": "钱",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "more",
+      "ipa": "/mɔː(r)/",
+      "pos": "adj. & pron.",
+      "zh": "更多的",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "morning",
+      "ipa": "/ˈmɔːnɪŋ/",
+      "pos": "n.",
+      "zh": "早晨，早上",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "mother",
+      "ipa": "/ˈmʌðə(r)/",
+      "pos": "n.",
+      "zh": "母亲",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "Ms",
+      "ipa": "/mɪz/",
+      "pos": "n.",
+      "zh": "女士",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "mum",
+      "ipa": "/mʌm/",
+      "pos": "n.",
+      "zh": "妈妈",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "my",
+      "ipa": "/maɪ; mə/",
+      "pos": "pron.",
+      "zh": "我的",
+      "kind": "core",
+      "letter": "M"
+    },
+    {
+      "w": "name",
+      "ipa": "/neɪm/",
+      "pos": "n.",
+      "zh": "名字",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "narrator",
+      "ipa": "/nəˈreɪtə(r)/",
+      "pos": "n.",
+      "zh": "叙述者",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "national flag",
+      "ipa": "/ˌnæʃnəl ˈflæɡ/",
+      "pos": "n.",
+      "zh": "国旗",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "necklace",
+      "ipa": "/ˈnekləs/",
+      "pos": "n.",
+      "zh": "项链",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "next",
+      "ipa": "/nekst/",
+      "pos": "adj. & adv.",
+      "zh": "紧接下来；随后",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "nice",
+      "ipa": "/naɪs/",
+      "pos": "adj.",
+      "zh": "令人愉快的",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "night",
+      "ipa": "/naɪt/",
+      "pos": "n.",
+      "zh": "夜晚",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "nine",
+      "ipa": "/naɪn/",
+      "pos": "num.",
+      "zh": "九",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "no",
+      "ipa": "/nəʊ/",
+      "pos": "adv. & adj.",
+      "zh": "不，不是",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "noodle",
+      "ipa": "/ˈnuːdl/",
+      "pos": "n.",
+      "zh": "面条",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "now",
+      "ipa": "/naʊ/",
+      "pos": "adv.",
+      "zh": "现在",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "number",
+      "ipa": "/ˈnʌmbə(r)/",
+      "pos": "n.",
+      "zh": "数字",
+      "kind": "core",
+      "letter": "N"
+    },
+    {
+      "w": "of",
+      "ipa": "/ɒv; əv/",
+      "pos": "prep.",
+      "zh": "（用于指某物与某地或某物之间的位置关系）",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "oh",
+      "ipa": "/əʊ/",
+      "pos": "int.",
+      "zh": "噢，哦",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "OK",
+      "ipa": "/əʊˈkeɪ/",
+      "pos": "adj. & adv.",
+      "zh": "行，可以",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "old",
+      "ipa": "/əʊld/",
+      "pos": "adj.",
+      "zh": "旧的",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "on",
+      "ipa": "/ɒn/",
+      "pos": "prep. & adv.",
+      "zh": "在……上面",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "one",
+      "ipa": "/wʌn/",
+      "pos": "num. & pron.",
+      "zh": "一",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "only",
+      "ipa": "/ˈəʊnli/",
+      "pos": "adv. & adj.",
+      "zh": "只有，仅",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "open",
+      "ipa": "/ˈəʊpən/",
+      "pos": "v. & adj.",
+      "zh": "打开",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "orange",
+      "ipa": "/ˈɒrɪndʒ/",
+      "pos": "adj. & n.",
+      "zh": "橙色（的）",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "out",
+      "ipa": "/aʊt/",
+      "pos": "adv. & prep.",
+      "zh": "向外",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "outside",
+      "ipa": "/ˌaʊtˈsaɪd/",
+      "pos": "adv. & prep.",
+      "zh": "外面，外部",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "over",
+      "ipa": "/ˈəʊvə(r)/",
+      "pos": "prep. & adv.",
+      "zh": "结束",
+      "kind": "core",
+      "letter": "O"
+    },
+    {
+      "w": "paint",
+      "ipa": "/peɪnt/",
+      "pos": "v.",
+      "zh": "给……涂颜料",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "paintbrush",
+      "ipa": "/ˈpeɪntbrʌʃ/",
+      "pos": "n.",
+      "zh": "画笔",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "paper",
+      "ipa": "/ˈpeɪpə(r)/",
+      "pos": "n.",
+      "zh": "纸",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "parrot",
+      "ipa": "/ˈpærət/",
+      "pos": "n.",
+      "zh": "鹦鹉",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "pear",
+      "ipa": "/peə(r)/",
+      "pos": "n.",
+      "zh": "梨",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "pen",
+      "ipa": "/pen/",
+      "pos": "n.",
+      "zh": "钢笔",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "pencil",
+      "ipa": "/ˈpensl/",
+      "pos": "n.",
+      "zh": "铅笔",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "pencil case",
+      "ipa": "/ˈpensl keɪs/",
+      "pos": "n.",
+      "zh": "笔袋；铅笔盒",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "people",
+      "ipa": "/ˈpiːpl/",
+      "pos": "n.",
+      "zh": "人",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "perfect",
+      "ipa": "/ˈpɜːfɪkt/",
+      "pos": "adj.",
+      "zh": "完美的，完好的",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "picture",
+      "ipa": "/ˈpɪktʃə(r)/",
+      "pos": "n.",
+      "zh": "图画",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "pink",
+      "ipa": "/pɪŋk/",
+      "pos": "adj. & n.",
+      "zh": "粉红色（的）",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "play",
+      "ipa": "/pleɪ/",
+      "pos": "v. & n.",
+      "zh": "玩",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "please",
+      "ipa": "/pliːz/",
+      "pos": "int. & v.",
+      "zh": "请",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "purple",
+      "ipa": "/ˈpɜːpl/",
+      "pos": "adj. & n.",
+      "zh": "紫色（的）",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "put",
+      "ipa": "/pʊt/",
+      "pos": "v.",
+      "zh": "放，放置",
+      "kind": "core",
+      "letter": "P"
+    },
+    {
+      "w": "rainbow",
+      "ipa": "/ˈreɪnbəʊ/",
+      "pos": "n.",
+      "zh": "彩虹",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "read",
+      "ipa": "/riːd/",
+      "pos": "v.",
+      "zh": "阅读",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "ready",
+      "ipa": "/ˈredi/",
+      "pos": "adj.",
+      "zh": "准备好的",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "red",
+      "ipa": "/red/",
+      "pos": "adj. & n.",
+      "zh": "红色（的）",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "right",
+      "ipa": "/raɪt/",
+      "pos": "adj. & n.",
+      "zh": "正确的，对的",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "rope",
+      "ipa": "/rəʊp/",
+      "pos": "n.",
+      "zh": "绳索",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "ruler",
+      "ipa": "/ˈruːlə(r)/",
+      "pos": "n.",
+      "zh": "尺子，直尺",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "run",
+      "ipa": "/rʌn/",
+      "pos": "v. & n.",
+      "zh": "奔跑",
+      "kind": "core",
+      "letter": "R"
+    },
+    {
+      "w": "safe",
+      "ipa": "/seɪf/",
+      "pos": "adj.",
+      "zh": "安全的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "school",
+      "ipa": "/skuːl/",
+      "pos": "n.",
+      "zh": "学校",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "schoolbag",
+      "ipa": "/ˈskuːlbæɡ/",
+      "pos": "n.",
+      "zh": "书包",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sea",
+      "ipa": "/siː/",
+      "pos": "n.",
+      "zh": "海洋",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "see",
+      "ipa": "/siː/",
+      "pos": "v.",
+      "zh": "看见，看到",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "seven",
+      "ipa": "/ˈsevn/",
+      "pos": "num.",
+      "zh": "七",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "she",
+      "ipa": "/ʃiː/",
+      "pos": "pron.",
+      "zh": "她",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "shiny",
+      "ipa": "/ˈʃaɪni/",
+      "pos": "adj.",
+      "zh": "有光泽的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "show",
+      "ipa": "/ʃəʊ/",
+      "pos": "n. & v.",
+      "zh": "节目",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sing",
+      "ipa": "/sɪŋ/",
+      "pos": "v.",
+      "zh": "唱",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sister",
+      "ipa": "/ˈsɪstə(r)/",
+      "pos": "n.",
+      "zh": "姐姐；妹妹",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "six",
+      "ipa": "/sɪks/",
+      "pos": "num.",
+      "zh": "六",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "skipping rope",
+      "ipa": "/ˈskɪpɪŋ rəʊp/",
+      "pos": "n.",
+      "zh": "跳绳",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "small",
+      "ipa": "/smɔːl/",
+      "pos": "adj.",
+      "zh": "小的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "some",
+      "ipa": "/səm; sʌm/",
+      "pos": "adj. & pron.",
+      "zh": "一些",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "speak",
+      "ipa": "/spiːk/",
+      "pos": "v.",
+      "zh": "说话",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sport",
+      "ipa": "/spɔːt/",
+      "pos": "n.",
+      "zh": "体育运动",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sports day",
+      "ipa": "/spɔːts deɪ/",
+      "pos": "n.",
+      "zh": "运动日",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "start",
+      "ipa": "/stɑːt/",
+      "pos": "v. & n.",
+      "zh": "开始",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sweep",
+      "ipa": "/swiːp/",
+      "pos": "v.",
+      "zh": "打扫，清扫",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "sweet",
+      "ipa": "/swiːt/",
+      "pos": "adj. & n.",
+      "zh": "甜的",
+      "kind": "core",
+      "letter": "S"
+    },
+    {
+      "w": "take",
+      "ipa": "/teɪk/",
+      "pos": "v.",
+      "zh": "拿",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "take out",
+      "ipa": "/teɪk aʊt/",
+      "pos": "phr.v.",
+      "zh": "拿出",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "tea",
+      "ipa": "/tiː/",
+      "pos": "n.",
+      "zh": "茶",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "ten",
+      "ipa": "/ten/",
+      "pos": "num.",
+      "zh": "十",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "thank",
+      "ipa": "/θæŋk/",
+      "pos": "v.",
+      "zh": "感谢",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "that",
+      "ipa": "/ðæt; ðət/",
+      "pos": "pron. & adj.",
+      "zh": "那，那个",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "the",
+      "ipa": "/ðə; ðiː/",
+      "pos": "art.",
+      "zh": "（用于表示正在谈论一个已经提到过、已经知道，或是唯一存在的人或物）",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "their",
+      "ipa": "/ðeə(r)/",
+      "pos": "pron.",
+      "zh": "他们的",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "they",
+      "ipa": "/deɪ/",
+      "pos": "pron.",
+      "zh": "他们；她们；它们",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "thing",
+      "ipa": "/θɪŋ/",
+      "pos": "n.",
+      "zh": "东西，物",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "think",
+      "ipa": "/θɪŋk/",
+      "pos": "v.",
+      "zh": "思考",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "this",
+      "ipa": "/ðɪs/",
+      "pos": "pron. & adj.",
+      "zh": "这，这个",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "three",
+      "ipa": "/θriː/",
+      "pos": "num.",
+      "zh": "三",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "tiger",
+      "ipa": "/ˈtaɪɡə(r)/",
+      "pos": "n.",
+      "zh": "老虎",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "time",
+      "ipa": "/taɪm/",
+      "pos": "n.",
+      "zh": "时间",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "to",
+      "ipa": "/tuː; tə/",
+      "pos": "prep.",
+      "zh": "（用于描述某种行为或状态）",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "today",
+      "ipa": "/təˈdeɪ/",
+      "pos": "adv. & n.",
+      "zh": "今天",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "tomorrow",
+      "ipa": "/təˈmɒrəʊ/",
+      "pos": "adv. & n.",
+      "zh": "明天",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "too",
+      "ipa": "/tuː/",
+      "pos": "adv.",
+      "zh": "也",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "tree",
+      "ipa": "/triː/",
+      "pos": "n.",
+      "zh": "树木",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "two",
+      "ipa": "/tuː/",
+      "pos": "num.",
+      "zh": "二",
+      "kind": "core",
+      "letter": "T"
+    },
+    {
+      "w": "uncle",
+      "ipa": "/ˈʌŋkl/",
+      "pos": "n.",
+      "zh": "叔叔；伯伯；舅舅；姑父；姨父",
+      "kind": "core",
+      "letter": "U"
+    },
+    {
+      "w": "under",
+      "ipa": "/ˈʌndə(r)/",
+      "pos": "prep. & adv.",
+      "zh": "在……下面",
+      "kind": "core",
+      "letter": "U"
+    },
+    {
+      "w": "up",
+      "ipa": "/ʌp/",
+      "pos": "adv. & prep.",
+      "zh": "向上，往上",
+      "kind": "core",
+      "letter": "U"
+    },
+    {
+      "w": "very",
+      "ipa": "/ˈveri/",
+      "pos": "adv.",
+      "zh": "很，非常",
+      "kind": "core",
+      "letter": "V"
+    },
+    {
+      "w": "wall",
+      "ipa": "/wɔːl/",
+      "pos": "n.",
+      "zh": "墙",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "want",
+      "ipa": "/wɒnt/",
+      "pos": "v.",
+      "zh": "想要",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "we",
+      "ipa": "/wiː; wɪ/",
+      "pos": "pron.",
+      "zh": "我们",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "well",
+      "ipa": "/wel/",
+      "pos": "adv. & int.",
+      "zh": "令人满意地",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "well done",
+      "ipa": "/wel ˈdʌn/",
+      "pos": "phr.",
+      "zh": "干得好，真棒",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "what",
+      "ipa": "/wɒt/",
+      "pos": "pron.",
+      "zh": "什么",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "where",
+      "ipa": "/weə(r)/",
+      "pos": "adv. & pron.",
+      "zh": "在哪里",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "white",
+      "ipa": "/waɪt/",
+      "pos": "adj. & n.",
+      "zh": "白色（的）",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "who",
+      "ipa": "/huː/",
+      "pos": "pron.",
+      "zh": "谁",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "win",
+      "ipa": "/wɪn/",
+      "pos": "v.",
+      "zh": "获胜，赢",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wind",
+      "ipa": "/wɪnd/",
+      "pos": "n.",
+      "zh": "风",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "window",
+      "ipa": "/ˈwɪndəʊ/",
+      "pos": "n.",
+      "zh": "窗户",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "with",
+      "ipa": "/wɪð/",
+      "pos": "prep.",
+      "zh": "和……一起",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "woof",
+      "ipa": "/wʊf/",
+      "pos": "int.",
+      "zh": "汪汪",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "world",
+      "ipa": "/wɜːld/",
+      "pos": "n.",
+      "zh": "世界",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wow",
+      "ipa": "/waʊ/",
+      "pos": "int.",
+      "zh": "哇，呀",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "write",
+      "ipa": "/raɪt/",
+      "pos": "v.",
+      "zh": "写",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "wrong",
+      "ipa": "/rɒŋ/",
+      "pos": "adj.",
+      "zh": "有问题的",
+      "kind": "core",
+      "letter": "W"
+    },
+    {
+      "w": "yeah",
+      "ipa": "/jiːə/",
+      "pos": "adv.",
+      "zh": "是",
+      "kind": "core",
+      "letter": "Y"
+    },
+    {
+      "w": "year",
+      "ipa": "/jɪə(r); jɑː/",
+      "pos": "n.",
+      "zh": "岁",
+      "kind": "core",
+      "letter": "Y"
+    },
+    {
+      "w": "yellow",
+      "ipa": "/ˈjeləʊ/",
+      "pos": "adj. & n.",
+      "zh": "黄色（的）",
+      "kind": "core",
+      "letter": "Y"
+    },
+    {
+      "w": "you",
+      "ipa": "/juː; jə/",
+      "pos": "pron.",
+      "zh": "你；你们",
+      "kind": "core",
+      "letter": "Y"
+    },
+    {
+      "w": "your",
+      "ipa": "/jɔː(r)/",
+      "pos": "pron.",
+      "zh": "你的",
+      "kind": "core",
+      "letter": "Y"
+    },
+    {
+      "w": "zero",
+      "ipa": "/ˈzɪərəʊ/",
+      "pos": "num.",
+      "zh": "零",
+      "kind": "core",
+      "letter": "Z"
+    },
+    {
+      "w": "Toby",
+      "ipa": "/ˈtəʊbi/",
+      "pos": "",
+      "zh": "托比",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Pit",
+      "ipa": "/pɪt/",
+      "pos": "",
+      "zh": "皮特",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Pat",
+      "ipa": "/pæt/",
+      "pos": "",
+      "zh": "帕特",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Peck",
+      "ipa": "/pek/",
+      "pos": "",
+      "zh": "佩克",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Lucky",
+      "ipa": "/ˈlʌki/",
+      "pos": "",
+      "zh": "勒基",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Peter",
+      "ipa": "/ˈpiːtə(r)/",
+      "pos": "",
+      "zh": "彼得",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Anna",
+      "ipa": "/ˈænə/",
+      "pos": "",
+      "zh": "安娜",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Lucy",
+      "ipa": "/ˈluːsi/",
+      "pos": "",
+      "zh": "露西",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Ben",
+      "ipa": "/ben/",
+      "pos": "",
+      "zh": "本",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Emma",
+      "ipa": "/ˈemə/",
+      "pos": "",
+      "zh": "埃玛",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Mike",
+      "ipa": "/maɪk/",
+      "pos": "",
+      "zh": "迈克",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Lily",
+      "ipa": "/ˈlɪli/",
+      "pos": "",
+      "zh": "莉莉",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Tom",
+      "ipa": "/tɒm/",
+      "pos": "",
+      "zh": "汤姆",
+      "kind": "properNoun",
+      "letter": "Names"
+    },
+    {
+      "w": "Sam",
+      "ipa": "/sæm/",
+      "pos": "",
+      "zh": "萨姆",
+      "kind": "properNoun",
+      "letter": "Names"
+    }
+  ]
+}
