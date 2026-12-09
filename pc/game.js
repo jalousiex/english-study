@@ -1019,8 +1019,13 @@ function moveFocus(dir){
 }
 
 /* ---------------- 界面切换 ---------------- */
+/* R65：顶栏「⋯」菜单开合 */
+function topMenuOpen(){const m=$("#top-menu"),b=$("#btn-more");if(!m)return;m.hidden=false;if(b)b.setAttribute("aria-expanded","true");}
+function topMenuClose(){const m=$("#top-menu"),b=$("#btn-more");if(!m||m.hidden)return;m.hidden=true;if(b)b.setAttribute("aria-expanded","false");}
+function topMenuToggle(){const m=$("#top-menu");if(!m)return;m.hidden?topMenuOpen():topMenuClose();}
 function showScreen(name,preferred){
   invalidateFocus();
+  topMenuClose();
   $$(".screen").forEach(s=>s.classList.remove("active"));
   $("#scr-"+name).classList.add("active");
   state.screen=name;
@@ -1595,6 +1600,7 @@ function activate(el){
       if(window.NET&&NET.ready)NET.setGrade(state.grade);
       break;
     }
+    case "more": topMenuToggle();break;
     case "rotate": toggleRotate();break;
     case "fullscreen": toggleFullscreen();break;
     case "share": shareApp();break;
@@ -1667,6 +1673,8 @@ function activate(el){
 }
 /* 点击 / 鼠标：电脑预览也能玩 */
 $("#app").addEventListener("click",e=>{
+  /* R65：点「⋯」菜单外任意处收起 */
+  if(!e.target.closest(".top-more"))topMenuClose();
   /* 小喇叭优先：它可能嵌在可点击的卡片/选项里，必须先拦下，
      否则点喇叭会连带触发外层的答题或翻页。 */
   const sp=e.target.closest(".spk");
@@ -1680,6 +1688,8 @@ $("#app").addEventListener("click",e=>{
   const el=e.target.closest(".focusable");
   if(!el||el.disabled)return;
   focusEl(el,true);activate(el);
+  /* R65：点菜单项执行后收起 */
+  if(el.closest("#top-menu"))topMenuClose();
 });
 
 /* 兼容通道：系统语音助手把文字「上屏」到隐藏输入框 */
@@ -1739,6 +1749,8 @@ function handleKey(k){
   }
   if(k==="MENU"){if(state.screen==="battle")return;showScreen("help",'[data-act="home"]');return}
   if(k==="BACK"){
+    const tm=$("#top-menu");
+    if(tm&&!tm.hidden){topMenuClose();return}
     if(state.screen==="learn"&&typeof LEARN!=="undefined"&&LEARN.inCard()){LEARN.open();return}
     if(state.screen==="battle"){if(window.NET)NET.leaveBattle();return}
     if(state.screen==="rank"){if(window.NET)NET.openLobby();return}
