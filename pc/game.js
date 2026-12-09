@@ -1027,6 +1027,7 @@ function showScreen(name,preferred){
   /* R55：放大标题移到登录页，首页也统一用左上角品牌区；
      仅登录页有 login-hero 大 logo，淡出顶栏品牌区避免双份；visibility 保占位防跳动 */
   $("#app").classList.toggle("on-login",name==="login");
+  $("#app").classList.toggle("on-home",name==="home");
   if(name!=="game"){stopVoiceInput();cancelDelayedSpeak();const af=$("#achieve-fx");if(af)af.innerHTML=""}  // R43：离开答题界面清空成就队列
   renderHud();renderSettings();
   refreshFocus(preferred);

@@ -98,8 +98,6 @@
           <button class="btn-ghost focusable" data-act="memory" id="btn-memory">📊 记忆库</button>
         </div>
       </div>
-      <!-- R56：横屏/遥控器提示移到左下角边角小字，不再占首页顶部 -->
-      <div class="home-corner-hint">▶ 横屏大画面 · 遥控器 / 触屏都能玩 · 支持语音跟读</div>
     </section>
 
     <!-- ============ 单词学堂：先学后玩（内容由 learn.js 渲染） ============ -->
@@ -308,6 +306,8 @@
       <span class="pc-only"><span class="k">菜单</span> 帮助</span>
       <span class="touch-only">👆 点一点就能玩 · 学习页可左右滑动翻词 · 📚 先学后玩</span>
     </footer>
+    <!-- R64：首页左下角提示与右下部署戳同基线、左右等距（同在 #app 坐标系） -->
+    <div class="home-corner-hint">▶ 横屏大画面 · 遥控器 / 触屏都能玩 · 支持语音跟读</div>
     <!-- R56：部署戳放 #app 直接子层（不在 topbar 内），右下角绝对定位；仅在线版读到 deployedAt 才显示 -->
     <div id="deploy-stamp" title="当前域名部署的版本日期"></div>
     <!-- R36：toast 放在 #app 内，跟随画面旋转/缩放；文字方向自动与页面其余文字一致 -->

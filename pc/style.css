@@ -81,7 +81,8 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
    两列等宽、拉大间距，整屏不挤满。 */
 #scr-home{display:grid;grid-template-columns:820px 1fr;gap:96px;align-items:center}
 /* R56：横屏/遥控器提示移到页面左下角边角小字，不再占首页顶部主视觉 */
-.home-corner-hint{position:absolute;left:0;bottom:-58px;font-size:15px;color:#5f74a4;letter-spacing:1px;font-weight:600;pointer-events:none}
+.home-corner-hint{display:none;position:absolute;left:24px;bottom:92px;font-size:15px;color:#5f74a4;letter-spacing:1px;font-weight:600;pointer-events:none;z-index:3}
+#app.on-home .home-corner-hint{display:block}
 .hero .grade-label{margin-top:8px}
 .hero p{font-size:24px;line-height:1.9;color:#a8badf;max-width:760px;margin-top:22px}
 .daily{margin-top:44px;padding:26px 30px;border-radius:26px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);display:flex;align-items:center;gap:22px}
