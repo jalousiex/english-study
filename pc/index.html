@@ -26,15 +26,20 @@
       <div class="brand"><span class="logo emoji">🎮</span><div><b>英语冒险岛</b><small>ENGLISH QUEST · TV</small></div></div>
       <div id="hud"></div>
       <div class="top-actions">
-        <!-- 角落控件：全屏 + 横竖屏开关（不用遮挡式覆盖层，D-pad / 触屏都能点） -->
+        <!-- 常驻：全屏 + 旋转 + 对战（移动端高频，保持一眼可见） -->
         <button class="icon-btn focusable fullscreen-btn" data-act="fullscreen" id="btn-fullscreen" title="全屏 + 横屏铺满 / 退出"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
-        <!-- 分享：弹出系统分享面板，可选「在浏览器中打开」或复制；解决 App 内浏览器无法复制地址的问题 -->
-        <button class="icon-btn focusable" data-act="share" id="btn-share" title="分享 / 用系统浏览器打开">🔗</button>
         <button class="icon-btn focusable rotate-btn" data-act="rotate" id="btn-rotate" title="旋转画面 / 横屏开关">🔄</button>
         <button class="icon-btn focusable net-only" data-act="lobby" id="btn-lobby" title="在线对战大厅">🌐</button>
-        <button class="icon-btn focusable net-only" data-act="profile" id="btn-profile" title="我的资料">👤</button>
-        <button class="icon-btn focusable" data-act="sound" id="btn-sound" title="音效开关">🔊</button>
-        <button class="icon-btn focusable" data-act="help" title="帮助与设置">?</button>
+        <!-- R65：低频项收进「⋯」菜单（帮助 / 分享 / 我的资料 / 音效） -->
+        <div class="top-more">
+          <button class="icon-btn focusable" data-act="more" id="btn-more" title="更多" aria-haspopup="true" aria-expanded="false">⋯</button>
+          <div class="top-menu" id="top-menu" role="menu" hidden>
+            <button class="top-menu-item focusable" data-act="help" role="menuitem"><span class="mi-ico">?</span><span class="mi-tx">帮助与设置</span></button>
+            <button class="top-menu-item focusable" data-act="share" id="btn-share" role="menuitem"><span class="mi-ico">🔗</span><span class="mi-tx">分享 / 浏览器打开</span></button>
+            <button class="top-menu-item focusable net-only" data-act="profile" id="btn-profile" role="menuitem"><span class="mi-ico">👤</span><span class="mi-tx">我的资料</span></button>
+            <button class="top-menu-item focusable" data-act="sound" role="menuitem"><span class="mi-ico" id="btn-sound">🔊</span><span class="mi-tx">音效开关</span></button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -252,9 +257,13 @@
 
     <!-- ============ 帮助 / 设置页 ============ -->
     <section class="screen" id="scr-help">
-      <div class="panel">
-        <div class="result-title" style="margin-bottom:6px">操作说明 & 语音设置</div>
-        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 1-6 年级，学习/闯关/对战都只用本年级内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级实时对战；⤢ 是角落的全屏按钮（再点一次退出），🔄 是画面旋转开关。手机竖屏会自动放大铺满、左右拖动查看两侧、双指捏合可放大看清字；想横着铺满点 🔄。手机浏览器若不支持网页全屏，请把本页「添加到主屏幕」后打开。</div>
+      <div class="panel net-panel">
+        <div class="net-head page-head">
+          <div><div class="result-title ph-title">操作说明 & 语音设置</div>
+            <div class="result-sub ph-sub">玩法、发音与遥控器操作说明</div></div>
+          <div class="ph-actions"><button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 24px">◀ 返回首页</button></div>
+        </div>
+        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 3/4/5 年级或「🧩 拓展词库」，学习/闯关/对战只用当前内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级对战；⤢ 全屏按钮，🔄 旋转开关。手机竖屏默认整屏可见，双指捏合可临时放大并缩回，点 🔄 横屏铺满。手机浏览器不支持网页全屏时，请「添加到主屏幕」后打开。</div>
         <div class="help-grid">
           <div class="help-card">
             <h3>🕹️ 遥控器操作</h3>
@@ -265,7 +274,7 @@
               <li><span class="keycap">菜单</span> 打开本页</li>
               <li><span class="keycap">🎤</span> 语音键：口语跟读模式下直接开麦</li>
             </ul>
-            <p style="margin-top:12px">电脑上可用鼠标、键盘数字键与字母键操作；手机竖屏会自动放大铺满，左右拖动查看、双指捏合放大，点 🔄 可横屏铺满；横屏下直接点按即可，学习页还能左右滑动翻词。</p>
+            <p style="margin-top:12px">电脑上可用鼠标、键盘数字键与字母键操作；手机竖屏默认整屏可见，双指捏合可临时放大并缩回，点 🔄 横屏铺满；横屏直接点按，学习页可左右滑动翻词。</p>
           </div>
           <div class="help-card">
             <h3>📖 玩法与发音</h3>
@@ -291,7 +300,6 @@
               <button class="set-btn focusable" data-act="setspell" id="set-spell">🔤 拼词难度</button>
               <button class="set-btn focusable" data-act="voice" id="help-voice">🗣️ 朗读开关</button>
               <button class="set-btn focusable" data-act="sound" id="help-sound">🔊 音效开关</button>
-              <button class="set-btn focusable" data-act="home" style="border-color:rgba(255,203,92,.4);background:rgba(255,203,92,.10);color:#ffd274">◀ 返回首页</button>
             </div>
           </div>
         </div>
