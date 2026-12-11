@@ -26,11 +26,10 @@
       <div class="brand"><span class="logo emoji">🎮</span><div><b>英语冒险岛</b><small>ENGLISH QUEST · TV</small></div></div>
       <div id="hud"></div>
       <div class="top-actions">
-        <!-- 常驻：全屏 + 旋转 + 对战（移动端高频，保持一眼可见） -->
+        <!-- 常驻：全屏 + 对战（移动端高频，保持一眼可见）；旋转收进「⋯」菜单 -->
         <button class="icon-btn focusable fullscreen-btn" data-act="fullscreen" id="btn-fullscreen" title="全屏 + 横屏铺满 / 退出"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span></button>
-        <button class="icon-btn focusable rotate-btn" data-act="rotate" id="btn-rotate" title="旋转画面 / 横屏开关">🔄</button>
         <button class="icon-btn focusable net-only" data-act="lobby" id="btn-lobby" title="在线对战大厅">🌐</button>
-        <!-- R65：低频项收进「⋯」菜单（帮助 / 分享 / 我的资料 / 音效） -->
+        <!-- R65/R67：低频项收进「⋯」菜单（帮助 / 分享 / 我的资料 / 音效 / 旋转） -->
         <div class="top-more">
           <button class="icon-btn focusable" data-act="more" id="btn-more" title="更多" aria-haspopup="true" aria-expanded="false">⋯</button>
           <div class="top-menu" id="top-menu" role="menu" hidden>
@@ -38,6 +37,7 @@
             <button class="top-menu-item focusable" data-act="share" id="btn-share" role="menuitem"><span class="mi-ico">🔗</span><span class="mi-tx">分享 / 浏览器打开</span></button>
             <button class="top-menu-item focusable net-only" data-act="profile" id="btn-profile" role="menuitem"><span class="mi-ico">👤</span><span class="mi-tx">我的资料</span></button>
             <button class="top-menu-item focusable" data-act="sound" role="menuitem"><span class="mi-ico" id="btn-sound">🔊</span><span class="mi-tx">音效开关</span></button>
+            <button class="top-menu-item focusable" data-act="rotate" id="btn-rotate" role="menuitem"><span class="mi-ico" id="rotate-ico">🔄</span><span class="mi-tx" id="rotate-tx">旋转画面 / 横屏铺满</span></button>
           </div>
         </div>
       </div>
@@ -263,7 +263,7 @@
             <div class="result-sub ph-sub">玩法、发音与遥控器操作说明</div></div>
           <div class="ph-actions"><button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 24px">◀ 返回首页</button></div>
         </div>
-        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 3/4/5 年级或「🧩 拓展词库」，学习/闯关/对战只用当前内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级对战；⤢ 全屏按钮，🔄 旋转开关。手机竖屏默认整屏可见，双指捏合可临时放大并缩回，点 🔄 横屏铺满。手机浏览器不支持网页全屏时，请「添加到主屏幕」后打开。</div>
+        <div class="help-note">🎓 <b>按年级先学后玩</b>：首页选 3/4/5 年级或「🧩 拓展词库」，学习/闯关/对战只用当前内容。学堂分「单词场景 / 语法小课堂 / 常用句型」，学完点「去冒险」立刻检验。🌐 右上角进在线大厅、设昵称、看排行、同年级对战；⤢ 全屏按钮，⋯ 菜单里可旋转画面。手机竖屏默认整屏可见，双指捏合可临时放大并缩回，从 ⋯ 菜单点旋转可横屏铺满。手机浏览器不支持网页全屏时，请「添加到主屏幕」后打开。</div>
         <div class="help-grid">
           <div class="help-card">
             <h3>🕹️ 遥控器操作</h3>
@@ -274,7 +274,7 @@
               <li><span class="keycap">菜单</span> 打开本页</li>
               <li><span class="keycap">🎤</span> 语音键：口语跟读模式下直接开麦</li>
             </ul>
-            <p style="margin-top:12px">电脑上可用鼠标、键盘数字键与字母键操作；手机竖屏默认整屏可见，双指捏合可临时放大并缩回，点 🔄 横屏铺满；横屏直接点按，学习页可左右滑动翻词。</p>
+            <p style="margin-top:12px">电脑上可用鼠标、键盘数字键与字母键操作；手机竖屏默认整屏可见，双指捏合可临时放大并缩回，从 ⋯ 菜单点旋转可横屏铺满；横屏直接点按，学习页可左右滑动翻词。</p>
           </div>
           <div class="help-card">
             <h3>📖 玩法与发音</h3>

@@ -775,9 +775,12 @@ function fit(){
   }
   document.body.classList.toggle("touch",isTouchDevice());
   syncViewport(portrait);
-  const btn=$("#btn-rotate");
-  if(btn){btn.classList.toggle("on",manualRotate);btn.classList.toggle("suggest",!rotated&&H>W*1.08&&Math.min(W,H)<=560)}
-  if(btn)btn.textContent=manualRotate?"🔃":"🔄";
+  /* R67：旋转项已收进「⋯」菜单，状态同步到菜单项的图标与文案（不再改角落按钮）。
+     菜单项默认隐藏，suggest 呼吸提示随之取消，避免打开菜单时无故闪烁。 */
+  const rbtn=$("#btn-rotate"),rico=$("#rotate-ico"),rtx=$("#rotate-tx");
+  if(rbtn)rbtn.classList.toggle("on",manualRotate);
+  if(rico)rico.textContent=manualRotate?"🔃":"🔄";
+  if(rtx)rtx.textContent=manualRotate?"恢复竖屏":"旋转画面 / 横屏铺满";
   /* R32：全屏按钮与旋转按钮共用 manualRotate 状态，任一路径触发后都同步，避免图标脱节 */
   syncFullscreenBtn();
 }

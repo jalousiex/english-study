@@ -413,12 +413,11 @@ body.touch .pc-only{display:none}
    flex 双向居中 + line-height:1，避免字形偏移导致「大小不一致、不居中」；仍在角落（H3） */
 .fullscreen-btn{width:64px;height:64px;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
 .fullscreen-btn .ic{display:block;font-size:30px;line-height:1;text-align:center;width:100%}
-/* 角落旋转开关：不再有全屏遮挡层，竖屏时点一下就把画面转 90° 铺满 */
+/* 角落全屏开关：不再有全屏遮挡层 */
 #btn-fullscreen.on{border-color:#4ff0d0;background:rgba(79,240,208,.22)}
-.rotate-btn{transition:transform .2s,background .2s,border-color .2s}
-.rotate-btn.on{border-color:#4ff0d0;background:rgba(79,240,208,.22);transform:rotate(90deg)}
-.rotate-btn.suggest{animation:rotHint 2.4s ease-in-out infinite}
-@keyframes rotHint{0%,100%{box-shadow:0 0 0 0 rgba(79,240,208,0)}50%{box-shadow:0 0 0 8px rgba(79,240,208,.16)}}
+/* R67：旋转项收进「⋯」菜单，on 态沿用菜单项高亮，不再有角落按钮与呼吸提示 */
+.top-menu-item.on{background:rgba(79,240,208,.16);border-color:rgba(79,240,208,.42)}
+.top-menu-item.on .mi-ico{color:#4ff0d0}
 /* 后端不可用（离线单机版）时，所有在线入口自动隐藏 */
 .net-only{display:none}
 body.online .net-only{display:grid}
