@@ -1096,15 +1096,17 @@ async function api(req, res, pathname, query) {
     return;
   }
 
-  /* ---- R50：对战「按住发言」——录音 base64 经 SSE 房间广播中继到其他玩家终端播放。
+  /* ---- R50 对讲 + R73 时机返工：等待房间「按住发言」——录音 base64 经 SSE 房间广播中继到其他玩家终端播放。
      半双工（按住→松手→对方整段播放），零依赖复用 SSE 下行 + POST 上行；
      限长（≤48KB base64 ≈ 6s opus）、限频（1.5s/段）、限次（60 段/局）防滥用；
-     只在 playing 态开放，广播时排除发送者自己（不回放）。 ---- */
+     R73：只在 waiting 态开放（等人时先聊两句），正式对战 playing 态关闭，避免压过音效/听读；
+     广播时排除发送者自己（不回放）。 ---- */
   if (pathname === "/api/battle/voice" && req.method === "POST") {
     const uid = clean(body.uid, 64), code = clean(body.code, 8).toUpperCase();
     if (!authUid(req, body)) return json(res, 401, { error: "unauthorized", message: "登录状态已失效，请重新登录" });
     const r = ROOMS[code];
-    if (!r || r.state !== "playing" || r.players.indexOf(uid) < 0) return json(res, 409, { error: "not_playing" });
+    if (!r || r.state !== "waiting" || r.players.indexOf(uid) < 0)
+      return json(res, 409, { error: "not_waiting", message: "对讲只在等待房间开放，开始对战就无法发言了" });
     const audio = typeof body.audio === "string" ? body.audio : "";
     if (!audio || audio.length > 48000) return json(res, 413, { error: "too_big", message: "语音太长，按住别超过 6 秒" });
     const now = Date.now();
