@@ -1040,6 +1040,14 @@ function showScreen(name,preferred){
   renderHud();renderSettings();
   refreshFocus(preferred);
 }
+/* R69：段位口径——按「跨年级总积分」分档，阈值实施侧暂定、可一句话反转 */
+function rankTier(score){
+  score=+score||0;
+  if(score>=5000)return"🏆 大师";
+  if(score>=2000)return"🥈 高手";
+  if(score>=500)return"🌿 进阶";
+  return"🌱 新手";
+}
 function renderHud(){
   const hud=$("#hud"),lv=Math.max(0,Math.min(3,state.lives));
   if(state.screen==="game"){
@@ -1050,14 +1058,32 @@ function renderHud(){
       '<div class="chip combo'+(tier?' tier'+tier:'')+'"><span class="lab">连击</span><span class="val">×'+state.combo+flame+'</span></div>'+
       '<div class="chip"><span class="hearts">'+("❤️".repeat(lv)+"🖤".repeat(3-lv))+'</span></div>';
   }else{
-    hud.innerHTML='<div class="chip gold"><span class="lab">🏆 最高分</span><span class="val">'+state.best+'</span></div>'+
-      '<div class="chip net-only" id="net-chip"><span class="lab">🌟 <span id="net-nick">我</span></span><span class="val" id="net-score">0</span></div>';
+    /* R69：合并为两个可点击入口——积分(点击→排行榜) + 个人状态(点击→统计页)。
+       两个积分口径都显示：总积分=跨年级 allScore，副标=本年级分片 totalScore。 */
+    const u=(window.NET&&NET.ready&&NET.user)?NET.user:null;
+    const all=u?(+u.allScore||0):(+state.best||0);
+    const mine=u?(+u.totalScore||0):(+state.best||0);
+    const nick=u?(u.label||u.nick):"单机玩家";
+    const avatar=u?(u.avatar||"🧑"):"🧑";
+    hud.innerHTML=
+      '<button class="chip chip-link gold focusable" data-act="rank" id="hud-score" title="查看积分排行榜">'+
+        '<span class="lab">🏆 总积分</span><span class="val" id="hud-all">'+all+'</span>'+
+        '<span class="chip-sub">本年级 <b id="hud-mine">'+mine+'</b></span><span class="chev">›</span>'+
+      '</button>'+
+      '<button class="chip chip-link focusable" data-act="stats" id="hud-me" title="个人统计">'+
+        '<span class="hud-av emoji">'+avatar+'</span>'+
+        '<span class="lab" id="net-nick">'+nick+'</span>'+
+        '<span class="chip-sub hud-tier" id="hud-tier">'+rankTier(all)+'</span><span class="chev">›</span>'+
+      '</button>';
   }
-  $("#btn-sound").textContent=state.sound?"🔊":"🔇";
-  if(window.NET&&NET.ready&&NET.user){
-    const n=$("#net-nick"),s=$("#net-score");
-    if(n)n.textContent=NET.user.label||NET.user.nick;
-    if(s)s.textContent=NET.user.totalScore;
+  const bs=$("#btn-sound");if(bs)bs.textContent=state.sound?"🔊":"🔇";
+  if(state.screen!=="game"&&window.NET&&NET.ready&&NET.user){
+    const u=NET.user,all=+u.allScore||0;
+    const n=$("#net-nick"),s=$("#hud-all"),m=$("#hud-mine"),t=$("#hud-tier");
+    if(n)n.textContent=u.label||u.nick;
+    if(s)s.textContent=all;
+    if(m)m.textContent=+u.totalScore||0;
+    if(t)t.textContent=rankTier(all);
   }
 }
 function renderSettings(){
@@ -1609,6 +1635,7 @@ function activate(el){
     case "profile": if(window.NET)NET.openProfile();break;
     case "lobby": if(window.NET)NET.openLobby();break;
     case "rank": if(window.NET)NET.openRank();break;
+    case "stats": if(window.NET)NET.openStats();break;
     case "battle-leave": if(window.NET)NET.leaveBattle();break;
     /* ---- 单词学堂：先学后玩 ---- */
     case "learn": stopOnline();LEARN.open();break;

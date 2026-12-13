@@ -110,6 +110,37 @@ function hashEquals(a, b) {
 function sessionCookie(raw) {
   return "eqtok=" + raw + "; HttpOnly; SameSite=Strict; Path=/";
 }
+/* ---- R68：内置管理员（发起人拍板「简单内置一个 admin」）----
+   admin 不进 DB.users，不占排行榜名额；用内置密码换短时令牌，令牌只在内存。
+   做账号清理 / 积分重置两件事，所有动作写 data/admin-log.jsonl。 */
+const ADMIN_NAME = "admin";
+const ADMIN_PASS = process.env.ADMIN_PASS || "eqadmin2026";   /* 内置固定口令，可用环境变量覆盖 */
+const ADMIN_LOG = path.join(DATA_DIR, "admin-log.jsonl");
+const ADMIN_TOKENS = new Map();          /* token -> 过期时间戳；进程重启即失效，需重新登录 */
+const ADMIN_TTL = 2 * 60 * 60 * 1000;    /* 2 小时 */
+function adminNewToken() {
+  const t = crypto.randomBytes(24).toString("hex");
+  ADMIN_TOKENS.set(t, Date.now() + ADMIN_TTL);
+  return t;
+}
+function adminTokenOK(raw) {
+  if (!raw) return false;
+  const exp = ADMIN_TOKENS.get(raw);
+  if (!exp) return false;
+  if (exp < Date.now()) { ADMIN_TOKENS.delete(raw); return false; }
+  return true;
+}
+function isAdminReq(req, body) {
+  return tokenCandidates(req, body).some(adminTokenOK);
+}
+function adminLog(action, targetUid, extra) {
+  try {
+    const rec = { at: new Date().toISOString(), action: action, target: targetUid || "" };
+    if (extra) Object.assign(rec, extra);
+    fs.appendFileSync(ADMIN_LOG, JSON.stringify(rec) + "\n", "utf8");
+  } catch (e) { console.error("[admin] 日志写入失败:", e.message); }
+}
+
 /* token 候选：cookie eqtok 优先，body.token / X-EQ-Token 作可选兜底 */
 function tokenCandidates(req, body) {
   const out = [];
@@ -128,6 +159,7 @@ function userByToken(raw) {
   const h = tokHash(raw);
   const users = Object.keys(DB.users).map(k => DB.users[k]);
   for (const u of users) {
+    if (u.disabled) continue;   /* R68：软删账号不再认其 token */
     if (hashEquals(u.sessionTokenHash, h)) return u;
     if (u.sessionToken && u.sessionToken === raw) {   /* 旧明文迁移，保留一版 */
       u.sessionTokenHash = h;
@@ -151,7 +183,7 @@ function authUid(req, body) {
   if (!uidOK(claimed) || !DB.users[claimed]) return null;
   for (const raw of tokenCandidates(req, body)) {
     const u = userByToken(raw);
-    if (u && u.uid === claimed) return claimed;
+    if (u && u.uid === claimed && !u.disabled) return claimed;
   }
   return null;
 }
@@ -196,6 +228,17 @@ function refreshShardPeriods(s) {
   if (s.dayKey !== dayKey(Date.now())) { s.dayKey = dayKey(Date.now()); s.day = 0; changed = true; }
   return changed;
 }
+/* R69：跨年级总积分与各年级明细——只读汇总，供 HUD「总积分」与独立统计页展示。
+   口径：各年级分片 total 之和；不读写、不影响任何计分逻辑。 */
+function allScoreOf(u) {
+  let sum = 0; const detail = {};
+  const m = (u && u.scoresByGrade) || {};
+  Object.keys(m).forEach(k => {
+    const v = (m[k] && m[k].total) || 0;
+    detail[k] = v; sum += v;
+  });
+  return { all: sum, byGrade: detail };
+}
 /* R47：老数据一次性迁移——历史积分无法按年级拆分，默认整体迁入用户当前年级分片（口径已在 PR 写明）。
    迁移后顶层 totalScore 等字段冻结，仅作遗留兼容，不再读写计分。 */
 function migrateScores(u) {
@@ -224,6 +267,9 @@ function publicUser(u) {
     label: displayName(u), avatar: u.avatar, grade: u.grade,
     hasPass: !!u.passHash,
     totalScore: s.total,
+    /* R69：两个口径都下发——totalScore=当前年级分片，allScore=跨年级总和，gradeScores=分年级明细 */
+    allScore: allScoreOf(u).all,
+    gradeScores: allScoreOf(u).byGrade,
     weekScore: s.weekKey === nowWeek() ? s.week : 0,
     monthScore: s.monthKey === monthKey(Date.now()) ? s.month : 0,
     dayScore: s.dayKey === dayKey(Date.now()) ? s.day : 0,
@@ -660,6 +706,9 @@ async function api(req, res, pathname, query) {
     const pass = body.pass;
     /* 先按用户名找账号：旧版迁移账号的 uid 不是哈希值，不能只按 uid 查 */
     let u = userByUsername(username), isNew = false;
+    if (u && u.disabled) return json(res, 403, {
+      error: "account_disabled", message: "该账号已被管理员停用，如有疑问请联系管理员"
+    });
     if (!u) {
       if (!passOK(pass)) return json(res, 400, {
         error: "need_pass", message: "新账号请设置 4 位或 6 位数字密码"
@@ -778,6 +827,60 @@ async function api(req, res, pathname, query) {
     const uid = clean(query.get("uid"), 64);
     if (!uidOK(uid) || !DB.users[uid]) return json(res, 404, { error: "not_found" });
     return json(res, 200, { user: publicUser(getUser(uid)) });
+  }
+
+  /* ---- R68：管理员接口 ---- */
+  if (pathname === "/api/admin/login" && req.method === "POST") {
+    if (String(body.pass || "") !== ADMIN_PASS) {
+      adminLog("login_fail", "", { ip: req.socket && req.socket.remoteAddress });
+      return json(res, 403, { error: "bad_admin_pass", message: "管理员口令不正确" });
+    }
+    const token = adminNewToken();
+    adminLog("login_ok", "");
+    return json(res, 200, { ok: true, token: token });
+  }
+  if (pathname.indexOf("/api/admin/") === 0) {
+    if (!isAdminReq(req, body)) {
+      adminLog("denied", clean(body && body.uid, 64), { path: pathname });
+      return json(res, 403, { error: "admin_only", message: "需要管理员权限" });
+    }
+    if (pathname === "/api/admin/users" && req.method === "GET") {
+      const list = Object.keys(DB.users).map(k => {
+        const u = DB.users[k], p = publicUser(u);
+        return { uid: u.uid, username: u.username || "", nick: u.nick, avatar: u.avatar,
+                 grade: u.grade, disabled: !!u.disabled,
+                 totalScore: p.totalScore, allScore: p.allScore,
+                 plays: p.plays, wins: p.wins, battles: p.battles };
+      }).sort((a, b) => b.allScore - a.allScore || a.nick.localeCompare(b.nick));
+      return json(res, 200, { total: list.length, users: list });
+    }
+    const target = clean(body && body.uid, 64);
+    const u = DB.users[target];
+    if (pathname === "/api/admin/reset-score" && req.method === "POST") {
+      if (!uidOK(target) || !u) return json(res, 404, { error: "not_found", message: "账号不存在" });
+      if (body.confirm !== true) return json(res, 400, { error: "need_confirm", message: "缺少二次确认参数" });
+      /* R47：清零覆盖全部分片 + 顶层遗留字段，避免迁移/旧代码把分数读回来 */
+      const m = u.scoresByGrade || {};
+      Object.keys(m).forEach(k => {
+        const s = m[k];
+        s.total = 0; s.week = 0; s.month = 0; s.day = 0; s.best = 0;
+      });
+      u.scoresByGrade = m;
+      u.totalScore = 0; u.weekScore = 0; u.monthScore = 0; u.dayScore = 0; u.best = 0;
+      u.updatedAt = Date.now(); saveNow();
+      adminLog("reset_score", target, { by: "admin" });
+      return json(res, 200, { ok: true, user: publicUser(u) });
+    }
+    if (pathname === "/api/admin/delete-user" && req.method === "POST") {
+      if (!uidOK(target) || !u) return json(res, 404, { error: "not_found", message: "账号不存在" });
+      if (body.confirm !== true) return json(res, 400, { error: "need_confirm", message: "缺少二次确认参数" });
+      /* 软删：保留资料与积分供恢复，仅禁用登录并清会话 */
+      u.disabled = true;
+      delete u.sessionTokenHash; delete u.sessionToken;
+      u.updatedAt = Date.now(); saveNow();
+      adminLog("delete_user", target, { by: "admin" });
+      return json(res, 200, { ok: true, uid: target });
+    }
   }
 
   /* ---- 积分上报 ---- */

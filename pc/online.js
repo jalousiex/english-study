@@ -17,7 +17,8 @@ var NET = (function () {
     room: null, es: null, qStart: 0, locked: false, curQi: -1,
     rankBoard: "grade", rankPeriod: "total",   // R48：双榜（年级榜/总分榜），默认年级榜
     voiceMuted: false,   // R50：本地静音对方语音
-    lastResult: null
+    lastResult: null,
+    adminToken: ""       // R68：管理员短时令牌，只在内存，不落 localStorage
   };
 
   /* ---------------- 基础 ---------------- */
@@ -37,6 +38,8 @@ var NET = (function () {
 
   function req(url, method, body) {
     var opt = { method: method || "GET", headers: { "Content-Type": "application/json" } };
+    /* R68：管理员令牌走既有 X-EQ-Token 通道（tokenCandidates 已支持），仅管理会话设置 */
+    if (S.adminToken) opt.headers["X-EQ-Token"] = S.adminToken;
     if (body) opt.body = JSON.stringify(body);
     return fetch(url, opt).then(function (r) {
       return r.json().then(function (j) { return { status: r.status, data: j }; });
@@ -67,6 +70,11 @@ var NET = (function () {
       S.ready = true;
       document.body.classList.add("online");
       bindNetClicks();
+      /* R68：独立管理入口——地址栏加 #admin 直达，不进普通用户的 ⋯ 菜单 */
+      if (window.location.hash === "#admin") showAdminLogin();
+      window.addEventListener("hashchange", function () {
+        if (window.location.hash === "#admin") showAdminLogin();
+      });
       /* 内容版本比对：服务端题库与本地页面不一致时提示刷新（缓存了旧单文件的场景） */
       var localCv = (typeof CONTENT !== "undefined" && CONTENT.contentVersion) || "";
       var remoteCv = r.data.contentVersion || "";
@@ -107,7 +115,8 @@ var NET = (function () {
           '本机登录后会记住你，下次免密；换设备或退出后需要重新输入密码。昵称可在「我的资料」里随时改。</div>' +
         '<div class="login-err" id="login-err">' + esc(msg || "") + "</div>" +
         '<button class="btn-primary focusable" data-net="login" id="login-go">进入游戏 ▶</button>' +
-      "</div>";
+      "</div>" +
+      '<div class="login-admin"><button class="link-btn focusable" data-net="admin-entry">🛠️ 管理</button></div>';
     bindInputs();
     if (typeof showScreen === "function") showScreen("login", "#login-username");
   }
@@ -356,6 +365,146 @@ var NET = (function () {
     if (!S.ready) { toast("当前是离线单机模式"); return; }
     renderRank();
     showScreen("rank", "#rank-filters .rf");
+  }
+  /* ---------------- 个人统计（R69 独立新页，只读） ---------------- */
+  function openStats() {
+    if (!S.ready) { toast("统计需在线模式，请先登录"); return; }
+    showScreen("stats", "#stats-body .stat-avatar");
+    renderStats();
+  }
+  function renderStats() {
+    var box = el("stats-body"); if (!box) return;
+    box.innerHTML = '<div class="fc-hint">正在读取统计…</div>';
+    req("/api/user?uid=" + encodeURIComponent(S.uid), "GET").then(function (r) {
+      if (r.status !== 200) throw new Error("user");
+      var u = r.data.user;
+      S.user = u;
+      if (typeof renderHud === "function") renderHud();
+      var all = +u.allScore || 0, mine = +u.totalScore || 0;
+      var gs = u.gradeScores || {};
+      var tier = (typeof rankTier === "function") ? rankTier(all) : (all >= 5000 ? "🏆 大师" : all >= 2000 ? "🥈 高手" : all >= 500 ? "🌿 进阶" : "🌱 新手");
+      var gIds = (CONTENT.ONLINE_GRADES || [3, 4, 5]);
+      var detail = gIds.map(function (id) {
+        var g = CONTENT.byId(id);
+        return '<div class="st-grade"><span>' + (g ? g.icon + " " + g.name : id + " 年级") + '</span><b>' + (+gs[id] || 0) + '</b></div>';
+      }).join("");
+      box.innerHTML =
+        '<div class="st-hero">' +
+          '<div class="st-avatar emoji">' + esc(u.avatar || "🧑") + '</div>' +
+          '<div class="st-ident"><div class="st-name">' + esc(label(u)) + '</div>' +
+            '<div class="st-tier">' + esc(tier) + '</div></div>' +
+        '</div>' +
+        '<div class="st-scores">' +
+          '<div class="st-score main"><span>🌟 总积分（跨年级）</span><b id="st-all">' + all + '</b></div>' +
+          '<div class="st-score"><span>📍 本年级积分</span><b>' + mine + '</b></div>' +
+          '<div class="st-score"><span>🏫 我的年级</span><b>' + esc((CONTENT.byId(u.grade) || {}).name || u.grade) + '</b></div>' +
+        '</div>' +
+        '<div class="st-cols">' +
+          '<div class="st-card"><div class="fc-title">📈 分年级积分明细</div>' + detail +
+            '<div class="fc-hint">总积分为各年级分片之和；切换年级后积分分别累计。</div></div>' +
+          '<div class="st-card"><div class="fc-title">🎯 战绩</div>' +
+            '<div class="sc-grid">' +
+              '<div><b>' + (u.plays || 0) + '</b><span>闯关次数</span></div>' +
+              '<div><b>' + (u.wins || 0) + '</b><span>胜场</span></div>' +
+              '<div><b>' + (u.battles || 0) + '</b><span>对战次数</span></div>' +
+              '<div><b>' + (u.accuracy || 0) + '%</b><span>正确率</span></div>' +
+            '</div>' +
+            '<button class="btn-ghost focusable" data-net="rank" style="height:58px;width:100%;margin-top:12px;font-size:20px">🏆 查看排行榜 ›</button>' +
+          '</div>' +
+        '</div>';
+      if (typeof refreshFocus === "function") refreshFocus("#stats-body .st-avatar");
+    }).catch(function () {
+      box.innerHTML = '<div class="fc-hint">统计读取失败，请稍后重试。</div>';
+    });
+  }
+
+  /* ---------------- 管理员面板（R68）----------------
+     独立入口：登录页底部低调「管理」链接 → 口令 → 面板；不进普通 ⋯ 菜单。
+     两步确认防误操作：第一次点按钮进入 armed 态，第二次点才真正提交。 */
+  function showAdminLogin(msg) {
+    var box = el("admin-body"); if (!box) return;
+    showScreen("admin", "#admin-pass");
+    box.innerHTML =
+      '<div class="form-card" data-no-key-capture style="max-width:720px;margin:0 auto">' +
+        '<div class="fc-title">🔐 管理员登录</div>' +
+        '<div class="fc-hint">本页仅供管理员使用。口令正确后才可重置积分 / 停用账号，所有操作会记录日志。</div>' +
+        '<input id="admin-pass" class="net-input" type="password" autocomplete="off" placeholder="输入管理员口令">' +
+        '<div class="login-err" id="admin-err">' + esc(msg || "") + '</div>' +
+        '<button class="btn-primary focusable" data-net="admin-login" style="height:64px;font-size:22px">进入管理面板 ▶</button>' +
+      '</div>';
+    if (typeof refreshFocus === "function") refreshFocus("#admin-pass");
+  }
+  function adminLogin() {
+    var pass = (el("admin-pass") || {}).value || "";
+    req("/api/admin/login", "POST", { pass: pass }).then(function (r) {
+      if (r.status !== 200 || !r.data.ok) {
+        var b = el("admin-err"); if (b) b.textContent = (r.data && r.data.message) || "口令不正确";
+        return;
+      }
+      S.adminToken = r.data.token;
+      openAdmin();
+      toast("🛠️ 已进入管理面板");
+    }).catch(function () {
+      var b = el("admin-err"); if (b) b.textContent = "网络异常，请稍后重试";
+    });
+  }
+  function openAdmin() {
+    if (!S.ready) { toast("管理功能需在线模式"); return; }
+    showScreen("admin", "#admin-body .adm-row");
+    renderAdmin();
+  }
+  function renderAdmin() {
+    var box = el("admin-body"); if (!box) return;
+    if (!S.adminToken) { showAdminLogin(); return; }
+    box.innerHTML = '<div class="fc-hint">正在读取账号列表…</div>';
+    req("/api/admin/users", "GET").then(function (r) {
+      if (r.status === 403) { S.adminToken = ""; showAdminLogin("管理会话已过期，请重新输入口令"); return; }
+      if (r.status !== 200) throw new Error("users");
+      var us = r.data.users || [];
+      var rows = us.map(function (x) {
+        return '<div class="adm-row' + (x.disabled ? " disabled" : "") + '">' +
+          '<div class="adm-id"><span class="emoji">' + esc(x.avatar || "🧑") + '</span>' +
+            '<div><b>' + esc(x.nick || x.username) + '</b><small>' + esc(x.username) +
+              (x.disabled ? ' · 已停用' : '') + '</small></div></div>' +
+          '<div class="adm-meta">' + esc((CONTENT.byId(x.grade) || {}).name || x.grade) +
+            ' · 总' + (x.allScore || 0) + ' / 本' + (x.totalScore || 0) +
+            ' · 闯关' + (x.plays || 0) + ' · 胜' + (x.wins || 0) + '</div>' +
+          '<div class="adm-acts">' +
+            '<button class="btn-ghost focusable" data-net="adm-reset" data-uid="' + esc(x.uid) + '" style="height:52px;font-size:18px;padding:0 18px">重置积分</button>' +
+            (x.disabled
+              ? '<span class="adm-off">已停用 · 数据保留</span>'
+              : '<button class="btn-ghost focusable adm-del" data-net="adm-del" data-uid="' + esc(x.uid) + '" ' +
+                'style="height:52px;font-size:18px;padding:0 18px">停用账号</button>') +
+          '</div></div>';
+      }).join("");
+      box.innerHTML =
+        '<div class="adm-head"><span>共 ' + us.length + ' 个账号</span>' +
+          '<button class="btn-ghost focusable" data-net="admin-refresh" style="height:48px;font-size:18px;padding:0 18px">🔄 刷新</button></div>' +
+        (rows || '<div class="fc-hint">暂无账号</div>') +
+        '<div class="fc-hint" style="margin-top:14px">⚠️ 重置积分 / 停用账号都需要连点两次确认；停用保留数据可后台恢复。</div>';
+    }).catch(function () {
+      box.innerHTML = '<div class="fc-hint">账号列表读取失败，请点「刷新」重试。</div>';
+    });
+  }
+  function adminAction(kind, btn) {
+    /* 两步确认：第一次进入 armed 态，第二次提交 */
+    if (btn.dataset.armed !== "1") {
+      document.querySelectorAll("[data-net^=adm-][data-armed='1']").forEach(function (b) {
+        b.dataset.armed = ""; b.textContent = b.dataset.orig || b.textContent;
+      });
+      btn.dataset.orig = btn.textContent;
+      btn.dataset.armed = "1";
+      btn.textContent = "⚠️ 再点一次确认";
+      return;
+    }
+    var uid = btn.dataset.uid, isDel = kind === "del";
+    var url = isDel ? "/api/admin/delete-user" : "/api/admin/reset-score";
+    var old = btn.textContent; btn.disabled = true; btn.textContent = "处理中…";
+    req(url, "POST", { uid: uid, confirm: true }).then(function (r) {
+      if (r.status !== 200) { toast((r.data && r.data.message) || "操作失败"); btn.disabled = false; btn.textContent = old; return; }
+      toast(isDel ? "✅ 账号已停用" : "✅ 积分已重置");
+      renderAdmin();
+    }).catch(function () { toast("网络异常"); btn.disabled = false; btn.textContent = old; });
   }
   function renderRank() {
     /* R48：两个榜独立排序——年级榜按「每人当前年级分片积分」，总分榜按各分片之和；
@@ -682,6 +831,11 @@ var NET = (function () {
       else if (a === "join-code") joinRoom(t.dataset.code);
       else if (a === "refresh") renderLobby();
       else if (a === "rank") openRank();
+      else if (a === "admin-entry") showAdminLogin();          // R68：独立管理入口
+      else if (a === "admin-login") adminLogin();
+      else if (a === "admin-refresh") renderAdmin();
+      else if (a === "adm-reset") adminAction("reset", t);
+      else if (a === "adm-del") adminAction("del", t);
       else if (a === "rb") { S.rankBoard = t.dataset.b; renderRank(); }   // R48：切榜
       else if (a === "rp") { S.rankPeriod = t.dataset.p; renderRank(); }
       else if (a === "ready") { req("/api/room/ready", "POST", { uid: S.uid, code: S.room.code, ready: true }); }   // R49：准备
@@ -747,7 +901,9 @@ var NET = (function () {
     get room() { return S.room; },
     init: init,
     setGrade: setGrade, submitScore: submitScore,
-    openProfile: openProfile, openLobby: openLobby, openRank: openRank,
+    openProfile: openProfile, openLobby: openLobby, openRank: openRank, openStats: openStats, openAdmin: openAdmin,
+    _renderStats: renderStats, _renderAdmin: renderAdmin,
+    _setAdminToken: function (t) { S.adminToken = t || ""; },
     leaveBattle: leaveBattle, answerBattle: answerBattle,
     /* 调试 / 测试用：渲染对战页三种真实状态，便于验收布局 */
     _preview: function (type, data) {
