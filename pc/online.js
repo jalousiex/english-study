@@ -581,7 +581,7 @@ var NET = (function () {
         break;
       case "start":
         if (m.opponent) setOpponent(m.opponent);
-        pttStop();   // R73：等待态对讲随开局收尾，对战中不保留
+        pttStop();   // R73：停掉等待态遗留录音；随后 renderBattleQuestion 会重建答题页对讲按钮
         if (m.question) renderBattleQuestion(m.question, 0, m.total);
         toast("⚔️ 对手已就位，开始！");
         break;
@@ -598,8 +598,8 @@ var NET = (function () {
         toast("对手离开了房间");
         break;
       case "voice":
-        /* R73：只在等待房间播放对讲；对战态即使收到残留 voice 也不播，避免压过听读 */
-        if (S.phase === "waiting") playVoice(m);
+        /* R73 修订：等待与对战中都播放对讲（发起人要求对战也保留）；离房/结算后 phase 为空则不播 */
+        if (S.phase === "waiting" || S.phase === "playing") playVoice(m);
         break;
     }
   }
@@ -681,9 +681,14 @@ var NET = (function () {
         return '<div class="bt-opt focusable" role="button" tabindex="0" data-net="opt" data-i="' + i + '"><span class="k">' + (i + 1) + "</span><span>" + esc(o) + spk(o) + "</span></div>";
       }).join("") + "</div>" +
       '<div class="bt-feedback" id="bt-fb">⏱ 答得越快，奖励分越高</div>' +
-      "</div>" +
-      /* R73：对讲已从对战答题页移除——对战中有音效与听读，不再叠加对讲 */
-      "";
+      /* R73 修订：对战中保留对讲（发起人改主意），按钮放大、与反馈拉开间距；双模触发同等待页 */
+      '<div class="bt-talkrow bt-talkrow--battle" id="bt-talkrow">' +
+        (PTT.supported
+          ? '<button class="bt-ptt focusable" id="bt-ptt" type="button" data-act="ptt" title="按住发言；遥控器按 OK 开始、再按 OK 发送">🎙️ 按住发言</button>'
+          : '<span class="bt-ptt off">🎙️ 此设备不支持按住发言</span>') +
+        '<button class="bt-vmute focusable" data-net="vmute" type="button">' + (S.voiceMuted ? "🔇 对方已静音" : "🔊 对方语音开") + "</button>" +
+      "</div></div>";
+    bindPtt();
     refreshFocusSafe();
   }
   /* ---------------- R50：按住发言（MediaRecorder → POST → SSE 中继 → 对方 Audio 播放） ----------------
@@ -702,6 +707,8 @@ var NET = (function () {
     var btn = el("bt-ptt");
     if (btn) { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住发言"; }
   }
+  /* R73 修订：等待房间与对战答题页都开放对讲；离房 / 结算后 phase 为空即关闭 */
+  function pttOpen() { return S.phase === "waiting" || S.phase === "playing"; }
   function bindPtt() {
     var btn = el("bt-ptt");
     if (!btn || btn.dataset.pttBound === "1") return;
@@ -720,7 +727,7 @@ var NET = (function () {
   }
   function pttStart(btn) {
     if (!PTT.supported || PTT.rec) return;
-    if (S.phase !== "waiting" || !S.room) return;   // R73：只在等待房间允许发言
+    if (!pttOpen() || !S.room) return;   // R73 修订：等待与对战都允许发言
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       PTT.stream = stream;
       var mime = pttPickMime();
@@ -734,11 +741,11 @@ var NET = (function () {
         PTT.rec = null;
         pttResetBtn();
         /* R73：离房 / 结算后才结束的录音——不发送、不抛错 */
-        if (S.phase !== "waiting" || !S.room || !S.room.code) return;
+        if (!pttOpen() || !S.room || !S.room.code) return;
         if (blob.size < 800) return;   // 过短视为误触，忽略
         var fr = new FileReader();
         fr.onload = function () {
-          if (S.phase !== "waiting" || !S.room || !S.room.code) return;   // FileReader 异步期间可能已离房
+          if (!pttOpen() || !S.room || !S.room.code) return;   // FileReader 异步期间可能已离房
           var audio = String(fr.result).split(",")[1] || "";
           if (audio.length > 48000) { toast("语音太长，按住别超过 6 秒"); return; }
           var code = S.room.code;
