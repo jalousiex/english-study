@@ -976,9 +976,12 @@ function clearFocus(){
 }
 function focusables(){
   if(focusCache)return focusCache;
+  /* R72：切屏有 .26s visibility 过渡，刚激活的页面在首帧可能仍算出 hidden；
+     当前页内的可聚焦元素按「可见」处理，否则首选焦点会误回退到顶栏全屏按钮。 */
+  const active=$(".screen.active");
   focusCache=$$("#topbar .focusable, .screen.active .focusable").filter(el=>
     el.getClientRects().length>0 && !el.disabled &&
-    getComputedStyle(el).visibility!=="hidden" &&
+    ((active&&active.contains(el))||getComputedStyle(el).visibility!=="hidden") &&
     !el.classList.contains("used") && el.style.display!=="none");
   return focusCache;
 }
@@ -995,8 +998,15 @@ function focusEl(el,silent){const items=focusables();const i=items.indexOf(el);s
 function refreshFocus(preferred){
   // 同步设置：读 getBoundingClientRect 会强制完成布局，进入新页面立刻有焦点，
   // 避免遥控器在第一帧按下时「按键丢失」
-  const items=focusables();let idx=0;
+  const items=focusables();if(!items.length)return;
+  let idx=-1;
   if(preferred){const el=typeof preferred==="string"?$(preferred):preferred;const i=items.indexOf(el);if(i>=0)idx=i}
+  /* R72：preferred 失效时优先落焦到当前页内，避免回退到 #topbar 的 HUD / 全屏按钮 */
+  if(idx<0){
+    const active=$(".screen.active");
+    if(active){for(let i=0;i<items.length;i++){if(active.contains(items[i])){idx=i;break}}}
+    if(idx<0)idx=0;
+  }
   setFocus(idx,true);
 }
 /* 按几何方向找最近的可聚焦元素，适配任意网格/不规则布局 */

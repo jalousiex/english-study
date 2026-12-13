@@ -317,7 +317,7 @@ var NET = (function () {
     el("lobby-main").innerHTML =
       '<div class="lobby-card"><h3>⚔️ 创建对战房间</h3>' +
         "<p>生成一个 4 位房间号，发给同年级的小伙伴就能一起竞速。</p>" +
-        '<button class="btn-primary focusable" data-net="create">＋ 创建房间</button></div>' +
+        '<button id="lb-create" class="btn-primary focusable" data-net="create">＋ 创建房间</button></div>' +
       '<div class="lobby-card"><h3>🔑 加入好友房间</h3>' +
         '<input id="lb-code" class="net-input" maxlength="4" placeholder="输入 4 位房间号" autocomplete="off">' +
         '<button class="btn-ghost focusable" data-net="join">加入房间 ▶</button></div>' +
