@@ -1647,6 +1647,8 @@ function activate(el){
     case "rank": if(window.NET)NET.openRank();break;
     case "stats": if(window.NET)NET.openStats();break;
     case "battle-leave": if(window.NET)NET.leaveBattle();break;
+    /* R73：等待房间对讲——遥控器/键盘 OK 切换式（鼠标走 pointer 按住，见 click 委托特判） */
+    case "ptt": if(window.NET)NET.pttToggle();break;
     /* ---- 单词学堂：先学后玩 ---- */
     case "learn": stopOnline();LEARN.open();break;
     case "learn-home": LEARN.open();break;
@@ -1725,6 +1727,9 @@ $("#app").addEventListener("click",e=>{
   }
   const el=e.target.closest(".focusable");
   if(!el||el.disabled)return;
+  /* R73：对讲按钮鼠标/触屏走 pointerdown/up 按住语义，跳过 activate 以免重复触发切换式。
+     遥控器 OK 走 handleKey→activate，不经 DOM click，切换式仍生效。 */
+  if(el.dataset.act==="ptt"){focusEl(el,true);return}
   focusEl(el,true);activate(el);
   /* R65：点菜单项执行后收起 */
   if(el.closest("#top-menu"))topMenuClose();
