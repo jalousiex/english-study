@@ -66,6 +66,16 @@ body{font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Ping
 .chip .val{font-size:30px;color:#fff}
 .chip.gold .val{color:#ffcb5c}
 .chip.combo .val{color:#ff8f5c}
+/* R69：HUD 两个可点击入口——积分(→排行榜) + 个人状态(→统计页) */
+.chip-link{cursor:pointer;transition:background .15s,border-color .15s,transform .15s;color:#fff;font-family:inherit}
+.chip-link:hover{background:rgba(109,240,214,.12);border-color:rgba(109,240,214,.35)}
+.chip-link:active{transform:scale(.97)}
+.chip-link .chip-sub{font-size:15px;color:#8fa4d0;font-weight:600;letter-spacing:.5px;white-space:nowrap}
+.chip-link .chip-sub b{color:#6df0d6;font-size:17px}
+.chip-link .chev{font-size:26px;color:#6df0d6;font-weight:900;margin-left:2px}
+.chip-link .hud-av{font-size:30px;line-height:1}
+.chip-link .hud-tier{color:#ffd274;font-size:15px}
+.chip-link.gold:hover{background:rgba(255,203,92,.12);border-color:rgba(255,203,92,.4)}
 .hearts{letter-spacing:4px;font-size:30px}
 .top-actions{display:flex;gap:16px;align-items:center}
 /* R65：顶栏「⋯」更多菜单 */
@@ -830,3 +840,43 @@ body.online .chip.net-only{display:flex}
 .lc-strip.term-strip .lc-chip{flex:0 0 auto}
 .tb-strip-more{flex:0 0 auto;display:flex;align-items:center;
   font-size:15px;color:#6f83a8;white-space:nowrap;padding:0 8px}
+
+/* ===== R69：个人统计页 ===== */
+#scr-stats .net-panel{overflow:auto}
+.st-hero{display:flex;align-items:center;gap:22px;padding:8px 4px 20px;
+  border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:18px}
+.st-hero .st-avatar{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:66px;background:rgba(109,240,214,.10);border:1px solid rgba(109,240,214,.28)}
+.st-ident .st-name{font-size:34px;font-weight:900;color:#fff}
+.st-ident .st-tier{font-size:22px;font-weight:800;color:#ffd274;margin-top:8px;letter-spacing:1px}
+.st-scores{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-bottom:18px}
+.st-score{padding:18px 22px;border-radius:18px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.09)}
+.st-score span{display:block;font-size:17px;color:#8fa4d0;font-weight:700;margin-bottom:6px}
+.st-score b{font-size:48px;font-weight:900;color:#fff;line-height:1.1}
+.st-score.main b{color:#ffd274}
+.st-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.st-card{padding:20px 24px;border-radius:20px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.09)}
+.st-grade{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;
+  font-size:20px;color:#c3d2f0;border-bottom:1px solid rgba(255,255,255,.06)}
+.st-grade b{font-size:26px;color:#6df0d6}
+.st-card .sc-grid b{font-size:32px}
+
+/* ===== R68：管理员入口与面板 ===== */
+.login-admin{text-align:center;margin-top:16px}
+.link-btn{background:none;border:none;color:#6f84b4;font-size:15px;cursor:pointer;font-family:inherit;
+  text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:#8ba1d0}
+#scr-admin .net-panel{overflow:auto}
+.adm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+  color:#8fa4d0;font-size:18px;font-weight:700}
+.adm-row{display:grid;grid-template-columns:1.1fr 1.2fr auto;align-items:center;gap:16px;
+  padding:14px 18px;border-radius:16px;margin-bottom:10px;
+  background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.08)}
+.adm-row.disabled{opacity:.55}
+.adm-id{display:flex;align-items:center;gap:12px}
+.adm-id .emoji{font-size:34px}
+.adm-id b{font-size:20px;color:#fff;display:block}
+.adm-id small{font-size:14px;color:#8fa4d0}
+.adm-meta{font-size:16px;color:#b9c9ea}
+.adm-acts{display:flex;align-items:center;gap:10px}
+.adm-off{font-size:15px;color:#ff9aa8;white-space:nowrap}

@@ -33,12 +33,13 @@
         <div class="top-more">
           <button class="icon-btn focusable" data-act="more" id="btn-more" title="更多" aria-haspopup="true" aria-expanded="false">⋯</button>
           <div class="top-menu" id="top-menu" role="menu" hidden>
-            <button class="top-menu-item focusable" data-act="help" role="menuitem"><span class="mi-ico">?</span><span class="mi-tx">帮助与设置</span></button>
             <button class="top-menu-item focusable" data-act="share" id="btn-share" role="menuitem"><span class="mi-ico">🔗</span><span class="mi-tx">分享 / 浏览器打开</span></button>
             <button class="top-menu-item focusable net-only" data-act="rank" role="menuitem"><span class="mi-ico">🏆</span><span class="mi-tx">排行榜</span></button>
             <button class="top-menu-item focusable net-only" data-act="profile" id="btn-profile" role="menuitem"><span class="mi-ico">👤</span><span class="mi-tx">我的资料</span></button>
             <button class="top-menu-item focusable" data-act="sound" role="menuitem"><span class="mi-ico" id="btn-sound">🔊</span><span class="mi-tx">音效开关</span></button>
             <button class="top-menu-item focusable" data-act="rotate" id="btn-rotate" role="menuitem"><span class="mi-ico" id="rotate-ico">🔄</span><span class="mi-tx" id="rotate-tx">旋转画面 / 横屏铺满</span></button>
+            <!-- R71：低频置后——帮助与设置移到菜单最后 -->
+            <button class="top-menu-item focusable" data-act="help" role="menuitem"><span class="mi-ico">?</span><span class="mi-tx">帮助与设置</span></button>
           </div>
         </div>
       </div>
@@ -240,6 +241,30 @@
         <div id="rank-filters" class="rank-filters"></div>
         <div id="rank-body" class="rank-body"></div>
         <div id="rank-me" class="rank-me"></div>
+      </div>
+    </section>
+
+    <!-- ============ 个人统计（R69 独立新页，只读） ============ -->
+    <section class="screen" id="scr-stats">
+      <div class="panel net-panel">
+        <div class="net-head page-head">
+          <div><div class="result-title ph-title">📊 个人统计</div>
+            <div class="result-sub ph-sub">积分、段位、战绩与分年级明细，只读展示</div></div>
+          <div class="ph-actions"><button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 24px">◀ 返回首页</button></div>
+        </div>
+        <div id="stats-body" data-no-key-capture></div>
+      </div>
+    </section>
+
+    <!-- ============ 管理员面板（R68 独立入口，不进普通用户菜单） ============ -->
+    <section class="screen" id="scr-admin">
+      <div class="panel net-panel">
+        <div class="net-head page-head">
+          <div><div class="result-title ph-title">🛠️ 管理面板</div>
+            <div class="result-sub ph-sub">仅管理员可见：重置积分 / 停用账号（均有二次确认，操作留痕）</div></div>
+          <div class="ph-actions"><button class="btn-ghost focusable" data-act="home" style="height:64px;font-size:21px;padding:0 24px">◀ 返回首页</button></div>
+        </div>
+        <div id="admin-body" data-no-key-capture></div>
       </div>
     </section>
 

@@ -976,9 +976,12 @@ function clearFocus(){
 }
 function focusables(){
   if(focusCache)return focusCache;
+  /* R72：切屏有 .26s visibility 过渡，刚激活的页面在首帧可能仍算出 hidden；
+     当前页内的可聚焦元素按「可见」处理，否则首选焦点会误回退到顶栏全屏按钮。 */
+  const active=$(".screen.active");
   focusCache=$$("#topbar .focusable, .screen.active .focusable").filter(el=>
     el.getClientRects().length>0 && !el.disabled &&
-    getComputedStyle(el).visibility!=="hidden" &&
+    ((active&&active.contains(el))||getComputedStyle(el).visibility!=="hidden") &&
     !el.classList.contains("used") && el.style.display!=="none");
   return focusCache;
 }
@@ -995,8 +998,15 @@ function focusEl(el,silent){const items=focusables();const i=items.indexOf(el);s
 function refreshFocus(preferred){
   // 同步设置：读 getBoundingClientRect 会强制完成布局，进入新页面立刻有焦点，
   // 避免遥控器在第一帧按下时「按键丢失」
-  const items=focusables();let idx=0;
+  const items=focusables();if(!items.length)return;
+  let idx=-1;
   if(preferred){const el=typeof preferred==="string"?$(preferred):preferred;const i=items.indexOf(el);if(i>=0)idx=i}
+  /* R72：preferred 失效时优先落焦到当前页内，避免回退到 #topbar 的 HUD / 全屏按钮 */
+  if(idx<0){
+    const active=$(".screen.active");
+    if(active){for(let i=0;i<items.length;i++){if(active.contains(items[i])){idx=i;break}}}
+    if(idx<0)idx=0;
+  }
   setFocus(idx,true);
 }
 /* 按几何方向找最近的可聚焦元素，适配任意网格/不规则布局 */
@@ -1040,6 +1050,14 @@ function showScreen(name,preferred){
   renderHud();renderSettings();
   refreshFocus(preferred);
 }
+/* R69：段位口径——按「跨年级总积分」分档，阈值实施侧暂定、可一句话反转 */
+function rankTier(score){
+  score=+score||0;
+  if(score>=5000)return"🏆 大师";
+  if(score>=2000)return"🥈 高手";
+  if(score>=500)return"🌿 进阶";
+  return"🌱 新手";
+}
 function renderHud(){
   const hud=$("#hud"),lv=Math.max(0,Math.min(3,state.lives));
   if(state.screen==="game"){
@@ -1050,14 +1068,32 @@ function renderHud(){
       '<div class="chip combo'+(tier?' tier'+tier:'')+'"><span class="lab">连击</span><span class="val">×'+state.combo+flame+'</span></div>'+
       '<div class="chip"><span class="hearts">'+("❤️".repeat(lv)+"🖤".repeat(3-lv))+'</span></div>';
   }else{
-    hud.innerHTML='<div class="chip gold"><span class="lab">🏆 最高分</span><span class="val">'+state.best+'</span></div>'+
-      '<div class="chip net-only" id="net-chip"><span class="lab">🌟 <span id="net-nick">我</span></span><span class="val" id="net-score">0</span></div>';
+    /* R69：合并为两个可点击入口——积分(点击→排行榜) + 个人状态(点击→统计页)。
+       两个积分口径都显示：总积分=跨年级 allScore，副标=本年级分片 totalScore。 */
+    const u=(window.NET&&NET.ready&&NET.user)?NET.user:null;
+    const all=u?(+u.allScore||0):(+state.best||0);
+    const mine=u?(+u.totalScore||0):(+state.best||0);
+    const nick=u?(u.label||u.nick):"单机玩家";
+    const avatar=u?(u.avatar||"🧑"):"🧑";
+    hud.innerHTML=
+      '<button class="chip chip-link gold focusable" data-act="rank" id="hud-score" title="查看积分排行榜">'+
+        '<span class="lab">🏆 总积分</span><span class="val" id="hud-all">'+all+'</span>'+
+        '<span class="chip-sub">本年级 <b id="hud-mine">'+mine+'</b></span><span class="chev">›</span>'+
+      '</button>'+
+      '<button class="chip chip-link focusable" data-act="stats" id="hud-me" title="个人统计">'+
+        '<span class="hud-av emoji">'+avatar+'</span>'+
+        '<span class="lab" id="net-nick">'+nick+'</span>'+
+        '<span class="chip-sub hud-tier" id="hud-tier">'+rankTier(all)+'</span><span class="chev">›</span>'+
+      '</button>';
   }
-  $("#btn-sound").textContent=state.sound?"🔊":"🔇";
-  if(window.NET&&NET.ready&&NET.user){
-    const n=$("#net-nick"),s=$("#net-score");
-    if(n)n.textContent=NET.user.label||NET.user.nick;
-    if(s)s.textContent=NET.user.totalScore;
+  const bs=$("#btn-sound");if(bs)bs.textContent=state.sound?"🔊":"🔇";
+  if(state.screen!=="game"&&window.NET&&NET.ready&&NET.user){
+    const u=NET.user,all=+u.allScore||0;
+    const n=$("#net-nick"),s=$("#hud-all"),m=$("#hud-mine"),t=$("#hud-tier");
+    if(n)n.textContent=u.label||u.nick;
+    if(s)s.textContent=all;
+    if(m)m.textContent=+u.totalScore||0;
+    if(t)t.textContent=rankTier(all);
   }
 }
 function renderSettings(){
@@ -1609,6 +1645,7 @@ function activate(el){
     case "profile": if(window.NET)NET.openProfile();break;
     case "lobby": if(window.NET)NET.openLobby();break;
     case "rank": if(window.NET)NET.openRank();break;
+    case "stats": if(window.NET)NET.openStats();break;
     case "battle-leave": if(window.NET)NET.leaveBattle();break;
     /* ---- 单词学堂：先学后玩 ---- */
     case "learn": stopOnline();LEARN.open();break;
