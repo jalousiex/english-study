@@ -15,6 +15,7 @@ var NET = (function () {
   var S = {
     ready: false, uid: "", user: null, local: null,
     room: null, es: null, qStart: 0, locked: false, curQi: -1,
+    phase: "",   // R73：房间阶段 waiting / playing / done，用于对讲时机判定
     rankBoard: "grade", rankPeriod: "total",   // R48：双榜（年级榜/总分榜），默认年级榜
     voiceMuted: false,   // R50：本地静音对方语音
     lastResult: null,
@@ -573,12 +574,14 @@ var NET = (function () {
       case "snapshot":
         S.roomSnapshot = m;   // R49：缓存快照供等待页渲染对手头像/昵称
         if (m.opponent) setOpponent(m.opponent);
-        if (m.state === "playing" && m.question) renderBattleQuestion(m.question, m.qi, m.total);
+        /* R73：开局后进入 playing → 停掉等待态可能还在进行的录音 */
+        if (m.state === "playing" && m.question) { pttStop(); renderBattleQuestion(m.question, m.qi, m.total); }
         else if (m.state === "waiting") renderWait(S.room.code, m.ready || {});
         if (m.scores) updateScores(m.scores, m.correct);
         break;
       case "start":
         if (m.opponent) setOpponent(m.opponent);
+        pttStop();   // R73：停掉等待态遗留录音；随后 renderBattleQuestion 会重建答题页对讲按钮
         if (m.question) renderBattleQuestion(m.question, 0, m.total);
         toast("⚔️ 对手已就位，开始！");
         break;
@@ -595,7 +598,8 @@ var NET = (function () {
         toast("对手离开了房间");
         break;
       case "voice":
-        playVoice(m);   // R50：按住发言中继
+        /* R73 修订：等待与对战中都播放对讲（发起人要求对战也保留）；离房/结算后 phase 为空则不播 */
+        if (S.phase === "waiting" || S.phase === "playing") playVoice(m);
         break;
     }
   }
@@ -620,6 +624,7 @@ var NET = (function () {
     el("bb-op").style.width = (theirs / mx * 100) + "%";
   }
   function renderWait(code, ready) {
+    S.phase = "waiting";   // R73
     setMe(S.user || { nick: S.local.nick, avatar: S.local.avatar });
     setOpponent({ nick: "等待对手", avatar: "⏳" });
     updateScores({}, {});
@@ -647,10 +652,19 @@ var NET = (function () {
       (meReady
         ? '<button class="btn-ghost focusable" data-net="unready">↩️ 取消准备</button>'
         : '<button class="btn-primary focusable" data-net="ready">✅ 准备好！</button>') +
+      /* R73：对讲只在「等待房间」态开放——等人时先聊两句，开局后自动移除 */
+      '<div class="bt-talkrow" id="bt-talkrow">' +
+        (PTT.supported
+          ? '<button class="bt-ptt focusable" id="bt-ptt" type="button" data-act="ptt" title="按住发言；遥控器按 OK 开始、再按 OK 发送">🎙️ 按住发言</button>'
+          : '<span class="bt-ptt off">🎙️ 此设备不支持按住发言</span>') +
+        '<button class="bt-vmute focusable" data-net="vmute" type="button">' + (S.voiceMuted ? "🔇 对方已静音" : "🔊 对方语音开") + "</button>" +
+      "</div>" +
       '<button class="btn-ghost focusable" data-net="leave" style="margin-top:10px">取消等待 · 返回大厅</button></div>';
+    bindPtt();
     refreshFocusSafe();
   }
   function renderBattleQuestion(q, qi, total) {
+    S.phase = "playing";   // R73
     S.curQi = qi; S.locked = false; S.qStart = Date.now();
     setMe(S.user || { nick: S.local.nick, avatar: S.local.avatar });
     el("bt-qcount").textContent = "第 " + (qi + 1) + " / " + total + " 题";
@@ -667,12 +681,12 @@ var NET = (function () {
         return '<div class="bt-opt focusable" role="button" tabindex="0" data-net="opt" data-i="' + i + '"><span class="k">' + (i + 1) + "</span><span>" + esc(o) + spk(o) + "</span></div>";
       }).join("") + "</div>" +
       '<div class="bt-feedback" id="bt-fb">⏱ 答得越快，奖励分越高</div>' +
-      /* R50：按住发言（playing 态开放）；不支持的端优雅降级为禁用提示 */
-      '<div class="bt-talkrow">' +
+      /* R73 修订：对战中保留对讲（发起人改主意），按钮放大、与反馈拉开间距；双模触发同等待页 */
+      '<div class="bt-talkrow bt-talkrow--battle" id="bt-talkrow">' +
         (PTT.supported
-          ? '<button class="bt-ptt" id="bt-ptt" type="button">🎙️ 按住发言</button>'
+          ? '<button class="bt-ptt focusable" id="bt-ptt" type="button" data-act="ptt" title="按住发言；遥控器按 OK 开始、再按 OK 发送">🎙️ 按住发言</button>'
           : '<span class="bt-ptt off">🎙️ 此设备不支持按住发言</span>') +
-        '<button class="bt-vmute" data-net="vmute" type="button">' + (S.voiceMuted ? "🔇 对方已静音" : "🔊 对方语音开") + "</button>" +
+        '<button class="bt-vmute focusable" data-net="vmute" type="button">' + (S.voiceMuted ? "🔇 对方已静音" : "🔊 对方语音开") + "</button>" +
       "</div></div>";
     bindPtt();
     refreshFocusSafe();
@@ -689,6 +703,12 @@ var NET = (function () {
     }
     return "";
   }
+  function pttResetBtn() {
+    var btn = el("bt-ptt");
+    if (btn) { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住发言"; }
+  }
+  /* R73 修订：等待房间与对战答题页都开放对讲；离房 / 结算后 phase 为空即关闭 */
+  function pttOpen() { return S.phase === "waiting" || S.phase === "playing"; }
   function bindPtt() {
     var btn = el("bt-ptt");
     if (!btn || btn.dataset.pttBound === "1") return;
@@ -698,8 +718,16 @@ var NET = (function () {
     btn.addEventListener("pointerleave", function () { pttStop(); });
     btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
+  /* R73：遥控器 / 键盘 OK 切换式——按一下开始录音，再按一下发送。
+     鼠标 / 触屏仍走 pointerdown/up 的按住语义；activate("ptt") 只由 OK/键盘触发。 */
+  function pttToggle() {
+    if (!PTT.supported) { toast("此设备不支持按住发言"); return; }
+    if (PTT.rec) pttStop();          // 再按一次 = 松手发送
+    else pttStart(el("bt-ptt"));     // 按一下 = 开始录音
+  }
   function pttStart(btn) {
     if (!PTT.supported || PTT.rec) return;
+    if (!pttOpen() || !S.room) return;   // R73 修订：等待与对战都允许发言
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       PTT.stream = stream;
       var mime = pttPickMime();
@@ -711,13 +739,17 @@ var NET = (function () {
         var blob = new Blob(PTT.chunks, { type: used });
         if (PTT.stream) { PTT.stream.getTracks().forEach(function (t) { t.stop(); }); PTT.stream = null; }
         PTT.rec = null;
-        btn.classList.remove("recording"); btn.textContent = "🎙️ 按住发言";
+        pttResetBtn();
+        /* R73：离房 / 结算后才结束的录音——不发送、不抛错 */
+        if (!pttOpen() || !S.room || !S.room.code) return;
         if (blob.size < 800) return;   // 过短视为误触，忽略
         var fr = new FileReader();
         fr.onload = function () {
+          if (!pttOpen() || !S.room || !S.room.code) return;   // FileReader 异步期间可能已离房
           var audio = String(fr.result).split(",")[1] || "";
           if (audio.length > 48000) { toast("语音太长，按住别超过 6 秒"); return; }
-          req("/api/battle/voice", "POST", { uid: S.uid, code: S.room.code, audio: audio, mime: used.indexOf("mp4") >= 0 ? "audio/mp4" : "audio/webm" })
+          var code = S.room.code;
+          req("/api/battle/voice", "POST", { uid: S.uid, code: code, audio: audio, mime: used.indexOf("mp4") >= 0 ? "audio/mp4" : "audio/webm" })
             .then(function (r) { if (r.status !== 200) toast((r.data && r.data.message) || "语音发送失败"); });
         };
         fr.readAsDataURL(blob);
@@ -731,6 +763,7 @@ var NET = (function () {
   function pttStop() {
     if (PTT.maxTimer) { clearTimeout(PTT.maxTimer); PTT.maxTimer = null; }
     if (PTT.rec && PTT.rec.state === "recording") PTT.rec.stop();
+    pttResetBtn();
   }
   function playVoice(m) {
     if (S.voiceMuted || !m || !m.audio) return;
@@ -769,6 +802,8 @@ var NET = (function () {
     }).catch(function () { toast("网络异常，等待服务端推进"); });
   }
   function renderBattleResult(m) {
+    S.phase = "done";   // R73
+    pttStop();          // R73：结算时停掉可能的等待态遗留录音
     closeStream();
     var op = Object.keys(m.scores || {}).filter(function (k) { return k !== S.uid; })[0];
     var mine = (m.scores || {})[S.uid] || 0, theirs = op ? m.scores[op] : 0;
@@ -790,14 +825,21 @@ var NET = (function () {
     refreshFocusSafe();
   }
   function leaveBattle() {
+    pttStop();   // R73：离房先停录音，onstop 已做 S.room 空值保护，不会误发
     if (S.room) req("/api/room/leave", "POST", { uid: S.uid, code: S.room.code }).catch(function () {});
-    closeStream(); S.room = null; S.locked = false;
+    closeStream(); S.room = null; S.locked = false; S.phase = "";
     openLobby();
   }
   function refreshFocusSafe() {
+    /* R73：battle-body 每次 innerHTML 重建后焦点链变化，先失效缓存，
+       否则对讲等新注入的 focusable 按钮进不了焦点链（遥控器够不到）。 */
+    if (typeof invalidateFocus === "function") invalidateFocus();
     if (typeof refreshFocus === "function") {
+      /* R73：等待页焦点优先级 —— 准备好 → 对讲 → 取消等待 / 返回大厅 */
       var first = document.querySelector("#scr-battle .bt-opt") ||
                   document.querySelector("#scr-battle .bt-result .btn-primary") ||
+                  document.querySelector("#scr-battle .bt-wait [data-net='ready']") ||
+                  document.querySelector("#scr-battle .bt-wait #bt-ptt") ||
                   document.querySelector("#scr-battle .bt-wait .btn-ghost") ||
                   document.querySelector("#scr-battle .focusable");
       if (first) refreshFocus(first);
@@ -904,7 +946,7 @@ var NET = (function () {
     openProfile: openProfile, openLobby: openLobby, openRank: openRank, openStats: openStats, openAdmin: openAdmin,
     _renderStats: renderStats, _renderAdmin: renderAdmin,
     _setAdminToken: function (t) { S.adminToken = t || ""; },
-    leaveBattle: leaveBattle, answerBattle: answerBattle,
+    leaveBattle: leaveBattle, answerBattle: answerBattle, pttToggle: pttToggle,
     /* 调试 / 测试用：渲染对战页三种真实状态，便于验收布局 */
     _preview: function (type, data) {
       data = data || {};
