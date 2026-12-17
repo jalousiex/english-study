@@ -864,10 +864,10 @@ body.online .chip.net-only{display:flex}
 .st-card .sc-grid b{font-size:32px}
 
 /* ===== R68：管理员入口与面板 ===== */
-.login-admin{text-align:center;margin-top:16px}
-.link-btn{background:none;border:none;color:#6f84b4;font-size:15px;cursor:pointer;font-family:inherit;
+.login-admin{text-align:center;margin-top:18px}
+.link-btn{background:none;border:none;color:#8ba1d0;font-size:16px;cursor:pointer;font-family:inherit;
   text-decoration:underline;text-underline-offset:3px}
-.link-btn:hover{color:#8ba1d0}
+.link-btn:hover{color:#b7c8f0}
 #scr-admin .net-panel{overflow:auto}
 .adm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
   color:#8fa4d0;font-size:18px;font-weight:700}
