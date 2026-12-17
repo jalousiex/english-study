@@ -205,10 +205,19 @@ function en(s){return '<span lang="en">'+esc(s)+'</span>'}
    用法：spk("I eat an apple.")  →  渲染成 <button class="spk" data-say="...">🔊</button>
    点击事件由全局委托统一处理（见 bindSpeaker），因此任何位置插进来都能用。
    文本走 esc() 转义后放进 data-say，避免引号/尖括号破坏 HTML。 */
+/* R77：中文文本不生成喇叭——含汉字且英文字母 ≤1 视为中文选项/释义，点了也没必要发音。
+   中英混排（如「apple 苹果」英文为主）仍保留喇叭。判据放在 spk 源头，单机与对战选项统一生效。 */
+function isZhSpeechText(t){
+  const s=String(t||"");
+  const han=(s.match(/[\u4e00-\u9fff]/g)||[]).length;
+  const lat=(s.match(/[A-Za-z]/g)||[]).length;
+  return han>0 && lat<=1;
+}
 function spk(text){
   if(!text) return "";
   const t=String(text).trim();
   if(!t) return "";
+  if(isZhSpeechText(t)) return "";   // R77：中文选项不挂喇叭
   return '<button class="spk" type="button" tabindex="-1" aria-label="朗读" '+
     'data-say="'+esc(t).replace(/"/g,"&quot;")+'" title="点我朗读">🔊</button>';
 }
@@ -369,6 +378,8 @@ function stopOnline(){
 /* 取消「听音辨义」安排的延迟朗读，避免换题 / 离开本局后仍播上一题 */
 function cancelDelayedSpeak(){
   if(state._speakTimer){clearTimeout(state._speakTimer);state._speakTimer=null}
+  cancelTextNext();   // R75：换题/离开时撤销待切题令牌，避免旧题超时切到新题
+  hideTipBanner();    // R79：换题/离开时收起语法提示弹幕，避免残留
 }
 
 /* 统一播放：把一段音频 buffer 送进增益 + 压缩器链路。
@@ -417,7 +428,7 @@ function playApiTts(text, o, fallback){
         if(settled) return;
         settled = true;
         state.onlineOK = true; state.onlineFailed = false;
-        playBuffer(buf, "api", null, measureGain(buf));
+        playBuffer(buf, "api", (o&&o.onDone)||null, measureGain(buf));
       })
       .catch((e) => {
         clearTimeout(timer);
@@ -446,7 +457,7 @@ function measureGain(buf){
 
 /* 第 2 级：本地预生成音频（命中 manifest 即播，零延迟）
    播放时套用 manifest 里逐条标定的 gain，保证与其它语音音量一致。 */
-function playLocalVoice(text, fallback){
+function playLocalVoice(text, fallback, o){
   const mf = loadVoiceManifest();
   const hit = mf && mf[text];
   if(!hit || !hit.file){ fallback(); return; }
@@ -463,7 +474,7 @@ function playLocalVoice(text, fallback){
         if(settled) return;
         settled = true;
         state.onlineOK = true; state.onlineFailed = false;
-        playBuffer(buf, "local", null, hit.gain);
+        playBuffer(buf, "local", (o&&o.onDone)||null, hit.gain);
       })
       .catch(() => { clearTimeout(timer); fail(); });
   }catch(e){ fail(); }
@@ -522,10 +533,10 @@ function speak(text,o){
      离线单文件版没有后端，直接走本地预生成音频。 */
   const afterProbe = (apiOk) => {
     if(state.voiceSrc!=="offline" && apiOk){
-      playApiTts(t,o,()=>playLocalVoice(t,()=>fallbackSpeak(t,o)));
+      playApiTts(t,o,()=>playLocalVoice(t,()=>fallbackSpeak(t,o),o));
       return;
     }
-    playLocalVoice(t,()=>fallbackSpeak(t,o));
+    playLocalVoice(t,()=>fallbackSpeak(t,o),o);
   };
   if(state.voiceSrc === "offline" || ttsApiLocalOnly()){ afterProbe(false); return; }
   probeTtsApi(afterProbe);
@@ -535,11 +546,13 @@ function speak(text,o){
 function fallbackSpeak(t,o){
   const isWord=/^[A-Za-z][A-Za-z'-]{0,28}$/.test(t);
   const useOnline=isWord&&(state.voiceSrc==="online"||(state.voiceSrc==="auto"&&!state.onlineFailed));
-  if(useOnline){playOnlineWord(t,()=>systemSpeak(t,o));return}
+  if(useOnline){playOnlineWord(t,()=>systemSpeak(t,o),o);return}
   systemSpeak(t,o);
 }
+/* R75：句子朗读完成回调——有 utterance.onend 时接上，否则由调用方超时兜底。 */
+function fireSpeakDone(o){ if(o&&typeof o.onDone==="function")o.onDone() }
 
-function playOnlineWord(word,fallback){
+function playOnlineWord(word,fallback,o){
   stopOnline();
   let settled=false;
   const fail=()=>{if(settled)return;settled=true;state.onlineFailed=true;stopOnline();fallback()};
@@ -552,7 +565,7 @@ function playOnlineWord(word,fallback){
         clearTimeout(timer);
         if(settled)return;settled=true;
         state.onlineOK=true;state.onlineFailed=false;
-        playBuffer(buf,"youdao",null,measureGain(buf));
+        playBuffer(buf,"youdao",(o&&o.onDone)||null,measureGain(buf));
       })
       .catch(()=>{clearTimeout(timer);fail()});
   }catch(e){fail()}
@@ -569,6 +582,8 @@ function systemSpeak(text,o){
       speechSynthesis.cancel();
       const u=new SpeechSynthesisUtterance(text);
       u.lang="en-US";u.rate=slow?.6:.86;u.pitch=1;u.volume=1;
+      /* R75：句子读完触发 onDone 驱动切题；单词朗读的 onDone 无害（调用方按需使用） */
+      u.onend=()=>fireSpeakDone(o); u.onerror=()=>fireSpeakDone(o);
       speechSynthesis.speak(u);return;
     }catch(e){}
   }
@@ -584,6 +599,7 @@ function speakAny(text){
   /* 去掉题干里的下划线占位与多余空白，避免朗读出奇怪停顿 */
   const clean=t.replace(/_{2,}/g," ").replace(/\s+/g," ").trim();
   if(!clean)return;
+  if(isZhSpeechText(clean))return;   // R77 双保险：任何路径漏出的中文都不发音
   speak(clean,{});
   /* R33：不再叠加 sfx("type")——点喇叭只出语音，避免与发音同时发声被听成「好几个声音」 */
 }
@@ -1414,31 +1430,66 @@ function renderTextQuestion(t,tag){
   /* R41：文本题同样不预选第一个选项 */
   clearFocus();
 }
+/* R75：句子读完整再切题。speak 的 onDone（音频/Web TTS 结束）优先，超时兜底防 onend 不触发。
+   - 用 state._textNext 记录「本题待切」令牌，onDone 与 timeout 谁先到都只 nextQuestion 一次；
+   - 题号 guard：令牌绑定发起时的 qi，换题后旧回调自动失效，避免延迟切到下一题；
+   - 只用于 sentence 模式，其它题型切题时机不动。 */
+function scheduleTextNext(qi){
+  const token={qi:qi,done:false};
+  state._textNext=token;
+  const go=()=>{
+    if(token.done||state._textNext!==token||state.qi!==token.qi)return;
+    token.done=true;state._textNext=null;
+    clearTimeout(token.timer);
+    nextQuestion();
+  };
+  token.go=go;
+  /* 兜底：长句按词数略放宽，上限 10s；短句也不少于 2.6s，避免 flash 切题。
+     朗读关闭（state.voice=false）时不会触发 onDone，用短兜底 2000ms 保持原节奏。 */
+  const words=String((state.q&&state.q.options&&state.q.options.find(o=>o.ok)||{}).text||"").split(/\s+/).length;
+  const cap=state.voice?Math.min(10000,Math.max(2600,2600+words*420)):2000;
+  token.timer=setTimeout(go,cap);
+  return go;
+}
+/* R75：朗读完成后调用——sentence 模式由 speak 的 onDone 驱动切题 */
+function sentenceSpeakDone(){
+  const tok=state._textNext;
+  if(tok&&typeof tok.go==="function")tok.go();
+}
+function cancelTextNext(){
+  const tok=state._textNext;
+  if(tok){tok.done=true;clearTimeout(tok.timer);state._textNext=null}
+}
 function answerText(i){
-  const t=state.q,ok=!!t.options[i].ok,key=textKey(t);
+  const t=state.q,ok=!!t.options[i].ok,key=textKey(t),qi=state.qi;
   $$(".answer-grid .opt").forEach((el,j)=>{
     if(t.options[j].ok)el.classList.add("correct");
     if(j===i&&!ok)el.classList.add("wrong");
   });
   const right=t.options.find(o=>o.ok).text;
+  const isSentence=t.type==="sentence";
+  if(isSentence)scheduleTextNext(qi);   // sentence：先登记令牌，朗读结束或超时才切题
   if(ok){
     state.correct++;state.combo++;state.maxCombo=Math.max(state.maxCombo,state.combo);
     const gain=textScoreGain(state.combo);state.score+=gain;
     state.details.push({ok:true,combo:state.combo,mode:state.mode,key:key});   // R51：带 key 供结算页分区（服务端复算只认 ok/combo/bonus，多字段无碍）
     sfx("right");
     recordAnswer(key,true);
-    if(t.type==="sentence")speakSentence(right);
     if(state.combo>=3)pushAchieve("🔥 连击 ×"+state.combo);   // R43：成就队列
-    showFeedback("good","✓ 太棒了！","+"+gain,"💡 "+esc(t.tip));
+    showFeedback("good","✓ 太棒了！","","+"+gain);
+    showTipBanner(esc(t.tip),isSentence);   // R79：tip 移到屏幕中部弹幕（图标由横幅固定提供，避免重复 💡）
+    if(isSentence)speak(right,{slow:state.slow,onDone:sentenceSpeakDone});
   }else{
     state.combo=0;state.lives--;state.session.wrong++;sfx("wrong");
     state.details.push({ok:false,mode:state.mode,key:key});   // R51：文本题 key（txt 前缀，结算页过滤不可发音项）
     recordAnswer(key,false);
     requeueText(t,key);
-    showFeedback("bad","✕ 答错了","正确答案："+en(right)+"<br>💡 "+esc(t.tip),"-1 ❤");
+    showFeedback("bad","✕ 答错了","","-1 ❤");
+    showTipBanner("正确答案："+en(right)+"<br>"+esc(t.tip),isSentence);   // R79：图标由横幅固定提供
+    if(isSentence)speak(right,{slow:state.slow,onDone:sentenceSpeakDone});
   }
   renderHud();
-  setTimeout(nextQuestion,1950);
+  if(!isSentence)setTimeout(nextQuestion,1950);   // 其它题型保持原切题节奏
 }
 function updateSlots(){
   const letters=state.q[0].toLowerCase().split("");   /* R42：小写口径（槽位由 spelling 填充） */
@@ -1510,10 +1561,26 @@ function onWrong(fromSpell,badIdx){
   renderHud();
   setTimeout(nextQuestion,2250);
 }
+/* R79：语法小提示弹幕横幅——showFeedback 只留对错+分数，tip 走中部横幅。
+   非句子题固定停留 2.2s；句子题常驻到切题（由 R75 的 nextQuestion 统一收起），
+   这样长句朗读期间提示一直可见。 */
+function showTipBanner(html,holdUntilNext){
+  const b=$("#tip-banner"),txt=$("#tip-banner-text");
+  if(!b||!txt)return;
+  clearTimeout(state._tipTimer);
+  txt.innerHTML=html||"";
+  b.classList.add("show");
+  if(!holdUntilNext)state._tipTimer=setTimeout(hideTipBanner,2200);
+}
+function hideTipBanner(){
+  clearTimeout(state._tipTimer);state._tipTimer=null;
+  const b=$("#tip-banner");if(b)b.classList.remove("show");
+}
 function showFeedback(cls,title,sub,scoreText){
   /* R43：左侧合并卡——「答对/答错」与「加减分」同卡展示（fb-score 大号分数）；
      右侧改由 #achieve-fx 常驻成就队列承载连击等成就，不再 1 秒清空。
-     H2 半透明磨砂底色保持不变。 */
+     H2 半透明磨砂底色保持不变。
+     R79：sub（默认参数空）仅保留必要的补充文案；语法 tip 已移到中部弹幕。 */
   const f=$("#feedback");
   f.className="feedback show "+cls;
   $("#fb-icon").textContent=cls==="bad"?"💥":"✨";

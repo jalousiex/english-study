@@ -219,6 +219,30 @@ body.online .top-menu-item.net-only{display:flex}
 .feedback .fb-score{display:block;font-size:52px;font-weight:900;letter-spacing:1px;line-height:1.1;margin-top:2px}
 .feedback.good .fb-score{color:#ffd873;text-shadow:0 0 26px rgba(255,203,92,.5)}
 .feedback.bad .fb-score{color:#ff9fb0;text-shadow:0 0 22px rgba(255,107,125,.45)}
+/* R79：语法小提示弹幕横幅——屏幕中部独立展示 tip，左侧反馈卡只留对错+分数。
+   渐变+磨砂质感，出场从下方滑入放大、停留、淡出；pointer-events:none 绝不挡答题。 */
+.tip-banner{
+  position:absolute;left:50%;top:46%;transform:translate(-50%,-40%) scale(.9);
+  z-index:7;pointer-events:none;opacity:0;
+  max-width:1100px;min-width:560px;
+  display:flex;align-items:center;justify-content:center;gap:20px;
+  padding:22px 44px;border-radius:26px;
+  font-size:34px;font-weight:800;letter-spacing:1px;line-height:1.4;text-align:center;color:#f6fbff;
+  background:linear-gradient(100deg,rgba(18,60,48,.62),rgba(12,30,54,.55));
+  -webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);
+  border:1px solid rgba(109,240,214,.35);border-top-color:rgba(140,255,232,.6);
+  box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 70px rgba(79,240,208,.20),inset 0 1px 0 rgba(255,255,255,.18);
+  text-shadow:0 4px 18px rgba(0,0,0,.6);
+  transition:opacity .3s ease,transform .3s cubic-bezier(.2,.8,.3,1.2);
+}
+.tip-banner .tb-ico{font-size:44px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));flex:0 0 auto}
+.tip-banner .tb-body{white-space:normal;overflow:visible;min-width:0}
+.tip-banner .tb-body b{color:#ffd873}
+.tip-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* 老 WebView 无 backdrop-filter：加深渐变兜底，保证可读 */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .tip-banner{background:linear-gradient(100deg,rgba(12,42,34,.94),rgba(8,20,40,.92))}
+}
 /* R43：右侧常驻成就队列——新条目顶部进队、旧条目被顶下并逐级淡化；答错不清历史 */
 .achieve-fx{position:absolute;top:132px;right:60px;width:320px;max-width:24%;display:flex;flex-direction:column;gap:12px;pointer-events:none;z-index:6}
 .achieve-item{
