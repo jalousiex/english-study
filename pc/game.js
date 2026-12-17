@@ -1319,7 +1319,7 @@ function renderQuestion(){
        内层喇叭会被浏览器移到选项外面。 */
     const spkOpt=state.mode==="pick";
     aa.innerHTML=state.options.map((o,i)=>
-      '<div class="opt focusable" role="button" tabindex="0" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+'</span><span>'+(spkOpt?enSpk(o.text):esc(o.text))+'</span></div>').join("");
+      '<div class="opt focusable" role="button" tabindex="0" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+'</span><span class="opt-text">'+(spkOpt?enSpk(o.text):esc(o.text))+'</span></div>').join("");
     /* R41：切新题不再默认选中第一个选项——不预置焦点高亮，遥控器/键盘首次按方向键才落焦 */
     clearFocus();
   }else if(state.mode==="spell"){
@@ -1409,7 +1409,7 @@ function renderTextQuestion(t,tag){
   /* 四个选项都是英文，每个都配小喇叭；用 div+role=button 避免 button 嵌套 */
   aa.innerHTML=t.options.map((o,i)=>
     '<div class="opt focusable" role="button" tabindex="0" data-act="option" data-i="'+i+'"><span class="key">'+(i+1)+
-    '</span><span>'+enSpk(o.text)+'</span></div>').join("");
+    '</span><span class="opt-text">'+enSpk(o.text)+'</span></div>').join("");
   renderTextTag(t,tag);
   /* R41：文本题同样不预选第一个选项 */
   clearFocus();
