@@ -71,11 +71,12 @@ var NET = (function () {
       S.ready = true;
       document.body.classList.add("online");
       bindNetClicks();
-      /* R68：独立管理入口——地址栏加 #admin 直达，不进普通用户的 ⋯ 菜单 */
-      if (window.location.hash === "#admin") showAdminLogin();
+      /* R68/R78：独立管理入口——地址栏加 #admin 直达，不进普通用户的 ⋯ 菜单。
+         注意必须早于下面的「默认展示登录页」逻辑，否则 #admin 会被 showLogin 覆盖。 */
       window.addEventListener("hashchange", function () {
         if (window.location.hash === "#admin") showAdminLogin();
       });
+      if (window.location.hash === "#admin") { showAdminLogin(); return null; }
       /* 内容版本比对：服务端题库与本地页面不一致时提示刷新（缓存了旧单文件的场景） */
       var localCv = (typeof CONTENT !== "undefined" && CONTENT.contentVersion) || "";
       var remoteCv = r.data.contentVersion || "";
@@ -109,23 +110,30 @@ var NET = (function () {
         '<label>用户名（2–16 位字母、数字、下划线或汉字，不区分大小写）</label>' +
         '<input id="login-username" class="net-input" maxlength="16" autocomplete="username" ' +
           'placeholder="例如：xiaoming2026" value="' + esc(prefill || (el("login-username") || {}).value || "") + '">' +
-        '<label>密码（4 位或 6 位数字；新用户名即设置，老用户输入已有密码）</label>' +
+        '<label>密码（普通账号：4 位或 6 位数字；新用户名即设置，老用户输入已有密码）</label>' +
         '<input id="login-pass" class="net-input" type="password" inputmode="numeric" pattern="[0-9]*" ' +
           'maxlength="6" autocomplete="current-password" placeholder="例如：1234">' +
         '<div class="fc-hint">用户名是唯一账号、全网通用；第一次输入即创建账号并设密码，之后同一用户名+密码拿回积分与排名。' +
-          '本机登录后会记住你，下次免密；换设备或退出后需要重新输入密码。昵称可在「我的资料」里随时改。</div>' +
+          '本机登录后会记住你，下次免密；换设备或退出后需要重新输入密码。昵称可在「我的资料」里随时改。' +
+          '<br>管理员请用页面下方「🛠️ 管理员入口」，管理口令不是这里的账号密码。</div>' +
         '<div class="login-err" id="login-err">' + esc(msg || "") + "</div>" +
         '<button class="btn-primary focusable" data-net="login" id="login-go">进入游戏 ▶</button>' +
       "</div>" +
-      '<div class="login-admin"><button class="link-btn focusable" data-net="admin-entry">🛠️ 管理</button></div>';
+      '<div class="login-admin"><button class="link-btn focusable" data-net="admin-entry">🛠️ 管理员入口（独立口令）</button></div>';
     bindInputs();
     if (typeof showScreen === "function") showScreen("login", "#login-username");
   }
   function doLogin(name, pass) {
     name = String(name || "").toLowerCase().replace(/\s+/g, "").slice(0, 16);
-    pass = String(pass == null ? "" : pass).replace(/\D/g, "").slice(0, 6);
+    /* R78：不再静默剥离字母——否则管理员口令 eqadmin2026 会被削成 2026，
+       误建成普通账号。普通账号仍严格限定 4/6 位数字，规则不放宽。 */
+    pass = String(pass == null ? "" : pass).trim();
     var hint = /^[a-z0-9_\u4e00-\u9fa5]{2,16}$/.test(name) ? "" : "用户名只能填 2–16 位字母、数字、下划线或汉字";
-    if (!hint && !/^\d{4}$|^\d{6}$/.test(pass)) hint = "密码请填 4 位或 6 位数字";
+    if (!hint && !/^\d{4}$|^\d{6}$/.test(pass)) {
+      hint = /[A-Za-z]/.test(pass)
+        ? "这里是普通账号登录，密码为 4/6 位数字；管理员请点下方「🛠️ 管理员入口」"
+        : "密码请填 4 位或 6 位数字";
+    }
     var box = el("login-err"); if (box) box.textContent = hint;
     if (hint) return;
     return req("/api/user/login", "POST", {
@@ -428,11 +436,14 @@ var NET = (function () {
     box.innerHTML =
       '<div class="form-card" data-no-key-capture style="max-width:720px;margin:0 auto">' +
         '<div class="fc-title">🔐 管理员登录</div>' +
-        '<div class="fc-hint">本页仅供管理员使用。口令正确后才可重置积分 / 停用账号，所有操作会记录日志。</div>' +
-        '<input id="admin-pass" class="net-input" type="password" autocomplete="off" placeholder="输入管理员口令">' +
+        '<div class="fc-hint">本页仅供管理员使用。管理口令是独立口令，不是普通账号的 4/6 位数字密码；' +
+          '输入后点按钮或按回车即可进入。口令正确后才可重置积分 / 停用账号，所有操作会记录日志。</div>' +
+        '<input id="admin-pass" class="net-input" type="password" autocomplete="off" spellcheck="false" placeholder="输入管理员口令（独立口令）">' +
         '<div class="login-err" id="admin-err">' + esc(msg || "") + '</div>' +
         '<button class="btn-primary focusable" data-net="admin-login" style="height:64px;font-size:22px">进入管理面板 ▶</button>' +
+        '<div class="login-admin"><button class="link-btn focusable" data-net="admin-back">返回普通登录</button></div>' +
       '</div>';
+    bindInputs();
     if (typeof refreshFocus === "function") refreshFocus("#admin-pass");
   }
   function adminLogin() {
@@ -874,6 +885,7 @@ var NET = (function () {
       else if (a === "refresh") renderLobby();
       else if (a === "rank") openRank();
       else if (a === "admin-entry") showAdminLogin();          // R68：独立管理入口
+      else if (a === "admin-back") { window.location.hash = ""; showLogin(""); }  // R78：误入管理页可一键回普通登录
       else if (a === "admin-login") adminLogin();
       else if (a === "admin-refresh") renderAdmin();
       else if (a === "adm-reset") adminAction("reset", t);
@@ -916,6 +928,15 @@ var NET = (function () {
       passIn.addEventListener("keydown", function (e) {
         e.stopPropagation();
         if (e.key === "Enter") doLogin((el("login-username") || {}).value, this.value);
+      });
+    }
+    /* R78：管理员口令框也支持回车提交；showAdminLogin 重渲染后会重新绑定 */
+    var adminPass = el("admin-pass");
+    if (adminPass && !adminPass.dataset.bound) {
+      adminPass.dataset.bound = "1";
+      adminPass.addEventListener("keydown", function (e) {
+        e.stopPropagation();
+        if (e.key === "Enter") adminLogin();
       });
     }
     var oldP = el("pf-oldpass"), newP = el("pf-newpass");
