@@ -678,7 +678,7 @@ var NET = (function () {
       '<div class="bt-opts">' + q.options.map(function (o, i) {
         /* 选项都是英文，每个都配小喇叭（点喇叭只朗读，不提交答案）。
            用 div+role=button：button 不能嵌套 button。 */
-        return '<div class="bt-opt focusable" role="button" tabindex="0" data-net="opt" data-i="' + i + '"><span class="k">' + (i + 1) + "</span><span>" + esc(o) + spk(o) + "</span></div>";
+        return '<div class="bt-opt focusable" role="button" tabindex="0" data-net="opt" data-i="' + i + '"><span class="k">' + (i + 1) + '</span><span class="opt-text">' + esc(o) + spk(o) + "</span></div>";
       }).join("") + "</div>" +
       '<div class="bt-feedback" id="bt-fb">⏱ 答得越快，奖励分越高</div>' +
       /* R73 修订：对战中保留对讲（发起人改主意），按钮放大、与反馈拉开间距；双模触发同等待页 */
