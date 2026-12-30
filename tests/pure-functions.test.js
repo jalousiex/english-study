@@ -159,3 +159,17 @@ test("题库不足题量时循环补位仍保持题目/标签等长且正确项�
     assert.equal(item.options.find(o => o.ok).text, "b");
   }
 });
+
+/* ---------- 7. R85：计分公式单一源断言（前端 quiz.js vs 服务端 rules.js） ---------- */
+test("R85：前后端 scoreGain / textScoreGain 在多样本上严格一致", () => {
+  const rules = require("../online/core/rules.js");
+  const bonuses = [1, 1.2, 1.5, 2, 3];
+  for (let combo = 0; combo <= 12; combo++) {
+    assert.equal(rules.textScoreGain(combo), q.textScoreGain(combo),
+      `textScoreGain(${combo}) 前后端不一致`);
+    for (const b of bonuses) {
+      assert.equal(rules.scoreGain(combo, b), q.scoreGain(combo, b),
+        `scoreGain(${combo}, ${b}) 前后端不一致`);
+    }
+  }
+});

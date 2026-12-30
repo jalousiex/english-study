@@ -177,7 +177,9 @@ var NET = (function () {
     S.local.nick = "小探险家" + Math.floor(100 + Math.random() * 900);
     S.local.avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
     S.user = null; saveLocal();
-    closeStream(); S.room = null;
+    closeStream();
+    pttStop();
+    S.room = null; S.phase = ""; S.locked = false; S.curQi = 0;
     showLogin("");
     toast("已退出账号，可以换一个用户名登录");
   }
@@ -309,7 +311,8 @@ var NET = (function () {
   function openLobby() {
     if (!S.ready) { toast("当前是离线单机模式，没有在线服务"); return; }
     closeStream();
-    S.room = null;
+    pttStop();
+    S.room = null; S.phase = ""; S.locked = false; S.curQi = 0;
     renderLobby();
     showScreen("lobby", "#lb-create");
   }
@@ -586,7 +589,12 @@ var NET = (function () {
         S.roomSnapshot = m;   // R49：缓存快照供等待页渲染对手头像/昵称
         if (m.opponent) setOpponent(m.opponent);
         /* R73：开局后进入 playing → 停掉等待态可能还在进行的录音 */
-        if (m.state === "playing" && m.question) { pttStop(); renderBattleQuestion(m.question, m.qi, m.total); }
+        if (m.state === "playing") {
+          /* R85：playing 但 question 为空时也要同步状态并停掉等待态录音，不能两分支都不进 */
+          pttStop();
+          if (m.question) renderBattleQuestion(m.question, m.qi, m.total);
+          else S.phase = "playing";
+        }
         else if (m.state === "waiting") renderWait(S.room.code, m.ready || {});
         if (m.scores) updateScores(m.scores, m.correct);
         break;
