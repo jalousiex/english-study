@@ -109,12 +109,19 @@ var MEM = (function () {
     return { words: words, tags: tags };
   }
 
+  /* R84：语法/句子文本题的 txt* 哈希键只用于本局记录，不是「单词」。
+     统一在记忆层过滤，使 dueKeys / wrongKeys / summary / forecast 与 finish() 口径一致，
+     避免到期词 chip 渲染成裸哈希、被朗读或计数虚高。 */
+  function isWordKey(k) {
+    return typeof k === "string" && k.length > 0 && k.indexOf("txt") !== 0;
+  }
+
   /* 到期 + 易错词列表（复习模式词池 / 记忆看板用） */
   function dueKeys(db, t, limit) {
     t = (t === undefined) ? now() : t;
     var keys = Object.keys(db).filter(function (k) {
       var r = db[k];
-      return r && r.seen && (isWeak(r) || r.due <= t);
+      return isWordKey(k) && r && r.seen && (isWeak(r) || r.due <= t);
     });
     keys.sort(function (a, b) {
       var ra = db[a], rb = db[b];
@@ -125,7 +132,7 @@ var MEM = (function () {
     return limit ? keys.slice(0, limit) : keys;
   }
   function wrongKeys(db) {
-    return Object.keys(db).filter(function (k) { return db[k] && isWeak(db[k]); })
+    return Object.keys(db).filter(function (k) { return isWordKey(k) && db[k] && isWeak(db[k]); })
       .sort(function (a, b) { return db[b].bad - db[a].bad; });
   }
 
@@ -136,7 +143,7 @@ var MEM = (function () {
     var learned = 0, due = 0, weak = 0, mastered = 0, ok = 0, bad = 0, sum = 0;
     Object.keys(db).forEach(function (k) {
       var r = db[k];
-      if (!r || !r.seen) return;
+      if (!isWordKey(k) || !r || !r.seen) return;
       learned++; ok += r.ok; bad += r.bad; sum += Math.max(0, r.s) + 1;
       byStage[Math.max(0, Math.min(MAX, r.s))]++;
       if (isDue(r, t)) due++;
@@ -156,7 +163,7 @@ var MEM = (function () {
   function forecast(db, t, days) {
     t = (t === undefined) ? now() : t; days = days || 7;
     var out = [], d, k;
-    var keys = Object.keys(db).filter(function (x) { return db[x] && db[x].seen; });
+    var keys = Object.keys(db).filter(function (x) { return isWordKey(x) && db[x] && db[x].seen; });
     for (d = 0; d < days; d++) {
       var a = t + d * DAY, b = a + DAY, n = 0;
       for (k = 0; k < keys.length; k++) {
@@ -199,6 +206,7 @@ var MEM = (function () {
     INTERVALS: INTERVALS, LABELS: LABELS, MAX: MAX,
     now: now, travel: travel, resetClock: resetClock, clockOffset: clockOffset,
     blank: blank, rec: rec, grade: grade, select: select,
+    isWordKey: isWordKey,
     dueKeys: dueKeys, wrongKeys: wrongKeys, summary: summary, forecast: forecast,
     isDue: isDue, isWeak: isWeak, isMastered: isMastered, strength: strength,
     stageLabel: stageLabel, tagInfo: tagInfo, formatDue: formatDue, migrate: migrate

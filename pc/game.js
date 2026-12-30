@@ -1655,7 +1655,7 @@ function finish(){
   /* R51：词表分区——重点区（本局答错词优先 + 到期词补足），参考区（本局答对词，弱化）。
      文本题的 txt key 无法发音，两区都过滤掉避免显示裸哈希；chip 统一「点一下听真人发音」。 */
   const all=allWords(), MAX_WORDS=12, MEMO=state.memory, nowT=MEM.now();
-  const isWordKey=k=>k&&k.indexOf(TXT_KEY_PREFIX)!==0;
+  const isWordKey=MEM.isWordKey;   // R84：与记忆层 dueKeys / summary / forecast 同一口径
   const uniq=(arr,limit)=>{const seen={},out=[];arr.forEach(k=>{if(isWordKey(k)&&!seen[k]){seen[k]=1;out.push(k)}});return out.slice(0,limit)};
   /* 本局错词（按 details 顺序）优先，再用 dueKeys 补足到 12；答对词去重后仅作右侧参考 */
   const wrongDetail=uniq(state.details.filter(d=>!d.ok).map(d=>d.key),MAX_WORDS);
