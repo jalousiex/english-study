@@ -705,8 +705,11 @@ var NET = (function () {
   /* ---------------- R50：按住发言（MediaRecorder → POST → SSE 中继 → 对方 Audio 播放） ----------------
      半双工：按住录音（≤6s 自动截断）、松手整段发送，对方端收到即播，自己不回放。
      与发音主链路（VOICE/DynamicsCompressor）完全独立，用 Audio.volume 0.85 不压题目音效。 */
+  /* R83：同步状态机（busy / wantStop / token），根治 getUserMedia 异步窗口竞态：
+     连按不产生第二段录音、即按即松不误发长语音、所有异常路径都停麦克风轨。 */
   var PTT = { supported: !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
-              rec: null, stream: null, chunks: [], maxTimer: null };
+              rec: null, stream: null, chunks: [], maxTimer: null,
+              busy: false, wantStop: false, token: 0 };
   function pttPickMime() {
     var cands = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
     for (var i = 0; i < cands.length; i++) {
@@ -717,6 +720,17 @@ var NET = (function () {
   function pttResetBtn() {
     var btn = el("bt-ptt");
     if (btn) { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住发言"; }
+  }
+  /* 统一清理：停麦克风轨、清 6s 截断定时器、清同步标志、复位按钮（含判空） */
+  function pttCleanup(tk) {
+    if (tk !== undefined && tk !== PTT.token) return;
+    if (PTT.maxTimer) { clearTimeout(PTT.maxTimer); PTT.maxTimer = null; }
+    if (PTT.stream) {
+      try { PTT.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      PTT.stream = null;
+    }
+    PTT.rec = null; PTT.busy = false; PTT.wantStop = false;
+    pttResetBtn();
   }
   /* R73 修订：等待房间与对战答题页都开放对讲；离房 / 结算后 phase 为空即关闭 */
   function pttOpen() { return S.phase === "waiting" || S.phase === "playing"; }
@@ -730,51 +744,78 @@ var NET = (function () {
     btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
   /* R73：遥控器 / 键盘 OK 切换式——按一下开始录音，再按一下发送。
-     鼠标 / 触屏仍走 pointerdown/up 的按住语义；activate("ptt") 只由 OK/键盘触发。 */
+     鼠标 / 触屏仍走 pointerdown/up 的按住语义；activate("ptt") 只由 OK/键盘触发。
+     R83：用 PTT.busy 而非 PTT.rec 判断，异步授权等待期间再按 OK 是「松手」而非起第二段录音。 */
   function pttToggle() {
     if (!PTT.supported) { toast("此设备不支持按住发言"); return; }
-    if (PTT.rec) pttStop();          // 再按一次 = 松手发送
-    else pttStart(el("bt-ptt"));     // 按一下 = 开始录音
+    if (PTT.busy) pttStop();          // 再按一次 = 松手发送 / 取消
+    else pttStart(el("bt-ptt"));      // 按一下 = 开始录音
   }
   function pttStart(btn) {
-    if (!PTT.supported || PTT.rec) return;
+    if (!PTT.supported || PTT.busy) return;
     if (!pttOpen() || !S.room) return;   // R73 修订：等待与对战都允许发言
+    var tk = ++PTT.token, t0 = Date.now(), b = btn || el("bt-ptt");
+    PTT.busy = true; PTT.wantStop = false; PTT.chunks = [];
+    if (b) { b.classList.add("recording"); b.textContent = "🔴 松手发送…"; }
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      /* 回调返回前已松手或离房：立即停轨，绝不再启动录音 */
+      if (tk !== PTT.token || !PTT.busy || !pttOpen() || !S.room) {
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        pttCleanup(tk);
+        return;
+      }
       PTT.stream = stream;
-      var mime = pttPickMime();
-      var rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 });
-      PTT.chunks = [];
-      rec.ondataavailable = function (e) { if (e.data && e.data.size) PTT.chunks.push(e.data); };
-      rec.onstop = function () {
-        var used = rec.mimeType || "audio/webm";
-        var blob = new Blob(PTT.chunks, { type: used });
-        if (PTT.stream) { PTT.stream.getTracks().forEach(function (t) { t.stop(); }); PTT.stream = null; }
-        PTT.rec = null;
-        pttResetBtn();
-        /* R73：离房 / 结算后才结束的录音——不发送、不抛错 */
-        if (!pttOpen() || !S.room || !S.room.code) return;
-        if (blob.size < 800) return;   // 过短视为误触，忽略
-        var fr = new FileReader();
-        fr.onload = function () {
-          if (!pttOpen() || !S.room || !S.room.code) return;   // FileReader 异步期间可能已离房
-          var audio = String(fr.result).split(",")[1] || "";
-          if (audio.length > 48000) { toast("语音太长，按住别超过 6 秒"); return; }
-          var code = S.room.code;
-          req("/api/battle/voice", "POST", { uid: S.uid, code: code, audio: audio, mime: used.indexOf("mp4") >= 0 ? "audio/mp4" : "audio/webm" })
-            .then(function (r) { if (r.status !== 200) toast((r.data && r.data.message) || "语音发送失败"); });
+      try {
+        var mime = pttPickMime();
+        var rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 24000 } : { audioBitsPerSecond: 24000 });
+        PTT.rec = rec;
+        rec.ondataavailable = function (e) {
+          if (tk === PTT.token && e.data && e.data.size) PTT.chunks.push(e.data);
         };
-        fr.readAsDataURL(blob);
-      };
-      PTT.rec = rec;
-      rec.start();
-      btn.classList.add("recording"); btn.textContent = "🔴 松手发送…";
-      PTT.maxTimer = setTimeout(function () { if (PTT.rec === rec && rec.state === "recording") rec.stop(); }, 6000);   // 6s 自动截断
-    }).catch(function () { toast("无法访问麦克风，请检查权限"); });
+        rec.onstop = function () {
+          var used = rec.mimeType || "audio/webm";
+          var blob = new Blob(PTT.chunks, { type: used });
+          var elapsed = Date.now() - t0;
+          pttCleanup(tk);   // 停轨 / 清 timer / 清同步标志 / 复位按钮
+          if (tk !== PTT.token) return;
+          /* R73：离房 / 结算后才结束的录音——不发送、不抛错 */
+          if (!pttOpen() || !S.room || !S.room.code) return;
+          /* R83：即按即松或过短误触不误发长语音 */
+          if (elapsed < 350 || blob.size < 800) return;
+          var fr = new FileReader();
+          fr.onload = function () {
+            if (!pttOpen() || !S.room || !S.room.code) return;   // FileReader 异步期间可能已离房
+            var audio = String(fr.result).split(",")[1] || "";
+            if (audio.length > 48000) { toast("语音太长，按住别超过 6 秒"); return; }
+            var code = S.room.code;
+            req("/api/battle/voice", "POST", { uid: S.uid, code: code, audio: audio,
+              mime: used.indexOf("mp4") >= 0 ? "audio/mp4" : "audio/webm" })
+              .then(function (r) { if (r.status !== 200) toast((r.data && r.data.message) || "语音发送失败"); });
+          };
+          fr.readAsDataURL(blob);
+        };
+        rec.start();
+        PTT.maxTimer = setTimeout(function () {
+          if (tk === PTT.token && PTT.rec === rec && rec.state === "recording") rec.stop();
+        }, 6000);   // 6s 自动截断
+        /* 授权 promise 落地前用户已松手：立刻停止，不产生长录音 */
+        if (PTT.wantStop && rec.state === "recording") rec.stop();
+      } catch (err) {
+        pttCleanup(tk);
+        toast("录音启动失败，请重试");
+      }
+    }).catch(function () {
+      if (tk !== PTT.token) return;
+      pttCleanup(tk);
+      toast("无法访问麦克风，请检查权限");
+    });
   }
   function pttStop() {
+    if (!PTT.busy && !PTT.rec) { pttResetBtn(); return; }
+    PTT.wantStop = true;          // promise 未落地时：落地即停
     if (PTT.maxTimer) { clearTimeout(PTT.maxTimer); PTT.maxTimer = null; }
     if (PTT.rec && PTT.rec.state === "recording") PTT.rec.stop();
-    pttResetBtn();
+    else { PTT.busy = false; PTT.wantStop = false; pttResetBtn(); }
   }
   function playVoice(m) {
     if (S.voiceMuted || !m || !m.audio) return;

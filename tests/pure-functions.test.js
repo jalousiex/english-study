@@ -112,6 +112,28 @@ test("dueKeys：易错词优先且按到期升序，到期词按到期升序，l
   assert.deepEqual(m.wrongKeys(db), ["weakHigh", "weakLow"], "错词本按错误次数降序");
 });
 
+/* R84：语法/句子文本题的 txt* 哈希键不是单词，不得进入看板/复习/统计/朗读 */
+test("R84：txt* 文本记忆键被统一过滤，英文单词记忆不受影响", () => {
+  const t = T0;
+  const db = {
+    apple:     { seen: 1, s: 3, due: t - 5 * MIN, bad: 0, ok: 2, streak: 2 },
+    txt5g1a2b: { seen: 1, s: 0, due: t - 10 * MIN, bad: 3, ok: 0, streak: 0 },
+    txt5s3c4d: { seen: 1, s: 2, due: t - 1 * MIN, bad: 1, ok: 1, streak: 0 }
+  };
+  assert.equal(m.isWordKey("apple"), true);
+  assert.equal(m.isWordKey("txt5g1a2b"), false);
+  assert.equal(m.isWordKey(""), false);
+  assert.deepEqual(m.dueKeys(db, t), ["apple"]);
+  assert.deepEqual(m.wrongKeys(db), []);
+  const sm = m.summary(db, t);
+  assert.equal(sm.learned, 1, "已学单词不把文本题算进去");
+  assert.equal(sm.due, 1);
+  assert.equal(sm.weak, 0);
+  assert.equal(sm.ok, 2);
+  assert.equal(sm.bad, 0);
+  assert.equal(m.forecast(db, t, 1)[0].count, 1);
+});
+
 /* ---------- 4. similarity 阈值 ---------- */
 test("similarity：归一化、包含关系、编辑距离打分与空输入", () => {
   assert.equal(q.similarity("Apple", "apple"), 1, "大小写应归一化");
