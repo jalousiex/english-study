@@ -439,7 +439,11 @@ var LEARN = (function () {
     var keys = termAll().filter(function(e){ return have[String(e.w).toLowerCase()]; })
                         .map(function(e){ return e.w; });
     if(typeof setFocusWords === "function") setFocusWords(keys, S.tbBook);
-    state.level = g.level; state.mode = "pick";
+    /* R82：课本年级没有真实 emoji，「看图识词」已被题型池剔除；
+       从学期学习卡去冒险时不得强设 pick，否则先学后玩链路落到非法题型/📚 占位图。 */
+    state.level = g.level;
+    state.mode = (typeof modeOK === "function" && !modeOK("pick", g.id)) ? "listen" : "pick";
+    if(typeof normalizeMode === "function") normalizeMode();
     renderHome(); startGame(false);
     toast("🎯 本局优先考 " + keys.length + " 个「" + g.name + "」课本词");
   }

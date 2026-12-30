@@ -142,11 +142,14 @@ function defaultGrade(){
 function validGrade(n){
   return contentOK()&&!!CONTENT.GRADE_CHOICES&&CONTENT.GRADE_CHOICES.indexOf(+n)>=0;
 }
-/* 课本年级的词池只有教材词（📚 占位、无真实 emoji），看图识词在这些年级
-   不可用；题型池显式剔除，不抛错也不出空题。拓展词库仍可出 pick。 */
+/* R80：题型合法性按年级词源一刀切——
+   课本年级只有课本单词（📚 占位、无真实 emoji），不能出「看图识词」；
+   🧩 拓展词库（7）只有自建单词，grammar / sentences 均为空，不能出
+   「语法小达人 / 情景选句」（否则 makeTextDeckFrom 空池补位死循环）。
+   两边都只在入口剔除，不抛错也不出空题。 */
 function modeOK(m,g){
+  if(contentOK()&&CONTENT.EXTRA_ID&&+g===CONTENT.EXTRA_ID)return WORD_MODES.indexOf(m)>=0;
   if(m!=="pick")return true;
-  if(contentOK()&&CONTENT.EXTRA_ID&&+g===CONTENT.EXTRA_ID)return true;
   return !(contentOK()&&CONTENT.isTextbookGrade&&CONTENT.isTextbookGrade(g));
 }
 function normalizeMode(){ if(!modeOK(state.mode,state.grade))state.mode="listen"; }
@@ -1136,13 +1139,15 @@ function renderHome(){
   $("#btn-review").classList.toggle("due-hot",sm.pending>0);
   /* R54：课本年级没有真实 emoji → 「看图识词」置灰并指向拓展词库，
      不隐藏卡片（隐藏会让 3 列玩法区变成 3+2 留白，也让用户以为玩法丢了）。 */
+  const extraOn=(contentOK()&&+state.grade===CONTENT.EXTRA_ID);
   $$("#mode-cards .mode-card").forEach(x=>{
-    const off=(x.dataset.mode==="pick"&&!modeOK("pick",state.grade));
+    const off=!modeOK(x.dataset.mode,state.grade);
     x.classList.toggle("selected",x.dataset.mode===state.mode);
     x.classList.toggle("mode-off",off);
     const badge=x.querySelector(".badge");
     if(badge){
-      if(off){ if(!x.dataset.badge0)x.dataset.badge0=badge.textContent; badge.textContent="🧩 去拓展词库"; }
+      if(off){ if(!x.dataset.badge0)x.dataset.badge0=badge.textContent;
+        badge.textContent=(x.dataset.mode==="pick"?"🧩 去拓展词库":"📚 课本年级专属"); }
       else if(x.dataset.badge0){ badge.textContent=x.dataset.badge0; delete x.dataset.badge0; }
     }
   });
@@ -1204,6 +1209,7 @@ function allWords(){return (typeof CONTENT!=="undefined")?CONTENT.allWords():WOR
 /* 语法 / 情景选句出题逻辑在 pc/core/quiz.js（纯函数 makeTextDeckFrom） */
 function makeTextDeck(){
   const g=gradeInfo();
+  if(!g)return {words:[],tags:[]};
   return makeTextDeckFrom(g,state.mode,TOTAL_Q);
 }
 function makeDeck(review){
@@ -1235,9 +1241,11 @@ function makeDeck(review){
 }
 function startGame(review=false){
   ensureAudio();sfx("ok");stopOnline();
+  normalizeMode();   // R80/R82：任何入口都不得把当前年级不支持的题型带进闯关
   state.review=review;
   state.usedFocus=!review&&WORD_MODES.includes(state.mode)&&state.focusWords.length>0;
   const built=makeDeck(review);
+  if(!built||!built.words||!built.words.length){toast("当前年级暂无可出题内容");return}
   state.deck=built.words;state.tags=built.tags;state.total=state.deck.length;
   state.retryCount={};state.session={fresh:0,due:0,weak:0,again:0,wrong:0};
   state.details=[];   // 逐题明细：结算时随分数上报，服务端按 quiz 公式复算（R16/R24）

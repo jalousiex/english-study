@@ -61,8 +61,12 @@ function makeTextDeckFrom(grade,mode,totalQ){
       return {type:"sentence",q:s.zh,options:opts,tip:s.tip,zh:"选出与中文意思一致的英文句子"};
     });
   }
+  /* R80：空题源必须立刻返回空牌组，不能进 while 补位循环（否则死循环冻结）。
+     非空题源也加轮次上限，防止任何异常长度把页面锁死。 */
+  if(!items || !items.length)return {words:[],tags:[]};
   let deck=shuffle(items);
-  while(deck.length<totalQ)deck=deck.concat(shuffle(items));
+  const maxRounds=Math.ceil(totalQ/items.length)+1;
+  for(let r=0;deck.length<totalQ&&r<maxRounds;r++)deck=deck.concat(shuffle(items));
   deck=deck.slice(0,totalQ);
   return {words:deck,tags:deck.map(()=>"rest")};
 }
