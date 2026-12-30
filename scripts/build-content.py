@@ -204,6 +204,46 @@ def validate(g, n, scene_words):
                 % (dict(sorted(dist.items())), cap))
 
 
+def validate_runtime_pool(tb, tb_grades):
+    """R82：校验课本年级运行时出题池 wordsFor() 与编译池 / 先学后玩词表一致。
+
+    运行时 wordsFor(n) 会拿 TB_INDEX（词条首次出现册）过滤 playableByGrade[n]；
+    若某词先出现在其它地区/版本册中，或词形不在该年级学堂词表里，编译池里的词
+    会在运行时被静默丢掉，造成「先学（学堂）」与「后玩（闯关）」断链。
+    按运行时同一口径复算并 fail，防止未来增补教材时静默回归。
+    """
+    books = {b["id"]: b for b in tb["books"]}
+    default_region = tb["defaultRegion"]
+    index = {}
+    for e in tb["entries"]:
+        index.setdefault(e["w"].lower(), e["book"])
+    for n in tb_grades:
+        where = "wordsFor(%d)" % n
+        compiled = tb["playableByGrade"].get(str(n)) or []
+        if not compiled:
+            err(where, "课本年级运行时词池为空")
+        grade_learn = {e["w"].lower() for e in tb["entries"]
+                       if e["learnable"] and books.get(e["book"], {}).get("grade") == n}
+        seen, runtime, dropped = set(), [], []
+        for w in compiled:
+            k = w[0].lower()
+            if k in seen:
+                err(where, "词池英文重复: %s" % w[0])
+            seen.add(k)
+            book_id = index.get(k)
+            if not book_id or books.get(book_id, {}).get("region") != default_region:
+                dropped.append(w[0])
+                continue
+            runtime.append(w)
+            if k not in grade_learn:
+                err(where, "先学后玩断链：出题词不在该年级学堂词表: %s" % w[0])
+        if not runtime:
+            err(where, "默认地区过滤后运行时词池为空")
+        if dropped:
+            err(where, "编译池词条被运行时主来源地区过滤丢弃: %s" % ", ".join(dropped[:10]))
+        print("R82 运行时池一致：年级 %d 共 %d 词，全部可在学堂学到" % (n, len(runtime)))
+
+
 TEMPLATE = '''/* ============================================================
    英语冒险岛 · 小学分年级内容库  content.js
    ------------------------------------------------------------
@@ -411,6 +451,7 @@ def main():
     # 有教材素材的年级 = 可见年级；六份 grade-N.json 数据一份不删，1/2/6 仅退出
     # 可见列表。自建词整批归入并列的虚拟年级 EXTRA（按英文去重，避免同局重复出题）。
     tb_grades = sorted({int(b["grade"]) for b in tb["books"]})
+    validate_runtime_pool(tb, tb_grades)   # R82：运行时 wordsFor 一致性与先学后玩断链
     seen_words, legacy_words = set(), []
     for g in grades:
         for w in g["words"]:

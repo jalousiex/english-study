@@ -159,3 +159,49 @@ test("题库不足题量时循环补位仍保持题目/标签等长且正确项�
     assert.equal(item.options.find(o => o.ok).text, "b");
   }
 });
+
+/* ---------- 7. R80：空题源不进补位 while 死循环 ---------- */
+test("R80：语法/情景题源为空时返回空牌组，不冻结", () => {
+  const empty = { grammar: [], sentences: [] };
+  assert.deepEqual(q.makeTextDeckFrom(empty, "grammar", 10), { words: [], tags: [] });
+  assert.deepEqual(q.makeTextDeckFrom(empty, "sentence", 10), { words: [], tags: [] });
+  const C = require("../pc/content.js");
+  assert.equal(C.EXTRA.grammar.length, 0, "拓展词库无语法题");
+  assert.equal(C.EXTRA.sentences.length, 0, "拓展词库无情景句");
+  assert.deepEqual(q.makeTextDeckFrom(C.EXTRA, "grammar", 10), { words: [], tags: [] });
+  assert.deepEqual(q.makeTextDeckFrom(C.EXTRA, "sentence", 10), { words: [], tags: [] });
+});
+
+/* ---------- 8. R82：课本年级 wordsFor 运行时词池与先学后玩一致性 ---------- */
+test("R82：课本年级 wordsFor 池非空、无重复且全部可学，不混入自建词", () => {
+  const C = require("../pc/content.js");
+  const books = Object.fromEntries(C.TEXTBOOK.books.map(b => [b.id, b]));
+  const learnAll = new Set(C.learnWords(null).map(e => e.w.toLowerCase()));
+  const learnByGrade = {};
+  for (const e of C.TEXTBOOK.entries) {
+    const g = books[e.book] && books[e.book].grade;
+    if (e.learnable && g) (learnByGrade[g] ||= new Set()).add(e.w.toLowerCase());
+  }
+  for (const n of C.TEXTBOOK_GRADES) {
+    const pool = C.wordsFor(n);
+    assert.ok(pool.length > 0, `年级 ${n} 运行时词池不应为空`);
+    const seen = new Set();
+    for (const w of pool) {
+      const k = w[0].toLowerCase();
+      assert.ok(!seen.has(k), `年级 ${n} 词池重复: ${w[0]}`);
+      seen.add(k);
+      assert.ok(w[1], `年级 ${n} 词条缺中文释义: ${w[0]}`);
+      assert.ok(learnAll.has(k) && learnByGrade[n].has(k),
+        `年级 ${n} 先学后玩断链: ${w[0]} 不在本年级学堂词表`);
+      const src = C.sourceOf(w[0]);
+      assert.ok(src && src.sourceType.startsWith("textbook"),
+        `课本年级不应混入纯自建词: ${w[0]}`);
+    }
+    assert.equal(C.wordsFor(n, { requireEmoji: true }).length, 0,
+      "课本年级不提供看图识词词池");
+  }
+  const extra = C.wordsFor(C.EXTRA_ID);
+  assert.equal(extra.length, C.EXTRA.words.length, "拓展词库与 EXTRA 一致");
+  assert.ok(extra.every(w => C.GRADES.some(g => g.words.some(x => x[0] === w[0]))),
+    "拓展词库只含自建词，不混课本占位词");
+});
