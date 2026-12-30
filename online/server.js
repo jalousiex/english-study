@@ -77,8 +77,58 @@ function weekKey(d) {
 function monthKey(d) { return new Date(d).toISOString().slice(0, 7); }
 function dayKey(d) { return new Date(d).toISOString().slice(0, 10); }
 const PB_SALT = "eq-pass-v1";
-function passHash(username, pass) {
+/* R81：passHash 升级 scrypt（随机盐 + 慢派生），兼容老 sha256 并惰性迁移。
+   格式：scrypt$<N>$<saltHex>$<derivedHex>；老格式为 64 位 sha256 hex。 */
+const SCRYPT_N = 16384, SCRYPT_R = 8, SCRYPT_P = 1, SCRYPT_LEN = 32;
+const LEGACY_HASH_RE = /^[0-9a-f]{64}$/;
+function legacyPassHash(username, pass) {
   return crypto.createHash("sha256").update(PB_SALT + "|" + username + "|" + String(pass)).digest("hex");
+}
+function passHash(username, pass) {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const derived = crypto.scryptSync(String(pass), PB_SALT + "|" + username + "|" + salt,
+    SCRYPT_LEN, { N: SCRYPT_N, r: SCRYPT_R, p: SCRYPT_P }).toString("hex");
+  return "scrypt$" + SCRYPT_N + "$" + salt + "$" + derived;
+}
+function passVerify(username, pass, stored) {
+  if (typeof stored !== "string" || !stored) return { ok: false, legacy: false };
+  if (stored.startsWith("scrypt$")) {
+    const p = stored.split("$");
+    if (p.length !== 4) return { ok: false, legacy: false };
+    const N = Number(p[1]), salt = p[2], want = p[3];
+    if (!(N > 0 && (N & (N - 1)) === 0 && N <= 65536) ||
+        !/^[0-9a-f]{32}$/.test(salt) || !/^[0-9a-f]{64}$/.test(want)) return { ok: false, legacy: false };
+    const got = crypto.scryptSync(String(pass), PB_SALT + "|" + username + "|" + salt,
+      SCRYPT_LEN, { N, r: SCRYPT_R, p: SCRYPT_P }).toString("hex");
+    return { ok: hashEquals(got, want), legacy: false };
+  }
+  if (LEGACY_HASH_RE.test(stored)) {
+    return { ok: hashEquals(legacyPassHash(username, pass), stored), legacy: true };
+  }
+  return { ok: false, legacy: false };
+}
+/* R81：登录接口按 IP 滑动窗口限速；反代下同源 IP 共享计数，阈值留足家庭正常使用 */
+const LOGIN_LIMIT = {
+  user:  { window: 60 * 1000, max: 30 },
+  admin: { window: 60 * 1000, max: 10 }
+};
+const LOGIN_HITS = new Map();
+function rateLimited(req, kind) {
+  const cfg = LOGIN_LIMIT[kind], ip = (req.socket && req.socket.remoteAddress) || "unknown";
+  const key = kind + "|" + ip, now = Date.now(), cutoff = now - cfg.window;
+  let hits = (LOGIN_HITS.get(key) || []).filter(t => t > cutoff);
+  if (hits.length >= cfg.max) {
+    LOGIN_HITS.set(key, hits);
+    return Math.max(1, Math.ceil((hits[0] + cfg.window - now) / 1000));
+  }
+  hits.push(now); LOGIN_HITS.set(key, hits);
+  if (LOGIN_HITS.size > 200) {
+    for (const [k, v] of LOGIN_HITS) {
+      const fresh = v.filter(t => t > cutoff);
+      if (fresh.length) LOGIN_HITS.set(k, fresh); else LOGIN_HITS.delete(k);
+    }
+  }
+  return 0;
 }
 function passOK(p) { return typeof p === "string" && /^\d{4}$|^\d{6}$/.test(p); }
 function newToken() { return crypto.randomBytes(16).toString("hex"); }
@@ -331,11 +381,14 @@ function readBody(req) {
   });
 }
 function serveStatic(req, res, pathname) {
-  let p = decodeURIComponent(pathname);
+  let p;
+  try { p = decodeURIComponent(pathname); } catch (e) { res.writeHead(400); res.end("bad path"); return; }
   if (p === "/") p = "/index.html";
+  if (p.indexOf("\0") >= 0) { res.writeHead(400); res.end("bad path"); return; }
   const safe = path.normalize(p).replace(/^(\.\.(\/|\\|$))+/, "");
   const file = path.join(PUBLIC, safe);
-  if (!file.startsWith(PUBLIC)) { res.writeHead(403); res.end("forbidden"); return; }
+  /* R85：显式目录包含性复核，不能只依赖 path.normalize 语义（防 PUBLIC-sibling 前缀绕过） */
+  if (file !== PUBLIC && !file.startsWith(PUBLIC + path.sep)) { res.writeHead(403); res.end("forbidden"); return; }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); res.end("404 Not Found"); return; }
     /* 语音文件内容不可变（文件名即内容哈希），可长期缓存；其余保持 no-cache 以便发版即时生效 */
@@ -699,6 +752,11 @@ async function api(req, res, pathname, query) {
   /* ---- 用户 ---- */
   /* 登录：用户名=身份，密码=校验。新账号须带 4/6 位数字密码；老账号若未设密码可直接登录并引导补设。 */
   if (pathname === "/api/user/login" && req.method === "POST") {
+    const retry = rateLimited(req, "user");
+    if (retry) {
+      res.setHeader("Retry-After", String(retry));
+      return json(res, 429, { error: "rate_limited", message: "登录太频繁，请稍后再试" });
+    }
     const username = normUsername(body.username);
     if (!usernameOK(username)) return json(res, 400, {
       error: "bad_username", message: "用户名需 2–16 位字母、数字、下划线或汉字"
@@ -719,9 +777,12 @@ async function api(req, res, pathname, query) {
       DB.users[uid] = u; isNew = true;
     } else {
       if (u.passHash) {
-        if (passHash(username, pass) !== u.passHash) return json(res, 403, {
+        const v = passVerify(username, pass, u.passHash);
+        if (!v.ok) return json(res, 403, {
           error: "bad_pass", message: "密码不对，请输入 4/6 位数字密码"
         });
+        /* R81：老 sha256 账号验证通过即就地升级为 scrypt，用户无感 */
+        if (v.legacy) u.passHash = passHash(username, pass);
       } else if (passOK(pass)) {
         /* 老账号首次带密码登录：顺势补设密码 */
         u.passHash = passHash(username, pass);
@@ -764,7 +825,7 @@ async function api(req, res, pathname, query) {
     const u = DB.users[uid];
     const next = body.pass;
     if (!passOK(next)) return json(res, 400, { error: "bad_pass", message: "密码需 4 位或 6 位数字" });
-    if (u.passHash && passHash(u.username, body.oldPass) !== u.passHash) return json(res, 403, {
+    if (u.passHash && !passVerify(u.username, body.oldPass, u.passHash).ok) return json(res, 403, {
       error: "bad_old_pass", message: "旧密码不对"
     });
     u.passHash = passHash(u.username, next);
@@ -831,6 +892,12 @@ async function api(req, res, pathname, query) {
 
   /* ---- R68：管理员接口 ---- */
   if (pathname === "/api/admin/login" && req.method === "POST") {
+    const retry = rateLimited(req, "admin");
+    if (retry) {
+      res.setHeader("Retry-After", String(retry));
+      adminLog("rate_limited", "", { ip: req.socket && req.socket.remoteAddress });
+      return json(res, 429, { error: "rate_limited", message: "管理员登录太频繁，请稍后再试" });
+    }
     if (String(body.pass || "") !== ADMIN_PASS) {
       adminLog("login_fail", "", { ip: req.socket && req.socket.remoteAddress });
       return json(res, 403, { error: "bad_admin_pass", message: "管理员口令不正确" });
