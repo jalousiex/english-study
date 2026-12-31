@@ -948,6 +948,18 @@ async function api(req, res, pathname, query) {
       adminLog("delete_user", target, { by: "admin" });
       return json(res, 200, { ok: true, uid: target });
     }
+    if (pathname === "/api/admin/purge-user" && req.method === "POST") {
+      if (!uidOK(target) || !u) return json(res, 404, { error: "not_found", message: "账号不存在" });
+      if (body.confirm !== true) return json(res, 400, { error: "need_confirm", message: "缺少二次确认参数" });
+      /* R88：不可逆彻底删除——先离房清 SSE，再从 DB 抹除，最后写操作日志留痕 */
+      const rm = roomOf(target);
+      if (rm) leaveRoom(target, rm.code, false);
+      const info = { username: u.username || "", nick: u.nick, grade: u.grade };
+      delete DB.users[target];
+      saveNow();
+      adminLog("purge_user", target, Object.assign({ by: "admin" }, info));
+      return json(res, 200, { ok: true, uid: target });
+    }
   }
 
   /* ---- 积分上报 ---- */
@@ -1011,7 +1023,8 @@ async function api(req, res, pathname, query) {
     };
     /* 评审修复：排行榜读用户必须走 getUser() 触发老数据一次性迁移，
        否则部署后从未再登录的老用户在两榜上都显示 0 分 */
-    let all = Object.keys(DB.users).map(k => {
+    /* R88：停用账号（软删）从双榜、四周期与 me 全部剔除，不再占榜位 */
+    let all = Object.keys(DB.users).filter(k => !DB.users[k].disabled).map(k => {
       const u = getUser(k);
       return { uid: u.uid, username: u.username || "", nick: u.nick, label: displayName(u),
                avatar: u.avatar, grade: u.grade, score: scoreOf(u),
@@ -1021,7 +1034,7 @@ async function api(req, res, pathname, query) {
     all.sort((a, b) => b.score - a.score || b.wins - a.wins || a.nick.localeCompare(b.nick));
     const list = all.slice(0, 30).map((x, i) => Object.assign({ rank: i + 1 }, x));
     let me = null;
-    if (uid && DB.users[uid]) {
+    if (uid && DB.users[uid] && !DB.users[uid].disabled) {
       const idx = all.findIndex(x => x.uid === uid);
       const u = getUser(uid);
       me = { rank: idx >= 0 ? idx + 1 : 0, uid, username: u.username || "", nick: u.nick,

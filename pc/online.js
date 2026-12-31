@@ -72,9 +72,11 @@ var NET = (function () {
       document.body.classList.add("online");
       bindNetClicks();
       /* R68/R78：独立管理入口——地址栏加 #admin 直达，不进普通用户的 ⋯ 菜单。
+         R87：进出对称——hash 离场时若仍在管理屏，自动退出管理回普通登录，浏览器前进/后退一致。
          注意必须早于下面的「默认展示登录页」逻辑，否则 #admin 会被 showLogin 覆盖。 */
       window.addEventListener("hashchange", function () {
         if (window.location.hash === "#admin") showAdminLogin();
+        else if (typeof state !== "undefined" && state.screen === "admin") exitAdmin(true);
       });
       if (window.location.hash === "#admin") { showAdminLogin(); return null; }
       /* 内容版本比对：服务端题库与本地页面不一致时提示刷新（缓存了旧单文件的场景） */
@@ -433,6 +435,14 @@ var NET = (function () {
   /* ---------------- 管理员面板（R68）----------------
      独立入口：登录页底部低调「管理」链接 → 口令 → 面板；不进普通 ⋯ 菜单。
      两步确认防误操作：第一次点按钮进入 armed 态，第二次点才真正提交。 */
+  /* R87：管理面板退出——清 adminToken、先切回普通登录页再清 #admin hash，
+     进出对称；退出后登录页底部管理入口可再次进入，浏览器前进/后退也一致。
+     fromHash= true 表示由 hashchange 触发，此时 hash 已非 #admin，不重复清。 */
+  function exitAdmin(fromHash) {
+    S.adminToken = "";
+    showLogin("");
+    if (!fromHash && window.location.hash === "#admin") window.location.hash = "";
+  }
   function showAdminLogin(msg) {
     var box = el("admin-body"); if (!box) return;
     showScreen("admin", "#admin-pass");
@@ -487,16 +497,21 @@ var NET = (function () {
           '<div class="adm-acts">' +
             '<button class="btn-ghost focusable" data-net="adm-reset" data-uid="' + esc(x.uid) + '" style="height:52px;font-size:18px;padding:0 18px">重置积分</button>' +
             (x.disabled
-              ? '<span class="adm-off">已停用 · 数据保留</span>'
+              ? '<span class="adm-off">已停用 · 数据保留</span>' +
+                '<button class="btn-ghost focusable adm-purge" data-net="adm-purge" data-uid="' + esc(x.uid) + '" ' +
+                'style="height:52px;font-size:18px;padding:0 18px">彻底删除</button>'
               : '<button class="btn-ghost focusable adm-del" data-net="adm-del" data-uid="' + esc(x.uid) + '" ' +
                 'style="height:52px;font-size:18px;padding:0 18px">停用账号</button>') +
           '</div></div>';
       }).join("");
       box.innerHTML =
         '<div class="adm-head"><span>共 ' + us.length + ' 个账号</span>' +
-          '<button class="btn-ghost focusable" data-net="admin-refresh" style="height:48px;font-size:18px;padding:0 18px">🔄 刷新</button></div>' +
+          '<div style="display:flex;gap:10px">' +
+            '<button class="btn-ghost focusable" data-net="admin-refresh" style="height:48px;font-size:18px;padding:0 18px">🔄 刷新</button>' +
+            '<button class="btn-ghost focusable" data-net="admin-exit" style="height:48px;font-size:18px;padding:0 18px">⬅️ 退出管理</button>' +
+          '</div></div>' +
         (rows || '<div class="fc-hint">暂无账号</div>') +
-        '<div class="fc-hint" style="margin-top:14px">⚠️ 重置积分 / 停用账号都需要连点两次确认；停用保留数据可后台恢复。</div>';
+        '<div class="fc-hint" style="margin-top:14px">⚠️ 重置积分 / 停用账号 / 彻底删除均需连点两次确认；停用仅移出排行榜且保留数据，彻底删除不可逆并写入操作日志。</div>';
     }).catch(function () {
       box.innerHTML = '<div class="fc-hint">账号列表读取失败，请点「刷新」重试。</div>';
     });
@@ -509,15 +524,15 @@ var NET = (function () {
       });
       btn.dataset.orig = btn.textContent;
       btn.dataset.armed = "1";
-      btn.textContent = "⚠️ 再点一次确认";
+      btn.textContent = kind === "purge" ? "⚠️ 再点一次彻底删除" : "⚠️ 再点一次确认";
       return;
     }
-    var uid = btn.dataset.uid, isDel = kind === "del";
-    var url = isDel ? "/api/admin/delete-user" : "/api/admin/reset-score";
+    var uid = btn.dataset.uid, isPurge = kind === "purge", isDel = kind === "del";
+    var url = isPurge ? "/api/admin/purge-user" : (isDel ? "/api/admin/delete-user" : "/api/admin/reset-score");
     var old = btn.textContent; btn.disabled = true; btn.textContent = "处理中…";
     req(url, "POST", { uid: uid, confirm: true }).then(function (r) {
       if (r.status !== 200) { toast((r.data && r.data.message) || "操作失败"); btn.disabled = false; btn.textContent = old; return; }
-      toast(isDel ? "✅ 账号已停用" : "✅ 积分已重置");
+      toast(isPurge ? "✅ 账号已彻底删除" : (isDel ? "✅ 账号已停用并移出排行榜" : "✅ 积分已重置"));
       renderAdmin();
     }).catch(function () { toast("网络异常"); btn.disabled = false; btn.textContent = old; });
   }
@@ -933,12 +948,17 @@ var NET = (function () {
       else if (a === "join-code") joinRoom(t.dataset.code);
       else if (a === "refresh") renderLobby();
       else if (a === "rank") openRank();
-      else if (a === "admin-entry") showAdminLogin();          // R68：独立管理入口
-      else if (a === "admin-back") { window.location.hash = ""; showLogin(""); }  // R78：误入管理页可一键回普通登录
+      else if (a === "admin-entry") {                           // R68：独立管理入口；R87：写 #admin 让浏览器后退可退出
+        if (window.location.hash === "#admin") showAdminLogin();
+        else window.location.hash = "#admin";
+      }
+      else if (a === "admin-back") exitAdmin();                // R78/R87：一键回普通登录并清管理态
+      else if (a === "admin-exit") exitAdmin();                // R87：管理面板内退出，进出对称
       else if (a === "admin-login") adminLogin();
       else if (a === "admin-refresh") renderAdmin();
       else if (a === "adm-reset") adminAction("reset", t);
       else if (a === "adm-del") adminAction("del", t);
+      else if (a === "adm-purge") adminAction("purge", t);     // R88：不可逆彻底删除（两步确认）
       else if (a === "rb") { S.rankBoard = t.dataset.b; renderRank(); }   // R48：切榜
       else if (a === "rp") { S.rankPeriod = t.dataset.p; renderRank(); }
       else if (a === "ready") { req("/api/room/ready", "POST", { uid: S.uid, code: S.room.code, ready: true }); }   // R49：准备
@@ -1014,7 +1034,7 @@ var NET = (function () {
     init: init,
     setGrade: setGrade, submitScore: submitScore,
     openProfile: openProfile, openLobby: openLobby, openRank: openRank, openStats: openStats, openAdmin: openAdmin,
-    _renderStats: renderStats, _renderAdmin: renderAdmin,
+    _renderStats: renderStats, _renderAdmin: renderAdmin, _exitAdmin: exitAdmin,
     _setAdminToken: function (t) { S.adminToken = t || ""; },
     leaveBattle: leaveBattle, answerBattle: answerBattle, pttToggle: pttToggle,
     /* 调试 / 测试用：渲染对战页三种真实状态，便于验收布局 */
