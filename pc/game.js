@@ -826,35 +826,50 @@ function isPortraitView(){
 (function bindPortraitGestures(){
   const stage=$("#stage");if(!stage)return;
   let mode=null,last=null,pinch=null;
+  /* R89：记录双指起始距离 / 中点 / 缩放与平移，作为锚点守恒的基准 */
+  function startPinch(a,b){
+    mode="pinch";
+    pinch={ d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,zoom:viewZoom,
+            mx:(a.clientX+b.clientX)/2,my:(a.clientY+b.clientY)/2,
+            panX:viewPanX,panY:viewPanY };
+  }
   stage.addEventListener("touchstart",e=>{
     if(!isPortraitView())return;
-    if(e.target.closest&&e.target.closest("#learn-card,.tb-list,.tb-nav,.net-input,input,textarea,.bt-ptt"))return;
+    /* R89：排除列表只对单指拖拽生效——登录页输入框等处双指捏合仍可缩放 */
+    const excluded=e.target.closest&&e.target.closest("#learn-card,.tb-list,.tb-nav,.net-input,input,textarea,.bt-ptt");
     if(e.touches.length===1){
+      if(excluded)return;
       mode="pan";last={x:e.touches[0].clientX,y:e.touches[0].clientY};
     }else if(e.touches.length===2){
-      const a=e.touches[0],b=e.touches[1];
-      mode="pinch";
-      pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,zoom:viewZoom};
+      startPinch(e.touches[0],e.touches[1]);
     }
   },{passive:true});
   stage.addEventListener("touchmove",e=>{
-    if(!mode||!isPortraitView())return;
-    if(mode==="pan"&&e.touches.length===1&&last){
+    if(!isPortraitView())return;
+    if(e.touches.length>=2){
+      if(mode!=="pinch"){startPinch(e.touches[0],e.touches[1]);e.preventDefault();return}
+      const a=e.touches[0],b=e.touches[1];
+      const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;
+      const mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2;
+      e.preventDefault();
+      /* R62：下限由写死的 1 改为按宽度 fit 的倍率，允许一路缩回整屏可见的原样；
+         一旦捏合即标记，之后按用户的 viewZoom 走，切横屏再回来自动恢复默认整屏 */
+      portraitZoomTouched=true;
+      const newZoom=Math.max(portraitMinZoom(),Math.min(3,pinch.zoom*d/pinch.d));
+      const base=Math.max(240,innerHeight)/1080, ratio=(base*newZoom)/(base*pinch.zoom);
+      /* R89：锚点守恒 + 双指中点跟随——起始中点下的逻辑点在缩放后仍落在新中点，
+         平移同步补偿 panX/panY，不再恒以画布原点为缩放中心。 */
+      viewPanX=mx-(pinch.mx-pinch.panX)*ratio;
+      viewPanY=my-(pinch.my-pinch.panY)*ratio;
+      viewZoom=newZoom;
+      requestFit();
+    }else if(mode==="pan"&&e.touches.length===1&&last){
       const x=e.touches[0].clientX,y=e.touches[0].clientY;
       const dx=x-last.x,dy=y-last.y;
       if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
       e.preventDefault();
       viewPanX+=dx;viewPanY+=dy;
       last={x,y};
-      requestFit();
-    }else if(mode==="pinch"&&e.touches.length>=2&&pinch){
-      const a=e.touches[0],b=e.touches[1];
-      const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;
-      e.preventDefault();
-      /* R62：下限由写死的 1 改为按宽度 fit 的倍率，允许一路缩回整屏可见的原样；
-         一旦捏合即标记，之后按用户的 viewZoom 走，切横屏再回来自动恢复默认整屏 */
-      portraitZoomTouched=true;
-      viewZoom=Math.max(portraitMinZoom(),Math.min(3,pinch.zoom*d/pinch.d));
       requestFit();
     }
   },{passive:false});
